@@ -1,0 +1,67 @@
+{
+  "source": "seoul-drive/src/facade-profile.ts",
+  "source_sha256": "4d1f38161199c3572649a37dbf7bc4eecfc8c16d495a9d171408e726fb111f77",
+  "tiles_sha256": "46014b11504aabc884cd87b3cb3e6c0d55d2d50563d849ba6cead4b8cf864a40",
+  "profiles_sha256": "a6d98438dc71e93bc40df98d5ca9b38e77e122fb913a05fec2e80adff66bba8d",
+  "roof_field_sha256": "8c95d54549a3551b45d02ad6512277892a0d5223e6652f386a7145b74897c542",
+  "coverage": {
+    "special_uses": 766,
+    "repaired_color": 29212,
+    "profiles": 708822,
+    "brick_face": 458222,
+    "seongsu_brick": 2228,
+    "storeys_recorded": 539003,
+    "tiles": 762
+  },
+  "families": {
+    "residential": 113823,
+    "brick": 397664,
+    "retail": 175729,
+    "curtain": 2866,
+    "stone-office": 7039,
+    "civic": 11701
+  },
+  "anchors": {
+    "223158436": [
+      "세종문화회관",
+      "civic"
+    ],
+    "223158439": [
+      "세종 체임버홀",
+      "civic"
+    ],
+    "377289798": [
+      "코리아나호텔",
+      "stone-office"
+    ],
+    "141779172": [
+      "일민미술관",
+      "civic"
+    ],
+    "141957171": [
+      "대한민국역사박물관",
+      "civic"
+    ],
+    "141957172": [
+      "교보생명",
+      "stone-office"
+    ],
+    "141957176": [
+      "KT 광화문",
+      "stone-office"
+    ],
+    "196079106": [
+      "주한미국대사관",
+      "civic"
+    ],
+    "233593617": [
+      "한국프레스센터",
+      "stone-office"
+    ],
+    "332565592": [
+      "서울파이낸스센터",
+      "curtain"
+    ]
+  },
+  "limits": "Profiles are architectural interpretations. Special landmarks, shelters, palace roofs and short walls retain dedicated meshes or treatments. Height field is for distant reflections only, sampling exterior footprints about every 4.88 metres."
+}

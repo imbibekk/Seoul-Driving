@@ -1,0 +1,12 @@
+{
+  "tiles": 762,
+  "input_spans": 244102,
+  "retained": 230896,
+  "links": 106521,
+  "across_tile_edges": 1638,
+  "routes": 124635,
+  "loops": 260,
+  "km": 7529.81,
+  "longest_m": 3311.56,
+  "turn_candidates": 22131
+}

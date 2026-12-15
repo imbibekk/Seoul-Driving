@@ -1,0 +1,327 @@
+[
+  {
+    "district": "Seongdong-gu",
+    "street": "연무장길",
+    "road": 235572756,
+    "at": [
+      6700.55,
+      3431.901
+    ],
+    "yaw": 13.08,
+    "pitch": 13,
+    "height": 2.32,
+    "fov": 70
+  },
+  {
+    "district": "Dobong-gu",
+    "street": "도당로13길",
+    "road": 481804810,
+    "at": [
+      5060.047,
+      -10292.044
+    ],
+    "yaw": 42.07,
+    "pitch": 13,
+    "height": 2.32,
+    "fov": 70
+  },
+  {
+    "district": "Dongdaemun-gu",
+    "street": "천장산로",
+    "road": 329613753,
+    "at": [
+      7154.302,
+      -2737.038
+    ],
+    "yaw": -189.68,
+    "pitch": 18,
+    "height": 3.8,
+    "fov": 74
+  },
+  {
+    "district": "Dongjak-gu",
+    "street": "서달로",
+    "road": 219745443,
+    "at": [
+      -1291.784,
+      7377.215
+    ],
+    "yaw": -42.19,
+    "pitch": 10,
+    "height": 1.81,
+    "fov": 64
+  },
+  {
+    "district": "Eunpyeong-gu",
+    "street": "은평로11길",
+    "road": 222020527,
+    "at": [
+      -4647.935,
+      -3116.443
+    ],
+    "yaw": 174.58,
+    "pitch": 14,
+    "height": 2.1,
+    "fov": 78
+  },
+  {
+    "district": "Gangbuk-gu",
+    "street": "수유로",
+    "road": 380774452,
+    "at": [
+      4004.246,
+      -6931.913
+    ],
+    "yaw": -2.03,
+    "pitch": 15,
+    "height": 4.82,
+    "fov": 68
+  },
+  {
+    "district": "Gangdong-gu",
+    "street": "상암로",
+    "road": 481322509,
+    "at": [
+      14131.906,
+      3096.691
+    ],
+    "yaw": 31.38,
+    "pitch": 13,
+    "height": 2.32,
+    "fov": 70
+  },
+  {
+    "district": "Gangnam-gu",
+    "street": "선릉로86길",
+    "road": 61308649,
+    "at": [
+      6516.134,
+      7868.748
+    ],
+    "yaw": 171.0,
+    "pitch": 18,
+    "height": 3.8,
+    "fov": 74
+  },
+  {
+    "district": "Gangseo-gu",
+    "street": "마곡중앙4로",
+    "road": 472292751,
+    "at": [
+      -13083.285,
+      1696.991
+    ],
+    "yaw": 6.5,
+    "pitch": 10,
+    "height": 1.81,
+    "fov": 64
+  },
+  {
+    "district": "Geumcheon-gu",
+    "street": "벚꽃로24길",
+    "road": 407686774,
+    "at": [
+      -7896.926,
+      11188.456
+    ],
+    "yaw": 72.78,
+    "pitch": 14,
+    "height": 2.1,
+    "fov": 78
+  },
+  {
+    "district": "Guro-gu",
+    "street": "개봉로17라길",
+    "road": 465740965,
+    "at": [
+      -10893.156,
+      9024.25
+    ],
+    "yaw": -98.54,
+    "pitch": 15,
+    "height": 4.82,
+    "fov": 68
+  },
+  {
+    "district": "Gwanak-gu",
+    "street": "국회단지길",
+    "road": 467311710,
+    "at": [
+      -3291.03,
+      9666.265
+    ],
+    "yaw": -48.81,
+    "pitch": 13,
+    "height": 2.32,
+    "fov": 70
+  },
+  {
+    "district": "Gwangjin-gu",
+    "street": "미가로",
+    "road": 175320359,
+    "at": [
+      9504.178,
+      4042.989
+    ],
+    "yaw": 172.56,
+    "pitch": 18,
+    "height": 3.8,
+    "fov": 74
+  },
+  {
+    "district": "Jongno-gu",
+    "street": "창덕궁1길",
+    "road": 611541489,
+    "at": [
+      859.981,
+      -594.466
+    ],
+    "yaw": -9.66,
+    "pitch": 10,
+    "height": 1.81,
+    "fov": 64
+  },
+  {
+    "district": "Jung-gu",
+    "street": "명동2길",
+    "road": 198691069,
+    "at": [
+      468.123,
+      1184.608
+    ],
+    "yaw": 60.14,
+    "pitch": 14,
+    "height": 2.1,
+    "fov": 78
+  },
+  {
+    "district": "Jungnang-gu",
+    "street": "봉화산로30길",
+    "road": 239298589,
+    "at": [
+      9537.58,
+      -2775.653
+    ],
+    "yaw": 85.85,
+    "pitch": 15,
+    "height": 4.82,
+    "fov": 68
+  },
+  {
+    "district": "Mapo-gu",
+    "street": "월드컵북로1길",
+    "road": 299404430,
+    "at": [
+      -4996.704,
+      2109.318
+    ],
+    "yaw": -36.63,
+    "pitch": 13,
+    "height": 2.32,
+    "fov": 70
+  },
+  {
+    "district": "Nowon-gu",
+    "street": "노원로14길",
+    "road": 380909419,
+    "at": [
+      8632.167,
+      -7280.602
+    ],
+    "yaw": 18.29,
+    "pitch": 18,
+    "height": 3.8,
+    "fov": 74
+  },
+  {
+    "district": "Seocho-gu",
+    "street": "서초중앙로24길",
+    "road": 306340069,
+    "at": [
+      3406.317,
+      8805.559
+    ],
+    "yaw": 185.45,
+    "pitch": 10,
+    "height": 1.81,
+    "fov": 64
+  },
+  {
+    "district": "Seodaemun-gu",
+    "street": "홍제내2가길",
+    "road": 221000762,
+    "at": [
+      -3584.957,
+      -1287.071
+    ],
+    "yaw": 94.51,
+    "pitch": 14,
+    "height": 2.1,
+    "fov": 78
+  },
+  {
+    "district": "Seongbuk-gu",
+    "street": "종암로21길",
+    "road": 379553662,
+    "at": [
+      4909.551,
+      -3019.914
+    ],
+    "yaw": -121.18,
+    "pitch": 15,
+    "height": 4.82,
+    "fov": 68
+  },
+  {
+    "district": "Songpa-gu",
+    "street": "동남로18길",
+    "road": 37401154,
+    "at": [
+      13821.813,
+      8954.961
+    ],
+    "yaw": -121.78,
+    "pitch": 18,
+    "height": 3.8,
+    "fov": 74
+  },
+  {
+    "district": "Yangcheon-gu",
+    "street": "국회대로10길",
+    "road": 280799130,
+    "at": [
+      -10018.004,
+      5172.647
+    ],
+    "yaw": 86.9,
+    "pitch": 10,
+    "height": 1.81,
+    "fov": 64
+  },
+  {
+    "district": "Yeongdeungpo-gu",
+    "street": "선유로",
+    "road": 464829991,
+    "at": [
+      -7544.823,
+      5287.589
+    ],
+    "yaw": 21.27,
+    "pitch": 14,
+    "height": 2.1,
+    "fov": 78
+  },
+  {
+    "district": "Yongsan-gu",
+    "street": "효창원로",
+    "road": 515849802,
+    "at": [
+      -1295.18,
+      3392.73
+    ],
+    "yaw": 80.68,
+    "pitch": 15,
+    "height": 4.82,
+    "fov": 68
+  }
+]

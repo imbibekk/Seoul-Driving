@@ -1,0 +1,22 @@
+{
+ "inputs": {
+  "weather2025.json": "31f409695d0c62657c06315250fe7a68fbd87b7c4bcb11927a2d3d6ff3c6ad65",
+  "snow2025.json": "ecad41952f2fd2ca37da39db1f2006b71421ad62e934a2f3cc6329bb364d62b1",
+  "metro.csv": "99591265daf498015499f03913cd3253a57c3ff976ae182f9c4af89fcca4e5ba",
+  "OA-23041.csv": "babdbea3502e6cf445be529628926c5e0a556050d1c749736c9a3b683367bdd3",
+  "seoul-subway.json": "6dceb4ed2942817bb09dd502da6c78e6801e21bef43c7b4cf583bfc0a01b7f55"
+ },
+ "missingSnowCells": [
+  [
+   0,
+   1
+  ]
+ ],
+ "excludedStations": [
+  2563,
+  2564,
+  2565,
+  2566
+ ],
+ "events": 724
+}

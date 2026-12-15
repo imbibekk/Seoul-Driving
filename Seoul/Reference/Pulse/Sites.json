@@ -1,0 +1,64 @@
+{
+ "confirmed_to_cm": 15785,
+ "signal_points": 24886,
+ "active_crossing_banks": 1468,
+ "central_banks": 4,
+ "central_points": 180,
+ "surface_light_candidates": 13330,
+ "tree_dimensions": 685,
+ "median_height_dbh_crown": {
+  "5": [
+   10.0,
+   25.0,
+   5.0
+  ],
+  "3": [
+   6.0,
+   12.0,
+   5.0
+  ],
+  "0": [
+   14.0,
+   25.0,
+   8.0
+  ],
+  "2": [
+   7.0,
+   18.0,
+   6.0
+  ],
+  "4": [
+   3.5,
+   12.0,
+   3.0
+  ],
+  "6": [
+   8.0,
+   15.0,
+   6.0
+  ],
+  "1": [
+   18.0,
+   31.0,
+   8.0
+  ]
+ },
+ "tree_samples": {
+  "5": 1950,
+  "3": 252,
+  "0": 3800,
+  "2": 506,
+  "4": 327,
+  "6": 200,
+  "1": 340
+ },
+ "exits": 1491,
+ "hashes": {
+  "cross.zip": "a99a0e19c0b0c50013ca2261bd885ab91f2cc81a72348dfa9136f8f2167b9cdd",
+  "walklights.xlsx": "80ee00d41eaee9cca83be05eae6d2c37f8fad848f9234e56e7fd7b1b5ab636f3",
+  "lamps.csv": "b47d304ac04619b2014b7d116ef59f1484233b09d6df320bc2418515e12fc1fd",
+  "OA-1325.csv": "11e36d846d0a2eb68a0ae2b71f47279fe13ffbfa4f8848af5d2e7e62f3dc8541",
+  "exits.json": "8fa9c296fa2e88e7dfff4a48295a00d91eef95aa09243d73c073939ccfed7f93",
+  "crossings.bin": "ddeff65fb7db3499443d80ac304e16640718795564166cf062b0b789eef7541e"
+ }
+}

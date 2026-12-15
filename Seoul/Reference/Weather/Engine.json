@@ -1,0 +1,26 @@
+{
+  "groups": {
+    "Umbrella": [
+      [
+        "Canopy",
+        0,
+        432
+      ],
+      [
+        "FleetSteel",
+        25920,
+        972
+      ],
+      [
+        "FleetAlloy",
+        84240,
+        116
+      ],
+      [
+        "FleetTyre",
+        91200,
+        180
+      ]
+    ]
+  }
+}

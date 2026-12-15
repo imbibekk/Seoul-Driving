@@ -1,0 +1,106 @@
+{
+ "4366308196": {
+  "local": [
+   20.566,
+   111.457
+  ],
+  "name": "Dustin guesthouse",
+  "category": "guest_house"
+ },
+ "4759922321": {
+  "local": [
+   -19.747,
+   65.61
+  ],
+  "name": "Adidas",
+  "category": "sports"
+ },
+ "6411665658": {
+  "local": [
+   -10.125,
+   84.247
+  ],
+  "name": "Coffee Brown",
+  "category": "cafe"
+ },
+ "6411666015": {
+  "local": [
+   18.211,
+   104.589
+  ],
+  "name": "James Chicago Pizza",
+  "category": "restaurant"
+ },
+ "6411666016": {
+  "local": [
+   4.719,
+   82.059
+  ],
+  "name": "Golden Crema",
+  "category": "cafe"
+ },
+ "6411666500": {
+  "local": [
+   -15.19,
+   64.359
+  ],
+  "name": "Etude House",
+  "category": "cosmetics"
+ },
+ "6411667544": {
+  "local": [
+   -16.805,
+   64.276
+  ],
+  "name": "The Coffee Bean & Tea Leaf",
+  "category": "cafe"
+ },
+ "10172773817": {
+  "local": [
+   -19.981,
+   16.875
+  ],
+  "name": "ABC마트",
+  "category": "shoes"
+ },
+ "11747581884": {
+  "local": [
+   -3.793,
+   109.529
+  ],
+  "name": "POP MART",
+  "category": "toys"
+ },
+ "13380459014": {
+  "local": [
+   13.273,
+   24.254
+  ],
+  "name": "KFC",
+  "category": "fast_food"
+ },
+ "13946953068": {
+  "local": [
+   4.243,
+   65.735
+  ],
+  "name": "에로스",
+  "category": "restaurant"
+ },
+ "13946954469": {
+  "local": [
+   19.4,
+   109.652
+  ],
+  "name": "헤이티 서울홍대점",
+  "category": "restaurant"
+ },
+ "13953793782": {
+  "local": [
+   6.697,
+   31.153
+  ],
+  "name": "GS25",
+  "category": "convenience"
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "one_way_arcs": 87135,
+  "bridge_arcs": 32073,
+  "speed_tagged_arcs": 197612,
+  "nodes": 341065,
+  "directed_arcs": 683589,
+  "clusters": 7190,
+  "near_mapped_signal": 59,
+  "controlled_nodes": 10172
+}

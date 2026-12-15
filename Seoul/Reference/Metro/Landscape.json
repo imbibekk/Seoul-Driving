@@ -1,0 +1,13 @@
+{
+  "tiles": 762,
+  "trees": 2533605,
+  "pine": 982051,
+  "buildings": 492767,
+  "bridge_spans": 40186,
+  "regional_grid": [
+    361,
+    345
+  ],
+  "spacing_m": 250,
+  "source": "Mapzen Terrain Tiles / USGS SRTM, GMTED2010; NOAA ETOPO1"
+}

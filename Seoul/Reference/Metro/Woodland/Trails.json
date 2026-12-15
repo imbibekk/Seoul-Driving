@@ -1,0 +1,1895 @@
+{
+  "scope": "Modelled walkway candidates from game geometry, including tile margins and ramps. Overlapping ways are counted separately.",
+  "tiles_checked": 762,
+  "tiles_with_segments": 377,
+  "metres": 275977.711,
+  "panels": 172270,
+  "segments": 11950,
+  "tiles": {
+    "-10_-1": {
+      "segments": 10,
+      "metres": 1178.424,
+      "panels": 715
+    },
+    "-10_0": {
+      "segments": 5,
+      "metres": 931.9719,
+      "panels": 564
+    },
+    "-10_1": {
+      "segments": 2,
+      "metres": 26.6684,
+      "panels": 17
+    },
+    "-10_7": {
+      "segments": 4,
+      "metres": 137.797,
+      "panels": 85
+    },
+    "-11_2": {
+      "segments": 18,
+      "metres": 365.6916,
+      "panels": 231
+    },
+    "-11_3": {
+      "segments": 102,
+      "metres": 2461.9707,
+      "panels": 1532
+    },
+    "-11_6": {
+      "segments": 3,
+      "metres": 47.2991,
+      "panels": 30
+    },
+    "-11_7": {
+      "segments": 12,
+      "metres": 303.8282,
+      "panels": 188
+    },
+    "-12_-1": {
+      "segments": 4,
+      "metres": 101.7644,
+      "panels": 63
+    },
+    "-12_0": {
+      "segments": 4,
+      "metres": 89.2682,
+      "panels": 56
+    },
+    "-12_10": {
+      "segments": 11,
+      "metres": 340.5833,
+      "panels": 211
+    },
+    "-12_2": {
+      "segments": 7,
+      "metres": 157.1191,
+      "panels": 97
+    },
+    "-12_3": {
+      "segments": 14,
+      "metres": 382.0281,
+      "panels": 237
+    },
+    "-12_6": {
+      "segments": 18,
+      "metres": 352.3093,
+      "panels": 223
+    },
+    "-12_7": {
+      "segments": 5,
+      "metres": 102.6075,
+      "panels": 64
+    },
+    "-12_9": {
+      "segments": 85,
+      "metres": 2424.8798,
+      "panels": 1499
+    },
+    "-13_-1": {
+      "segments": 10,
+      "metres": 256.1142,
+      "panels": 159
+    },
+    "-13_0": {
+      "segments": 4,
+      "metres": 106.4764,
+      "panels": 66
+    },
+    "-13_10": {
+      "segments": 6,
+      "metres": 112.4991,
+      "panels": 70
+    },
+    "-13_5": {
+      "segments": 1,
+      "metres": 78.8276,
+      "panels": 48
+    },
+    "-13_7": {
+      "segments": 15,
+      "metres": 313.672,
+      "panels": 197
+    },
+    "-13_9": {
+      "segments": 4,
+      "metres": 105.7639,
+      "panels": 65
+    },
+    "-14_-3": {
+      "segments": 3,
+      "metres": 57.2568,
+      "panels": 36
+    },
+    "-14_2": {
+      "segments": 3,
+      "metres": 58.947,
+      "panels": 37
+    },
+    "-14_5": {
+      "segments": 10,
+      "metres": 197.1019,
+      "panels": 125
+    },
+    "-14_6": {
+      "segments": 2,
+      "metres": 49.6745,
+      "panels": 31
+    },
+    "-14_7": {
+      "segments": 7,
+      "metres": 138.1522,
+      "panels": 86
+    },
+    "-14_8": {
+      "segments": 9,
+      "metres": 157.0516,
+      "panels": 100
+    },
+    "-14_9": {
+      "segments": 2,
+      "metres": 49.5704,
+      "panels": 30
+    },
+    "-15_-1": {
+      "segments": 50,
+      "metres": 1256.5651,
+      "panels": 783
+    },
+    "-15_-2": {
+      "segments": 2,
+      "metres": 85.3568,
+      "panels": 52
+    },
+    "-15_8": {
+      "segments": 1,
+      "metres": 27.7806,
+      "panels": 17
+    },
+    "-16_-1": {
+      "segments": 44,
+      "metres": 1263.65,
+      "panels": 783
+    },
+    "-16_-2": {
+      "segments": 6,
+      "metres": 110.2223,
+      "panels": 71
+    },
+    "-1_-10": {
+      "segments": 10,
+      "metres": 194.7536,
+      "panels": 123
+    },
+    "-1_-2": {
+      "segments": 28,
+      "metres": 615.2285,
+      "panels": 385
+    },
+    "-1_-3": {
+      "segments": 32,
+      "metres": 728.565,
+      "panels": 456
+    },
+    "-1_-4": {
+      "segments": 44,
+      "metres": 1227.7625,
+      "panels": 761
+    },
+    "-1_-5": {
+      "segments": 4,
+      "metres": 66.6465,
+      "panels": 42
+    },
+    "-1_-6": {
+      "segments": 46,
+      "metres": 833.4868,
+      "panels": 521
+    },
+    "-1_-7": {
+      "segments": 90,
+      "metres": 1661.7026,
+      "panels": 1047
+    },
+    "-1_-9": {
+      "segments": 8,
+      "metres": 142.9226,
+      "panels": 89
+    },
+    "-1_0": {
+      "segments": 6,
+      "metres": 200.337,
+      "panels": 123
+    },
+    "-1_10": {
+      "segments": 3,
+      "metres": 61.6301,
+      "panels": 39
+    },
+    "-1_11": {
+      "segments": 33,
+      "metres": 609.6726,
+      "panels": 381
+    },
+    "-1_12": {
+      "segments": 82,
+      "metres": 1616.804,
+      "panels": 1015
+    },
+    "-1_13": {
+      "segments": 64,
+      "metres": 1308.7063,
+      "panels": 818
+    },
+    "-1_14": {
+      "segments": 87,
+      "metres": 1790.7139,
+      "panels": 1122
+    },
+    "-1_15": {
+      "segments": 4,
+      "metres": 92.3701,
+      "panels": 58
+    },
+    "-1_7": {
+      "segments": 1,
+      "metres": 29.3864,
+      "panels": 18
+    },
+    "-1_8": {
+      "segments": 17,
+      "metres": 304.1316,
+      "panels": 192
+    },
+    "-1_9": {
+      "segments": 10,
+      "metres": 256.1303,
+      "panels": 161
+    },
+    "-2_-1": {
+      "segments": 93,
+      "metres": 1966.9914,
+      "panels": 1235
+    },
+    "-2_-10": {
+      "segments": 12,
+      "metres": 298.4893,
+      "panels": 184
+    },
+    "-2_-2": {
+      "segments": 88,
+      "metres": 1833.6606,
+      "panels": 1141
+    },
+    "-2_-3": {
+      "segments": 10,
+      "metres": 182.931,
+      "panels": 115
+    },
+    "-2_-4": {
+      "segments": 8,
+      "metres": 134.7884,
+      "panels": 85
+    },
+    "-2_-5": {
+      "segments": 12,
+      "metres": 235.6081,
+      "panels": 148
+    },
+    "-2_-6": {
+      "segments": 48,
+      "metres": 1051.3269,
+      "panels": 659
+    },
+    "-2_-7": {
+      "segments": 67,
+      "metres": 1414.0721,
+      "panels": 880
+    },
+    "-2_-8": {
+      "segments": 47,
+      "metres": 926.9624,
+      "panels": 580
+    },
+    "-2_-9": {
+      "segments": 31,
+      "metres": 678.1961,
+      "panels": 424
+    },
+    "-2_0": {
+      "segments": 25,
+      "metres": 486.2326,
+      "panels": 304
+    },
+    "-2_10": {
+      "segments": 4,
+      "metres": 102.0014,
+      "panels": 64
+    },
+    "-2_11": {
+      "segments": 11,
+      "metres": 274.4508,
+      "panels": 171
+    },
+    "-2_12": {
+      "segments": 62,
+      "metres": 1321.16,
+      "panels": 826
+    },
+    "-2_13": {
+      "segments": 80,
+      "metres": 1977.3476,
+      "panels": 1232
+    },
+    "-2_14": {
+      "segments": 94,
+      "metres": 2019.4416,
+      "panels": 1267
+    },
+    "-2_15": {
+      "segments": 32,
+      "metres": 696.3517,
+      "panels": 436
+    },
+    "-2_2": {
+      "segments": 1,
+      "metres": 43.604,
+      "panels": 27
+    },
+    "-2_3": {
+      "segments": 1,
+      "metres": 27.2606,
+      "panels": 17
+    },
+    "-2_8": {
+      "segments": 32,
+      "metres": 713.0648,
+      "panels": 447
+    },
+    "-3_-1": {
+      "segments": 90,
+      "metres": 1669.7362,
+      "panels": 1051
+    },
+    "-3_-10": {
+      "segments": 19,
+      "metres": 425.8796,
+      "panels": 267
+    },
+    "-3_-2": {
+      "segments": 23,
+      "metres": 376.3337,
+      "panels": 237
+    },
+    "-3_-3": {
+      "segments": 33,
+      "metres": 674.9154,
+      "panels": 419
+    },
+    "-3_-4": {
+      "segments": 122,
+      "metres": 2576.4623,
+      "panels": 1613
+    },
+    "-3_-5": {
+      "segments": 35,
+      "metres": 880.8908,
+      "panels": 545
+    },
+    "-3_-6": {
+      "segments": 128,
+      "metres": 2784.2095,
+      "panels": 1740
+    },
+    "-3_-7": {
+      "segments": 38,
+      "metres": 766.0501,
+      "panels": 483
+    },
+    "-3_-8": {
+      "segments": 46,
+      "metres": 940.1796,
+      "panels": 592
+    },
+    "-3_-9": {
+      "segments": 39,
+      "metres": 907.7065,
+      "panels": 566
+    },
+    "-3_0": {
+      "segments": 67,
+      "metres": 1245.4006,
+      "panels": 782
+    },
+    "-3_10": {
+      "segments": 8,
+      "metres": 159.8803,
+      "panels": 101
+    },
+    "-3_11": {
+      "segments": 93,
+      "metres": 2152.7513,
+      "panels": 1344
+    },
+    "-3_12": {
+      "segments": 44,
+      "metres": 941.4607,
+      "panels": 590
+    },
+    "-3_13": {
+      "segments": 96,
+      "metres": 2675.1273,
+      "panels": 1661
+    },
+    "-3_14": {
+      "segments": 93,
+      "metres": 2093.3057,
+      "panels": 1306
+    },
+    "-3_15": {
+      "segments": 43,
+      "metres": 925.9806,
+      "panels": 580
+    },
+    "-3_2": {
+      "segments": 1,
+      "metres": 26.1526,
+      "panels": 16
+    },
+    "-3_8": {
+      "segments": 1,
+      "metres": 13.409,
+      "panels": 9
+    },
+    "-4_-1": {
+      "segments": 107,
+      "metres": 2700.0641,
+      "panels": 1682
+    },
+    "-4_-10": {
+      "segments": 3,
+      "metres": 77.6197,
+      "panels": 48
+    },
+    "-4_-2": {
+      "segments": 44,
+      "metres": 742.8722,
+      "panels": 474
+    },
+    "-4_-3": {
+      "segments": 78,
+      "metres": 1448.6885,
+      "panels": 915
+    },
+    "-4_-4": {
+      "segments": 52,
+      "metres": 1040.631,
+      "panels": 658
+    },
+    "-4_-5": {
+      "segments": 57,
+      "metres": 1182.3363,
+      "panels": 743
+    },
+    "-4_-6": {
+      "segments": 65,
+      "metres": 1518.7131,
+      "panels": 944
+    },
+    "-4_-7": {
+      "segments": 48,
+      "metres": 1253.7087,
+      "panels": 780
+    },
+    "-4_-8": {
+      "segments": 15,
+      "metres": 392.6458,
+      "panels": 247
+    },
+    "-4_-9": {
+      "segments": 5,
+      "metres": 101.886,
+      "panels": 65
+    },
+    "-4_0": {
+      "segments": 39,
+      "metres": 805.9309,
+      "panels": 506
+    },
+    "-4_10": {
+      "segments": 27,
+      "metres": 1060.1709,
+      "panels": 654
+    },
+    "-4_11": {
+      "segments": 6,
+      "metres": 126.5621,
+      "panels": 80
+    },
+    "-4_12": {
+      "segments": 51,
+      "metres": 1100.2157,
+      "panels": 687
+    },
+    "-4_13": {
+      "segments": 107,
+      "metres": 2495.2787,
+      "panels": 1557
+    },
+    "-4_14": {
+      "segments": 71,
+      "metres": 1588.2174,
+      "panels": 987
+    },
+    "-4_15": {
+      "segments": 118,
+      "metres": 2494.0319,
+      "panels": 1562
+    },
+    "-4_2": {
+      "segments": 15,
+      "metres": 312.1306,
+      "panels": 196
+    },
+    "-4_6": {
+      "segments": 9,
+      "metres": 255.5155,
+      "panels": 158
+    },
+    "-4_8": {
+      "segments": 30,
+      "metres": 678.9876,
+      "panels": 424
+    },
+    "-4_9": {
+      "segments": 16,
+      "metres": 392.1608,
+      "panels": 245
+    },
+    "-5_-1": {
+      "segments": 19,
+      "metres": 332.8202,
+      "panels": 209
+    },
+    "-5_-2": {
+      "segments": 76,
+      "metres": 1400.7568,
+      "panels": 879
+    },
+    "-5_-3": {
+      "segments": 63,
+      "metres": 1201.8315,
+      "panels": 758
+    },
+    "-5_-5": {
+      "segments": 10,
+      "metres": 175.7167,
+      "panels": 111
+    },
+    "-5_-6": {
+      "segments": 18,
+      "metres": 319.6837,
+      "panels": 202
+    },
+    "-5_-7": {
+      "segments": 12,
+      "metres": 230.9797,
+      "panels": 145
+    },
+    "-5_-8": {
+      "segments": 32,
+      "metres": 828.6404,
+      "panels": 516
+    },
+    "-5_-9": {
+      "segments": 1,
+      "metres": 29.7323,
+      "panels": 18
+    },
+    "-5_0": {
+      "segments": 42,
+      "metres": 1276.6172,
+      "panels": 794
+    },
+    "-5_10": {
+      "segments": 4,
+      "metres": 97.0432,
+      "panels": 61
+    },
+    "-5_11": {
+      "segments": 29,
+      "metres": 1049.4745,
+      "panels": 646
+    },
+    "-5_12": {
+      "segments": 56,
+      "metres": 1562.7183,
+      "panels": 972
+    },
+    "-5_13": {
+      "segments": 162,
+      "metres": 4204.8983,
+      "panels": 2614
+    },
+    "-5_14": {
+      "segments": 93,
+      "metres": 2392.6424,
+      "panels": 1487
+    },
+    "-5_5": {
+      "segments": 3,
+      "metres": 107.3431,
+      "panels": 67
+    },
+    "-5_6": {
+      "segments": 2,
+      "metres": 108.4272,
+      "panels": 66
+    },
+    "-5_7": {
+      "segments": 7,
+      "metres": 175.8461,
+      "panels": 109
+    },
+    "-5_9": {
+      "segments": 3,
+      "metres": 47.6373,
+      "panels": 31
+    },
+    "-6_-2": {
+      "segments": 6,
+      "metres": 145.6456,
+      "panels": 91
+    },
+    "-6_-3": {
+      "segments": 6,
+      "metres": 125.2221,
+      "panels": 78
+    },
+    "-6_-6": {
+      "segments": 19,
+      "metres": 314.9048,
+      "panels": 200
+    },
+    "-6_-7": {
+      "segments": 26,
+      "metres": 494.8263,
+      "panels": 311
+    },
+    "-6_-8": {
+      "segments": 6,
+      "metres": 106.1398,
+      "panels": 66
+    },
+    "-6_1": {
+      "segments": 21,
+      "metres": 406.7897,
+      "panels": 256
+    },
+    "-6_11": {
+      "segments": 73,
+      "metres": 1450.4185,
+      "panels": 908
+    },
+    "-6_12": {
+      "segments": 110,
+      "metres": 2230.9967,
+      "panels": 1398
+    },
+    "-6_13": {
+      "segments": 81,
+      "metres": 1860.9793,
+      "panels": 1159
+    },
+    "-6_14": {
+      "segments": 136,
+      "metres": 3194.5026,
+      "panels": 1996
+    },
+    "-6_15": {
+      "segments": 42,
+      "metres": 959.4846,
+      "panels": 603
+    },
+    "-6_4": {
+      "segments": 6,
+      "metres": 175.4418,
+      "panels": 108
+    },
+    "-6_5": {
+      "segments": 1,
+      "metres": 14.0997,
+      "panels": 9
+    },
+    "-7_-1": {
+      "segments": 2,
+      "metres": 30.0192,
+      "panels": 19
+    },
+    "-7_-2": {
+      "segments": 107,
+      "metres": 2164.6071,
+      "panels": 1362
+    },
+    "-7_-3": {
+      "segments": 32,
+      "metres": 655.0001,
+      "panels": 410
+    },
+    "-7_-4": {
+      "segments": 65,
+      "metres": 1305.2772,
+      "panels": 821
+    },
+    "-7_-5": {
+      "segments": 78,
+      "metres": 1424.1666,
+      "panels": 903
+    },
+    "-7_-6": {
+      "segments": 26,
+      "metres": 524.7909,
+      "panels": 327
+    },
+    "-7_-7": {
+      "segments": 14,
+      "metres": 333.8963,
+      "panels": 208
+    },
+    "-7_11": {
+      "segments": 12,
+      "metres": 302.9251,
+      "panels": 188
+    },
+    "-7_12": {
+      "segments": 6,
+      "metres": 168.9941,
+      "panels": 104
+    },
+    "-7_13": {
+      "segments": 4,
+      "metres": 70.7511,
+      "panels": 44
+    },
+    "-7_14": {
+      "segments": 20,
+      "metres": 399.4143,
+      "panels": 251
+    },
+    "-7_15": {
+      "segments": 34,
+      "metres": 697.348,
+      "panels": 438
+    },
+    "-7_4": {
+      "segments": 10,
+      "metres": 223.3634,
+      "panels": 139
+    },
+    "-8_-1": {
+      "segments": 6,
+      "metres": 179.1335,
+      "panels": 112
+    },
+    "-8_-2": {
+      "segments": 82,
+      "metres": 1547.5009,
+      "panels": 977
+    },
+    "-8_-3": {
+      "segments": 5,
+      "metres": 101.8955,
+      "panels": 64
+    },
+    "-8_0": {
+      "segments": 57,
+      "metres": 1654.5434,
+      "panels": 1024
+    },
+    "-8_1": {
+      "segments": 17,
+      "metres": 616.6371,
+      "panels": 382
+    },
+    "-8_12": {
+      "segments": 1,
+      "metres": 80.2193,
+      "panels": 49
+    },
+    "-9_-1": {
+      "segments": 21,
+      "metres": 1410.8414,
+      "panels": 860
+    },
+    "-9_-3": {
+      "segments": 2,
+      "metres": 29.7304,
+      "panels": 19
+    },
+    "-9_0": {
+      "segments": 53,
+      "metres": 2921.9648,
+      "panels": 1785
+    },
+    "-9_1": {
+      "segments": 6,
+      "metres": 388.3473,
+      "panels": 236
+    },
+    "-9_3": {
+      "segments": 3,
+      "metres": 42.1138,
+      "panels": 26
+    },
+    "0_-10": {
+      "segments": 40,
+      "metres": 775.8206,
+      "panels": 488
+    },
+    "0_-11": {
+      "segments": 1,
+      "metres": 13.8143,
+      "panels": 9
+    },
+    "0_-2": {
+      "segments": 14,
+      "metres": 290.097,
+      "panels": 183
+    },
+    "0_-3": {
+      "segments": 60,
+      "metres": 1084.1412,
+      "panels": 686
+    },
+    "0_-4": {
+      "segments": 67,
+      "metres": 1388.8665,
+      "panels": 871
+    },
+    "0_-5": {
+      "segments": 44,
+      "metres": 876.0271,
+      "panels": 551
+    },
+    "0_-6": {
+      "segments": 58,
+      "metres": 1139.556,
+      "panels": 716
+    },
+    "0_-7": {
+      "segments": 92,
+      "metres": 1942.544,
+      "panels": 1220
+    },
+    "0_-8": {
+      "segments": 64,
+      "metres": 1352.2462,
+      "panels": 849
+    },
+    "0_-9": {
+      "segments": 82,
+      "metres": 1682.4712,
+      "panels": 1058
+    },
+    "0_11": {
+      "segments": 14,
+      "metres": 272.2687,
+      "panels": 172
+    },
+    "0_12": {
+      "segments": 11,
+      "metres": 271.4243,
+      "panels": 168
+    },
+    "0_13": {
+      "segments": 17,
+      "metres": 416.1212,
+      "panels": 259
+    },
+    "0_14": {
+      "segments": 5,
+      "metres": 175.6496,
+      "panels": 109
+    },
+    "0_2": {
+      "segments": 100,
+      "metres": 2330.196,
+      "panels": 1458
+    },
+    "0_3": {
+      "segments": 7,
+      "metres": 213.2508,
+      "panels": 133
+    },
+    "0_8": {
+      "segments": 19,
+      "metres": 415.5415,
+      "panels": 261
+    },
+    "10_-1": {
+      "segments": 65,
+      "metres": 1398.0327,
+      "panels": 875
+    },
+    "10_-10": {
+      "segments": 120,
+      "metres": 2421.128,
+      "panels": 1522
+    },
+    "10_-11": {
+      "segments": 85,
+      "metres": 1772.5148,
+      "panels": 1112
+    },
+    "10_-12": {
+      "segments": 15,
+      "metres": 319.8177,
+      "panels": 199
+    },
+    "10_-13": {
+      "segments": 49,
+      "metres": 1007.7574,
+      "panels": 632
+    },
+    "10_-14": {
+      "segments": 11,
+      "metres": 391.0051,
+      "panels": 240
+    },
+    "10_-2": {
+      "segments": 13,
+      "metres": 352.6451,
+      "panels": 219
+    },
+    "10_-4": {
+      "segments": 8,
+      "metres": 225.1253,
+      "panels": 141
+    },
+    "10_-5": {
+      "segments": 8,
+      "metres": 197.1087,
+      "panels": 123
+    },
+    "10_-8": {
+      "segments": 11,
+      "metres": 428.1758,
+      "panels": 263
+    },
+    "10_-9": {
+      "segments": 42,
+      "metres": 924.8581,
+      "panels": 580
+    },
+    "10_0": {
+      "segments": 112,
+      "metres": 2464.9285,
+      "panels": 1539
+    },
+    "10_1": {
+      "segments": 59,
+      "metres": 1351.9609,
+      "panels": 844
+    },
+    "10_10": {
+      "segments": 42,
+      "metres": 896.2722,
+      "panels": 561
+    },
+    "10_11": {
+      "segments": 25,
+      "metres": 635.954,
+      "panels": 396
+    },
+    "10_12": {
+      "segments": 9,
+      "metres": 145.1687,
+      "panels": 92
+    },
+    "10_13": {
+      "segments": 18,
+      "metres": 354.101,
+      "panels": 223
+    },
+    "10_14": {
+      "segments": 2,
+      "metres": 28.8285,
+      "panels": 18
+    },
+    "10_2": {
+      "segments": 22,
+      "metres": 575.7171,
+      "panels": 358
+    },
+    "10_5": {
+      "segments": 1,
+      "metres": 77.6995,
+      "panels": 47
+    },
+    "11_-1": {
+      "segments": 54,
+      "metres": 1864.6148,
+      "panels": 1155
+    },
+    "11_-2": {
+      "segments": 176,
+      "metres": 4195.7574,
+      "panels": 2615
+    },
+    "11_-3": {
+      "segments": 66,
+      "metres": 1600.2912,
+      "panels": 996
+    },
+    "11_-4": {
+      "segments": 13,
+      "metres": 265.9495,
+      "panels": 167
+    },
+    "11_-6": {
+      "segments": 15,
+      "metres": 277.8798,
+      "panels": 175
+    },
+    "11_0": {
+      "segments": 34,
+      "metres": 1140.7209,
+      "panels": 703
+    },
+    "11_1": {
+      "segments": 94,
+      "metres": 2825.7588,
+      "panels": 1745
+    },
+    "11_10": {
+      "segments": 1,
+      "metres": 14.6046,
+      "panels": 9
+    },
+    "11_11": {
+      "segments": 1,
+      "metres": 107.2001,
+      "panels": 65
+    },
+    "11_13": {
+      "segments": 2,
+      "metres": 45.1917,
+      "panels": 28
+    },
+    "11_2": {
+      "segments": 16,
+      "metres": 542.6152,
+      "panels": 335
+    },
+    "11_9": {
+      "segments": 1,
+      "metres": 13.3539,
+      "panels": 9
+    },
+    "12_-2": {
+      "segments": 42,
+      "metres": 889.1976,
+      "panels": 560
+    },
+    "12_-3": {
+      "segments": 54,
+      "metres": 1107.5878,
+      "panels": 698
+    },
+    "12_-4": {
+      "segments": 12,
+      "metres": 263.5615,
+      "panels": 165
+    },
+    "12_-5": {
+      "segments": 11,
+      "metres": 292.1004,
+      "panels": 180
+    },
+    "12_-6": {
+      "segments": 13,
+      "metres": 286.9546,
+      "panels": 180
+    },
+    "12_11": {
+      "segments": 7,
+      "metres": 126.5458,
+      "panels": 80
+    },
+    "12_5": {
+      "segments": 10,
+      "metres": 293.896,
+      "panels": 183
+    },
+    "12_6": {
+      "segments": 4,
+      "metres": 73.8022,
+      "panels": 45
+    },
+    "13_7": {
+      "segments": 1,
+      "metres": 15.0147,
+      "panels": 10
+    },
+    "14_1": {
+      "segments": 2,
+      "metres": 40.4221,
+      "panels": 25
+    },
+    "15_4": {
+      "segments": 13,
+      "metres": 309.8937,
+      "panels": 192
+    },
+    "15_7": {
+      "segments": 56,
+      "metres": 1439.3184,
+      "panels": 895
+    },
+    "15_8": {
+      "segments": 59,
+      "metres": 1569.2607,
+      "panels": 970
+    },
+    "16_1": {
+      "segments": 1,
+      "metres": 16.9159,
+      "panels": 11
+    },
+    "16_2": {
+      "segments": 3,
+      "metres": 60.4843,
+      "panels": 38
+    },
+    "16_3": {
+      "segments": 3,
+      "metres": 52.9446,
+      "panels": 33
+    },
+    "16_7": {
+      "segments": 35,
+      "metres": 937.4371,
+      "panels": 582
+    },
+    "16_8": {
+      "segments": 7,
+      "metres": 143.5273,
+      "panels": 91
+    },
+    "16_9": {
+      "segments": 1,
+      "metres": 15.1697,
+      "panels": 10
+    },
+    "1_-1": {
+      "segments": 7,
+      "metres": 197.4891,
+      "panels": 122
+    },
+    "1_-10": {
+      "segments": 77,
+      "metres": 1743.0668,
+      "panels": 1091
+    },
+    "1_-11": {
+      "segments": 57,
+      "metres": 1127.8676,
+      "panels": 709
+    },
+    "1_-12": {
+      "segments": 53,
+      "metres": 1150.5911,
+      "panels": 718
+    },
+    "1_-13": {
+      "segments": 22,
+      "metres": 438.0186,
+      "panels": 275
+    },
+    "1_-2": {
+      "segments": 31,
+      "metres": 748.209,
+      "panels": 468
+    },
+    "1_-3": {
+      "segments": 2,
+      "metres": 51.6664,
+      "panels": 32
+    },
+    "1_-4": {
+      "segments": 32,
+      "metres": 718.4972,
+      "panels": 446
+    },
+    "1_-5": {
+      "segments": 30,
+      "metres": 647.8545,
+      "panels": 403
+    },
+    "1_-6": {
+      "segments": 30,
+      "metres": 644.9714,
+      "panels": 402
+    },
+    "1_-7": {
+      "segments": 50,
+      "metres": 949.2999,
+      "panels": 597
+    },
+    "1_-8": {
+      "segments": 91,
+      "metres": 2149.2131,
+      "panels": 1341
+    },
+    "1_-9": {
+      "segments": 43,
+      "metres": 992.5582,
+      "panels": 618
+    },
+    "1_1": {
+      "segments": 12,
+      "metres": 329.9322,
+      "panels": 204
+    },
+    "1_10": {
+      "segments": 14,
+      "metres": 428.4591,
+      "panels": 267
+    },
+    "1_11": {
+      "segments": 20,
+      "metres": 425.4296,
+      "panels": 268
+    },
+    "1_12": {
+      "segments": 6,
+      "metres": 130.0585,
+      "panels": 81
+    },
+    "1_13": {
+      "segments": 6,
+      "metres": 128.2018,
+      "panels": 80
+    },
+    "1_2": {
+      "segments": 85,
+      "metres": 2302.8926,
+      "panels": 1427
+    },
+    "1_3": {
+      "segments": 124,
+      "metres": 2656.7758,
+      "panels": 1663
+    },
+    "1_7": {
+      "segments": 1,
+      "metres": 22.4647,
+      "panels": 14
+    },
+    "1_9": {
+      "segments": 18,
+      "metres": 438.1443,
+      "panels": 273
+    },
+    "2_-1": {
+      "segments": 29,
+      "metres": 524.944,
+      "panels": 332
+    },
+    "2_-10": {
+      "segments": 62,
+      "metres": 1274.4112,
+      "panels": 798
+    },
+    "2_-11": {
+      "segments": 10,
+      "metres": 196.5034,
+      "panels": 124
+    },
+    "2_-12": {
+      "segments": 35,
+      "metres": 705.6659,
+      "panels": 443
+    },
+    "2_-13": {
+      "segments": 73,
+      "metres": 1440.2004,
+      "panels": 904
+    },
+    "2_-14": {
+      "segments": 41,
+      "metres": 955.5715,
+      "panels": 594
+    },
+    "2_-2": {
+      "segments": 1,
+      "metres": 19.3787,
+      "panels": 12
+    },
+    "2_-3": {
+      "segments": 5,
+      "metres": 87.1519,
+      "panels": 55
+    },
+    "2_-4": {
+      "segments": 4,
+      "metres": 112.6787,
+      "panels": 70
+    },
+    "2_-6": {
+      "segments": 56,
+      "metres": 1334.7562,
+      "panels": 832
+    },
+    "2_-7": {
+      "segments": 41,
+      "metres": 898.274,
+      "panels": 565
+    },
+    "2_-8": {
+      "segments": 11,
+      "metres": 228.4862,
+      "panels": 143
+    },
+    "2_-9": {
+      "segments": 16,
+      "metres": 248.8929,
+      "panels": 157
+    },
+    "2_1": {
+      "segments": 2,
+      "metres": 57.3064,
+      "panels": 35
+    },
+    "2_10": {
+      "segments": 16,
+      "metres": 520.0956,
+      "panels": 322
+    },
+    "2_11": {
+      "segments": 91,
+      "metres": 2144.6336,
+      "panels": 1339
+    },
+    "2_12": {
+      "segments": 17,
+      "metres": 615.4744,
+      "panels": 379
+    },
+    "2_13": {
+      "segments": 2,
+      "metres": 31.5742,
+      "panels": 20
+    },
+    "2_2": {
+      "segments": 8,
+      "metres": 152.1782,
+      "panels": 95
+    },
+    "2_3": {
+      "segments": 56,
+      "metres": 1181.5447,
+      "panels": 741
+    },
+    "2_8": {
+      "segments": 8,
+      "metres": 353.324,
+      "panels": 217
+    },
+    "2_9": {
+      "segments": 22,
+      "metres": 501.7971,
+      "panels": 313
+    },
+    "3_-1": {
+      "segments": 3,
+      "metres": 57.6178,
+      "panels": 37
+    },
+    "3_-10": {
+      "segments": 10,
+      "metres": 192.7584,
+      "panels": 121
+    },
+    "3_-11": {
+      "segments": 8,
+      "metres": 164.156,
+      "panels": 104
+    },
+    "3_-12": {
+      "segments": 18,
+      "metres": 348.9353,
+      "panels": 220
+    },
+    "3_-13": {
+      "segments": 58,
+      "metres": 1259.2885,
+      "panels": 792
+    },
+    "3_-14": {
+      "segments": 144,
+      "metres": 2913.6524,
+      "panels": 1828
+    },
+    "3_-15": {
+      "segments": 56,
+      "metres": 1139.2075,
+      "panels": 712
+    },
+    "3_-7": {
+      "segments": 1,
+      "metres": 15.0268,
+      "panels": 10
+    },
+    "3_-9": {
+      "segments": 3,
+      "metres": 55.9324,
+      "panels": 35
+    },
+    "3_10": {
+      "segments": 52,
+      "metres": 1217.7636,
+      "panels": 759
+    },
+    "3_11": {
+      "segments": 42,
+      "metres": 984.6535,
+      "panels": 617
+    },
+    "3_2": {
+      "segments": 1,
+      "metres": 20.1687,
+      "panels": 13
+    },
+    "3_3": {
+      "segments": 5,
+      "metres": 138.6329,
+      "panels": 87
+    },
+    "4_-11": {
+      "segments": 23,
+      "metres": 389.3917,
+      "panels": 246
+    },
+    "4_-12": {
+      "segments": 6,
+      "metres": 107.8769,
+      "panels": 67
+    },
+    "4_-13": {
+      "segments": 49,
+      "metres": 1036.9792,
+      "panels": 648
+    },
+    "4_-14": {
+      "segments": 105,
+      "metres": 2837.1723,
+      "panels": 1765
+    },
+    "4_-15": {
+      "segments": 20,
+      "metres": 330.1655,
+      "panels": 207
+    },
+    "4_-2": {
+      "segments": 5,
+      "metres": 121.6119,
+      "panels": 76
+    },
+    "4_-3": {
+      "segments": 50,
+      "metres": 1348.889,
+      "panels": 837
+    },
+    "4_-6": {
+      "segments": 1,
+      "metres": 15.5754,
+      "panels": 10
+    },
+    "4_10": {
+      "segments": 49,
+      "metres": 1100.6911,
+      "panels": 684
+    },
+    "4_11": {
+      "segments": 15,
+      "metres": 358.144,
+      "panels": 222
+    },
+    "4_14": {
+      "segments": 3,
+      "metres": 41.3129,
+      "panels": 26
+    },
+    "4_15": {
+      "segments": 3,
+      "metres": 61.9573,
+      "panels": 38
+    },
+    "4_2": {
+      "segments": 37,
+      "metres": 1002.9238,
+      "panels": 625
+    },
+    "4_3": {
+      "segments": 1,
+      "metres": 13.0898,
+      "panels": 8
+    },
+    "5_-12": {
+      "segments": 1,
+      "metres": 16.5347,
+      "panels": 10
+    },
+    "5_-13": {
+      "segments": 1,
+      "metres": 62.6446,
+      "panels": 38
+    },
+    "5_-14": {
+      "segments": 5,
+      "metres": 119.1971,
+      "panels": 74
+    },
+    "5_-5": {
+      "segments": 6,
+      "metres": 167.4526,
+      "panels": 104
+    },
+    "5_-6": {
+      "segments": 60,
+      "metres": 1287.2442,
+      "panels": 805
+    },
+    "5_-7": {
+      "segments": 5,
+      "metres": 102.8765,
+      "panels": 66
+    },
+    "5_-8": {
+      "segments": 25,
+      "metres": 520.0821,
+      "panels": 324
+    },
+    "5_10": {
+      "segments": 8,
+      "metres": 151.2037,
+      "panels": 95
+    },
+    "5_13": {
+      "segments": 27,
+      "metres": 502.6821,
+      "panels": 318
+    },
+    "5_14": {
+      "segments": 20,
+      "metres": 371.6605,
+      "panels": 232
+    },
+    "5_15": {
+      "segments": 46,
+      "metres": 915.1793,
+      "panels": 573
+    },
+    "5_9": {
+      "segments": 8,
+      "metres": 221.5526,
+      "panels": 137
+    },
+    "6_-3": {
+      "segments": 5,
+      "metres": 89.5826,
+      "panels": 57
+    },
+    "6_-4": {
+      "segments": 10,
+      "metres": 255.4901,
+      "panels": 158
+    },
+    "6_-5": {
+      "segments": 2,
+      "metres": 48.1339,
+      "panels": 30
+    },
+    "6_-6": {
+      "segments": 1,
+      "metres": 67.9794,
+      "panels": 41
+    },
+    "6_-7": {
+      "segments": 26,
+      "metres": 481.7296,
+      "panels": 304
+    },
+    "6_-8": {
+      "segments": 46,
+      "metres": 965.3112,
+      "panels": 605
+    },
+    "6_1": {
+      "segments": 1,
+      "metres": 18.409,
+      "panels": 12
+    },
+    "6_11": {
+      "segments": 20,
+      "metres": 432.2489,
+      "panels": 271
+    },
+    "6_12": {
+      "segments": 1,
+      "metres": 13.4952,
+      "panels": 9
+    },
+    "6_14": {
+      "segments": 14,
+      "metres": 264.4712,
+      "panels": 167
+    },
+    "6_15": {
+      "segments": 87,
+      "metres": 2221.6798,
+      "panels": 1383
+    },
+    "6_16": {
+      "segments": 21,
+      "metres": 522.3373,
+      "panels": 325
+    },
+    "6_6": {
+      "segments": 2,
+      "metres": 55.1034,
+      "panels": 34
+    },
+    "6_7": {
+      "segments": 5,
+      "metres": 199.6636,
+      "panels": 123
+    },
+    "6_9": {
+      "segments": 18,
+      "metres": 522.9345,
+      "panels": 324
+    },
+    "7_-1": {
+      "segments": 39,
+      "metres": 934.6202,
+      "panels": 580
+    },
+    "7_-11": {
+      "segments": 41,
+      "metres": 1084.1325,
+      "panels": 673
+    },
+    "7_-12": {
+      "segments": 35,
+      "metres": 923.6164,
+      "panels": 574
+    },
+    "7_-13": {
+      "segments": 39,
+      "metres": 1128.1211,
+      "panels": 699
+    },
+    "7_-14": {
+      "segments": 34,
+      "metres": 789.4803,
+      "panels": 495
+    },
+    "7_-2": {
+      "segments": 6,
+      "metres": 214.5077,
+      "panels": 132
+    },
+    "7_-6": {
+      "segments": 21,
+      "metres": 369.9062,
+      "panels": 232
+    },
+    "7_-7": {
+      "segments": 1,
+      "metres": 18.3298,
+      "panels": 12
+    },
+    "7_11": {
+      "segments": 36,
+      "metres": 807.5936,
+      "panels": 503
+    },
+    "7_13": {
+      "segments": 25,
+      "metres": 462.2122,
+      "panels": 291
+    },
+    "7_14": {
+      "segments": 7,
+      "metres": 119.117,
+      "panels": 76
+    },
+    "7_15": {
+      "segments": 23,
+      "metres": 671.0084,
+      "panels": 417
+    },
+    "7_16": {
+      "segments": 42,
+      "metres": 1145.3548,
+      "panels": 709
+    },
+    "7_5": {
+      "segments": 4,
+      "metres": 61.0112,
+      "panels": 39
+    },
+    "7_6": {
+      "segments": 2,
+      "metres": 74.5005,
+      "panels": 45
+    },
+    "7_9": {
+      "segments": 11,
+      "metres": 395.7413,
+      "panels": 244
+    },
+    "8_-11": {
+      "segments": 19,
+      "metres": 709.471,
+      "panels": 438
+    },
+    "8_-12": {
+      "segments": 69,
+      "metres": 1730.1307,
+      "panels": 1078
+    },
+    "8_-13": {
+      "segments": 85,
+      "metres": 2055.1404,
+      "panels": 1282
+    },
+    "8_-14": {
+      "segments": 85,
+      "metres": 2186.9361,
+      "panels": 1361
+    },
+    "8_10": {
+      "segments": 18,
+      "metres": 401.5054,
+      "panels": 250
+    },
+    "8_11": {
+      "segments": 31,
+      "metres": 657.0764,
+      "panels": 409
+    },
+    "8_13": {
+      "segments": 7,
+      "metres": 145.1529,
+      "panels": 92
+    },
+    "8_14": {
+      "segments": 12,
+      "metres": 201.7437,
+      "panels": 128
+    },
+    "8_15": {
+      "segments": 9,
+      "metres": 200.2339,
+      "panels": 125
+    },
+    "8_6": {
+      "segments": 4,
+      "metres": 95.1259,
+      "panels": 60
+    },
+    "8_8": {
+      "segments": 1,
+      "metres": 20.3468,
+      "panels": 13
+    },
+    "8_9": {
+      "segments": 1,
+      "metres": 16.8092,
+      "panels": 11
+    },
+    "9_-10": {
+      "segments": 118,
+      "metres": 2374.9997,
+      "panels": 1490
+    },
+    "9_-11": {
+      "segments": 99,
+      "metres": 2080.3721,
+      "panels": 1301
+    },
+    "9_-12": {
+      "segments": 26,
+      "metres": 654.9464,
+      "panels": 408
+    },
+    "9_-13": {
+      "segments": 107,
+      "metres": 2523.9007,
+      "panels": 1571
+    },
+    "9_-14": {
+      "segments": 117,
+      "metres": 2404.989,
+      "panels": 1507
+    },
+    "9_-4": {
+      "segments": 86,
+      "metres": 2283.5903,
+      "panels": 1416
+    },
+    "9_-5": {
+      "segments": 39,
+      "metres": 1199.2582,
+      "panels": 740
+    },
+    "9_-7": {
+      "segments": 2,
+      "metres": 31.2063,
+      "panels": 20
+    },
+    "9_-8": {
+      "segments": 2,
+      "metres": 216.8296,
+      "panels": 132
+    },
+    "9_-9": {
+      "segments": 41,
+      "metres": 989.9002,
+      "panels": 618
+    },
+    "9_0": {
+      "segments": 16,
+      "metres": 303.9258,
+      "panels": 193
+    },
+    "9_10": {
+      "segments": 36,
+      "metres": 620.7301,
+      "panels": 392
+    },
+    "9_11": {
+      "segments": 36,
+      "metres": 645.5217,
+      "panels": 408
+    },
+    "9_13": {
+      "segments": 7,
+      "metres": 116.035,
+      "panels": 73
+    },
+    "9_14": {
+      "segments": 14,
+      "metres": 316.8934,
+      "panels": 197
+    },
+    "9_9": {
+      "segments": 2,
+      "metres": 28.1951,
+      "panels": 18
+    }
+  }
+}

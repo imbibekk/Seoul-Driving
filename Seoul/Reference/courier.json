@@ -1,0 +1,10 @@
+{
+ "CourierKit": {
+  "color": "ffffff",
+  "rough": 0.69,
+  "metal": 0.0,
+  "glow": 0.0,
+  "tex": "courier.png",
+  "pbr": null
+ }
+}

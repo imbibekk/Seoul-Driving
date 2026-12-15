@@ -1,0 +1,119 @@
+{
+  "source": "Supplied seoul-drive public/data/seoul and gwanghwamun.json. OSM names and MOLIT complex records. Locations of paint and roof equipment are modeled.",
+  "tiles_sha256": "46014b11504aabc884cd87b3cb3e6c0d55d2d50563d849ba6cead4b8cf864a40",
+  "stats": {
+    "apartments": 127113,
+    "numbered": 28030,
+    "register_names": 58096,
+    "roof_structures": 112499,
+    "roof_sites": 88912,
+    "labelled": 55825,
+    "labelled_number": 24426,
+    "labelled_name": 48484,
+    "faces": 107569,
+    "footprints": 708822
+  },
+  "districts": [
+    {
+      "name": "Dobong-gu",
+      "count": 1715
+    },
+    {
+      "name": "Dongdaemun-gu",
+      "count": 1089
+    },
+    {
+      "name": "Dongjak-gu",
+      "count": 2177
+    },
+    {
+      "name": "Eunpyeong-gu",
+      "count": 4796
+    },
+    {
+      "name": "Gangbuk-gu",
+      "count": 2084
+    },
+    {
+      "name": "Gangdong-gu",
+      "count": 3208
+    },
+    {
+      "name": "Gangnam-gu",
+      "count": 2830
+    },
+    {
+      "name": "Gangseo-gu",
+      "count": 4266
+    },
+    {
+      "name": "Geumcheon-gu",
+      "count": 1799
+    },
+    {
+      "name": "Guro-gu",
+      "count": 2257
+    },
+    {
+      "name": "Gwanak-gu",
+      "count": 1829
+    },
+    {
+      "name": "Gwangjin-gu",
+      "count": 1676
+    },
+    {
+      "name": "Jongno-gu",
+      "count": 442
+    },
+    {
+      "name": "Jung-gu",
+      "count": 536
+    },
+    {
+      "name": "Jungnang-gu",
+      "count": 2231
+    },
+    {
+      "name": "Mapo-gu",
+      "count": 2578
+    },
+    {
+      "name": "Nowon-gu",
+      "count": 2329
+    },
+    {
+      "name": "Seocho-gu",
+      "count": 2650
+    },
+    {
+      "name": "Seodaemun-gu",
+      "count": 1964
+    },
+    {
+      "name": "Seongbuk-gu",
+      "count": 2377
+    },
+    {
+      "name": "Seongdong-gu",
+      "count": 972
+    },
+    {
+      "name": "Songpa-gu",
+      "count": 3966
+    },
+    {
+      "name": "Yangcheon-gu",
+      "count": 2824
+    },
+    {
+      "name": "Yeongdeungpo-gu",
+      "count": 1488
+    },
+    {
+      "name": "Yongsan-gu",
+      "count": 951
+    }
+  ],
+  "glyphs": " -.0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnoprstuvwyz가각간갈감갑강같개갤거건게겔견결겸경계고곡곤골곰공곶과관괄광교구국군굳굿궁권귀규균그극근글금긍기긴길김깃까깔꺼께꼬꼼꽃꾸꿈끄끌나낙낚난날남낭내낸너널넘넛네넥넷녀녁년녕녘녜노녹논놀농뇨뇽누눔눼뉴늄느늑는늘능늬니닉님닛닝다닥단달닮담답닷당대댁댄더덕던덤데덴델뎀도독돈돋돌동되두둔둘둥뒷듀드득든들듬등디딕딘딜딤딩따딸떼또똘뚜뚝뜨뜰뜸띠라락란랄람랑래랙랜랫량러럭런럴럼럽럿레렉렌렐렘렛려련령례로록론롬롯롱룡루룩룬룸룹뤼류륙륜륭르른를름릉리릭린릴림립릿링마막만많말맑맘망맞매맥맨맴머먼멀메멘멜멤멱면명모목몬못몽뫼무묵문물뭄뮤믄미믹민믿밀밈밋밍및밑바박반발밝밤밥방밭배백밸뱅버번벌범법벚베벡벤벧벨벽변별병보복본봄봉부북분불붕뷰브븐블비빅빈빌빗빙빛빵쁘쁨삐사삭산살삶삼상새색샌샘샛생샤샨샬샵샹서석선설섬성세센셀셈셉셋셍셔션소속손솔솜송쇄쇼숀수숙순술숨숭숲쉐쉔쉘쉬쉴쉼슈스슨슬슴승시식신실심십싱싸싼쌈쌍써썬썸쎄쎈쏘쏠쓰씨씽아악안알암압앗앙애앤앨앰앵야약얀얄얏양어억언얼엄업에엑엔엘엠엣엥여역연열염영예옐오옥온올옴옵옹와완왈왕외요용우욱운울움웃웅워원월웨웰위윈윌윗유육윤율윰융으은을음응의이익인일임입있잉잎자작잔잘잠장재잼쟈쟌저전절점정제젠젤젬져젼조존종좋좌죠죤죵주죽준줄중쥬즈즌즐즘증지직진짐집징찌차찬참창채처척천철첨청체첸첼쳐초촌총최추축춘충췌츄츈츠층치친칠침칭카칸칼캄캐캠캡커컨컬컴컵케켈코콕콘콤콥콩쿠쿤퀘퀸큐크큰클키킨킴킷킹타탁탄탈탐탑태택터턴텀테텍텐텔템토톤톨톰통투튜트특튼틀티틱틴틸파팍판팔팜팡패팩팬팰퍼펄펌펑페펙펜펠편평포폭폴표푸풀품풍퓨프픈플피픽필핏핑하학한할함합항해햅햇행향허헌헤헨헬혁현협형혜호홀홈홍화환활황회효후훈훌훼휘휠휴흐흑흥희흰히힐힘"
+}
