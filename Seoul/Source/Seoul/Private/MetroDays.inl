@@ -1,0 +1,8 @@
+ {5601,TEXT("Summer downpour")},
+ {1233,TEXT("Winter snow")},
+ {3020,TEXT("Spring evening")},
+ {4095,TEXT("Clear afternoon")},
+ {6334,TEXT("Rain after dark")},
+ {140,TEXT("January flurries")},
+ {6632,TEXT("Autumn morning")},
+ {4782,TEXT("First light")},

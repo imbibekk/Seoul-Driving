@@ -1,0 +1,19 @@
+// Derive occupancy separately for each window. Avoid lighting masonry and frames.
+float2 bay=float2(-Coord.x,Coord.y);
+float2 id=floor(bay);
+float2 q=frac(bay);
+float3 h=frac(float3(id.x,id.y,Tint.b*441.+Tint.g*31.)*float3(.1031,.11369,.13787));
+h+=dot(h,h.yzx+19.19);
+float r=frac((h.x+h.y)*h.z);
+float tone=frac(r*57.23);
+float open=step(r,.32+OFFICE*.142);
+float3 bulb=lerp(float3(1.,.524,.258),float3(.58,.81,1.),smoothstep(.27,.97,tone+OFFICE*.187));
+float glass=saturate((.82-Surface.a)/.675);
+float window=smoothstep(.37,.81,glass)*(1.-smoothstep(.265,.525,dot(Surface.rgb,float3(.27,.57,.16))));
+float lower=1.-smoothstep(.57,.85,q.y);
+float blinds=1.-step(.81,tone)*.51*step(.34,frac(q.y*13.))*(1.-saturate(fwidth(q.y)*12.));
+float band=smoothstep(.017,.076,min(q.x,1.-q.x))*smoothstep(.018,.073,min(q.y,1.-q.y));
+float curtain=1.-.74*step(.8,frac(r*237.))*step(q.x,.4);
+float farRoom=smoothstep(.23,1.4,length(fwidth(bay)));
+float3 dark=Surface.rgb*(.052+OFFICE*.053);
+return lerp(dark,dark*.19+lerp(window*bulb*open*band*(.16+.88*frac(r*91.5))*(.33+.71*lower)*blinds*curtain,float3(.043,.042,.04)*(.37+.52*Tint.b),farRoom),Dusk);

@@ -1,0 +1,14 @@
+// Road offset in metres. Snow hangs on to the edges and strips between wheel paths.
+float iceNoise=saturate(.19*grain.b+.31*wet.b+.74*rock.g+.76*patch.r);
+float lumpy=saturate(.54*wet.g+2.1*macro.r+patch.r);
+float wheelLine=abs(abs(off+(wet.g-.5)*.26+.06*sin(a*.44))-.77);
+float paths=(1.-smoothstep(.072,.32,wheelLine+.084*iceNoise))*smoothstep(1.55,2.52,width);
+float gutter=1.-smoothstep(.11,1.44,edge+.38*(lumpy-.48));
+float plough=smoothstep(5.,14.,w)*.24;
+float snowMask=Frost*saturate(.49+.97*gutter+.36*iceNoise+.27*lumpy-plough-.75*paths);
+float loose=smoothstep(.28,.94,snowMask);
+float gritIce=saturate(snowMask*1.83);
+float3 powder=lerp(float3(.289,.308,.324),float3(.792,.867,.946),.65*iceNoise+.35*lumpy);
+float3 slush=lerp(colour*float3(.55,.64,.69),powder,.16+.69*loose);
+colour=lerp(colour,slush,gritIce*(1.-.38*saturate(centre+paint+ring)));
+rough=lerp(rough,.148+.72*loose,gritIce);

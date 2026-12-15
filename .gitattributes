@@ -1,0 +1,5 @@
+Seoul/Reference/Hongdae.bin filter=lfs diff=lfs merge=lfs -text
+*.uasset binary
+*.umap binary
+Seoul/Content/**/*.bin binary
+*.command text eol=lf

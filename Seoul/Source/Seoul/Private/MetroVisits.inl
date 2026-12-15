@@ -1,0 +1,8 @@
+ {2320,TEXT("Cherry bloom"),TEXT("Hangaram-ro"),TEXT("Songpa-gu"),P(12011.400,4231.279),3},
+ {3133,TEXT("Fringe trees"),TEXT("Daeheung-ro 4-gil"),TEXT("Mapo-gu"),P(-3190.743,3730.879),4},
+ {4095,TEXT("Summer shade"),TEXT("Mokdongdong-ro"),TEXT("Yangcheon-gu"),P(-8697.131,4918.412),2},
+ {5601,TEXT("Rain on leaves"),TEXT("Olympic-ro 4-gil"),TEXT("Songpa-gu"),P(8610.218,7440.703),1},
+ {7192,TEXT("Red maples"),TEXT("Myeongil-ro"),TEXT("Gangdong-gu"),P(15077.010,3388.474),9},
+ {7453,TEXT("Gold ginkgo"),TEXT("Sowol-ro"),TEXT("Yongsan-gu"),P(897.993,3108.918),0},
+ {1236,TEXT("Snowfall"),TEXT("Dasan-ro"),TEXT("Jung-gu"),P(2790.621,2400.001),5},
+ {1263,TEXT("Deep snow"),TEXT("Sowol-ro"),TEXT("Yongsan-gu"),P(897.993,3108.918),0},

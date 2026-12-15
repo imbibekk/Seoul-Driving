@@ -1,0 +1,15 @@
+// Wind-driven slopes sampled from three decorrelated bands in world metres.
+float water=Texture2DSampleLevel(Coverage,CoverageSampler,Coord,0).g;
+float2 p=Location.xy*.01;
+float t=PhaseTime;
+float2 a=p*float2(.071,.16)+t*float2(-.013,.073);
+float2 b=float2(dot(p,float2(.6,-.8)),dot(p,float2(.8,.6)));
+float2 c=float2(dot(p,float2(.96,.28)),dot(p,float2(-.28,.96)));
+float2 swell=Texture2DSample(Wind,WindSampler,a*.31).rg-.5;
+float2 wind=Texture2DSample(Wind,WindSampler,b*float2(.16,.061)+t*float2(.14,.014)+swell*.14).rg-.5;
+float2 chop=Texture2DSample(Wind,WindSampler,c*float2(.148,.511)-t*float2(.075,.24)+wind*.2).rg-.5;
+float2 n=.31*swell+.36*wind+.56*chop;
+float phase=dot(p,float2(2.61,1.98))-t*5.6+27.*swell.x+wind.y*12.;
+n+=.024*cos(phase)*float2(.83,.557);
+n+=.033*cos(b.x*7.-b.y*3.41+8.7*t+13.*swell.y+17.*wind.x)*float2(-.36,.932);
+return normalize(float3(n*water*(1.-.87*smoothstep(5000.,38000.,ViewDistance)),1.));

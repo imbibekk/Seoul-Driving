@@ -1,0 +1,60 @@
+// Metres along the glazing, depth into the lobby and height from the forecourt.
+// The analytical lighting is attached to the 30 upper and 10 gallery fixtures.
+float3 wp=Location*.01;
+float2 ax=float2(.0063425944,.99997989);
+float2 front=float2(63.3,291.11);
+float2 forward=float2(ax.y,-ax.x);
+float3 p=float3(dot(wp.xy-front,ax)-9.76729646,dot(wp.xy-front,forward)-1.24,wp.z-.012);
+float3 n=normalize(float3(dot(FaceDir.xy,ax),dot(FaceDir.xy,forward),FaceDir.z));
+float3 eye=float3(dot(Sight.xy,ax),dot(Sight.xy,forward),Sight.z);
+float3 bounce=reflect(-eye,n);
+float b=9.171956;
+float3 tone=float3(1.,.771,.532);
+float2 section=float2(abs(n.x)>.65?p.y:p.x,abs(n.z)>.65?p.y:p.z);
+float3 tex=Texture2DSample(Marble,MarbleSampler,section*.33).rgb;
+float3 plaster=Texture2DSample(Stone,StoneSampler,section*.21).rgb;
+float floorPlane=step(.997,abs(n.z))*step(p.z,.335);
+float ceiling=step(.985,abs(n.z))*step(6.61,p.z);
+float top=1.-smoothstep(.34,1.,abs(n.z));
+float2 joint=section/float2(1.18,.88);
+float2 delta=abs(frac(joint+.5)-.5);
+float2 edge=1.-smoothstep(float2(.001,.001),max(.0045,fwidth(joint)),delta);
+float3 surf=Shade.rgb*clamp(.73+plaster*.85,.62,1.34);
+float3 floorTile=Shade.rgb*lerp(.74,1.10,saturate(tex*2.))*(1.-max(edge.x,edge.y)*.31);
+surf=lerp(surf,floorTile,floorPlane);
+surf*=1.-ceiling*.14*smoothstep(.74,.985,cos(p.x*32.7));
+float2 r=p.xy-float2(b*.5,6.65);
+r.x-=round(r.x/b)*b;
+float post=length(r)-.44;
+float nearWall=min(min(p.x,45.85978-p.x),14.17-p.y);
+float2 k=abs(p.xy-float2(22.013,11.4))-float2(3.32,.61);
+float desk=length(max(k,0.))+min(max(k.x,k.y),0.);
+float2 v=p.xy-float2(b*.50,4.35);v.x-=round(v.x/(2.*b))*2.*b;
+float planter=(length(v/float2(3.25,1.63))-1.)*1.88;
+float dist=min(min(post,desk),min(nearWall,planter));
+float ao=1.-.54*exp(-max(0.,dist)*4.6)-.23*exp(-max(0.,dist)*1.3);
+surf*=lerp(1.-top*.57*exp(-max(p.z-.33,0.)*3.2),ao,floorPlane);
+float direct=0.,highlight=0.;
+float gallery=smoothstep(8.,9.3,p.y)*(1.-smoothstep(6.55,7.1,p.z));
+[unroll] for(int row=0;row<4;row++){
+ float d=row==0?2.8:row==1?7.7:12.;
+ float z=row==3?6.60:18.51;
+ float along=(clamp(floor(p.x/(b*.5)),0.,9.)+.5)*b*.5;
+ float3 l=float3(along,d,z)-p;
+ float rr=dot(l,l)+.01;
+ float3 dir=l*rsqrt(rr);
+ float gain=row==3?1.-smoothstep(6.59,7.1,p.z):1.-gallery;
+ direct+=gain*saturate(dot(dir,n))*16./(rr+3.);
+ highlight+=gain*pow(saturate(dot(dir,bounce)),96.)*5./(rr+.54);
+}
+float3 light=surf*(.12+.31*direct+.21*max(0.,-n.y)+.32*exp(-p.y*.13))*(.78+.40*Sky);
+float wash=exp(-.79*abs(p.z-5.3))*smoothstep(12.,14.16,p.y)*(.38+.62*pow(abs(cos(p.x*1.37)),6.));
+light+=surf*wash*2.1;
+light+=.5*highlight*lerp(1.,ao,floorPlane);
+if(floorPlane>.5){
+ float2 hit=p.xy+bounce.xy*((6.58-p.z)/max(.05,bounce.z));
+ float2 glint=float2((frac(hit.x/(b*.5))-.5)*b*.5,hit.y-12.);
+ float strength=exp(-dot(glint,glint)*1.73)*step(0.,hit.x)*step(hit.x,45.86);
+ light+=ao*strength*1.48;
+}
+return float4(light*tone,lerp(.41,.192,floorPlane));

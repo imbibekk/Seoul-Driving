@@ -1,0 +1,28 @@
+// Georeferenced clearance in metres. UV includes a 12 m shared apron.
+float4 cover=Texture2DSampleLevel(Coverage,CoverageSampler,Coord,0);
+float2 metres=Coord*1024.-12.;
+float dw=cover.b*10.625,dr=cover.a*10.625;
+float3 paving=Texture2DSample(Pavers,PaversSampler,metres*.25).rgb;
+float3 turf=Texture2DSample(Lawn,LawnSampler,metres*.2).rgb;
+float3 stone=Texture2DSample(Stone,StoneSampler,metres*.2).rgb;
+float3 surface=Texture2DSample(RoadTex,RoadTexSampler,metres*.04).rgb;
+float fleck=saturate(surface.r*3.2);
+float3 lot=lerp((stone*.73+.03)*float3(.73,.76,.77),paving*.85,1.-smoothstep(2.25,3.4,dr));
+float plants=max(cover.r*smoothstep(.01,.87,dr),smoothstep(6.,10.,min(dw,dr))*.72);
+float3 soil=lerp(lot,turf*float3(.58,.79,.44),plants);
+soil*=lerp(.43,1.,smoothstep(.0,1.76,dw))*(.86+.38*fleck);
+// Ground cover at the scale of tree clusters. The road field also keeps
+// local streets readable where distant lane meshes are no longer present.
+float range=smoothstep(26000.,93000.,ViewDistance);
+float clump=Texture2DSample(Stone,StoneSampler,metres*.007).g;
+float detail=Texture2DSample(Lawn,LawnSampler,metres*.054).g;
+float3 leafy=lerp(float3(.011,.038,.014),float3(.115,.161,.044),saturate((clump-.19)*1.74+detail*.85));
+float3 undergrowth=leafy*(.65+fleck*.55+detail*.6);
+soil=lerp(soil,undergrowth,saturate(.33+.64*range)*cover.r*smoothstep(.15,3.5,dr));
+soil=lerp(soil,float3(.065,.069,.074),range*(1.-smoothstep(.08,1.47,dr)));
+float2 rippleUV=metres*float2(.04,.16);
+float wave=Texture2DSample(Stone,StoneSampler,rippleUV+PhaseTime*float2(.011,.022)).r;
+float chop=Texture2DSample(RoadTex,RoadTexSampler,rippleUV*1.5-PhaseTime*.037).r;
+float glint=pow(1.-saturate(EyeDir.z),3.);
+float3 river=lerp(float3(.012,.063,.059),float3(.094,.222,.298),glint)*(.69+.74*wave+chop);
+return float4(lerp(soil,river,cover.g),lerp(.78,.247,cover.g));

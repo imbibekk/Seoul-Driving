@@ -1,0 +1,17 @@
+float3 p=Location*.01;
+float2 coord=float2(abs(FaceDir.x)>.68?p.y:p.x,abs(FaceDir.z)>.68?p.y:p.z);
+float3 rock=Texture2DSample(Stone,StoneSampler,coord*.27).rgb;
+float3 sand=Texture2DSample(Stone,StoneSampler,coord*.81+.39).rgb;
+float3 tint=Shade.rgb*clamp(.47+rock*1.42+sand*.31,.57,1.45);
+float2 slab=coord/float2(1.4,.86);slab.x+=floor(slab.y)*.5;
+float2 gap=abs(frac(slab+.5)-.5);
+float2 seam=1.-smoothstep(float2(.001,.001),max(.006,fwidth(slab)),gap);
+float top=step(.91,FaceDir.z);
+float granite=step(.34,Shade.r);
+float tile=step(.97,FaceDir.z)*step(.72,p.z)*step(p.z,1.12)*step(p.y,-158.);
+float cap=saturate(1.-abs(p.z-1.22));
+float variation=frac(sin(dot(floor(slab),float2(74.14,47.19)))*12413.);
+float fade=1.-smoothstep(48.,104.,DistanceToView*.01);
+tint*=1.-(.39*max(seam.x,seam.y)+.093*variation)*tile*fade;
+float base=1.-.25*exp(-max(p.z-.15,0.)*2.2)*(1.-top);
+return tint*base*(1.-Wet*top*.17);

@@ -1,0 +1,6 @@
+float4 field=Texture2DSampleLevel(Coverage,CoverageSampler,Coord,0);
+float2 metres=Coord*1024.-12.;
+float lane=(1.-smoothstep(.0,.17,field.a))*(1.-field.g);
+float pulse=pow(.5+.5*cos((metres.x+.79*metres.y)*.219),5.);
+float haze=smoothstep(14500.,58000.,ViewDistance);
+return float3(1.,.56,.235)*lane*(.089+.141*pulse)*Sky*haze;

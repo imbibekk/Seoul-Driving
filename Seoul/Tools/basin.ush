@@ -1,0 +1,6 @@
+// Climate.r is slope and Climate.g normalized elevation.
+float coarse=Texture2DSample(NoiseTex,NoiseTexSampler,Coord).r;
+float fine=Texture2DSample(NoiseTex,NoiseTexSampler,Coord*5.84).b;
+float bedrock=smoothstep(.47,.84,Climate.r*.66+Climate.g*.45+coarse*.39);
+float3 canopy=lerp(float3(.015,.039,.019),float3(.089,.135,.051),saturate(coarse*1.1+fine*.43-.23));
+return lerp(canopy,float3(.194,.192,.174),bedrock)*(.36+fine*1.6);

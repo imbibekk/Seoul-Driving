@@ -1,0 +1,31 @@
+// Distance along the trail in metres, followed by signed normalized width.
+// Boards span the path. Anti-alias gaps, inset screws, saw marks and fine grain.
+float t=UV.x/.154;
+float plank=floor(t);
+float q=frac(t);
+float edge=min(q,1.-q);
+float h=frac(52.982*frac(.06711*plank+.4132));
+float2 xy=Location.xy*.01;
+float side=abs(UV.y);
+float2 nearUV=float2(UV.y*.465+h,q*.153+h);
+float3 grain=Texture2DSampleGrad(Fibre,FibreSampler,nearUV,ddx(float2(UV.y*.465,t*.153)),ddy(float2(UV.y*.465,t*.153))).rgb;
+float moss=Texture2DSample(Stone,StoneSampler,xy*.39).g;
+float cloud=Texture2DSample(Stone,StoneSampler,xy*.045).r;
+float wave=sin(UV.y*6.+19.*h)*.18+sin(UV.y*15.7+h)*.048;
+float vein=sin(67.*q+5.7*wave+11.*grain.r+plank*.77);
+float fw=max(.003,fwidth(t)*.5);
+float detail=1.-smoothstep(.05,.38,fw);
+float groove=1.-smoothstep(.008-fw,.028+fw,edge);
+float3 base=lerp(float3(.172,.084,.046),float3(.342,.211,.130),h);
+float wear=saturate(.27+.71*cloud+.75*moss-.35*side);
+base=lerp(base,float3(.339,.285,.234),wear*.64);
+base*=.58+.18*cloud+.86*moss+1.18*grain.r+.059*vein*detail;
+float fixing=length(float2((side-.864)*1.09,(abs(q-.5)-.29)*.154));
+float screw=(1.-smoothstep(.003,.008,fixing))*detail;
+base=lerp(base,float3(.067,.061,.049)+step(.0035,fixing)*.185,screw);
+base*=1.-.81*groove*detail;
+base+=.077*detail*(1.-smoothstep(.0,.033,abs(q-.055)));
+float edgeStain=smoothstep(.79,1.02,side);
+base*=1.-.34*edgeStain;
+float frost=saturate(Frost*(.59+.95*moss+.27*cloud+.31*edgeStain));
+return lerp(base,float3(.726,.814,.919)*(.57+1.32*moss+.087*h),frost);

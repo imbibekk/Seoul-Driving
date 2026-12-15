@@ -1,0 +1,246 @@
+// Metric grid is shared with the nearby trim meshes. UVs run downwards from the eaves.
+float2 coord=float2(Grid.x,-Grid.y);
+float2 cell=floor(coord),q=frac(coord);
+float2 size=max(ScaleM,.25);
+float2 metres=coord*size;
+float2 edge=min(q,1.-q)*size;
+float pixelM=max(.002,length(fwidth(metres))*.53);
+float closeUp=1.-smoothstep(.21,.79,pixelM);
+float fit=floor(Code.y+.5);
+float family=fmod(fit,8.);
+bool glassTower=family==0.;
+bool stone=family==1.;
+bool publicHall=family==2.;
+bool shop=family==3.;
+bool flat=family==5.;
+bool brick=fmod(floor(fit/8.),2.)>.5;
+bool apt=fmod(floor(fit/16.),2.)>.5;
+bool lobby=fmod(floor(fit/32.),2.)>.5;
+bool terrace=fit>=128.;
+bool blindEnd=fit>=64.&&!terrace;
+float seed=round(Code.x);
+float hue=frac(seed*.18347);
+float perm=frac(seed*.736811);
+// Keep integer hashing stable on Metal. Vary adjacent sections without losing the floor schedule.
+float edgeSeed=round((length(Along)-1.)*128.);
+uint key=(uint)edgeSeed*0x9e3779b9u + (uint)seed*0x85ebca6bu;
+key^=(uint)(int)cell.x*0x27d4eb2du ^ (uint)(int)cell.y*0x165667b1u;
+key=(key^(key>>16))*0x7feb352du;
+key=(key^(key>>15))*0x846ca68bu;
+key^=key>>16;
+float suite=float(key&1023u)/1024.;
+float windowKey=float((key>>10)&1023u)/1024.;
+float furnishing=float((key>>20)&255u)/256.;
+float groupKey=frac(.013*seed+floor(cell.x/4.)*.675+edgeSeed*.221);
+float floorKey=frac(52.982*frac((seed+12.)*.004873+cell.y*.091265));
+float2 u=normalize(Along);
+float2 norm=float2(u.y,-u.x);
+float3 posM=Location*.01;
+float3 V=normalize(Eye);
+float facing=max(.031,dot(V.xy,norm));
+float2 incoming=float2(-dot(V.xy,u),-V.z)/facing;
+float w=glassTower?.88:stone?.52:publicHall?.4:shop?.69:flat?.64:.5;
+float2 margin=lobby?float2(.099,.14):float2(.5-.5*w,glassTower?.094:stone?.18:publicHall?.222:shop?.149:apt?.119:.205)*size;
+if(!glassTower&&!lobby)margin.y=clamp(margin.y,.315,.86);
+if(terrace){w=.938;margin=float2(.079,.144);}
+float openingHeight=1.-2.*margin.y/size.y;
+float2 span=max(.14,size-2.*margin);
+float2 fromEdge=q*size-margin;
+// Slab joints and finishes use actual metres rather than stretching a bitmap by building width.
+float2 stoneUV=metres*float2(.23,.243)+float2(hue,perm);
+float3 agg=Texture2DSample(Aggregate,AggregateSampler,stoneUV).rgb;
+float2 brickUV=metres*float2(.822,-.84)+float2(hue,perm);
+float3 clay=Texture2DSample(TileBrick,TileBrickSampler,brickUV).rgb;
+float grain=dot(agg,float3(.24,.55,.21));
+float3 wall=Paint.rgb*lerp(.72,1.16,hue)*clamp(.53+2.35*grain,.48,1.35);
+float2 cut=metres/(flat&&!brick?float2(.44,.225):publicHall?float2(1.62,.84):float2(1.14,.584));
+float2 gap=abs(frac(cut+.5)-.5);
+float distJoint=min(gap.x*1.45,gap.y);
+float grout=1.-smoothstep(.004,.013+pixelM,distJoint);
+if(brick){
+ float3 variation=lerp(float3(.75,.62,.51),float3(1.,1.46,1.74),perm);
+ wall=clay*variation*lerp(.51,1.21,hue)*(.55+1.8*Paint.rgb);
+}else if(apt&&flat){
+ wall*=.76+.18*step(.068,edge.y)+.1*hue;
+ if(blindEnd){
+  float band=step(abs(q.x-.5),.18);
+  wall*=lerp(float3(.79,.78,.733),lerp(float3(.38,.55,.66),float3(.69,.465,.324),step(.36,hue)),band);
+ }
+}else{
+ float variation=frac(dot(floor(cut),float2(.726,.174)));
+ wall*=1.+closeUp*((variation-.5)*.084-.44*grout*(1.-smoothstep(.018,.145,pixelM)));
+}
+float stripe=1.-smoothstep(.008,.034+pixelM,min(edge.y,edge.x));
+float3 metal=lerp(float3(.027,.036,.041),float3(.188,.2,.212),step(.55,hue));
+if(glassTower||lobby){
+ wall=lerp(float3(.054,.082,.102),float3(.162,.208,.238),perm)*(.7+.27*grain);
+ if(glassTower)wall*=lerp(float3(.81,.977,1.08),float3(1.088,.957,.782),hue);
+ wall=lerp(wall,metal,stripe*.68);
+}
+float stain=Texture2DSample(Aggregate,AggregateSampler,metres*float2(.46,.053)+perm).r;
+wall*=.85+.32*stain;
+float2 signedGap=edge-margin;
+float rim=min(signedGap.x,signedGap.y);
+float weather=1.-smoothstep(0.,.4,q.y*size.y);
+if(!glassTower)wall*=1.-.18*weather*stain;
+if(blindEnd||size.x<1.34||size.y<1.7)return float4(wall,0.);
+float3 base=wall;
+float insetDepth=lobby?.046:glassTower?.026:publicHall?.25:stone?.17:.126;
+float2 shifted=fromEdge+incoming*insetDepth;
+float2 reveal=min(shifted,span-shifted);
+float toInside=min(reveal.x,reveal.y);
+float aa=min(.115,.51*pixelM+.004);
+float bevel=1.-smoothstep(.02,.039+aa,abs(rim));
+if(rim>-.13){
+ if(rim>0.)base*=float3(.66,.69,.74)*(.52+.43*saturate(toInside*9.+1.));
+ base=lerp(base,metal*(.75+grain),bevel*.79);
+}
+if(!glassTower&&q.y*size.y<margin.y){
+ float drip=exp(-max(0.,margin.y-q.y*size.y)*6.)*smoothstep(-.07,0.,signedGap.x);
+ base*=1.-.44*drip;
+}
+float inside=min(rim,toInside);
+float inWindow=smoothstep(-aa,aa,inside);
+float2 uv=shifted/span;
+float panes=terrace?max(3.,round(span.x/.90)):lobby?4.:glassTower?2.:apt?4.:flat||shop?3.:2.;
+float transom=terrace?.352:lobby?.81:glassTower?.68:apt?.31:.74;
+float rail=abs(frac(uv.x*panes+.5)-.5)*span.x/panes;
+float header=abs(uv.y-transom)*span.y;
+if(!lobby&&!glassTower&&!apt&&perm<.5)header=1.;
+float detail=min(min(rail,header),inside-.017);
+float paneMask=smoothstep(.013-aa,.032+aa,detail);
+float fadeGrid=1.-smoothstep(.035,.28,pixelM);
+float opening=inWindow*lerp(.94,paneMask,fadeGrid);
+base=lerp(base,metal*(.55+.28*grain+.72*smoothstep(.02,.037,detail)),inWindow);
+if(opening<.002)return float4(base,0.);
+// Intersect a refracted ray with a single suite and two internal furnishing planes.
+float2 slope=incoming*rsqrt(1.+.122*dot(incoming,incoming));
+float depth=lobby?5.4:flat||brick?3.5:4.7;
+float2 travel=lerp(shifted,span-shifted,step(0.,slope))/max(.0001,abs(slope));
+float farPlane=min(depth,min(travel.x,travel.y));
+float2 hit=(shifted+slope*farPlane)/span;
+float heat=float((key>>28)&15u)/16.;
+float3 warm=lerp(float3(1.,.574,.267),float3(1.,.837,.631),heat);
+float3 cool=lerp(float3(.636,.822,1.),float3(1.,.911,.777),floorKey);
+float3 bulb=flat||brick?warm:lerp(cool,warm,step(.81,heat));
+float occ=lobby?(.34+.65*step(.32,windowKey)):glassTower||stone||publicHall?
+ step(.47,floorKey*.43+groupKey*.24+suite*.33)*step(.115,windowKey):step(.64,suite);
+float power=lerp(.036,.006,Dusk)+occ*lerp(.073,.74,Dusk)*(.26+.87*heat);
+float3 room=float3(.019,.025,.029)+bulb*power;
+if(farPlane>=depth-.001){
+ room*=.58+.38*hit.y;
+ if(abs(hit.x-.42)<.24&&abs(hit.y-.57)<.17)room=lerp(room,room.bgr*.25,.83);
+ if(hit.x>.83&&hit.y<.74)room*=.32;
+}else if(travel.x<travel.y){
+ room*=.47+.39*hit.y;
+ if(hit.y<.056||abs(hit.y-.94)<.02)room*=.57;
+ if(farPlane>depth*.63&&hit.y<.71)room*=.45;
+}else if(slope.y>0.){
+ room*=1.12;
+ float2 ceiling=abs(frac(float2(hit.x*(1.+step(.29,furnishing)),farPlane*.48)+float2(.12*furnishing,groupKey*.45))-.5);
+ float fixture=1.-smoothstep(.078,.094+aa,max(ceiling.x*.32,ceiling.y));
+ room+=bulb*occ*fixture*(1.2+heat)*closeUp;
+}else room*=.24+.085*step(.47,frac(hit.x*8.));
+if(closeUp>.01){
+ float2 interior=(shifted+slope*(lobby?1.7:1.16))/span;
+ if(farPlane>1.19&&all(interior>.0)&&all(interior<1.)){
+  float2 item=interior;
+  if(flat||brick){
+   float seat=step(abs(item.x-.55),.375)*step(item.y,.33);
+   room*=1.-seat*.71;
+   if(abs(item.x-.27)<.016&&item.y<.68)room*=.23;
+   if(abs(item.x-.27)<.107&&abs(item.y-.665)<.072)room=bulb*(.05+occ*1.13);
+   if(abs(item.x-.76)<.08&&item.y<.45)room*=float3(.12,.29,.172);
+  }else{
+   float xx=frac(item.x*2.);
+   if(furnishing>.62){
+    if(item.y<.38)room*=.35;
+   if(abs(item.y-.395)<.017)room*=.17;
+   if(abs(xx-.44)<.24&&abs(item.y-.542)<.099)room=float3(.016,.023,.027);
+   if(abs(xx-.44)<.027&&abs(item.y-.441)<.069)room*=.13;
+   }else if(furnishing>.38){
+    if(item.y<.19||abs(item.x-furnishing)<.021)room*=.29;
+    if(item.y>.45&&item.y<.57)room=lerp(room,bulb*.22,.41);
+   }else if(furnishing<.15&&item.y<.69){
+    if(abs(item.x-.76)<.149)room*=.41;
+    if(item.x<.32&&item.y<.49)room*=.25;
+   }
+   if(lobby&&item.y>.65&&item.y<.702)room+=bulb*.25;
+  }
+ }
+}
+float cover=step(.64,windowKey)*(.147+.76*heat);
+if(!lobby&&flat&&perm>.21){
+ float fold=sin(uv.x*62.+windowKey*5.);
+ float cloth=step(min(uv.x,1.-uv.x),.047+cover*.48);
+ room=lerp(room,bulb*(.092+power*.61)*(.76+fold*.16*fadeGrid),.87*cloth);
+}else if(!lobby&&uv.y>1.-cover){
+ float slat=lerp(.77,step(.33,frac(shifted.y*21.)),fadeGrid);
+ room=lerp(room,bulb*(.17+.43*power)*(.62+.38*slat),.89);
+}
+// The silhouette field uses 40 km in the same projected coordinate system as the in-game atlas.
+float3 ray=reflect(-V,float3(norm,0.));
+ray.z+=.007*(frac(heat*13.)-.5);
+float2 horizontal=ray.xy/max(length(ray.xy),.035);
+float incline=ray.z/max(length(ray.xy),.035);
+float horizon=saturate(.5+ray.z*2.);
+float3 sky=lerp(float3(.071,.088,.098),float3(.505,.682,.863),horizon);
+sky*=lerp(float3(1.,1.,1.),float3(.13,.19,.325),Dusk);
+// Soft cloud patches in reflected sky and a slight warp between panes.
+float2 cloudUV=ray.xy/(abs(ray.z)+.44);
+float clouds=saturate(.25+sin(cloudUV.x*15.+sin(cloudUV.y*11.))*.195+sin(cloudUV.y*8.)*.31);
+sky+=float3(.22,.204,.169)*clouds*horizon*(1.-.81*Dusk);
+float3 reflection=sky;
+if(closeUp>.009&&ray.z<.94){
+ float occlusion=0.;
+ float distanceM=0.;
+ float roofM=0.;
+ float2 origin=posM.xy+norm*4.1;
+ [loop] for(int i=0;i<18;i++){
+  float t=4.+float(i)*(2.96+.515*float(i));
+  float2 probeUV=(origin+horizontal*t+float2(20000.,19000.))/40000.;
+  float value=Texture2DSampleLevel(Elevations,ElevationsSampler,probeUV,0.).r;
+  float z=value*value*720.-40.;
+  float coverage=smoothstep(-1.,1.,z-posM.z-incline*t)*step(.07,value);
+  if(coverage>occlusion){occlusion=coverage;distanceM=t;roofM=z;}
+  if(coverage>.996)break;
+ }
+ float2 projected=origin+horizontal*distanceM;
+ float2 buildingUV=float2(dot(projected,u),posM.z+incline*distanceM)/float2(3.35,3.2);
+ float2 aperture=abs(frac(buildingUV)-.5);
+ float obstruction=step(.34,aperture.x)+step(.29,aperture.y);
+ float3 reflectedBlock=lerp(float3(.106,.162,.211),float3(.314,.304,.279),saturate(obstruction));
+ reflectedBlock*=lerp(.96,.263,Dusk)*(.81+.25*frac(roofM*.073));
+ reflectedBlock+=Dusk*step(.83,frac(dot(floor(buildingUV),float2(.429,.633))))*(1.-saturate(obstruction))*float3(.16,.11,.063);
+ reflection=lerp(sky,reflectedBlock,occlusion*closeUp);
+}
+float fresnel=pow(saturate(1.-facing),3.25);
+float reflectance=clamp((glassTower?.56:stone?.396:lobby?.18:.25)+.44*fresnel,.12,.92);
+float3 glaze=lerp(float3(.753,.921,.956),float3(.997,.927,.886),hue);
+if(glassTower)glaze*=lerp(float3(.53,.836,.996),float3(.811,.992,.967),perm);
+float3 through=room*glaze*lerp(.86,1.08,windowKey);
+if(terrace){
+ // Sheer curtains with independent opening widths, lower privacy film and occasional screens.
+ float insetPane=floor(uv.x*panes);
+ float2 shadeUV=uv+slope*.155/span;
+ float fold=1.+.12*cos(shadeUV.x*133.)+.14*cos(shadeUV.x*84.);
+ float closeCurtain=step(min(shadeUV.x,1.-shadeUV.x),.46*suite)*step(.26,furnishing);
+ float roller=step(.72,windowKey)*step(1.-heat*.89,shadeUV.y);
+ float3 voile=lerp(float3(.24,.218,.198),float3(.30,.334,.351),heat);
+ voile*=lerp(.88,.16,Dusk)+occ*Dusk*1.21;
+ through=lerp(through,voile*fold,.77*closeCurtain);
+ through=lerp(through,voile*(.74+.14*step(.44,frac(uv.y*41.))),roller);
+ float frosted=step(uv.y,.352)*step(.22,heat);
+ through=lerp(through,glaze*(.082+.072*suite+.09*Dusk*occ),.86*frosted);
+ through*=.84+.27*frac(insetPane*.447+suite*.764);
+ reflectance*=.78;
+}
+float3 glass=lerp(through,reflection*glaze,reflectance);
+float variation=lerp(.83,1.09,frac(furnishing*4.67+floorKey*.3));
+glass*=variation;
+if(!lobby&&glassTower)glass*=lerp(.86,1.05,hue);
+glass*=.78+.2*smoothstep(.0,.104,inside);
+float coarse=smoothstep(.39,1.6,pixelM);
+glass=lerp(glass,sky*.36+float3(.041,.036,.029),coarse);
+float4 result=float4(lerp(base,glass,opening),opening);
+return lerp(result,float4(lerp(wall,glass,openingHeight*w),openingHeight*w),coarse);

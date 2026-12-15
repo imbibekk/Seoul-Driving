@@ -1,0 +1,24 @@
+// Scalar film, delta roughness, and rain ripples shared by the colour, specular and normal lobes.
+float2 pos=World.xy*.01;
+float2 P=pos*.0681;
+float3 splash=Texture2DSample(Grain,GrainSampler,P).rgb;
+float3 mud=Texture2DSample(Grain,GrainSampler,float2(P.y*2.07,-P.x*2.07)+float2(.28,.43)).rgb;
+float2 macro=Texture2DSample(Grain,GrainSampler,pos*.018).rg;
+float2 scales=frac(pos*float2(.037,.069)+.39);
+float variation=.49*splash.r+.23*mud.b+.28*macro.x;
+float2 ripple=0.;
+float res=saturate(1.-RangeCM*.00049);
+if(Rain>.015 && res>.001){
+ float2 at=pos*1.78,cell=floor(at);
+ float h=frac(52.982*frac(dot(cell,float2(.06711056,.00583715))));
+ float2 dist=frac(at)-.5+.29*(float2(frac(h*7.),frac(h*43.))-.5);
+ float r=length(dist);
+ float age=frac(h*13.+ClockSec*(1.53+h*.77));
+ float band=r-age*.39;
+ float amp=(1.-smoothstep(.024,.093,abs(band)))*smoothstep(0.,.073,r)*(1.-smoothstep(.27,.36,r));
+ ripple=dist/max(.003,r)*amp*cos(band*117.)*res*Rain;
+}
+float inner=saturate(1.33-variation*1.23);
+float lake=smoothstep(.20,.71,inner*1.34)*saturate(Wet*1.21-.17);
+float gloss=Wet*saturate(.09+lake*.93);
+return float4(gloss,(variation-.5)*.17,ripple);

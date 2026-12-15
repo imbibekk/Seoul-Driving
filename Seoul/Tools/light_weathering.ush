@@ -1,0 +1,8 @@
+// Cool, scuffed kerbs, wheel buffing and thin branching cracks in aggregate.
+float2 fault=p*.225+patch.rg*.19+grain.rg*.008;
+float faultSeam=abs(frac(fault.x+sin(fault.y*5.)*.17+.024*sin(fault.y*32.))-.5);
+float splitLine=(1.-smoothstep(.001,.003+min(.006,fwidth(faultSeam)),faultSeam))*smoothstep(.052,.121,macro.g);
+float dirt=(1.-smoothstep(.12,.73,edge))*saturate(.43+grain.r-.81*grain.g+patch.g);
+float wearMask=LightPass*bounded*(1.-smoothstep(9.,39.,distanceM))*(1.-disk)*(1.-drain);
+colour*=1.-wearMask*(.47*splitLine+.25*dirt+.09*track);
+rough+=wearMask*(.1*dirt-.08*track)*(1.-Wet);

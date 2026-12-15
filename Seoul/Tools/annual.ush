@@ -1,0 +1,28 @@
+// Tint, thinning, flowers and snow interception on the shared leaf atlas.
+float2 uv=frac(UV*4.);
+
+float patch=frac(sin(dot(floor(P.xy*.043),float2(17.3,9.1)))*2333.);
+float m=lerp(.87,1.09,Rand);
+float green=clamp(C.g*4.3,.19,1.21);
+float3 spring=lerp(C.rgb*float3(1.78,1.46,.78),C.rgb,Age)*m;
+float3 flame=lerp(AutumnTint.rgb*float3(.72,.50,.44),AutumnTint.rgb*1.11,saturate(.6*Rand+.56*green));
+float3 tone=lerp(spring,flame*green,smoothstep(.05,.9,Gold+.22*(Rand-.5)+.1*(patch-.5)));
+float2 petals=frac(uv*float2(14.,17.))-.5;
+float rosette=saturate((.45-length(petals))*3.);
+float mottled=saturate(.73*green+.48*patch-.205);
+float3 flowers=lerp(FlowerTint.rgb*.25,FlowerTint.rgb*(.89+rosette*.43),mottled);
+flowers*=.71+.41*Rand;
+float needle=step(.5,Pine);
+tone=lerp(tone,flowers,Flower*saturate(1.18-1.35*abs(uv.x-.5))*(.68+.32*mottled));
+tone=lerp(tone,float3(.03,.103,.049)*(.42+.94*green),needle);
+float snowMask=saturate(Frost*1.22-.14-.21*patch)*(.46+green*.54);
+tone=lerp(tone,float3(.714,.806,.907),snowMask);
+float portion=saturate(Cover*1.36-.26*Rand);
+float keep=smoothstep(.0,.27,portion-.62*patch+.12*Cover);
+float opacity=Cut.r*max(keep,needle);
+// Leafless cards retain a fine central leader and two lateral twigs.
+float twig=1.-smoothstep(.002,.011,abs(uv.x-.495-.009*sin(uv.y*8.)));
+float fork=(1.-smoothstep(.002,.009,abs(abs(uv.x-.5)-(.66-uv.y)*.49)))*step(.33,uv.y);
+twig=max(twig,fork)*smoothstep(.01,.26,uv.y);
+tone=lerp(float3(.084,.052,.03),tone,saturate(opacity*3.));
+return float4(tone*Value,max(opacity,twig));

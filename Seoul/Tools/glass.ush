@@ -1,0 +1,36 @@
+// Project the two actual blade pivots onto the glass. Age each cleared sector
+// from the most recent outward or return stroke, including intermittent pauses.
+float2 q=float2(-.58+1.86*UV.x,(1.-UV.y)*.744-.024);
+float age=10.;
+for(int i=0;i<2;i++){
+ float2 r=float2(.224+.715*i-q.x,q.y);
+ float angle=atan2(r.y,r.x);
+ if(length(r)>.106 && length(r)<.692 && angle>.0 && angle<1.362){
+  float phase=acos(clamp(1.-angle/.681,-1.,1.))/6.2831853;
+  float prev=Stroke>=1.-phase?1.-phase:Stroke>=phase?phase:-phase;
+  age=min(age,(Stroke-prev)/(.74+.46*Storm)+Rest);
+ }
+}
+float grow=saturate((age-.022)*(.32+Storm*.83));
+float amount=0.,light=0.;
+for(int n=0;n<2;n++){
+ float2 cell=q*(n==0?34.:81.)+float2(n*18.9,n*3.71);
+ float3 f=frac(float3(floor(cell).xyx)*float3(.1031,.11369,.13787));
+ f+=dot(f,f.yzx+19.19);
+ f=frac((f.xxy+f.yzz)*f.zyx);
+ float tick=Seconds*(.12+f.z*.27)+f.y;
+ float life=frac(tick);
+ float2 centre=.19+.62*f.xy;
+ centre.y-=pow(life,5.)*.27;
+ float2 at=frac(cell)-centre;
+ at.y*=.83-.22*life;
+ float radius=(.064+.14*f.z)*smoothstep(.0,.18,life);
+ float dist=length(at)/max(radius,.001);
+ float visibility=smoothstep(f.x-.09,f.x+.11,grow*Storm)*smoothstep(0.,.1,life)*(1.-smoothstep(.83,1.,life));
+ float spec=(1.-smoothstep(.0,.53,length(at/max(radius,.001)-float2(-.22,-.44))))*1.42;
+ float edge=smoothstep(.62,.95,dist);
+ float a=visibility*(1.-smoothstep(.70,1.15,dist))*(.34+.53*edge+.41*spec);
+ light=lerp(light,spec+edge*.45+.014,a>.01?1.:0.);
+ amount=max(amount,a);
+}
+return float4(float3(.78,.91,1.)*light,amount*.94*saturate(Storm*8.));

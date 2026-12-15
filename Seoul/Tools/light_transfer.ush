@@ -1,0 +1,9 @@
+// These are precomputed transport weights. The sun direction, sky and weather are live.
+float2 probeUV=(World.xy*.01+11.-PlotOrigin.xy)/1024.;
+float4 lobe=Texture2DSampleLevel(DiffuseField,DiffuseFieldSampler,probeUV,0.);
+float4 first=Texture2DSampleLevel(SunField,SunFieldSampler,probeUV,0.);
+float4 incoming=max(float4(Solar.xy,-Solar.xy).xzyw,0.);
+float beam=dot(first,incoming)*.20;
+float4 lightEnergy=float4(lobe.rgb*(.215+.225*Solar.z)+beam*float3(1.14,.861,.624),lobe.a);
+float scaleVal=PlotOrigin.z*LightPass;
+return lerp(float4(0.,0.,0.,1.),lightEnergy,scaleVal);

@@ -1,0 +1,21 @@
+// World projection avoids seams where paths cross. UV.y is normalized edge distance.
+float2 xy=Location.xy*.01;
+float3 grit=Texture2DSample(Rock,RockSampler,xy*.63).rgb;
+float3 grain=Texture2DSample(Rock,RockSampler,xy*.165).rgb;
+float3 earth=Texture2DSample(Stone,StoneSampler,xy*.187).rgb;
+float3 moss=Texture2DSample(Lawn,LawnSampler,xy*.38).rgb;
+float3 patch=Texture2DSample(Stone,StoneSampler,xy*.026).rgb;
+float coarse=saturate(grit.g*3.4+grain.g*1.72);
+float distress=saturate(.73*patch.r+2.14*earth.g+grain.g);
+float side=abs(Along.y);
+float traffic=1.-smoothstep(.41,.98,side+.27*(distress-.65)+.35*(coarse-.4));
+float3 base=lerp(float3(.158,.092,.049),float3(.394,.277,.166),traffic);
+base*=.19+.57*coarse+.46*distress+1.32*grit.r;
+float verge=smoothstep(.81,1.14,side+.28*(coarse-.4)+.45*(distress-.56));
+float3 grass=moss*float3(.53,.81,.47);
+base=lerp(base,lerp(grass,grass*float3(1.5,.75,.42),Gold+Bare),verge);
+float pebble=smoothstep(.113,.26,grit.r)*smoothstep(.22,.62,grain.r*4.);
+base=lerp(base,earth*.82,pebble);
+float snow=saturate((.65+.7*distress+.33*coarse-.45*traffic)*Frost);
+base=lerp(base,float3(.76,.826,.935)*(.58+.52*coarse),snow);
+return base;

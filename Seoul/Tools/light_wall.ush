@@ -1,0 +1,8 @@
+// Mineral deposits below the jambs, runoff on service bays and worn panel edges.
+float runoff=Texture2DSample(Aggregate,AggregateSampler,metres*float2(2.2,.165)+perm).g;
+float lip=max(.0,margin.y-q.y*size.y);
+float streak=(1.-smoothstep(.0,.119+pixelM,abs(edge.x-margin.x)+.022*grain))*step(.0001,lip)*exp2(-lip*3.8);
+float jointStain=(1.-smoothstep(.014,.195+pixelM,edge.x))*step(.76,groupKey);
+float chalk=grout*saturate(2.13*grain)*.19;
+float stainMask=LightPass*closeUp*(glassTower?.18:1.)*(blindEnd?.21:1.);
+wall*=1.+stainMask*(chalk-(.38*streak+.24*jointStain)*saturate(.37+2.6*runoff)-Wet*.13);

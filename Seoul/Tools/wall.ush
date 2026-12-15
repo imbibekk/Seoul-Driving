@@ -1,0 +1,16 @@
+// UVs are in whole bays and storeys. Keep the original derivatives across repeats.
+float sel=round(Tint.r*3.);
+float2 cell=float2(fmod(sel,2.),floor(sel*.5));
+float2 tileUV=(float2(-Coord.x,Coord.y)+float2(floor(Tint.g*2.99),0.))/3.;
+float2 atlas=(cell+frac(tileUV)*.987+.0065)*.5;
+float3 paint=Texture2DSampleGrad(Sheet,SheetSampler,atlas,ddx(tileUV)*.4935,ddy(tileUV)*.4935).rgb;
+float lum=dot(paint,float3(.28,.56,.16));
+float glass=saturate((paint.b-paint.r)*7.+.34+OFFICE*.27)*(1.-smoothstep(.27,.68,lum));
+float2 unit=floor(float2(-Coord.x,Coord.y));
+float occ=frac(52.982*frac(dot(unit,float2(.06711,.00584))+Tint.b));
+float fade=1.-saturate(length(fwidth(Coord))*2.);
+float gleam=pow(saturate(-EyeDir.z+.065),1.6);
+float3 sky=float3(.22,.35,.46)*gleam+float3(.022,.028,.035);
+float3 base=paint*lerp(float3(.82,.89,.95),float3(1.1,1.02,.94),Tint.b)*(.76+.38*Tint.g);
+base+=glass*(sky+fade*(occ-.45)*min(paint,.17)*.78);
+return float4(base,lerp(.82,.145,glass));

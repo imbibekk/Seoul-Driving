@@ -1,0 +1,42 @@
+"""Create the separate, streamable city level without modifying the Hongdae map."""
+import unreal as u
+from pathlib import Path
+root=Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir()))
+level=u.get_editor_subsystem(u.LevelEditorSubsystem)
+actors=u.get_editor_subsystem(u.EditorActorSubsystem)
+editor=u.get_editor_subsystem(u.UnrealEditorSubsystem)
+asset=u.EditorAssetLibrary
+if not asset.does_asset_exist('/Game/Seoul/SeoulAtlas'):
+ task=u.AssetImportTask()
+ for k,v in [('automated',True),('save',True),('filename',str(root/'Reference/Metro/SeoulAtlas.png')),('destination_path','/Game/Seoul')]:task.set_editor_property(k,v)
+ u.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+tex=asset.load_asset('/Game/Seoul/SeoulAtlas')
+tex.set_editor_property('compression_settings',u.TextureCompressionSettings.TC_EDITOR_ICON)
+tex.set_editor_property('never_stream',True)
+asset.save_loaded_asset(tex,False)
+if asset.does_asset_exist('/Game/Seoul/City'):raise RuntimeError('Keep existing level. Use a fresh City package for a rebuild.')
+assert level.new_level('/Game/Seoul/City')
+editor.get_editor_world().get_world_settings().set_editor_property('default_game_mode',u.MetroGameMode.static_class())
+def make(c,x=0,y=0,z=0,pitch=0,yaw=0):
+ return actors.spawn_actor_from_class(c,u.Vector(x*100,y*100,z*100),u.Rotator(roll=0,pitch=pitch,yaw=yaw))
+make(u.PlayerStart,26,211,1.5)
+atm=make(u.SkyAtmosphere).get_component_by_class(u.SkyAtmosphereComponent)
+atm.set_editor_property('sky_luminance_factor',u.LinearColor(.57,.86,1.29,1.))
+sun=make(u.DirectionalLight,pitch=-22,yaw=-125).get_component_by_class(u.DirectionalLightComponent)
+sun.set_mobility(u.ComponentMobility.MOVABLE)
+sun.set_light_color(u.LinearColor(1.,.89,.8,1.));sun.set_intensity(7.5)
+sun.set_editor_property('atmosphere_sun_light',True)
+sky=make(u.SkyLight).get_component_by_class(u.SkyLightComponent)
+sky.set_mobility(u.ComponentMobility.MOVABLE)
+sky.set_editor_property('real_time_capture',True);sky.set_intensity(2.2)
+fog=make(u.ExponentialHeightFog,z=-30).get_component_by_class(u.ExponentialHeightFogComponent)
+fog.set_fog_density(.011);fog.set_fog_inscattering_color(u.LinearColor(.155,.24,.38,1.))
+fog.set_directional_inscattering_color(u.LinearColor(.07,.09,.14,1.))
+post=make(u.PostProcessVolume,z=-150)
+post.set_editor_property('unbound',True)
+s=post.get_editor_property('settings')
+for name,value in [('auto_exposure_bias',0.),('bloom_intensity',.23),('vignette_intensity',.25),('color_saturation',u.Vector4(1.,1.,1.,.93))]:
+ s.set_editor_property('override_'+name,True);s.set_editor_property(name,value)
+post.set_editor_property('settings',s)
+assert level.save_current_level()
+u.log('CITY_LEVEL_OK')

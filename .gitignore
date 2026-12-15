@@ -1,0 +1,23 @@
+# Unreal-generated files and packaged builds
+/Seoul/Binaries/
+/Seoul/DerivedDataCache/
+/Seoul/Intermediate/
+/Seoul/Saved/
+/Seoul/Content/Developers/
+/Seoul/Content/Collections/
+/Seoul/Plugins/*/Binaries/
+/Seoul/Plugins/*/Intermediate/
+/Seoul-Builds/
+*.app/
+*.dSYM/
+*.xcworkspace/
+*.xcodeproj/
+*.sln
+.vs/
+.vscode/
+.idea/
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.env.*

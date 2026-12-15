@@ -1,0 +1,10 @@
+// View offset is bounded to the inside of each illuminated bay in the shop sheet.
+float2 axis=normalize(Heading.xy*2.-1.);
+float3 local=float3(dot(Eye.xy,axis),Eye.z,abs(dot(Eye.xy,float2(axis.y,-axis.x))));
+float2 offset=local.xy/(local.z+.46)*float2(.092,.114);
+float id=round(Heading.z*10.);
+float2 cell=float2(fmod(id,3.),floor(id/3.));
+float2 q=float2(1.-Tex.x,Tex.y)+offset;
+q.x=clamp(q.x*.74+.13,.048,.952);
+q.y=clamp(.331+.614*q.y,.302,.971);
+return (cell+q)/3.;

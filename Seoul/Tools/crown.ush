@@ -1,0 +1,6 @@
+float noise=Texture2DSample(NoiseTex,NoiseTexSampler,Coord*float2(2.,1.8)+Seed).r;
+float3 oak=lerp(float3(.021,.055,.016),float3(.147,.199,.044),Seed);
+float3 pine=lerp(float3(.008,.036,.019),float3(.067,.112,.038),Seed);
+float3 tone=lerp(oak,pine,PINE);
+float light=.25+.91*saturate(Coord.y);
+return (Coord.y<0.?float3(.045,.026,.015):tone*light)*(.35+noise*1.76);

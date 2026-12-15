@@ -1,0 +1,18 @@
+// Local height for each landmark, in metres. Tint is a linearized material ID.
+float gilt=step(BaseTint.b,BaseTint.r);
+float floorIndex=Pos.y*lerp(123./555.,.25,gilt);
+float2 cells=float2(Pos.x*.49,floorIndex);
+float2 uv=frac(cells);
+float rnd=frac(52.982*frac(dot(floor(cells),float2(.06711,.00584))));
+float3 ray=reflect(-Sight,Facing);
+float sun=pow(saturate(dot(ray,normalize(float3(.51,.74,.37)))),14.);
+float edge=1.-abs(dot(Sight,Facing));
+float3 sky=lerp(float3(.039,.091,.136),float3(.207,.36,.478),smoothstep(-.11,.45,ray.z));
+float3 reflection=lerp(sky,float3(.55,.324,.093)*(.65+.55*smoothstep(-.21,.42,ray.z)),gilt);
+float pane=lerp(.79,1.16,rnd);
+float strip=smoothstep(.025,.085,min(uv.y,1.-uv.y));
+float band=1.-.18*step(.84,uv.y);
+float mixAmount=1.-saturate(fwidth(cells.x)*.8);
+float3 glass=reflection*lerp(.92,pane*band,mixAmount)*lerp(.57,1.,strip);
+glass+=float3(.14,.13,.105)*sun+.15*sky*edge;
+return glass;

@@ -1,0 +1,53 @@
+// Each UV island carries one piece of the pattern. Coordinates stay attached to
+// the material through foot planting and changes in the player's running speed.
+float part=floor((St.x+.25)*.5);
+float2 st=saturate(float2(St.x-2.*part,St.y));
+float a=st.x,b=st.y;
+float3 pigment=Dye.rgb;
+float rock=.63;
+float2 mm=st*float2(283.,86.);
+float aa=max(.001,length(fwidth(mm)));
+float detailed=1.-smoothstep(1.,4.,aa);
+float2 uv=mm*float2(.82,.66);
+float2 row=floor(uv);
+float3 h=frac(float3(row.xyx)*float3(.1031,.1030,.0973));
+h+=dot(h,h.yzx+33.33);
+float fleck=frac((h.x+h.y)*h.z);
+float thread=sin(3.14159*uv.x)*sin(3.14159*uv.y);
+float grain=lerp(1.,.85+.23*fleck+.16*thread,detailed);
+float lower=1.-smoothstep(0.,.12,b);
+if(part<.5){
+ // Recesses and angled blocks across the rubber outsole.
+ float groove=abs(frac(14.*a+.48*abs(b-.5))-.5);
+ float lugs=(1.-smoothstep(.035,.088,groove))*smoothstep(.03,.17,abs(a-.38));
+ pigment*=.83-.57*lugs-.38*(1.-smoothstep(.007,.026,abs(b-.5)));
+ rock=.83;
+}else if(part<1.5){
+ // Foam sidewall and rubber lip, with a fine mould seam.
+ pigment*=grain*(.94-.26*lower-.15*smoothstep(.86,1.,b));
+ float seam=1.-smoothstep(.012,.062,abs(b-.745));
+ pigment*=1.-.26*seam;rock=.75;
+}else if(part<2.5){
+ // Vamp knit, toe ventilation and a little occlusion under the trousers.
+ float stitch=sin(63.*a+3.1*b)*sin(78.*a-5.*b);
+ float holes=1.-smoothstep(.075,.16,length(frac(st*float2(59.,17.))-.5));
+ float toe=smoothstep(.59,.66,a)*(1.-smoothstep(.787,.85,a))*(1.-smoothstep(.25,.46,b));
+ pigment*=grain*(1.+.058*stitch-.62*toe*holes*detailed);
+ pigment*=.965-.48*(1.-smoothstep(.09,.34,abs(a-.205)))*(1.-smoothstep(.18,.66,b))-.13*smoothstep(.7,1.,b);
+ rock=.74;
+}else if(part<3.5){
+ // Top stitching follows the pattern at the heel, eyestay and toe cap.
+ float dist=min(min(a,1.-a),min(b,1.-b));
+ float along=min(a,1.-a)<min(b,1.-b)?b:a;
+ float dash=smoothstep(.08,.25,abs(frac(along*13.)-.5));
+ float seam=1.-smoothstep(.009,.026,abs(dist-.071));
+ pigment*=grain*(.95-.31*(1.-smoothstep(.01,.09,dist)));
+ pigment+=seam*dash*(.11+pigment*.24)*(1.-smoothstep(3.,10.,aa));
+ rock=.53;
+}else if(part<4.5){
+ // Rolled piping and braided lace.
+ float weave=sin(a*119.+b*18.);
+ pigment*=.64+.34*sin(3.14159*b)+.087*weave*detailed;
+ rock=.62;
+}else{pigment*=grain;rock=.72;}
+return float4(pigment,saturate(rock+(fleck-.5)*.14*detailed));

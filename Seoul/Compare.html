@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hongdae | Visual review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101318;color:#faf9f5;font:15px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
+main{width:min(1440px,95%);margin:1.8em auto}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+small{color:#f3b554;font-weight:700;letter-spacing:.15em}
+h1{font-size:clamp(22px,3vw,36px);line-height:1.25;margin:.3em 0}
+select,button{color:inherit;background:#222831;border:1px solid #465363;border-radius:6px;font:inherit;padding:.48em .8em}
+#quick[aria-pressed=true]{background:#eca655;color:#101318}
+@media(max-width:590px){nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;width:100%}#quick{grid-column:1/-1}select{width:100%}}
+select{max-width:65vw}button{cursor:pointer}button:hover{border-color:#f3b554}
+figure{position:relative;margin:1.3em 0 .8em;aspect-ratio:16/9;background:#20252c;overflow:hidden}
+figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+b{position:absolute;top:1em;padding:.3em .65em;background:#101318df;font-size:.84em;border-radius:4px}
+#left{left:1em}#right{right:1em}#edge{width:2px;background:white;position:absolute;height:100%}
+input{width:100%;accent-color:#f3b554}footer,p{color:#b9c3d0}a{color:inherit}
+</style>
+<main>
+<header><section><small>SEOUL AFTER DARK &nbsp; / &nbsp; 홍대</small><h1 id="title"></h1></section>
+<nav><button id="quick" aria-pressed="false">Quick set · 8</button><button id="prev" aria-label="Previous camera">←</button><select id="camera" aria-label="Camera"></select><button id="next" aria-label="Next camera">→</button></nav></header>
+<figure><img id="ref" alt="Blender Cycles preview"><img id="ue" alt="Unreal Editor capture" hidden>
+<div id="edge" hidden></div><b id="left">Cycles</b><b id="right" hidden>Unreal Engine</b></figure>
+<input type="range" min="0" max="100" value="50" aria-label="Comparison divider" id="split" hidden>
+<footer><span id="status"></span><span>Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
+<p>After importing the map, run <code>bash Review.command --quick</code> and choose Quick set for eight views. Run <code>bash Review.command</code> for all 60. Reload after capture. Check the Exit 9 lettering, the wheel contact and the knit texture. Sky, reflections and exposure differ between renderers.</p>
+</main>
+<script>
+const all=[["Exit9", "Hongik University Station · Exit 9"], ["Exit9Side", "Exit 9 · Street approach"], ["Boulevard", "Yanghwa-ro · Eastbound"], ["Driver", "Driver · Starting view"], ["LGPalace", "LG Palace · 156 Yanghwa-ro"], ["Eland153", "E-Land · 153 Yanghwa-ro"], ["Mirae166", "Mirae Plaza · Exit 8"], ["Bus271", "Bus 271 · Hongdae median"], ["RedRoad", "Red Road · Café corner"], ["Market", "Hongdae · Market stalls"], ["FashionStreet", "Fashion Street · Pedestrian square"], ["Busking", "Busking · Night Frames"], ["Bakery", "Market · Bakery and records"], ["Bunsik", "Market · Bunsik stand"], ["Exit8Steps", "Exit 8 · Steps and canopy"], ["Exit8Street", "Exit 8 · Yanghwa-ro corner"], ["SignalEast", "Yanghwa-ro · Exit 8 crossing"], ["MedianEast", "Route 271 · Island approach"], ["PalaceEntry", "156 Yanghwa-ro · Entrance"], ["PalaceShop", "Olive Young · Interior"], ["PalaceWalk", "LG Palace · Colonnade"], ["Exit9Canopy", "Exit 9 · South sidewalk"], ["Yanghwa151", "151 Yanghwa-ro · Stand Oil"], ["YanghwaBoards", "Yanghwa-ro · Rooftop displays"], ["YanghwaGinkgo", "Ginkgos · Exit 9 approach"], ["PlazaTrees", "Zelkovas · Fashion Street"], ["WestboundTrees", "Yanghwa-ro · Palace sidewalk"], ["Mercure144", "Mercure · 144 Yanghwa-ro"], ["Lotte141", "L7 · 141 Yanghwa-ro"], ["HongikCrossing", "Hongik-ro · Eastbound"], ["MercureArcade", "Mercure · Hotel entrance"], ["Exit9Guide", "Exit 9 · Neighborhood guide"], ["Exit9Walk", "Exit 9 · Evening pedestrians"], ["ElandTower", "E-Land · 153 Yanghwa-ro"], ["ShoeWindow", "Shoopen · Window displays"], ["MallEntrance", "Station connection · Mall side"], ["StandOil", "Stand Oil · Entrance"], ["CarryDisplay", "Stand Oil · Display table"], ["MediaCourt", "Stand Oil · Media court"], ["Facade151", "151 Yanghwa-ro · Façade"], ["YanghwaLane", "Yanghwa-ro · Side street"], ["WorldCupApproach", "Approaching the junction"], ["ThaiCorner", "쌥이리 · World Cup buk-ro 2-gil"], ["YanghwaReturn", "Looking back to Yanghwa-ro"], ["Tower152", "NINE · 152 Yanghwa-ro"], ["Stores152", "ABC-Mart and FOLDER · Exit 9"], ["Door152", "Grand Stage · Entrance"], ["Avenue152", "Station view · 152 Yanghwa-ro"], ["Topline148", "Topline Tower · 148 Yanghwa-ro"], ["Sport148", "Adidas · Hongdae Brand Center"], ["Corner148", "Curved glass · 148 Yanghwa-ro"], ["Drive148", "Yanghwa-ro · Driver approach"], ["Headphones", "Headphones · Exit 9"], ["WinterCoat", "Striped scarf · Market"], ["Satchel", "Backpack · Station guide"], ["Coachwork", "Fastback · Yanghwa-ro"], ["Inbound271", "Route 271 · Yanghwa-ro"], ["Side271", "Route 271 · Hongdae"], ["Platform271", "Route 271 · Platform 14-016"], ["Outbound271", "Route 271 · Rear view"]],fast=[["Exit9", "Hongik University Station · Exit 9"], ["Driver", "Driver · Starting view"], ["Topline148", "Topline Tower · 148 Yanghwa-ro"], ["Exit9Walk", "Exit 9 · Evening pedestrians"], ["Headphones", "Headphones · Exit 9"], ["WinterCoat", "Striped scarf · Market"], ["Satchel", "Backpack · Station guide"], ["Coachwork", "Fastback · Yanghwa-ro"]],id=x=>document.getElementById(x),pick=id('camera'),ue=id('ue'),split=id('split')
+let short=false,shots=all
+function populate(){
+ pick.options.length=0
+ shots=short?fast:all
+ shots.forEach(([key,name],i)=>pick.add(new Option((i+1)+' / '+name,i)))
+}
+populate()
+id('quick').onclick=()=>{
+ short=!short
+ id('quick').setAttribute('aria-pressed',String(short))
+ id('quick').textContent=short?'Show all 60':'Quick set · 8'
+ populate();show(0)
+}
+function compare(ready){
+ for(const e of [ue,split,id('edge'),id('right')])e.hidden=!ready
+ id('status').textContent=ready?'Drag to compare the two renders.':'Cycles reference only. No matching Unreal capture loaded.'
+}
+function wipe(){id('edge').style.left=split.value+'%';ue.style.clipPath='inset(0 0 0 '+split.value+'%)'}
+function show(i){
+ pick.selectedIndex=(i+shots.length)%shots.length
+ const [name,title]=shots[pick.selectedIndex]
+ id('title').textContent=title
+ id('ref').src='Reference/Review/'+name+'.jpg'
+ compare(false)
+ ue.src='Saved/SeoulReview/'+(short?'Quick/':'')+'Review_'+name+'.png'
+}
+ue.onload=()=>compare(ue.naturalWidth===1920&&ue.naturalHeight===1080)
+ue.onerror=()=>compare(false)
+id('prev').onclick=()=>show(pick.selectedIndex-1)
+id('next').onclick=()=>show(pick.selectedIndex+1)
+pick.onchange=()=>show(pick.selectedIndex)
+split.oninput=wipe
+wipe();show(0)
+</script></html>
