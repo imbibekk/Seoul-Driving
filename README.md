@@ -1,5 +1,7 @@
 # Seoul Delivery · 서울
 
+**English** · [한국어](README.ko.md)
+
 **A playable 3D Seoul for games, urban simulation, and AI agent evaluation.**
 
 We’re building a virtual copy of Seoul that anyone can explore and improve. Imagine designing a delivery mission across the Han River, then using those same streets to test whether a driving agent picks the right ramp, stops at red lights, and recovers from a missed turn.
