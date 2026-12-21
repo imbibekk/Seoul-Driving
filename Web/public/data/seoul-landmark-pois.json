@@ -1,0 +1,146 @@
+[
+  {
+    "id": 3863007895,
+    "name": "N서울타워 기프트샵",
+    "en": "N Seoul Tower Gift Shop",
+    "x": 995.26,
+    "z": 2530.3,
+    "tags": {
+      "check_date": "2022-11-27",
+      "level": "0",
+      "name": "N서울타워 기프트샵",
+      "name:en": "N Seoul Tower Gift Shop",
+      "name:ja": "Nソウルタワー ギフトショップ",
+      "shop": "gift"
+    }
+  },
+  {
+    "id": 5091780650,
+    "name": "롯데월드타워(잠실역2번출구 쪽)",
+    "en": "",
+    "x": 10936.79,
+    "z": 6776.45,
+    "tags": {
+      "access": "customers",
+      "amenity": "bicycle_rental",
+      "authentication:app": "true",
+      "bicycle_rental": "docking_station",
+      "brand": "서울자전거 따릉이",
+      "brand:en": "Seoul Bike",
+      "brand:ko": "서울자전거 따릉이",
+      "brand:website": "https://www.bikeseoul.com/",
+      "brand:wikidata": "Q28127084",
+      "capacity": "30",
+      "fee": "yes",
+      "name": "롯데월드타워(잠실역2번출구 쪽)",
+      "name:ko": "롯데월드타워(잠실역2번출구 쪽)",
+      "network": "서울자전거 따릉이",
+      "network:en": "Seoul Bike",
+      "network:ko": "서울자전거 따릉이",
+      "operator": "서울시설공단",
+      "operator:en": "Seoul Facilities Corporation",
+      "operator:ko": "서울시설공단",
+      "operator:type": "public",
+      "payment:app": "yes",
+      "ref": "1210"
+    }
+  },
+  {
+    "id": 12520558001,
+    "name": "롯데월드타워",
+    "en": "Lotte World Tower",
+    "x": 11088.47,
+    "z": 6840.2,
+    "tags": {
+      "addr:city": "Seoul",
+      "addr:district": "Songpa-gu",
+      "addr:postcode": "05551",
+      "addr:street": "올림픽로 300 Olympic-ro",
+      "addr:subdistrict": "Lotte World Tower",
+      "aquarium": "yes",
+      "bank": "yes",
+      "bar": "yes",
+      "cafe": "yes",
+      "cinema": "yes",
+      "events_centre:concert": "yes",
+      "height": "555 meters",
+      "hotel": "yes",
+      "level": "123",
+      "mall": "yes",
+      "man_made": "tower",
+      "museum": "yes",
+      "name": "롯데월드타워",
+      "name:en": "Lotte World Tower",
+      "opening_hours": "Su-Sa 10:30-22:00",
+      "phone": "02-3213-5000",
+      "restaurant": "yes",
+      "tourism": "attraction",
+      "tower:construction": "building",
+      "viewpoint": "yes",
+      "website": "https://www.lwt.co.kr/",
+      "wikidata": "Q494895",
+      "wikipedia": "en:Lotte World Tower"
+    }
+  },
+  {
+    "id": 13805636812,
+    "name": "QHAIR 롯데월드타워점",
+    "en": "",
+    "x": 11093.84,
+    "z": 6799.3,
+    "tags": {
+      "addr:city": "송파구",
+      "addr:housenumber": "300, 지하2층",
+      "addr:province": "서울특별시",
+      "addr:street": "올림픽로",
+      "name": "QHAIR 롯데월드타워점",
+      "shop": "hairdresser"
+    }
+  },
+  {
+    "id": 13851212708,
+    "name": "QHAIR 롯데월드타워점",
+    "en": "",
+    "x": 11093.84,
+    "z": 6799.3,
+    "tags": {
+      "addr:city": "송파구",
+      "addr:housenumber": "300",
+      "addr:province": "서울특별시",
+      "addr:street": "올림픽로",
+      "addr:unit": "지하2층",
+      "name": "QHAIR 롯데월드타워점",
+      "shop": "hairdresser"
+    }
+  },
+  {
+    "id": 13890055332,
+    "name": "롯데월드타워(잠실역2번출구 쪽)",
+    "en": "",
+    "x": 10936.8,
+    "z": 6776.49,
+    "tags": {
+      "addr:city": "서울특별시",
+      "addr:district": "송파구",
+      "addr:housenumber": "293-19",
+      "addr:street": "올림픽로",
+      "amenity": "bicycle_rental",
+      "bicycle_rental": "docking_station",
+      "name": "롯데월드타워(잠실역2번출구 쪽)",
+      "network:en": "Ttareungi",
+      "operator:en": "Seoul Facilities Corporation",
+      "operator:type": "public"
+    }
+  },
+  {
+    "id": 14007758601,
+    "name": "Viewpoint of the N Seoul Tower",
+    "en": "",
+    "x": 890.15,
+    "z": 4346.9,
+    "tags": {
+      "name": "Viewpoint of the N Seoul Tower",
+      "tourism": "viewpoint"
+    }
+  }
+]

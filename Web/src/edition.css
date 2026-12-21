@@ -1,0 +1,27 @@
+#route-open{background:#115950;color:white}
+#route-bar{position:absolute;z-index:3;left:32px;top:138px;width:252px;border-radius:16px;background:#102b30eb;padding:16px;color:#fff;box-shadow:0 6px 28px #001e2530;backdrop-filter:blur(12px)}
+#route-bar strong{display:block;font:700 18px Manrope,sans-serif;letter-spacing:-.6px}
+#route-cue{color:#b9efe1;font-size:13px;margin:4px 0 10px}
+#route-meter{display:block;accent-color:#57f0c4;width:100%;height:5px;margin:0 0 12px}
+#route-bar button{font-size:12px;border-radius:9px;padding:8px 11px;background:#ffffff18;color:#edfffa;margin-right:4px}
+#route-bar #route-toggle{background:#97eed6;color:#122c30;font-weight:700}
+#route-bar button:disabled{opacity:.55}
+#trips{width:min(420px,94vw);padding:30px}
+#trips h2{margin:10px 0 20px;font-size:32px;letter-spacing:-1.5px}
+#trips label{font-size:13px;display:block;font-weight:600}
+#trips select{display:block;width:100%;background:white;border:1px solid #b8ccc6;border-radius:10px;padding:12px;font:inherit;font-size:16px;color:inherit;margin:6px 0 15px}
+#trips p{font-size:13px;line-height:1.5}
+#trips .choices{display:flex;gap:8px}
+#trips .choices button{flex:1;margin:0;text-align:center;justify-content:center}
+#pick-trip{background:#d9f4e9;color:#11493e}
+@media(max-width:840px),(max-height:580px){
+ #route-bar{left:12px;top:90px;width:180px;padding:10px}
+ #route-bar strong{font-size:14px}#route-bar button{font-size:11px;padding:6px 7px}
+ #route-meter{margin-bottom:6px}#route-cue{font-size:11px;margin:3px 0 6px}
+ header nav #route-open{display:block;padding:6px;font-size:11px}
+ header .brand h1{font-size:12px}
+ header .brand h1 span{display:none}
+ body:not(.playing) #gwanghwamun-drive{display:none}
+}
+@media(max-height:520px){#route-bar{top:60px}#trips{padding:15px}#trips h2{display:none}#trips label{margin-top:6px}#trips p{margin:6px 0}}
+@media(max-width:560px){header .brand{display:none}header nav{margin:auto}body.playing #coordinates{display:none}}

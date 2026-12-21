@@ -1,0 +1,20 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {blocked,cameraFraction,inside,obstacle,advance} from '../src/simulation.ts';
+import {worldColliders,SPAWN,PICKUP,DESTINATION} from '../src/world.ts';
+import type {MapData} from '../src/city.ts';
+const data:MapData=JSON.parse(readFileSync(new URL('../public/data/gwanghwamun.json',import.meta.url),'utf8'));
+const colliders=worldColliders(data);
+test('real snapshot includes named gate, theater and towers, with finite geometry',()=>{assert.ok(data.buildings.length>2000);for(const name of ['광화문','세종문화회관 대극장','교보생명빌딩'])assert.ok(data.buildings.some(b=>b.name===name),name);for(const b of data.buildings){assert.ok(b.height>0&&b.height<=180);assert.ok(b.ring.length>=3);assert.ok(b.ring.flat().every(Number.isFinite));}});
+test('underground Sejong exhibition is not an above-ground building',()=>assert.ok(!data.buildings.some(b=>b.id===380883714)));
+test('spawn, both mission markers and initial exit are clear',()=>{for(const p of [SPAWN,PICKUP,DESTINATION,{x:16,z:220}])assert.ok(!blocked(p,.5,colliders),JSON.stringify(p));assert.ok(!blocked(SPAWN,1.7,colliders));});
+test('actual delivery walking paths are connected with body clearance',()=>{const points=[{x:16,z:220},{x:16,z:203},{x:-85,z:203}];const destinationPath=[{x:16,z:-149},{x:16,z:-157},{x:-39,z:-157},{x:-39,z:-173}];for(const path of [points,destinationPath])for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],steps=Math.ceil(Math.hypot(b.x-a.x,b.z-a.z));for(let j=0;j<=steps;j++){const t=j/steps,p={x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t};assert.ok(!blocked(p,.5,colliders),JSON.stringify(p));}}});
+test('full northbound drive from spawn reaches palace approach without collision',()=>{const s={...SPAWN};for(let i=0;i<1500&&s.z>=-150;i++)assert.equal(advance(s,{throttle:1,steer:0,brake:false},1/60,colliders),false);assert.ok(s.z<-140);});
+test('gate arches are traversable but stone piers and walls are solid',()=>{assert.ok(!blocked({x:-16.4,z:-216.4},.45,colliders));assert.ok(blocked({x:-23.4,z:-216.4},.45,colliders));assert.ok(blocked({x:80,z:-216.4},.45,colliders));});
+test('courtyard holes have no collision but their walls do',()=>{const outer=obstacle([{x:0,z:0},{x:20,z:0},{x:20,z:20},{x:0,z:20}]);outer.holes=[[{x:4,z:4},{x:16,z:4},{x:16,z:16},{x:4,z:16}]];assert.ok(!blocked({x:10,z:10},.5,[outer]));assert.ok(blocked({x:4.2,z:10},.5,[outer]));assert.ok(data.buildings.some(b=>(b.holes?.length||0)>0));});
+test('camera retracts before a building but can look above it',()=>{const o={...obstacle([{x:-10,z:10},{x:10,z:10},{x:10,z:20},{x:-10,z:20}]),height:30};assert.ok(cameraFraction({x:0,y:2,z:0},{x:0,y:20,z:40},[o])<.3);assert.equal(cameraFraction({x:0,y:2,z:0},{x:0,y:180,z:40},[o]),1);});
+test('all known courtyard inner rings are bounded by an outer ring',()=>{for(const b of data.buildings)for(const h of b.holes||[])assert.ok(inside({x:h[0][0],z:h[0][1]},b.ring.map(p=>({x:p[0],z:p[1]}))),String(b.id));});
+
+test('mapped building IDs are unique',()=>assert.equal(new Set(data.buildings.map(b=>b.id)).size,data.buildings.length));
+test('all three gate arches clear both walker and car radius',()=>{for(const x of [-30.4,-16.4,-2.4])for(const radius of [.45,1.7])assert.ok(!blocked({x,z:-216.4},radius,colliders));});

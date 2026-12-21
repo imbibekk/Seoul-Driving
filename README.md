@@ -4,6 +4,10 @@
 
 **A playable 3D Seoul for games, urban simulation, and AI agent evaluation.**
 
+**[Play in your browser](https://seoul-delivery-web.vercel.app/)** · [Browser source and agent controls](Web/README.md)
+
+Choose **Routes → AI drive** to follow the 4.35 km trip from Gwanghwamun to Yonsei Main Gate. Steer or brake to take over. The browser edition streams all 25 districts and simulates traffic locally.
+
 We’re building a virtual copy of Seoul that anyone can explore and improve. Imagine designing a delivery mission across the Han River, then using those same streets to test whether a driving agent picks the right ramp, stops at red lights, and recovers from a missed turn.
 
 [Help build Seoul](#help-build-seoul) · [Try the project](#try-the-project) · [Run an agent](#run-an-agent) · [Report a map error](https://github.com/imbibekk/seoul-delivery/issues/new)

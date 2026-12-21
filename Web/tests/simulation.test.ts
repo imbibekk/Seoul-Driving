@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {project,inside,obstacle,blocked,advance,Delivery} from '../src/simulation.ts';
+test('geographic projection has metre scale and north orientation',()=>{const p=project(37.574,126.977);assert.deepEqual(p,{x:0,z:-0});assert.ok(project(37.575,126.977).z < -110);assert.ok(project(37.574,126.978).x > 88);});
+const building=obstacle([{x:-5,z:-5},{x:5,z:-5},{x:5,z:5},{x:-5,z:5}]);
+test('polygon interiors, edge clearance and outside corners',()=>{assert.ok(inside({x:0,z:0},building.ring));assert.ok(blocked({x:5.5,z:0},1,[building]));assert.ok(!blocked({x:7,z:7},1,[building]));});
+test('fast movement cannot tunnel through a building',()=>{const s={x:0,z:20,yaw:0,speed:24};assert.ok(advance(s,{throttle:1,steer:0,brake:false},1,[building]));assert.ok(s.z>=6.7);assert.equal(s.speed,0);});
+test('braking reduces forward and reverse speeds',()=>{for(const speed of [20,-5]){const s={x:100,z:100,yaw:0,speed};advance(s,{throttle:0,steer:0,brake:true},.2,[]);assert.ok(Math.abs(s.speed)<Math.abs(speed));assert.ok(Math.abs(s.speed)>=Math.max(0,Math.abs(speed)-2.21));}});
+test('world edge stops car',()=>{const s={x:569,z:0,yaw:Math.PI/2,speed:24};assert.ok(advance(s,{throttle:1,steer:0,brake:false},.1,[]));assert.ok(s.x<=570);});
+test('mission requires pickup before delivery, proximity and walking',()=>{const m=new Delivery({x:0,z:0},{x:100,z:0});m.start();assert.equal(m.interact({x:100,z:0},true),false);assert.equal(m.interact({x:0,z:0},false),false);assert.ok(m.interact({x:0,z:0},true));assert.equal(m.phase,'deliver');m.tick(5);assert.ok(m.interact({x:100,z:0},true));assert.equal(m.phase,'complete');assert.equal(m.elapsed,5);m.start();assert.equal(m.phase,'pickup');assert.equal(m.elapsed,0);});
