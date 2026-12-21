@@ -42,12 +42,26 @@
   TArray<double> xs,ys;
   for(int x=-45000;x<=45000;x+=x>=-21500&&x<21500?100:250)xs.Add(x);
   for(int y=-42000;y<=44000;y+=y>=-17000&&y<20000?100:250)ys.Add(y);
+  // The distant terrain fallback sits only 31 m under the surface. In
+  // deep tunnels it used to rise right through the asphalt. Keep all four
+  // corners of each intersecting 100 m background cell below the road.
+  TMap<FIntPoint,double> lower;
+  for(const auto& path:levels.strips)for(const auto& v:path.samples){
+   double pad=path.edge+4.;
+   int west=FMath::FloorToInt((v.p.x-pad)/100.),east=FMath::CeilToInt((v.p.x+pad)/100.);
+   int north=FMath::FloorToInt((v.p.y-pad)/100.),south=FMath::CeilToInt((v.p.y+pad)/100.);
+   for(int a=west;a<=east;++a)for(int c=north;c<=south;++c){
+    double& cap=lower.FindOrAdd(FIntPoint(100*a,100*c),v.z-12.);
+    cap=FMath::Min(cap,v.z-12.);
+   }
+  }
   int pitch=xs.Num();
   s.ProcVertexBuffer.Reserve(pitch*ys.Num());s.ProcIndexBuffer.Reserve(pitch*ys.Num()*6);
   for(int j=0;j<ys.Num();j++)for(int i=0;i<pitch;i++){
    P q(xs[i],ys[j]);
    double z=basinZ(q),gx=(basinZ(q+P(80,0))-basinZ(q-P(80,0)))/160.,gy=(basinZ(q+P(0,80))-basinZ(q-P(0,80)))/160.;
    auto& v=s.ProcVertexBuffer.AddDefaulted_GetRef();
+   if(const auto* cap=lower.Find(FIntPoint(int(q.X),int(q.Y))))z=FMath::Min(z,*cap);
    v.Position=pos(q,z)*100.;v.Normal=V(-gx,-gy,1.).GetSafeNormal();
    v.Tangent=FProcMeshTangent(V(1,0,gx).GetSafeNormal(),false);
    v.Color=FColor(uint8(FMath::Min(255.,sqrt(gx*gx+gy*gy)*388.)),uint8(FMath::Clamp(z*.392,0.,255.)),0);
@@ -78,11 +92,15 @@
    double x=src.get<uint16>()/32.,y=src.get<uint16>()/32.,h=src.get<uint16>()/1024.;
    int tag=src.get<uint16>(),species=tag>>15;P p=origin+P(x,y);
    double radius=h*(.084+.0031*(tag%14));
-   if(courtClearing(p)||districtClear(p))continue;
+   if(courtClearing(p)||siteObstacle(p,radius*.31)||districtClear(p)||
+      levels.clipsBore({p.X,p.Y},terrain(p)-.18,3.3*radius,h+.5))continue;
+   V size(radius,radius,h*.1);
+   if(!fitBridgeTree(p,terrain(p)-.18,radius*3.35,h+.57,size))continue;
    stand.trunks.FindOrAdd(woodCell(p)).Emplace(p.X,p.Y,radius*(species?.236:.289));
-   groups[species+2*((tag>>7)&1)].Emplace(FRotator(0,tag%360,0),pos(p,terrain(p)-.18)*100.,V(radius,radius,h*.1));
+   groups[species+2*((tag>>7)&1)].Emplace(FRotator(0,tag%360,0),pos(p,terrain(p)-.18)*100.,size);
   }
 
+  if(pilotAudit)return;
   for(int j=0;j<4;j++)if(!groups[j].IsEmpty()){
    auto* comp=NewObject<UInstancedStaticMeshComponent>(owner);
    stand.trees[j]=comp;
@@ -99,6 +117,8 @@
  void distantBlock(Builder& b,Bytes& src){
   P p=src.point();double w=src.f(),depth=src.f(),h=src.f(),theta=src.f();
   int style=src.i(),design=style%8,seed=style/8;
+  if(removeSiteBox(p,h))return;
+  h=boxRise(p,h);
   double z=terrain(p),top=z+h;
   P u(cos(theta),sin(theta)),v(-u.Y,u.X);
   P a=p-u*(w*.5)-v*(depth*.5),d=a+u*w,c=d+v*depth,l=c-u*w;
@@ -129,7 +149,10 @@
    b.face(GroundField,site(0,0),site(1,0),site(1,1),site(0,1),uv,uv+P(25.,25.)/1024.);
   }
   for(int j=0;j<nb;j++)distantBlock(b,src);
+  restoredBox(b,k);
+  distantVenues(b,k,1);
   distantPiers(b,k);
+  railway(b,k,false);
   for(int j=0;j<nr;j++){
    P a=src.point();double ha=src.f();P d=src.point();double hd=src.f(),w=src.f();
    P u=(d-a).GetSafeNormal(),v=P(u.Y,-u.X)*w*.5;
@@ -171,6 +194,7 @@
      b.box(Heritage,t.p,z-9.,t.w*.84,t.d*.84,t.h+9.);
     }
    }
+   distantVenues(b,k,2);
    outer.Add(k,b.finish(owner,false));
   }
  }

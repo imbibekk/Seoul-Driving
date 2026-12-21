@@ -1,12 +1,13 @@
 float gilt=step(BaseTint.b,BaseTint.r);
-float floorIndex=Pos.y*lerp(123./555.,.25,gilt);
-float2 coord=float2(.36*Pos.x,floorIndex);
+float floorIndex=Pos.y*lerp(123./555.,1.,gilt);
+float2 coord=float2(lerp(.36,1.,gilt)*Pos.x,floorIndex);
 float2 id=floor(coord);
 float2 pane=frac(coord);
 float rnd=frac(52.982*frac(dot(id,float2(.06711,.00584))));
 float group=frac(52.982*frac(dot(floor(id/float2(4.,1.)),float2(.037,.0081))));
 float3 light=lerp(float3(.56,.78,1.),float3(1.,.664,.317),gilt*.77+.22*frac(rnd*22.));
 float open=step(.48,group*.77+rnd*.23);
+open*=step(frac(rnd*12.63+group),.29+.57*step(.26,UseTime)*step(UseTime,.84));
 float band=smoothstep(.02,.132,min(pane.y,1.-pane.y));
 float bar=smoothstep(.025,.103,min(pane.x,1.-pane.x));
 float roof=smoothstep(489.,551.,Pos.y)*(1.-gilt);

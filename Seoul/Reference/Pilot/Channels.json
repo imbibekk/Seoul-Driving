@@ -1,0 +1,12842 @@
+{
+ "method": 1,
+ "graph_sha256": "c56bea2fa7950b3e729c14ef7217a04e2fe092eac3585a11b23c1319d8454ae9",
+ "osm_sha256": "21a7e527aeca7ceccc4f5da287d2cb5393255d9784e7b63cf41604415ecf2604",
+ "access_sha256": "759dd69edfd408d8f98ce73d39b77cb04c8aad642d0e3a85a334ac80e32d0396",
+ "sources": {
+  "TData-10144.csv": "0f3e178a597dd05345ef0a9ef5d6ba1e317424f71ddff94f05c90fcf7a5248eb",
+  "TData-10145.csv": "bf2ba4911849ef2bc789e115e1a9aa4fd7ee67b150cb6a4d71608f94aab4f897",
+  "TData-10146.csv": "647aaabcc2c612b67b22601564058fe8aba3792b69ff4e95e77847d42242efc4",
+  "TData-10147.csv": "6d93f4ca9b41f030fc9629f3374116ab8c92f0c589abb60c605cba0552fabe9a"
+ },
+ "turns": [
+  {
+   "branched": false,
+   "corner": [
+    3638,
+    3640
+   ],
+   "channel": [
+    3593,
+    3595,
+    3596,
+    3597,
+    12425,
+    12426,
+    12427
+   ],
+   "via": [
+    3594,
+    3638,
+    3640,
+    4755,
+    4756,
+    13572
+   ],
+   "ways": [
+    47233610
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 80.92,
+   "central_m": 108.74,
+   "offset_m": 28.41,
+   "angle": 89.8,
+   "site": 131,
+   "name": "홍익병원",
+   "distance": 10.84,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    4726,
+    4728
+   ],
+   "channel": [
+    3614,
+    3616,
+    3617,
+    3618,
+    3619,
+    3620,
+    3621
+   ],
+   "via": [
+    3615,
+    4726,
+    4728,
+    4731,
+    4732,
+    4733
+   ],
+   "ways": [
+    47233613
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 105.18,
+   "central_m": 136.24,
+   "offset_m": 31.78,
+   "angle": 85.3,
+   "site": 131,
+   "name": "홍익병원",
+   "distance": 19.65,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    4730,
+    4722
+   ],
+   "channel": [
+    12429,
+    12431,
+    3609,
+    3610,
+    3611,
+    3612,
+    3613
+   ],
+   "via": [
+    12430,
+    13571,
+    4729,
+    4730,
+    4722,
+    4724,
+    4725
+   ],
+   "ways": [
+    47233612
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 96.52,
+   "central_m": 136.0,
+   "offset_m": 38.28,
+   "angle": 94.7,
+   "site": 131,
+   "name": "홍익병원",
+   "distance": 21.1,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    4754,
+    4498
+   ],
+   "channel": [
+    3598,
+    3600,
+    3602,
+    3603,
+    3604,
+    3605,
+    3606,
+    3607
+   ],
+   "via": [
+    3599,
+    4752,
+    4753,
+    4754,
+    4498,
+    4500,
+    4501
+   ],
+   "ways": [
+    47233611
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 95.34,
+   "central_m": 134.53,
+   "offset_m": 35.67,
+   "angle": 97.0,
+   "site": 131,
+   "name": "홍익병원",
+   "distance": 10.38,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    4930,
+    4928
+   ],
+   "channel": [
+    694069,
+    697212,
+    697213,
+    697214,
+    697215,
+    697216,
+    697217,
+    697218,
+    697219,
+    697220,
+    697221,
+    697222,
+    697223,
+    697224,
+    697225,
+    697226,
+    697227,
+    697228
+   ],
+   "via": [
+    4932,
+    4930,
+    4928,
+    5750
+   ],
+   "ways": [
+    910703106
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 54.47,
+   "central_m": 67.72,
+   "offset_m": 17.12,
+   "angle": 74.5,
+   "site": 134,
+   "name": "남부법원.검찰청",
+   "distance": 1.63,
+   "connections": [
+    {
+     "entry": 21,
+     "exit": 8,
+     "offsets": [
+      4.43,
+      5.7
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    4974,
+    4907
+   ],
+   "channel": [
+    694070,
+    697201,
+    697202,
+    697203,
+    697204,
+    697205,
+    697206,
+    697207,
+    697208,
+    697209,
+    697210,
+    697211
+   ],
+   "via": [
+    4978,
+    4976,
+    4974,
+    4907,
+    5830,
+    5832
+   ],
+   "ways": [
+    910675370
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 88.44,
+   "central_m": 153.37,
+   "offset_m": 53.64,
+   "angle": 112.6,
+   "site": 133,
+   "name": "목동역",
+   "distance": 1.42,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    5829,
+    4905
+   ],
+   "channel": [
+    5833,
+    5838,
+    5839,
+    5840,
+    5841,
+    5842,
+    5843
+   ],
+   "via": [
+    5831,
+    5829,
+    4905,
+    4910
+   ],
+   "ways": [
+    910674608
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 91.27,
+   "central_m": 111.18,
+   "offset_m": 23.76,
+   "angle": 74.6,
+   "site": 133,
+   "name": "목동역",
+   "distance": 1.42,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    5892,
+    4926
+   ],
+   "channel": [
+    5852,
+    5855,
+    5856,
+    5857,
+    5858,
+    5859
+   ],
+   "via": [
+    5854,
+    5890,
+    5892,
+    4926,
+    4931
+   ],
+   "ways": [
+    910703105
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 51.12,
+   "central_m": 72.6,
+   "offset_m": 19.45,
+   "angle": 98.1,
+   "site": 134,
+   "name": "남부법원.검찰청",
+   "distance": 1.63,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    30047,
+    30045
+   ],
+   "channel": [
+    30051,
+    30199,
+    30200,
+    30201,
+    30202,
+    30203,
+    30204
+   ],
+   "via": [
+    30049,
+    30047,
+    30045,
+    30054,
+    30055
+   ],
+   "ways": [
+    910331926
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 57.3,
+   "central_m": 77.81,
+   "offset_m": 17.7,
+   "angle": 97.1,
+   "site": 2189,
+   "name": "서부트럭터미널",
+   "distance": 8.68,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 47,
+     "offsets": [
+      5.3,
+      1.98
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    30232,
+    30044
+   ],
+   "channel": [
+    30178,
+    30211,
+    30212,
+    30213,
+    30214,
+    30215,
+    30216,
+    30217,
+    30218
+   ],
+   "via": [
+    30177,
+    30180,
+    30231,
+    30232,
+    30044,
+    30048,
+    30050
+   ],
+   "ways": [
+    910334972
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 101.39,
+   "central_m": 125.93,
+   "offset_m": 24.64,
+   "angle": 92.6,
+   "site": 2189,
+   "name": "서부트럭터미널",
+   "distance": 8.68,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 68,
+     "offsets": [
+      4.02,
+      0.07
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    31430,
+    30445
+   ],
+   "channel": [
+    31432
+   ],
+   "via": [
+    31430,
+    30445
+   ],
+   "ways": [
+    1417503118
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 33.04,
+   "central_m": 41.48,
+   "offset_m": 8.83,
+   "angle": 94.4,
+   "site": 1483,
+   "name": "개봉1동사거리",
+   "distance": 4.6,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    33114,
+    33117
+   ],
+   "channel": [
+    33112,
+    33578,
+    33579,
+    33580,
+    33581,
+    33582
+   ],
+   "via": [
+    33111,
+    33113,
+    33114,
+    33117,
+    33320
+   ],
+   "ways": [
+    495490971
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 75.3,
+   "central_m": 104.28,
+   "offset_m": 26.37,
+   "angle": 91.1,
+   "site": 4743,
+   "name": "마곡센트럴타워",
+   "distance": 8.55,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    33210,
+    33213
+   ],
+   "channel": [
+    33208,
+    33583,
+    33584,
+    33585,
+    33586,
+    33587
+   ],
+   "via": [
+    33207,
+    33209,
+    33210,
+    33213,
+    33376
+   ],
+   "ways": [
+    495490972
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 64.22,
+   "central_m": 92.71,
+   "offset_m": 25.89,
+   "angle": 91.2,
+   "site": 4743,
+   "name": "마곡센트럴타워",
+   "distance": 8.79,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    33319,
+    33115
+   ],
+   "channel": [
+    33323,
+    33569,
+    33570,
+    33571,
+    33572
+   ],
+   "via": [
+    33321,
+    33319,
+    33115,
+    33118
+   ],
+   "ways": [
+    495490969
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 66.08,
+   "central_m": 92.94,
+   "offset_m": 25.98,
+   "angle": 94.2,
+   "site": 4743,
+   "name": "마곡센트럴타워",
+   "distance": 8.55,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    33377,
+    33211
+   ],
+   "channel": [
+    33375,
+    33573,
+    33574,
+    33575,
+    33576,
+    33577
+   ],
+   "via": [
+    33374,
+    33377,
+    33211,
+    33214
+   ],
+   "ways": [
+    495490970
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 69.89,
+   "central_m": 95.58,
+   "offset_m": 23.92,
+   "angle": 92.1,
+   "site": 4743,
+   "name": "마곡센트럴타워",
+   "distance": 8.79,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    33724,
+    33701
+   ],
+   "channel": [
+    33720,
+    33725,
+    33726,
+    33727,
+    33728,
+    33729
+   ],
+   "via": [
+    33719,
+    33722,
+    33724,
+    33701,
+    33714
+   ],
+   "ways": [
+    952092569
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 64.52,
+   "central_m": 91.86,
+   "offset_m": 26.13,
+   "angle": 96.0,
+   "site": 4833,
+   "name": "사이언스파크1차",
+   "distance": 1.08,
+   "connections": [
+    {
+     "entry": 21,
+     "exit": 6,
+     "offsets": [
+      0.15,
+      0.78
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    37005,
+    37004
+   ],
+   "channel": [
+    694097,
+    695947,
+    695948,
+    695949,
+    695950,
+    695951,
+    695952,
+    695953
+   ],
+   "via": [
+    37009,
+    37007,
+    37005,
+    37004,
+    39095
+   ],
+   "ways": [
+    473722341
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 65.29,
+   "central_m": 104.92,
+   "offset_m": 36.14,
+   "angle": 108.9,
+   "site": 3816,
+   "name": "화곡역",
+   "distance": 3.29,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    38040,
+    37003
+   ],
+   "channel": [
+    694098,
+    695901,
+    695902,
+    695903,
+    695904
+   ],
+   "via": [
+    38042,
+    38040,
+    37003,
+    38611
+   ],
+   "ways": [
+    470875147
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 61.18,
+   "central_m": 93.47,
+   "offset_m": 35.33,
+   "angle": 98.3,
+   "site": 3816,
+   "name": "화곡역",
+   "distance": 3.29,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    46772,
+    46774
+   ],
+   "channel": [
+    46773,
+    46966,
+    46967,
+    46968,
+    46969,
+    46970
+   ],
+   "via": [
+    46772,
+    46774
+   ],
+   "ways": [
+    475047021
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 97.29,
+   "central_m": 123.98,
+   "offset_m": 24.41,
+   "angle": 89.0,
+   "site": 3460,
+   "name": "마곡11단지입구",
+   "distance": 5.52,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    46812,
+    46810
+   ],
+   "channel": [
+    46813,
+    46976,
+    46977,
+    46978,
+    46979,
+    46980
+   ],
+   "via": [
+    46812,
+    46810
+   ],
+   "ways": [
+    475047026
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 62.2,
+   "central_m": 88.64,
+   "offset_m": 23.12,
+   "angle": 99.9,
+   "site": 3460,
+   "name": "마곡11단지입구",
+   "distance": 7.76,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    46877,
+    46776
+   ],
+   "channel": [
+    46878,
+    46962,
+    46963,
+    46964,
+    46965
+   ],
+   "via": [
+    46877,
+    46776
+   ],
+   "ways": [
+    475047020
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 73.84,
+   "central_m": 101.58,
+   "offset_m": 24.6,
+   "angle": 100.0,
+   "site": 3460,
+   "name": "마곡11단지입구",
+   "distance": 5.52,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    46972,
+    46808
+   ],
+   "channel": [
+    46971,
+    46973,
+    46974,
+    46975
+   ],
+   "via": [
+    46972,
+    46808
+   ],
+   "ways": [
+    475047025
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 79.5,
+   "central_m": 104.0,
+   "offset_m": 22.8,
+   "angle": 89.2,
+   "site": 3460,
+   "name": "마곡11단지입구",
+   "distance": 7.76,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    47071,
+    47072
+   ],
+   "channel": [
+    46923,
+    46925,
+    46926
+   ],
+   "via": [
+    46924,
+    47070,
+    47071,
+    47072,
+    47077,
+    47075
+   ],
+   "ways": [
+    469900258
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 75.32,
+   "central_m": 102.06,
+   "offset_m": 24.37,
+   "angle": 88.0,
+   "site": 3399,
+   "name": "마곡역",
+   "distance": 13.88,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    47078,
+    47074
+   ],
+   "channel": [
+    46800,
+    46927,
+    46928,
+    46929
+   ],
+   "via": [
+    46801,
+    47076,
+    47078,
+    47074,
+    47201
+   ],
+   "ways": [
+    469900259
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 66.92,
+   "central_m": 94.39,
+   "offset_m": 26.12,
+   "angle": 94.6,
+   "site": 3399,
+   "name": "마곡역",
+   "distance": 13.88,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    47100,
+    46803
+   ],
+   "channel": [
+    46931,
+    46934,
+    46935,
+    46936,
+    46937,
+    46938
+   ],
+   "via": [
+    46932,
+    47102,
+    47100,
+    46803,
+    46806
+   ],
+   "ways": [
+    469900260
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 74.77,
+   "central_m": 101.59,
+   "offset_m": 24.42,
+   "angle": 92.8,
+   "site": 3399,
+   "name": "마곡역",
+   "distance": 5.48,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    47105,
+    46805
+   ],
+   "channel": [
+    46939,
+    46941,
+    46942,
+    46943,
+    46944,
+    46945,
+    46946
+   ],
+   "via": [
+    46940,
+    47104,
+    47105,
+    46805,
+    47101,
+    47103
+   ],
+   "ways": [
+    469900261
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 76.83,
+   "central_m": 107.18,
+   "offset_m": 27.63,
+   "angle": 90.2,
+   "site": 3399,
+   "name": "마곡역",
+   "distance": 5.48,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    48089,
+    48088
+   ],
+   "channel": [
+    48095,
+    48743,
+    48744,
+    48745,
+    48746
+   ],
+   "via": [
+    48093,
+    48091,
+    48089,
+    48088,
+    49661
+   ],
+   "ways": [
+    226544074
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 112.55,
+   "central_m": 132.95,
+   "offset_m": 23.38,
+   "angle": 71.2,
+   "site": 1526,
+   "name": "강서면허시험장",
+   "distance": 16.38,
+   "connections": [
+    {
+     "entry": 21,
+     "exit": 8,
+     "offsets": [
+      1.37,
+      0.02
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    48736,
+    48087
+   ],
+   "channel": [
+    48735,
+    48737,
+    48738,
+    48739,
+    48740,
+    48741,
+    48742
+   ],
+   "via": [
+    48736,
+    48087,
+    48090,
+    48092
+   ],
+   "ways": [
+    226543994
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 84.47,
+   "central_m": 117.87,
+   "offset_m": 26.27,
+   "angle": 106.7,
+   "site": 1526,
+   "name": "강서면허시험장",
+   "distance": 16.38,
+   "connections": [
+    {
+     "entry": 41,
+     "exit": 26,
+     "offsets": [
+      0.61,
+      0.58
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    51241,
+    50056
+   ],
+   "channel": [
+    694103,
+    696045,
+    696046,
+    696047,
+    696048,
+    696049,
+    696050,
+    696051,
+    696052,
+    696053,
+    696054,
+    696055
+   ],
+   "via": [
+    51240,
+    51241,
+    50056
+   ],
+   "ways": [
+    474979538
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 46.57,
+   "central_m": 83.22,
+   "offset_m": 28.94,
+   "angle": 115.9,
+   "site": 3474,
+   "name": "화곡로입구",
+   "distance": 8.99,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    51256,
+    51258
+   ],
+   "channel": [
+    694104,
+    696056,
+    696057,
+    696058,
+    696059,
+    696060,
+    696061,
+    696062,
+    696063,
+    696064,
+    696065,
+    696066,
+    696067,
+    696068
+   ],
+   "via": [
+    51255,
+    51256,
+    51258,
+    51722
+   ],
+   "ways": [
+    474979542
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 47.2,
+   "central_m": 75.9,
+   "offset_m": 23.15,
+   "angle": 108.9,
+   "site": 1250,
+   "name": "신월사거리",
+   "distance": 12.03,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    52102,
+    52104
+   ],
+   "channel": [
+    52100,
+    52195,
+    52196,
+    52197,
+    52198,
+    52199,
+    52200,
+    52201
+   ],
+   "via": [
+    52099,
+    52102,
+    52104
+   ],
+   "ways": [
+    910060852
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 94.39,
+   "central_m": 126.45,
+   "offset_m": 29.26,
+   "angle": 93.1,
+   "site": 964,
+   "name": "궁동삼거리",
+   "distance": 3.37,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    55480,
+    55427
+   ],
+   "channel": [
+    55477,
+    55481,
+    55482
+   ],
+   "via": [
+    55480,
+    55427,
+    55518,
+    54939
+   ],
+   "ways": [
+    263474545
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 128.66,
+   "central_m": 135.65,
+   "offset_m": 15.62,
+   "angle": 74.8,
+   "site": 1190,
+   "name": "방화사거리",
+   "distance": 0.84,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    56129,
+    56033
+   ],
+   "channel": [
+    694106,
+    695164,
+    695165,
+    695166,
+    695167,
+    695168,
+    695169
+   ],
+   "via": [
+    56115,
+    55857,
+    56129,
+    56033,
+    56056
+   ],
+   "ways": [
+    263497898
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 62.56,
+   "central_m": 87.63,
+   "offset_m": 23.34,
+   "angle": 94.3,
+   "site": 685,
+   "name": "신방화사거리",
+   "distance": 7.29,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 49,
+     "offsets": [
+      1.24,
+      0.72
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    56710,
+    56613
+   ],
+   "channel": [
+    694109,
+    695335,
+    695336,
+    695337,
+    695338,
+    695339,
+    695340,
+    695341,
+    695342,
+    695343
+   ],
+   "via": [
+    56709,
+    56710,
+    56613
+   ],
+   "ways": [
+    333090154
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 55.74,
+   "central_m": 71.17,
+   "offset_m": 16.09,
+   "angle": 92.9,
+   "site": 2310,
+   "name": "공항전화국",
+   "distance": 18.16,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    58000,
+    56614
+   ],
+   "channel": [
+    694110,
+    696260,
+    696261,
+    696262,
+    696263,
+    696264,
+    696265,
+    696266
+   ],
+   "via": [
+    57999,
+    58000,
+    56614
+   ],
+   "ways": [
+    495776465
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 57.21,
+   "central_m": 80.33,
+   "offset_m": 21.4,
+   "angle": 91.4,
+   "site": 2310,
+   "name": "공항전화국",
+   "distance": 20.19,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    63716,
+    63715
+   ],
+   "channel": [
+    694117,
+    697919,
+    697920,
+    697921,
+    697922,
+    697923,
+    697924,
+    697925,
+    697926,
+    697927,
+    697928,
+    697929,
+    697930,
+    697931
+   ],
+   "via": [
+    63716,
+    63715,
+    65864,
+    65865,
+    65861
+   ],
+   "ways": [
+    913198452
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 65.91,
+   "central_m": 103.34,
+   "offset_m": 30.2,
+   "angle": 109.9,
+   "site": 3126,
+   "name": "경복궁역",
+   "distance": 11.48,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    66824,
+    66822
+   ],
+   "channel": [
+    66823,
+    66826,
+    66827,
+    66828
+   ],
+   "via": [
+    66824,
+    66822
+   ],
+   "ways": [
+    636449777
+   ],
+   "classes": [
+    "tertiary_link"
+   ],
+   "direct_m": 68.37,
+   "central_m": 98.26,
+   "offset_m": 25.98,
+   "angle": 105.9,
+   "site": 2624,
+   "name": "효자동삼거리",
+   "distance": 15.63,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    66869,
+    66821
+   ],
+   "channel": [
+    694120,
+    696954,
+    696955,
+    696956,
+    696957,
+    696958,
+    696959,
+    696960,
+    696961,
+    696962,
+    696963
+   ],
+   "via": [
+    66869,
+    66821
+   ],
+   "ways": [
+    636449778
+   ],
+   "classes": [
+    "tertiary_link"
+   ],
+   "direct_m": 84.81,
+   "central_m": 99.61,
+   "offset_m": 18.1,
+   "angle": 74.1,
+   "site": 2624,
+   "name": "효자동삼거리",
+   "distance": 15.63,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    70599,
+    70600
+   ],
+   "channel": [
+    70446,
+    70448,
+    70449,
+    70450,
+    70451,
+    70452
+   ],
+   "via": [
+    70447,
+    70599,
+    70600,
+    70846
+   ],
+   "ways": [
+    238545960
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 60.97,
+   "central_m": 94.87,
+   "offset_m": 31.33,
+   "angle": 104.4,
+   "site": 3458,
+   "name": "서대문역",
+   "distance": 13.22,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    70754,
+    70177
+   ],
+   "channel": [
+    70503,
+    70505,
+    70506,
+    70507,
+    70508,
+    70509,
+    70511
+   ],
+   "via": [
+    70504,
+    70754,
+    70177,
+    70501
+   ],
+   "ways": [
+    391723172
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 72.35,
+   "central_m": 92.5,
+   "offset_m": 26.47,
+   "angle": 75.6,
+   "site": 3458,
+   "name": "서대문역",
+   "distance": 12.72,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    70849,
+    70461
+   ],
+   "channel": [
+    70679,
+    70681,
+    70682,
+    70683,
+    70684,
+    70685,
+    70686,
+    70687,
+    70688
+   ],
+   "via": [
+    70680,
+    70848,
+    70849,
+    70461,
+    70463,
+    70464
+   ],
+   "ways": [
+    756850593
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 91.12,
+   "central_m": 111.87,
+   "offset_m": 23.49,
+   "angle": 77.7,
+   "site": 3458,
+   "name": "서대문역",
+   "distance": 10.01,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    71489,
+    71174
+   ],
+   "channel": [
+    694123,
+    697937,
+    697938,
+    697939,
+    697940,
+    697941,
+    697942,
+    697943,
+    697944,
+    697945
+   ],
+   "via": [
+    71487,
+    71488,
+    71489,
+    71174,
+    71814,
+    71816,
+    71818
+   ],
+   "ways": [
+    913233121
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 48.92,
+   "central_m": 76.23,
+   "offset_m": 25.57,
+   "angle": 101.9,
+   "site": 2897,
+   "name": "염천교",
+   "distance": 13.55,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    71833,
+    71835
+   ],
+   "channel": [
+    71260,
+    71437,
+    71438
+   ],
+   "via": [
+    71262,
+    71829,
+    71831,
+    71833,
+    71835,
+    72526
+   ],
+   "ways": [
+    333554716
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 63.35,
+   "central_m": 83.73,
+   "offset_m": 29.65,
+   "angle": 82.2,
+   "site": 2892,
+   "name": "중림동",
+   "distance": 6.87,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    76821,
+    75151
+   ],
+   "channel": [
+    76820,
+    77146,
+    77147,
+    77148,
+    77149,
+    77150,
+    77151,
+    77152
+   ],
+   "via": [
+    76819,
+    76821,
+    75151,
+    77228
+   ],
+   "ways": [
+    913268036
+   ],
+   "classes": [
+    "tertiary_link"
+   ],
+   "direct_m": 116.62,
+   "central_m": 173.06,
+   "offset_m": 49.26,
+   "angle": 105.0,
+   "site": 1928,
+   "name": "서울역광장",
+   "distance": 4.45,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    78633,
+    77351
+   ],
+   "channel": [
+    694131,
+    697959,
+    697960,
+    697961
+   ],
+   "via": [
+    78635,
+    78633,
+    77351,
+    78567
+   ],
+   "ways": [
+    913239452
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 50.55,
+   "central_m": 73.78,
+   "offset_m": 26.44,
+   "angle": 93.0,
+   "site": 2094,
+   "name": "숙대입구역",
+   "distance": 5.26,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    79764,
+    79762
+   ],
+   "channel": [
+    79769,
+    79775,
+    79777,
+    79778,
+    79779,
+    79780
+   ],
+   "via": [
+    79768,
+    79766,
+    79764,
+    79762,
+    80420
+   ],
+   "ways": [
+    246408065
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 79.04,
+   "central_m": 114.62,
+   "offset_m": 36.07,
+   "angle": 95.4,
+   "site": 2075,
+   "name": "삼각지역",
+   "distance": 14.48,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    80454,
+    79761
+   ],
+   "channel": [
+    79782,
+    79784,
+    79785,
+    79786,
+    79787
+   ],
+   "via": [
+    79783,
+    80452,
+    80453,
+    80454,
+    79761,
+    79765,
+    79767,
+    79770
+   ],
+   "ways": [
+    246408066
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 97.72,
+   "central_m": 149.23,
+   "offset_m": 44.39,
+   "angle": 103.6,
+   "site": 2075,
+   "name": "삼각지역",
+   "distance": 14.48,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    94338,
+    94315
+   ],
+   "channel": [
+    694143,
+    697836,
+    697837,
+    697838,
+    697839,
+    697840
+   ],
+   "via": [
+    94336,
+    94338,
+    94315
+   ],
+   "ways": [
+    912683753
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 47.91,
+   "central_m": 57.34,
+   "offset_m": 17.45,
+   "angle": 63.9,
+   "site": 3690,
+   "name": "굴레방다리",
+   "distance": 8.13,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    103779,
+    103134
+   ],
+   "channel": [
+    103778,
+    103780,
+    103781,
+    103782,
+    103783,
+    103784,
+    103785
+   ],
+   "via": [
+    103779,
+    103134
+   ],
+   "ways": [
+    913127296
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 58.97,
+   "central_m": 79.23,
+   "offset_m": 18.35,
+   "angle": 93.8,
+   "site": 1737,
+   "name": "용산역앞",
+   "distance": 17.92,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 66,
+     "offsets": [
+      0.11,
+      0.41
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    103939,
+    103113
+   ],
+   "channel": [
+    103789,
+    103791,
+    103792,
+    103793,
+    103794
+   ],
+   "via": [
+    103790,
+    103939,
+    103113,
+    103117
+   ],
+   "ways": [
+    913137732
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 70.58,
+   "central_m": 89.77,
+   "offset_m": 25.79,
+   "angle": 76.1,
+   "site": 1899,
+   "name": "한강대교북단",
+   "distance": 10.31,
+   "connections": [
+    {
+     "entry": 41,
+     "exit": 30,
+     "offsets": [
+      0.7,
+      0.2
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    109409,
+    110651
+   ],
+   "channel": [
+    109408,
+    110895,
+    110896
+   ],
+   "via": [
+    109409,
+    110651
+   ],
+   "ways": [
+    1219105480
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 33.18,
+   "central_m": 45.32,
+   "offset_m": 13.38,
+   "angle": 88.5,
+   "site": 2491,
+   "name": "홍제삼거리",
+   "distance": 2.84,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    115939,
+    115714
+   ],
+   "channel": [
+    694163,
+    698699,
+    698700,
+    698701,
+    698702,
+    698703
+   ],
+   "via": [
+    115939,
+    115714
+   ],
+   "ways": [
+    1006153751
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 40.35,
+   "central_m": 55.46,
+   "offset_m": 17.46,
+   "angle": 88.0,
+   "site": 3668,
+   "name": "이대역",
+   "distance": 8.85,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    116716,
+    115715
+   ],
+   "channel": [
+    694164,
+    697800,
+    697801,
+    697802,
+    697803,
+    697804,
+    697805,
+    697806
+   ],
+   "via": [
+    116716,
+    115715
+   ],
+   "ways": [
+    912620996
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 44.39,
+   "central_m": 64.57,
+   "offset_m": 22.54,
+   "angle": 93.5,
+   "site": 3668,
+   "name": "이대역",
+   "distance": 8.85,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    117507,
+    117504
+   ],
+   "channel": [
+    694166,
+    696542,
+    694167,
+    696543,
+    696544,
+    696545,
+    696546,
+    696547
+   ],
+   "via": [
+    117509,
+    117507,
+    117504
+   ],
+   "ways": [
+    545378013
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 44.27,
+   "central_m": 62.05,
+   "offset_m": 19.67,
+   "angle": 90.4,
+   "site": 3101,
+   "name": "현대시장입구",
+   "distance": 1.67,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    118246,
+    117506
+   ],
+   "channel": [
+    694168,
+    695905,
+    694648,
+    699968,
+    699969,
+    699970
+   ],
+   "via": [
+    118221,
+    118246,
+    117506
+   ],
+   "ways": [
+    470957539,
+    1495438665
+   ],
+   "classes": [
+    "primary_link",
+    "primary_link"
+   ],
+   "direct_m": 46.24,
+   "central_m": 65.81,
+   "offset_m": 21.7,
+   "angle": 91.3,
+   "site": 3101,
+   "name": "현대시장입구",
+   "distance": 1.67,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    118286,
+    118288
+   ],
+   "channel": [
+    118284,
+    118630,
+    118631,
+    118632
+   ],
+   "via": [
+    118283,
+    118285,
+    118286,
+    118288,
+    118628
+   ],
+   "ways": [
+    1565083277
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 60.0,
+   "central_m": 80.3,
+   "offset_m": 20.91,
+   "angle": 92.0,
+   "site": 3103,
+   "name": "서울대입구역사거리",
+   "distance": 9.25,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    118303,
+    118289
+   ],
+   "channel": [
+    694170,
+    700158,
+    700159,
+    700160,
+    700161,
+    700162,
+    700163,
+    700164,
+    700165,
+    700166,
+    700167,
+    700168
+   ],
+   "via": [
+    118301,
+    118302,
+    118303,
+    118289,
+    118291,
+    118292
+   ],
+   "ways": [
+    1565083278
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 75.67,
+   "central_m": 98.73,
+   "offset_m": 25.57,
+   "angle": 76.0,
+   "site": 3103,
+   "name": "서울대입구역사거리",
+   "distance": 8.37,
+   "connections": [
+    {
+     "entry": 41,
+     "exit": 29,
+     "offsets": [
+      0.04,
+      0.48
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    118444,
+    118305
+   ],
+   "channel": [
+    694172,
+    695170,
+    695171,
+    695172,
+    695173,
+    695174,
+    695175,
+    695176,
+    695177,
+    695178
+   ],
+   "via": [
+    118443,
+    118444,
+    118305,
+    118307
+   ],
+   "ways": [
+    273926808
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 56.38,
+   "central_m": 77.51,
+   "offset_m": 21.44,
+   "angle": 93.5,
+   "site": 3103,
+   "name": "서울대입구역사거리",
+   "distance": 9.97,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    118627,
+    118445
+   ],
+   "channel": [
+    694173,
+    695179,
+    695180,
+    695181,
+    695182,
+    695183
+   ],
+   "via": [
+    118626,
+    118627,
+    118445,
+    118447
+   ],
+   "ways": [
+    273926811
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 40.48,
+   "central_m": 61.19,
+   "offset_m": 18.7,
+   "angle": 106.1,
+   "site": 3103,
+   "name": "서울대입구역사거리",
+   "distance": 11.26,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    133958,
+    133959
+   ],
+   "channel": [
+    133957,
+    135806,
+    135807
+   ],
+   "via": [
+    133956,
+    133958,
+    133959,
+    135793,
+    135794
+   ],
+   "ways": [
+    1214479788
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 76.33,
+   "central_m": 99.1,
+   "offset_m": 26.55,
+   "angle": 80.4,
+   "site": 2487,
+   "name": "홍은사거리",
+   "distance": 8.91,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    135449,
+    135451
+   ],
+   "channel": [
+    135448,
+    135437,
+    135441,
+    135782,
+    135783,
+    135784,
+    135785,
+    136867
+   ],
+   "via": [
+    135447,
+    135449,
+    135451,
+    135809,
+    135810,
+    135811
+   ],
+   "ways": [
+    1214479771
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 93.39,
+   "central_m": 129.72,
+   "offset_m": 34.29,
+   "angle": 95.5,
+   "site": 2487,
+   "name": "홍은사거리",
+   "distance": 13.02,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    135808,
+    135642
+   ],
+   "channel": [
+    135786,
+    135788,
+    135789,
+    135790,
+    135791,
+    135792
+   ],
+   "via": [
+    135787,
+    135808,
+    135642,
+    135644
+   ],
+   "ways": [
+    1214479774
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 46.44,
+   "central_m": 61.18,
+   "offset_m": 13.69,
+   "angle": 94.0,
+   "site": 2487,
+   "name": "홍은사거리",
+   "distance": 19.3,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    153329,
+    153313
+   ],
+   "channel": [
+    152072,
+    152075,
+    152076,
+    152077,
+    152078,
+    152079,
+    152080,
+    152081
+   ],
+   "via": [
+    152074,
+    153327,
+    153328,
+    153329,
+    153313,
+    153418
+   ],
+   "ways": [
+    356219110
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 51.5,
+   "central_m": 86.5,
+   "offset_m": 27.62,
+   "angle": 111.5,
+   "site": 3665,
+   "name": "신촌로터리",
+   "distance": 22.36,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    156883,
+    156881
+   ],
+   "channel": [
+    156152,
+    156696,
+    157755
+   ],
+   "via": [
+    156150,
+    156149,
+    156883,
+    156881,
+    157315,
+    157313
+   ],
+   "ways": [
+    911287581
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 51.85,
+   "central_m": 70.66,
+   "offset_m": 20.96,
+   "angle": 88.9,
+   "site": 3837,
+   "name": "한양아파트앞",
+   "distance": 2.46,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    157316,
+    156880
+   ],
+   "channel": [
+    157312,
+    157899,
+    157900
+   ],
+   "via": [
+    157311,
+    157314,
+    157316,
+    156880,
+    157022
+   ],
+   "ways": [
+    1307413155
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 51.23,
+   "central_m": 73.75,
+   "offset_m": 24.06,
+   "angle": 91.5,
+   "site": 3837,
+   "name": "한양아파트앞",
+   "distance": 2.46,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    157584,
+    157013
+   ],
+   "channel": [
+    157583,
+    157701
+   ],
+   "via": [
+    157582,
+    157584,
+    157013,
+    157901
+   ],
+   "ways": [
+    688383951
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 55.77,
+   "central_m": 76.48,
+   "offset_m": 23.12,
+   "angle": 90.8,
+   "site": 2583,
+   "name": "노량진삼거리",
+   "distance": 11.4,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    157902,
+    157011
+   ],
+   "channel": [
+    156886,
+    157700
+   ],
+   "via": [
+    156887,
+    157902,
+    157011,
+    157014
+   ],
+   "ways": [
+    688383950
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 40.42,
+   "central_m": 54.18,
+   "offset_m": 15.76,
+   "angle": 84.6,
+   "site": 2583,
+   "name": "노량진삼거리",
+   "distance": 11.4,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    158315,
+    158313
+   ],
+   "channel": [
+    694203,
+    694836,
+    694837,
+    694838,
+    694839,
+    694840,
+    694841,
+    694842
+   ],
+   "via": [
+    158325,
+    158309,
+    158323,
+    158321,
+    158319,
+    158317,
+    158315,
+    158313,
+    158201
+   ],
+   "ways": [
+    172263031
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 74.51,
+   "central_m": 126.73,
+   "offset_m": 45.85,
+   "angle": 109.0,
+   "site": 676,
+   "name": "장승배기",
+   "distance": 1.85,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 46,
+     "offsets": [
+      2.02,
+      1.6
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    159118,
+    158311
+   ],
+   "channel": [
+    159119,
+    159132,
+    159133
+   ],
+   "via": [
+    159118,
+    158311,
+    158316,
+    158318,
+    158320,
+    158322
+   ],
+   "ways": [
+    789965265
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 46.97,
+   "central_m": 55.6,
+   "offset_m": 12.25,
+   "angle": 75.1,
+   "site": 676,
+   "name": "장승배기",
+   "distance": 1.85,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    171178,
+    171180
+   ],
+   "channel": [
+    171154,
+    171156,
+    171157,
+    171158,
+    171159,
+    171160
+   ],
+   "via": [
+    171155,
+    171178,
+    171180,
+    171022
+   ],
+   "ways": [
+    911313394
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 52.78,
+   "central_m": 64.4,
+   "offset_m": 12.52,
+   "angle": 78.3,
+   "site": 1109,
+   "name": "서울혁신파크",
+   "distance": 5.27,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    183674,
+    183676
+   ],
+   "channel": [
+    181866,
+    181869,
+    181870,
+    181871,
+    183964
+   ],
+   "via": [
+    181867,
+    183994,
+    183996,
+    183998,
+    184000,
+    183671,
+    183674,
+    183676,
+    183680,
+    184137,
+    184138,
+    184139
+   ],
+   "ways": [
+    239547358,
+    516630148
+   ],
+   "classes": [
+    "primary_link",
+    "primary_link"
+   ],
+   "direct_m": 92.09,
+   "central_m": 139.68,
+   "offset_m": 52.03,
+   "angle": 76.4,
+   "site": 2421,
+   "name": "동교동삼거리",
+   "distance": 20.3,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    185988,
+    185980
+   ],
+   "channel": [
+    694214,
+    696230,
+    696231,
+    696232
+   ],
+   "via": [
+    185983,
+    185986,
+    185988,
+    185980,
+    186033,
+    197332
+   ],
+   "ways": [
+    493444032
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 49.26,
+   "central_m": 66.78,
+   "offset_m": 20.68,
+   "angle": 85.6,
+   "site": 3094,
+   "name": "신림역",
+   "distance": 9.11,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 69,
+     "offsets": [
+      1.39,
+      1.82
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    186006,
+    185979
+   ],
+   "channel": [
+    694215,
+    696240,
+    696241,
+    696242
+   ],
+   "via": [
+    186005,
+    186006,
+    185979,
+    185987,
+    185985
+   ],
+   "ways": [
+    493444038
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 44.06,
+   "central_m": 64.12,
+   "offset_m": 20.91,
+   "angle": 94.0,
+   "site": 3094,
+   "name": "신림역",
+   "distance": 9.11,
+   "connections": [
+    {
+     "entry": 30,
+     "exit": 7,
+     "offsets": [
+      1.26,
+      1.04
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    190106,
+    188977
+   ],
+   "channel": [
+    694219,
+    697630,
+    697631,
+    697632,
+    697633,
+    697634,
+    697635,
+    697636,
+    697637,
+    697638,
+    697639,
+    697640
+   ],
+   "via": [
+    190106,
+    188977
+   ],
+   "ways": [
+    911462322
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 33.8,
+   "central_m": 53.02,
+   "offset_m": 19.13,
+   "angle": 101.4,
+   "site": 3657,
+   "name": "광흥창역",
+   "distance": 4.13,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    192088,
+    192073
+   ],
+   "channel": [
+    192087,
+    192376,
+    192377,
+    192378,
+    192379,
+    192380
+   ],
+   "via": [
+    192088,
+    192073
+   ],
+   "ways": [
+    911285125
+   ],
+   "classes": [
+    "tertiary_link"
+   ],
+   "direct_m": 67.1,
+   "central_m": 92.53,
+   "offset_m": 25.91,
+   "angle": 90.6,
+   "site": 3823,
+   "name": "MBC앞",
+   "distance": 2.19,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    192206,
+    192019
+   ],
+   "channel": [
+    694227,
+    697818,
+    697819,
+    697820,
+    697821,
+    697822,
+    697823,
+    697824,
+    697825,
+    697826,
+    697827,
+    697828
+   ],
+   "via": [
+    192206,
+    192019
+   ],
+   "ways": [
+    912629452
+   ],
+   "classes": [
+    "tertiary_link"
+   ],
+   "direct_m": 39.78,
+   "central_m": 54.68,
+   "offset_m": 16.79,
+   "angle": 88.5,
+   "site": 3880,
+   "name": "여의도수정아파트",
+   "distance": 3.19,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    192237,
+    192017
+   ],
+   "channel": [
+    694228,
+    697811,
+    697812,
+    697813,
+    697814,
+    697815,
+    697816,
+    697817
+   ],
+   "via": [
+    192237,
+    192017
+   ],
+   "ways": [
+    912628839
+   ],
+   "classes": [
+    "tertiary_link"
+   ],
+   "direct_m": 44.2,
+   "central_m": 61.92,
+   "offset_m": 19.88,
+   "angle": 90.0,
+   "site": 3880,
+   "name": "여의도수정아파트",
+   "distance": 3.19,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    192272,
+    192273
+   ],
+   "channel": [
+    694229,
+    697610,
+    697611,
+    697612,
+    697613,
+    697614,
+    697615,
+    697616,
+    697617,
+    697618
+   ],
+   "via": [
+    192271,
+    192272,
+    192273,
+    192423
+   ],
+   "ways": [
+    911286429
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 89.62,
+   "central_m": 119.34,
+   "offset_m": 28.77,
+   "angle": 89.7,
+   "site": 3820,
+   "name": "여의도역",
+   "distance": 13.91,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    192346,
+    192076
+   ],
+   "channel": [
+    694230,
+    700054,
+    700055,
+    700056,
+    700057,
+    700058,
+    700059,
+    700060
+   ],
+   "via": [
+    192346,
+    192076,
+    192078,
+    192079
+   ],
+   "ways": [
+    1524496938
+   ],
+   "classes": [
+    "tertiary_link"
+   ],
+   "direct_m": 40.56,
+   "central_m": 56.78,
+   "offset_m": 16.3,
+   "angle": 91.3,
+   "site": 1296,
+   "name": "여의도광장",
+   "distance": 45.5,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    192382,
+    192416
+   ],
+   "channel": [
+    192381,
+    192383,
+    192384,
+    192385
+   ],
+   "via": [
+    192382,
+    192416
+   ],
+   "ways": [
+    911286427
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 40.15,
+   "central_m": 55.16,
+   "offset_m": 16.06,
+   "angle": 88.8,
+   "site": 3820,
+   "name": "여의도역",
+   "distance": 13.59,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    192387,
+    192415
+   ],
+   "channel": [
+    192108,
+    192388,
+    192389
+   ],
+   "via": [
+    192109,
+    192387,
+    192415,
+    192418
+   ],
+   "ways": [
+    911286428
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 61.71,
+   "central_m": 85.91,
+   "offset_m": 25.47,
+   "angle": 89.1,
+   "site": 3820,
+   "name": "여의도역",
+   "distance": 13.59,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    192422,
+    192274
+   ],
+   "channel": [
+    694231,
+    698692,
+    698693,
+    698694,
+    698695,
+    698696,
+    698697,
+    698698
+   ],
+   "via": [
+    192422,
+    192274
+   ],
+   "ways": [
+    1001334723
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 44.99,
+   "central_m": 61.07,
+   "offset_m": 16.23,
+   "angle": 90.0,
+   "site": 3820,
+   "name": "여의도역",
+   "distance": 13.91,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    193925,
+    193926
+   ],
+   "channel": [
+    694234,
+    697652,
+    697653,
+    697654,
+    697655,
+    697656,
+    697657,
+    697658,
+    697659,
+    697660,
+    697661,
+    697662
+   ],
+   "via": [
+    193924,
+    193925,
+    193926
+   ],
+   "ways": [
+    912218298
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 46.74,
+   "central_m": 72.46,
+   "offset_m": 21.41,
+   "angle": 106.2,
+   "site": 2584,
+   "name": "해군회관앞",
+   "distance": 8.32,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    196660,
+    196659
+   ],
+   "channel": [
+    196662,
+    197244,
+    197245,
+    197246
+   ],
+   "via": [
+    196660,
+    196659
+   ],
+   "ways": [
+    471714215
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 69.76,
+   "central_m": 88.75,
+   "offset_m": 21.3,
+   "angle": 82.2,
+   "site": 2627,
+   "name": "관악노인복지관",
+   "distance": 2.48,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    197253,
+    197252
+   ],
+   "channel": [
+    694237,
+    696236,
+    696237,
+    696238,
+    696239
+   ],
+   "via": [
+    197257,
+    197255,
+    197253,
+    197252,
+    197331
+   ],
+   "ways": [
+    493444036
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 53.03,
+   "central_m": 72.29,
+   "offset_m": 22.24,
+   "angle": 86.3,
+   "site": 3094,
+   "name": "신림역",
+   "distance": 3.85,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    197315,
+    197251
+   ],
+   "channel": [
+    694238,
+    696233,
+    696234,
+    696235
+   ],
+   "via": [
+    197314,
+    197315,
+    197251,
+    197254,
+    197256
+   ],
+   "ways": [
+    493444034
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 48.43,
+   "central_m": 72.3,
+   "offset_m": 26.06,
+   "angle": 96.2,
+   "site": 3094,
+   "name": "신림역",
+   "distance": 3.85,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    213347,
+    212842
+   ],
+   "channel": [
+    213235,
+    213237,
+    213238,
+    213239,
+    213240,
+    213241,
+    213242
+   ],
+   "via": [
+    213236,
+    213346,
+    213347,
+    212842,
+    212846
+   ],
+   "ways": [
+    607383445
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 132.32,
+   "central_m": 159.52,
+   "offset_m": 22.19,
+   "angle": 95.4,
+   "site": 2415,
+   "name": "가좌삼거리",
+   "distance": 7.71,
+   "connections": [
+    {
+     "entry": 41,
+     "exit": 25,
+     "offsets": [
+      2.83,
+      3.79
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    223391,
+    224011
+   ],
+   "channel": [
+    694244,
+    697796,
+    694649,
+    697797,
+    697798,
+    697799
+   ],
+   "via": [
+    223383,
+    223391,
+    224011
+   ],
+   "ways": [
+    912611093
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 59.29,
+   "central_m": 82.48,
+   "offset_m": 25.86,
+   "angle": 89.5,
+   "site": 148,
+   "name": "국회의사당",
+   "distance": 18.03,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    224175,
+    224209
+   ],
+   "channel": [
+    224174,
+    224176,
+    224177
+   ],
+   "via": [
+    224175,
+    224209,
+    224253
+   ],
+   "ways": [
+    1207031116
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 47.08,
+   "central_m": 70.72,
+   "offset_m": 23.08,
+   "angle": 98.3,
+   "site": 3818,
+   "name": "서울교",
+   "distance": 7.19,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    224259,
+    224050
+   ],
+   "channel": [
+    224247,
+    224250,
+    224251,
+    224165,
+    224166,
+    224167,
+    224168
+   ],
+   "via": [
+    224248,
+    224259,
+    224050,
+    224071,
+    224072
+   ],
+   "ways": [
+    1524496937,
+    1207031102
+   ],
+   "classes": [
+    "primary_link",
+    "primary_link"
+   ],
+   "direct_m": 80.62,
+   "central_m": 119.16,
+   "offset_m": 30.0,
+   "angle": 97.4,
+   "site": 3818,
+   "name": "서울교",
+   "distance": 12.88,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    224394,
+    225856
+   ],
+   "channel": [
+    224395,
+    225911,
+    225912,
+    225913,
+    225914,
+    225915,
+    225612
+   ],
+   "via": [
+    224394,
+    225856
+   ],
+   "ways": [
+    1243077205
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 55.68,
+   "central_m": 74.17,
+   "offset_m": 20.49,
+   "angle": 85.3,
+   "site": 3888,
+   "name": "신길삼거리",
+   "distance": 4.75,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    225666,
+    225665
+   ],
+   "channel": [
+    694259,
+    697695,
+    697696,
+    697697,
+    697698,
+    697699,
+    697700,
+    697701,
+    697702,
+    697703
+   ],
+   "via": [
+    225668,
+    225666,
+    225665,
+    225928
+   ],
+   "ways": [
+    912238971
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 45.23,
+   "central_m": 61.13,
+   "offset_m": 16.94,
+   "angle": 83.0,
+   "site": 3206,
+   "name": "신길역앞",
+   "distance": 5.86,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    225772,
+    225857
+   ],
+   "channel": [
+    225771,
+    225773,
+    225774,
+    225775,
+    225776,
+    225777
+   ],
+   "via": [
+    225772,
+    225857
+   ],
+   "ways": [
+    912228783
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 60.04,
+   "central_m": 79.43,
+   "offset_m": 23.65,
+   "angle": 83.8,
+   "site": 3888,
+   "name": "신길삼거리",
+   "distance": 4.75,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    237592,
+    236981
+   ],
+   "channel": [
+    237594,
+    237976,
+    237977,
+    237978,
+    237979,
+    237980,
+    237981
+   ],
+   "via": [
+    237592,
+    236981,
+    237966
+   ],
+   "ways": [
+    911118484
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 94.04,
+   "central_m": 121.55,
+   "offset_m": 29.97,
+   "angle": 88.9,
+   "site": 3619,
+   "name": "월드컵경기장",
+   "distance": 5.17,
+   "connections": [
+    {
+     "entry": 21,
+     "exit": 6,
+     "offsets": [
+      5.43,
+      3.77
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    249206,
+    248267
+   ],
+   "channel": [
+    249027,
+    249361,
+    249362,
+    249363
+   ],
+   "via": [
+    249025,
+    249204,
+    249206,
+    248267,
+    248270,
+    248271
+   ],
+   "ways": [
+    562538434
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 65.06,
+   "central_m": 90.72,
+   "offset_m": 27.13,
+   "angle": 90.1,
+   "site": 3728,
+   "name": "당산역",
+   "distance": 9.86,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    249255,
+    248259
+   ],
+   "channel": [
+    249253,
+    249357,
+    249358,
+    249359,
+    249360
+   ],
+   "via": [
+    249252,
+    249254,
+    249255,
+    248259,
+    249210,
+    249212
+   ],
+   "ways": [
+    562538433
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 77.3,
+   "central_m": 104.18,
+   "offset_m": 27.67,
+   "angle": 88.9,
+   "site": 3728,
+   "name": "당산역",
+   "distance": 9.22,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    250403,
+    250400
+   ],
+   "channel": [
+    694278,
+    697485,
+    697486,
+    697487,
+    697488,
+    697489,
+    697490,
+    697491,
+    697492,
+    697493
+   ],
+   "via": [
+    250405,
+    250403,
+    250400,
+    250440
+   ],
+   "ways": [
+    911135038
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 53.33,
+   "central_m": 74.67,
+   "offset_m": 23.92,
+   "angle": 89.7,
+   "site": 3758,
+   "name": "영등포청과시장",
+   "distance": 4.58,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    250433,
+    250431
+   ],
+   "channel": [
+    250108,
+    250597,
+    250598,
+    250599,
+    250600,
+    250601,
+    250602,
+    250603,
+    250604
+   ],
+   "via": [
+    250106,
+    250433,
+    250431,
+    250491
+   ],
+   "ways": [
+    911733421
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 88.1,
+   "central_m": 117.46,
+   "offset_m": 27.14,
+   "angle": 90.8,
+   "site": 3733,
+   "name": "영등포경찰서",
+   "distance": 0.14,
+   "connections": [
+    {
+     "entry": 41,
+     "exit": 30,
+     "offsets": [
+      1.65,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    250439,
+    250401
+   ],
+   "channel": [
+    694279,
+    697514,
+    697515,
+    697516,
+    697517,
+    697518,
+    697519,
+    697520,
+    697521,
+    697522
+   ],
+   "via": [
+    250441,
+    250439,
+    250401,
+    250516
+   ],
+   "ways": [
+    911139461
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 51.29,
+   "central_m": 70.97,
+   "offset_m": 23.73,
+   "angle": 87.5,
+   "site": 3758,
+   "name": "영등포청과시장",
+   "distance": 4.58,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    250515,
+    250402
+   ],
+   "channel": [
+    694280,
+    697503,
+    697504,
+    697505,
+    697506,
+    697507,
+    697508,
+    697509,
+    697510,
+    697511,
+    697512,
+    697513
+   ],
+   "via": [
+    250517,
+    250515,
+    250402,
+    250614
+   ],
+   "ways": [
+    911139460
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 56.48,
+   "central_m": 81.32,
+   "offset_m": 25.78,
+   "angle": 94.2,
+   "site": 3758,
+   "name": "영등포청과시장",
+   "distance": 4.58,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    250615,
+    250399
+   ],
+   "channel": [
+    694281,
+    697494,
+    697495,
+    697496,
+    697497,
+    697498,
+    697499,
+    697500,
+    697501,
+    697502
+   ],
+   "via": [
+    250613,
+    250615,
+    250399,
+    250404
+   ],
+   "ways": [
+    911135039
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 63.82,
+   "central_m": 85.02,
+   "offset_m": 21.2,
+   "angle": 88.5,
+   "site": 3758,
+   "name": "영등포청과시장",
+   "distance": 4.58,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    251760,
+    251759
+   ],
+   "channel": [
+    251763,
+    251867,
+    251868,
+    251869,
+    251870
+   ],
+   "via": [
+    251762,
+    251760,
+    251759,
+    251984,
+    251950
+   ],
+   "ways": [
+    911226769
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 85.52,
+   "central_m": 98.8,
+   "offset_m": 20.71,
+   "angle": 57.2,
+   "site": 3751,
+   "name": "영등포시장",
+   "distance": 1.86,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    251884,
+    251895
+   ],
+   "channel": [
+    694285,
+    697572,
+    697573
+   ],
+   "via": [
+    251884,
+    251895,
+    251055
+   ],
+   "ways": [
+    911220172
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 33.52,
+   "central_m": 47.26,
+   "offset_m": 16.52,
+   "angle": 86.4,
+   "site": 3763,
+   "name": "영등포역",
+   "distance": 6.47,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    251995,
+    251894
+   ],
+   "channel": [
+    694287,
+    697570,
+    697571
+   ],
+   "via": [
+    251995,
+    251894
+   ],
+   "ways": [
+    911220171
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 32.22,
+   "central_m": 46.13,
+   "offset_m": 16.44,
+   "angle": 91.7,
+   "site": 3763,
+   "name": "영등포역",
+   "distance": 6.47,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    255236,
+    255216
+   ],
+   "channel": [
+    694289,
+    697534,
+    697535,
+    697536,
+    697537,
+    697538,
+    697539,
+    697540,
+    697541,
+    697542,
+    697543,
+    697544
+   ],
+   "via": [
+    255236,
+    255216
+   ],
+   "ways": [
+    911149822
+   ],
+   "classes": [
+    "tertiary_link"
+   ],
+   "direct_m": 57.41,
+   "central_m": 85.52,
+   "offset_m": 26.46,
+   "angle": 98.6,
+   "site": 3934,
+   "name": "대림우성2차아파트",
+   "distance": 4.35,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    255237,
+    255224
+   ],
+   "channel": [
+    270093,
+    270185,
+    270186,
+    270187,
+    255413,
+    255414,
+    255415
+   ],
+   "via": [
+    270092,
+    270095,
+    255237,
+    255224
+   ],
+   "ways": [
+    911258441
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 59.14,
+   "central_m": 97.56,
+   "offset_m": 31.75,
+   "angle": 105.3,
+   "site": 3936,
+   "name": "대림3동사거리",
+   "distance": 1.16,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    255279,
+    255217
+   ],
+   "channel": [
+    694292,
+    697523,
+    697524,
+    697525,
+    697526,
+    697527,
+    697528,
+    697529,
+    697530,
+    697531,
+    697532,
+    697533
+   ],
+   "via": [
+    255279,
+    255217
+   ],
+   "ways": [
+    911146277
+   ],
+   "classes": [
+    "tertiary_link"
+   ],
+   "direct_m": 48.49,
+   "central_m": 80.04,
+   "offset_m": 29.78,
+   "angle": 106.0,
+   "site": 3934,
+   "name": "대림우성2차아파트",
+   "distance": 4.35,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    261117,
+    260379
+   ],
+   "channel": [
+    261118,
+    261157,
+    261158,
+    261159
+   ],
+   "via": [
+    261117,
+    260379
+   ],
+   "ways": [
+    1414258262
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 83.93,
+   "central_m": 95.69,
+   "offset_m": 15.98,
+   "angle": 68.1,
+   "site": 1467,
+   "name": "가리봉사거리",
+   "distance": 3.02,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 44,
+     "offsets": [
+      2.11,
+      4.12
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    264789,
+    264602
+   ],
+   "channel": [
+    694301,
+    695512,
+    695513,
+    695514,
+    695515,
+    695516
+   ],
+   "via": [
+    264789,
+    264602
+   ],
+   "ways": [
+    383850551
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 52.29,
+   "central_m": 85.36,
+   "offset_m": 29.1,
+   "angle": 106.8,
+   "site": 3716,
+   "name": "경인고속입구",
+   "distance": 7.85,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    264891,
+    264893
+   ],
+   "channel": [
+    694302,
+    695309,
+    695310,
+    695311,
+    695312,
+    695313
+   ],
+   "via": [
+    264889,
+    264891,
+    264893,
+    265893
+   ],
+   "ways": [
+    332242067
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 70.79,
+   "central_m": 100.16,
+   "offset_m": 35.41,
+   "angle": 90.1,
+   "site": 3778,
+   "name": "양남사거리",
+   "distance": 1.37,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    265894,
+    264895
+   ],
+   "channel": [
+    694303,
+    695314,
+    695315,
+    695316,
+    695317,
+    695318
+   ],
+   "via": [
+    265892,
+    265894,
+    264895,
+    265979
+   ],
+   "ways": [
+    332242068
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 70.05,
+   "central_m": 99.07,
+   "offset_m": 35.06,
+   "angle": 90.0,
+   "site": 3778,
+   "name": "양남사거리",
+   "distance": 1.37,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    265895,
+    264892
+   ],
+   "channel": [
+    694304,
+    699625,
+    699626,
+    699627,
+    699628,
+    699629
+   ],
+   "via": [
+    265897,
+    265895,
+    264892,
+    264890
+   ],
+   "ways": [
+    1395426743
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 71.21,
+   "central_m": 99.93,
+   "offset_m": 35.02,
+   "angle": 89.2,
+   "site": 3778,
+   "name": "양남사거리",
+   "distance": 1.37,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    265978,
+    264894
+   ],
+   "channel": [
+    694305,
+    695319,
+    695320,
+    695321,
+    695322,
+    695323
+   ],
+   "via": [
+    265980,
+    265978,
+    264894,
+    265896
+   ],
+   "ways": [
+    332242069
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 69.45,
+   "central_m": 98.84,
+   "offset_m": 35.13,
+   "angle": 90.7,
+   "site": 3778,
+   "name": "양남사거리",
+   "distance": 1.37,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    266006,
+    266617
+   ],
+   "channel": [
+    266005,
+    266007,
+    266008,
+    266009,
+    266010
+   ],
+   "via": [
+    266006,
+    266617,
+    266615
+   ],
+   "ways": [
+    37400513
+   ],
+   "classes": [
+    "tertiary_link"
+   ],
+   "direct_m": 52.05,
+   "central_m": 60.95,
+   "offset_m": 12.72,
+   "angle": 65.5,
+   "site": 3787,
+   "name": "도림교동측",
+   "distance": 11.69,
+   "connections": [
+    {
+     "entry": 41,
+     "exit": 22,
+     "offsets": [
+      5.92,
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    266616,
+    266619
+   ],
+   "channel": [
+    694306,
+    695223,
+    695224,
+    695225,
+    695226,
+    695227,
+    695228,
+    695229
+   ],
+   "via": [
+    266012,
+    266616,
+    266619
+   ],
+   "ways": [
+    277174142
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 35.65,
+   "central_m": 53.13,
+   "offset_m": 15.22,
+   "angle": 107.0,
+   "site": 3787,
+   "name": "도림교동측",
+   "distance": 11.69,
+   "connections": [
+    {
+     "entry": 21,
+     "exit": 6,
+     "offsets": [
+      5.8,
+      5.24
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    267152,
+    266663
+   ],
+   "channel": [
+    694286,
+    696964,
+    696965,
+    696966,
+    696967,
+    696968,
+    696969,
+    696970
+   ],
+   "via": [
+    251948,
+    251949,
+    267152,
+    266663,
+    266666,
+    266668
+   ],
+   "ways": [
+    651693389
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 103.02,
+   "central_m": 117.04,
+   "offset_m": 28.96,
+   "angle": 55.4,
+   "site": 3786,
+   "name": "문래동사거리",
+   "distance": 8.41,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    268468,
+    268470
+   ],
+   "channel": [
+    268466,
+    268603,
+    268604,
+    268605,
+    268606
+   ],
+   "via": [
+    268465,
+    268468,
+    268470,
+    268491
+   ],
+   "ways": [
+    911079066
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 77.99,
+   "central_m": 91.25,
+   "offset_m": 19.2,
+   "angle": 61.4,
+   "site": 3938,
+   "name": "대림성원아파트",
+   "distance": 1.28,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    268503,
+    268469
+   ],
+   "channel": [
+    694309,
+    697417,
+    697418,
+    697419,
+    697420,
+    697421,
+    697422,
+    697423,
+    697424,
+    697425,
+    697426,
+    697427
+   ],
+   "via": [
+    268503,
+    268469
+   ],
+   "ways": [
+    911079065
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 59.04,
+   "central_m": 93.92,
+   "offset_m": 31.45,
+   "angle": 104.6,
+   "site": 3938,
+   "name": "대림성원아파트",
+   "distance": 1.28,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    268891,
+    268894
+   ],
+   "channel": [
+    694310,
+    697401,
+    697402,
+    697403,
+    697404,
+    697405,
+    697406,
+    697407,
+    697408,
+    697409
+   ],
+   "via": [
+    268891,
+    268894
+   ],
+   "ways": [
+    910966367
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 40.19,
+   "central_m": 55.36,
+   "offset_m": 15.74,
+   "angle": 90.3,
+   "site": 21603,
+   "name": "거리공원(연등)",
+   "distance": 0.94,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 46,
+     "offsets": [
+      2.68,
+      5.52
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    268918,
+    268923
+   ],
+   "channel": [
+    268919,
+    270170,
+    270171,
+    270172,
+    270173,
+    270174,
+    270175
+   ],
+   "via": [
+    268918,
+    268923
+   ],
+   "ways": [
+    911083014
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 55.0,
+   "central_m": 75.79,
+   "offset_m": 21.61,
+   "angle": 89.8,
+   "site": 1192,
+   "name": "거리공원오거리",
+   "distance": 6.23,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    269646,
+    269065
+   ],
+   "channel": [
+    694311,
+    697903,
+    697904,
+    697905,
+    697906,
+    697907,
+    697908,
+    697909
+   ],
+   "via": [
+    269646,
+    269065
+   ],
+   "ways": [
+    913165330
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 46.89,
+   "central_m": 64.13,
+   "offset_m": 21.99,
+   "angle": 87.2,
+   "site": 1562,
+   "name": "구로삼각공원",
+   "distance": 5.09,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    270104,
+    270108
+   ],
+   "channel": [
+    694314,
+    697452,
+    697453,
+    697454,
+    697455,
+    697456,
+    697457,
+    697458,
+    697459,
+    697460
+   ],
+   "via": [
+    270104,
+    270108
+   ],
+   "ways": [
+    911084432
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 56.02,
+   "central_m": 78.8,
+   "offset_m": 24.86,
+   "angle": 90.4,
+   "site": 963,
+   "name": "구로구청구의회",
+   "distance": 0.75,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    270116,
+    268921
+   ],
+   "channel": [
+    270117,
+    270176,
+    270177,
+    270178
+   ],
+   "via": [
+    270116,
+    268921
+   ],
+   "ways": [
+    911083015
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 46.46,
+   "central_m": 66.21,
+   "offset_m": 22.7,
+   "angle": 91.7,
+   "site": 1192,
+   "name": "거리공원오거리",
+   "distance": 6.23,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    270118,
+    270107
+   ],
+   "channel": [
+    694315,
+    697461,
+    697462,
+    697463,
+    697464,
+    697465,
+    697466,
+    697467,
+    697468,
+    697469,
+    697470,
+    697471
+   ],
+   "via": [
+    270118,
+    270107
+   ],
+   "ways": [
+    911084433
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 65.74,
+   "central_m": 90.23,
+   "offset_m": 24.8,
+   "angle": 90.3,
+   "site": 963,
+   "name": "구로구청구의회",
+   "distance": 0.75,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    270122,
+    270105
+   ],
+   "channel": [
+    694316,
+    697439,
+    697440,
+    697441,
+    697442,
+    697443,
+    697444,
+    697445,
+    697446,
+    697447,
+    697448,
+    697449,
+    697450,
+    697451
+   ],
+   "via": [
+    270122,
+    270105
+   ],
+   "ways": [
+    911084431
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 64.25,
+   "central_m": 88.42,
+   "offset_m": 25.71,
+   "angle": 89.5,
+   "site": 963,
+   "name": "구로구청구의회",
+   "distance": 0.75,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    270135,
+    270106
+   ],
+   "channel": [
+    694317,
+    697428,
+    697429,
+    697430,
+    697431,
+    697432,
+    697433,
+    697434,
+    697435,
+    697436,
+    697437,
+    697438
+   ],
+   "via": [
+    270135,
+    270106
+   ],
+   "ways": [
+    911084430
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 57.92,
+   "central_m": 80.62,
+   "offset_m": 24.16,
+   "angle": 89.9,
+   "site": 963,
+   "name": "구로구청구의회",
+   "distance": 0.75,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    272417,
+    272416
+   ],
+   "channel": [
+    694319,
+    697310,
+    697311,
+    697312,
+    697313,
+    697314,
+    697315,
+    697316
+   ],
+   "via": [
+    272417,
+    272416,
+    272991
+   ],
+   "ways": [
+    910806122
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 55.24,
+   "central_m": 90.9,
+   "offset_m": 30.04,
+   "angle": 110.2,
+   "site": 3590,
+   "name": "월드컵파크7단지",
+   "distance": 11.64,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    272555,
+    272557
+   ],
+   "channel": [
+    694320,
+    697290,
+    697291,
+    697292,
+    697293,
+    697294,
+    697295,
+    697296,
+    697297,
+    697298
+   ],
+   "via": [
+    272553,
+    272555,
+    272557
+   ],
+   "ways": [
+    910799672
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 62.23,
+   "central_m": 99.11,
+   "offset_m": 31.5,
+   "angle": 107.5,
+   "site": 3591,
+   "name": "DMC첨단산업센터",
+   "distance": 7.13,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    272560,
+    272661
+   ],
+   "channel": [
+    694321,
+    699612,
+    699613,
+    699614,
+    699615,
+    699616,
+    699617,
+    699618,
+    699619,
+    699620,
+    699621,
+    699622,
+    699623,
+    699624
+   ],
+   "via": [
+    272560,
+    272661
+   ],
+   "ways": [
+    1384235767
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 62.66,
+   "central_m": 93.57,
+   "offset_m": 27.77,
+   "angle": 99.8,
+   "site": 3590,
+   "name": "월드컵파크7단지",
+   "distance": 2.85,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    272659,
+    272660
+   ],
+   "channel": [
+    272324,
+    272338,
+    272856,
+    272857,
+    272858,
+    272859,
+    272860
+   ],
+   "via": [
+    272323,
+    272325,
+    272658,
+    272659,
+    272660
+   ],
+   "ways": [
+    910806121
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 89.61,
+   "central_m": 104.06,
+   "offset_m": 17.0,
+   "angle": 68.9,
+   "site": 3590,
+   "name": "월드컵파크7단지",
+   "distance": 2.85,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    272979,
+    272414
+   ],
+   "channel": [
+    694322,
+    697317,
+    697318,
+    697319,
+    697320,
+    697321,
+    697322,
+    697323
+   ],
+   "via": [
+    272979,
+    272414
+   ],
+   "ways": [
+    910806123
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 68.94,
+   "central_m": 86.25,
+   "offset_m": 20.68,
+   "angle": 77.3,
+   "site": 3590,
+   "name": "월드컵파크7단지",
+   "distance": 11.64,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    274507,
+    274407
+   ],
+   "channel": [
+    274506,
+    274689,
+    274690,
+    274691
+   ],
+   "via": [
+    274505,
+    274507,
+    274407,
+    274838
+   ],
+   "ways": [
+    299177443
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 82.19,
+   "central_m": 100.24,
+   "offset_m": 22.22,
+   "angle": 78.9,
+   "site": 3376,
+   "name": "나이아가라호텔",
+   "distance": 11.12,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    280057,
+    280713
+   ],
+   "channel": [
+    694334,
+    697324,
+    697325,
+    697326,
+    697327,
+    697328
+   ],
+   "via": [
+    280057,
+    280713
+   ],
+   "ways": [
+    910809050
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 52.18,
+   "central_m": 72.28,
+   "offset_m": 22.53,
+   "angle": 92.9,
+   "site": 961,
+   "name": "구로미성아파트",
+   "distance": 10.57,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    280733,
+    280714
+   ],
+   "channel": [
+    694337,
+    695798,
+    695799,
+    695800,
+    695801,
+    695802,
+    695803,
+    695804,
+    695805,
+    695806
+   ],
+   "via": [
+    280733,
+    280714
+   ],
+   "ways": [
+    469522612
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 54.33,
+   "central_m": 71.82,
+   "offset_m": 20.26,
+   "angle": 87.7,
+   "site": 961,
+   "name": "구로미성아파트",
+   "distance": 10.57,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    284543,
+    284545
+   ],
+   "channel": [
+    284541,
+    285812,
+    285813,
+    285814,
+    285815,
+    285816
+   ],
+   "via": [
+    284540,
+    284543,
+    284545,
+    284598
+   ],
+   "ways": [
+    913546029
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 42.01,
+   "central_m": 72.86,
+   "offset_m": 24.15,
+   "angle": 114.1,
+   "site": 1826,
+   "name": "안국역",
+   "distance": 2.79,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    284660,
+    285734
+   ],
+   "channel": [
+    284658,
+    284728
+   ],
+   "via": [
+    284657,
+    284659,
+    284660,
+    285734,
+    285961,
+    285963
+   ],
+   "ways": [
+    221975141
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 74.67,
+   "central_m": 94.27,
+   "offset_m": 28.11,
+   "angle": 77.6,
+   "site": 2262,
+   "name": "안국동사거리",
+   "distance": 18.6,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    285966,
+    285458
+   ],
+   "channel": [
+    284705,
+    285425,
+    285431,
+    285432
+   ],
+   "via": [
+    284706,
+    285965,
+    285966,
+    285458,
+    285471,
+    285472
+   ],
+   "ways": [
+    446200290
+   ],
+   "classes": [
+    "tertiary_link"
+   ],
+   "direct_m": 49.34,
+   "central_m": 75.2,
+   "offset_m": 24.62,
+   "angle": 98.0,
+   "site": 1815,
+   "name": "경복궁",
+   "distance": 11.85,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    288555,
+    288559
+   ],
+   "channel": [
+    288517,
+    288519,
+    288520,
+    288521,
+    288522,
+    288523
+   ],
+   "via": [
+    288518,
+    288555,
+    288559,
+    289922,
+    288758
+   ],
+   "ways": [
+    184083122
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 63.17,
+   "central_m": 90.41,
+   "offset_m": 26.88,
+   "angle": 96.0,
+   "site": 1819,
+   "name": "종로1가",
+   "distance": 5.45,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    288728,
+    288729
+   ],
+   "channel": [
+    288525,
+    288527
+   ],
+   "via": [
+    288526,
+    288727,
+    288728,
+    288729,
+    288776
+   ],
+   "ways": [
+    184083172
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 45.89,
+   "central_m": 68.87,
+   "offset_m": 26.03,
+   "angle": 97.0,
+   "site": 2878,
+   "name": "을지로1가",
+   "distance": 11.53,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    288755,
+    288757
+   ],
+   "channel": [
+    288633,
+    288635
+   ],
+   "via": [
+    288634,
+    288754,
+    288755,
+    288757,
+    289910
+   ],
+   "ways": [
+    198564931
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 92.01,
+   "central_m": 129.43,
+   "offset_m": 43.22,
+   "angle": 90.0,
+   "site": 2878,
+   "name": "을지로1가",
+   "distance": 8.96,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    289671,
+    289649
+   ],
+   "channel": [
+    289672,
+    289835,
+    289836,
+    289837
+   ],
+   "via": [
+    289671,
+    289649
+   ],
+   "ways": [
+    1205679415
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 48.99,
+   "central_m": 65.0,
+   "offset_m": 16.63,
+   "angle": 87.2,
+   "site": 21850,
+   "name": "청계2가(연등)",
+   "distance": 6.73,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    289857,
+    289819
+   ],
+   "channel": [
+    288502,
+    288504,
+    288505,
+    288506,
+    288507,
+    288508,
+    288509
+   ],
+   "via": [
+    288503,
+    289857,
+    289819,
+    289906,
+    289904
+   ],
+   "ways": [
+    184083117
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 84.85,
+   "central_m": 118.22,
+   "offset_m": 28.35,
+   "angle": 101.1,
+   "site": 1819,
+   "name": "종로1가",
+   "distance": 8.85,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    289907,
+    289818
+   ],
+   "channel": [
+    288510,
+    288513,
+    288514,
+    288515
+   ],
+   "via": [
+    288512,
+    289905,
+    289907,
+    289818,
+    289858
+   ],
+   "ways": [
+    184083119
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 69.07,
+   "central_m": 87.12,
+   "offset_m": 20.48,
+   "angle": 79.4,
+   "site": 1819,
+   "name": "종로1가",
+   "distance": 8.85,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    289919,
+    288774
+   ],
+   "channel": [
+    288533,
+    288535
+   ],
+   "via": [
+    288534,
+    289918,
+    289919,
+    288774
+   ],
+   "ways": [
+    184083175
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 80.75,
+   "central_m": 105.47,
+   "offset_m": 34.67,
+   "angle": 80.4,
+   "site": 2878,
+   "name": "을지로1가",
+   "distance": 10.35,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    289921,
+    288558
+   ],
+   "channel": [
+    288489,
+    288492,
+    288493,
+    288494,
+    288495,
+    288496
+   ],
+   "via": [
+    288490,
+    288759,
+    289921,
+    288558,
+    289908
+   ],
+   "ways": [
+    184083112
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 74.11,
+   "central_m": 96.6,
+   "offset_m": 23.0,
+   "angle": 86.5,
+   "site": 1819,
+   "name": "종로1가",
+   "distance": 5.45,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    289927,
+    289541
+   ],
+   "channel": [
+    694347,
+    698989,
+    698990,
+    698991,
+    698992,
+    698993,
+    698994,
+    698995
+   ],
+   "via": [
+    289927,
+    289541
+   ],
+   "ways": [
+    1205679413
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 49.18,
+   "central_m": 63.5,
+   "offset_m": 14.35,
+   "angle": 88.0,
+   "site": 21850,
+   "name": "청계2가(연등)",
+   "distance": 10.84,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    290018,
+    288731
+   ],
+   "channel": [
+    288529,
+    288531
+   ],
+   "via": [
+    288530,
+    290017,
+    290018,
+    288731,
+    288733
+   ],
+   "ways": [
+    184083174
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 65.88,
+   "central_m": 88.83,
+   "offset_m": 27.07,
+   "angle": 84.4,
+   "site": 2878,
+   "name": "을지로1가",
+   "distance": 8.7,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    291671,
+    290325
+   ],
+   "channel": [
+    291668,
+    291755,
+    291756,
+    291757,
+    291758,
+    291759,
+    291760
+   ],
+   "via": [
+    291667,
+    291669,
+    291670,
+    291671,
+    290325,
+    291674,
+    291672,
+    290919,
+    290917
+   ],
+   "ways": [
+    913372757
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 77.39,
+   "central_m": 99.05,
+   "offset_m": 23.61,
+   "angle": 79.0,
+   "site": 2884,
+   "name": "회현사거리",
+   "distance": 5.81,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    291675,
+    290324
+   ],
+   "channel": [
+    290921,
+    291676,
+    291677,
+    291678,
+    291633,
+    291679,
+    291680,
+    291681,
+    291682
+   ],
+   "via": [
+    290920,
+    291673,
+    291675,
+    290324,
+    290327
+   ],
+   "ways": [
+    781985789
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 55.82,
+   "central_m": 72.96,
+   "offset_m": 20.6,
+   "angle": 79.2,
+   "site": 2884,
+   "name": "회현사거리",
+   "distance": 5.81,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    304683,
+    304682
+   ],
+   "channel": [
+    694359,
+    697984,
+    697985,
+    697986,
+    697987,
+    697988,
+    697989,
+    697990,
+    697991,
+    697992
+   ],
+   "via": [
+    304685,
+    304683,
+    304682
+   ],
+   "ways": [
+    913430790
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 82.24,
+   "central_m": 126.77,
+   "offset_m": 39.08,
+   "angle": 102.2,
+   "site": 1552,
+   "name": "이수역",
+   "distance": 6.27,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    305935,
+    304680
+   ],
+   "channel": [
+    694360,
+    698004,
+    698005,
+    698006,
+    698007,
+    698008,
+    698009,
+    698010,
+    698011,
+    698012,
+    698013,
+    698014,
+    698015
+   ],
+   "via": [
+    305934,
+    305935,
+    304680,
+    304684
+   ],
+   "ways": [
+    913437884
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 112.81,
+   "central_m": 135.55,
+   "offset_m": 25.27,
+   "angle": 76.6,
+   "site": 1552,
+   "name": "이수역",
+   "distance": 6.27,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    321461,
+    321438
+   ],
+   "channel": [
+    694363,
+    694791,
+    694792,
+    694793,
+    694794,
+    694795,
+    694796,
+    694797
+   ],
+   "via": [
+    321458,
+    321459,
+    321460,
+    321461,
+    321438,
+    320742
+   ],
+   "ways": [
+    87646588
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 60.0,
+   "central_m": 99.66,
+   "offset_m": 30.06,
+   "angle": 116.3,
+   "site": 1058,
+   "name": "올림픽대교북단",
+   "distance": 9.0,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    323253,
+    323255
+   ],
+   "channel": [
+    694366,
+    699438,
+    699439,
+    699440,
+    699441,
+    699442,
+    699443,
+    699444,
+    699445,
+    699446,
+    699447,
+    699448
+   ],
+   "via": [
+    323252,
+    323253,
+    323255,
+    323742
+   ],
+   "ways": [
+    1336756521
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 66.21,
+   "central_m": 86.45,
+   "offset_m": 23.01,
+   "angle": 81.8,
+   "site": 1981,
+   "name": "잠실3사거리",
+   "distance": 12.33,
+   "connections": [
+    {
+     "entry": 21,
+     "exit": 9,
+     "offsets": [
+      3.97,
+      3.59
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    323439,
+    323440
+   ],
+   "channel": [
+    323438,
+    324014,
+    324015,
+    324016,
+    324820,
+    324821
+   ],
+   "via": [
+    323437,
+    323439,
+    323440,
+    324028,
+    324822
+   ],
+   "ways": [
+    1182808821
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 64.34,
+   "central_m": 84.15,
+   "offset_m": 19.44,
+   "angle": 91.0,
+   "site": 2131,
+   "name": "석촌호수북단",
+   "distance": 16.39,
+   "connections": [
+    {
+     "entry": 21,
+     "exit": 7,
+     "offsets": [
+      0.26,
+      0.65
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    323442,
+    323444
+   ],
+   "channel": [
+    694367,
+    694717,
+    694718,
+    694719,
+    694720,
+    694721,
+    694722,
+    694723,
+    694724,
+    694725,
+    694726,
+    694727,
+    694728,
+    694729,
+    694730
+   ],
+   "via": [
+    323265,
+    323442,
+    323444,
+    323986
+   ],
+   "ways": [
+    59097463
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 94.97,
+   "central_m": 116.35,
+   "offset_m": 24.29,
+   "angle": 76.9,
+   "site": 2130,
+   "name": "잠실역",
+   "distance": 16.37,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 74,
+     "offsets": [
+      2.17,
+      1.36
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    323449,
+    323433
+   ],
+   "channel": [
+    694368,
+    694703,
+    694704,
+    694705,
+    694706,
+    694707,
+    694708,
+    694709,
+    694710,
+    694711,
+    694712,
+    694713,
+    694714,
+    694715,
+    694716
+   ],
+   "via": [
+    323448,
+    323449,
+    323433,
+    323435
+   ],
+   "ways": [
+    59097428
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 115.82,
+   "central_m": 165.05,
+   "offset_m": 41.11,
+   "angle": 102.6,
+   "site": 2130,
+   "name": "잠실역",
+   "distance": 15.91,
+   "connections": [
+    {
+     "entry": 21,
+     "exit": 12,
+     "offsets": [
+      0.91,
+      0.14
+     ]
+    }
+   ]
+  },
+  {
+   "branched": true,
+   "corner": [
+    323877,
+    323446
+   ],
+   "channel": [
+    323737,
+    324021,
+    324018,
+    324022
+   ],
+   "via": [
+    323736,
+    323877,
+    323446
+   ],
+   "ways": [
+    1192416060
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 59.77,
+   "central_m": 79.07,
+   "offset_m": 21.35,
+   "angle": 84.4,
+   "site": 2129,
+   "name": "잠실대교남단",
+   "distance": 10.81,
+   "connections": [
+    {
+     "entry": 21,
+     "exit": 16,
+     "offsets": [
+      0.67,
+      4.86
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    324651,
+    324087
+   ],
+   "channel": [
+    694643,
+    699449,
+    699450,
+    699451,
+    699452,
+    699453,
+    699454,
+    699455,
+    699456,
+    699457,
+    699458,
+    699459
+   ],
+   "via": [
+    682416,
+    324648,
+    324651,
+    324087,
+    324092
+   ],
+   "ways": [
+    1336756829
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 50.24,
+   "central_m": 90.85,
+   "offset_m": 34.34,
+   "angle": 114.0,
+   "site": 2237,
+   "name": "잠실학원사거리",
+   "distance": 1.21,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    324802,
+    324089
+   ],
+   "channel": [
+    694370,
+    699605,
+    699606,
+    699607,
+    699608,
+    699609,
+    699610,
+    699611
+   ],
+   "via": [
+    324804,
+    324802,
+    324089,
+    324800
+   ],
+   "ways": [
+    1384108676
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 60.95,
+   "central_m": 107.22,
+   "offset_m": 36.1,
+   "angle": 114.6,
+   "site": 2237,
+   "name": "잠실학원사거리",
+   "distance": 1.21,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    326243,
+    338690
+   ],
+   "channel": [
+    694374,
+    699515,
+    699516,
+    699517,
+    699518,
+    699519,
+    699520,
+    699521,
+    699522,
+    699523
+   ],
+   "via": [
+    326246,
+    326244,
+    326243,
+    338690,
+    326231
+   ],
+   "ways": [
+    1336758240
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 47.39,
+   "central_m": 91.12,
+   "offset_m": 34.36,
+   "angle": 118.0,
+   "site": 101,
+   "name": "수서역",
+   "distance": 4.96,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    332323,
+    332325
+   ],
+   "channel": [
+    332322,
+    332465,
+    332466
+   ],
+   "via": [
+    332321,
+    332323,
+    332325,
+    332738
+   ],
+   "ways": [
+    382238692
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 119.4,
+   "central_m": 170.53,
+   "offset_m": 61.0,
+   "angle": 91.1,
+   "site": 89,
+   "name": "세곡동사거리",
+   "distance": 8.62,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    332731,
+    332729
+   ],
+   "channel": [
+    332470,
+    332474,
+    332475
+   ],
+   "via": [
+    332473,
+    332731,
+    332729,
+    332733
+   ],
+   "ways": [
+    382238695
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 115.79,
+   "central_m": 163.75,
+   "offset_m": 60.33,
+   "angle": 89.4,
+   "site": 89,
+   "name": "세곡동사거리",
+   "distance": 7.2,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    332739,
+    332324
+   ],
+   "channel": [
+    332468,
+    332734,
+    332735,
+    332736
+   ],
+   "via": [
+    332469,
+    332739,
+    332324,
+    332327,
+    332746
+   ],
+   "ways": [
+    548562105
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 126.18,
+   "central_m": 166.22,
+   "offset_m": 55.2,
+   "angle": 78.7,
+   "site": 89,
+   "name": "세곡동사거리",
+   "distance": 8.62,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    333449,
+    334007
+   ],
+   "channel": [
+    333448,
+    333451,
+    333452,
+    333453,
+    333454,
+    333455
+   ],
+   "via": [
+    333449,
+    334007,
+    334100
+   ],
+   "ways": [
+    37399456
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 147.06,
+   "central_m": 161.94,
+   "offset_m": 19.99,
+   "angle": 67.0,
+   "site": 1129,
+   "name": "광진교북단삼거리",
+   "distance": 10.52,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 45,
+     "offsets": [
+      2.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    334070,
+    334024
+   ],
+   "channel": [
+    694379,
+    694779,
+    694780,
+    694781,
+    694782,
+    694783,
+    694784,
+    694785,
+    694786,
+    694787,
+    694788,
+    694789
+   ],
+   "via": [
+    334069,
+    334070,
+    334024,
+    334022
+   ],
+   "ways": [
+    86099115
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 102.33,
+   "central_m": 156.76,
+   "offset_m": 41.34,
+   "angle": 109.5,
+   "site": 936,
+   "name": "광장사거리",
+   "distance": 9.97,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 50,
+     "offsets": [
+      0.35,
+      0.86
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    334101,
+    334006
+   ],
+   "channel": [
+    333456,
+    333634,
+    333636,
+    333637,
+    332762
+   ],
+   "via": [
+    333457,
+    334101,
+    334006,
+    334018,
+    333226
+   ],
+   "ways": [
+    86099082
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 104.65,
+   "central_m": 167.53,
+   "offset_m": 44.56,
+   "angle": 115.9,
+   "site": 1129,
+   "name": "광진교북단삼거리",
+   "distance": 10.52,
+   "connections": [
+    {
+     "entry": 41,
+     "exit": 29,
+     "offsets": [
+      0.4,
+      0.64
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    337617,
+    337618
+   ],
+   "channel": [
+    337616,
+    337708,
+    337709,
+    337710
+   ],
+   "via": [
+    337615,
+    337617,
+    337618,
+    337712,
+    337713
+   ],
+   "ways": [
+    920607030
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 71.37,
+   "central_m": 100.58,
+   "offset_m": 28.29,
+   "angle": 91.6,
+   "site": 2133,
+   "name": "석촌역",
+   "distance": 13.15,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 51,
+     "offsets": [
+      1.2,
+      0.49
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    337634,
+    337635
+   ],
+   "channel": [
+    337633,
+    337741,
+    337742,
+    337743
+   ],
+   "via": [
+    337632,
+    337634,
+    337635,
+    337637
+   ],
+   "ways": [
+    1178106256
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 59.6,
+   "central_m": 81.51,
+   "offset_m": 24.47,
+   "angle": 87.3,
+   "site": 2133,
+   "name": "석촌역",
+   "distance": 11.91,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 74,
+     "offsets": [
+      0.8,
+      1.61
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    337736,
+    337418
+   ],
+   "channel": [
+    337703,
+    337705,
+    337706,
+    337707
+   ],
+   "via": [
+    337704,
+    337736,
+    337418,
+    337420
+   ],
+   "ways": [
+    920607029
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 61.37,
+   "central_m": 83.73,
+   "offset_m": 23.93,
+   "angle": 90.2,
+   "site": 2133,
+   "name": "석촌역",
+   "distance": 13.54,
+   "connections": [
+    {
+     "entry": 21,
+     "exit": 11,
+     "offsets": [
+      1.5,
+      0.51
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    337740,
+    337620
+   ],
+   "channel": [
+    337738,
+    337818,
+    337819,
+    337820,
+    337720,
+    337721,
+    337722,
+    337723
+   ],
+   "via": [
+    337737,
+    337739,
+    337740,
+    337620,
+    337622
+   ],
+   "ways": [
+    1487971048,
+    920903662
+   ],
+   "classes": [
+    "primary_link",
+    "primary_link"
+   ],
+   "direct_m": 65.54,
+   "central_m": 85.83,
+   "offset_m": 20.9,
+   "angle": 87.8,
+   "site": 2133,
+   "name": "석촌역",
+   "distance": 14.46,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    338973,
+    338691
+   ],
+   "channel": [
+    694388,
+    699524,
+    699525,
+    699526,
+    699527,
+    699528,
+    699529,
+    699530,
+    699531,
+    699532,
+    699533,
+    699534,
+    699535,
+    699536
+   ],
+   "via": [
+    338971,
+    338973,
+    338691,
+    338695
+   ],
+   "ways": [
+    1336758241
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 58.68,
+   "central_m": 106.78,
+   "offset_m": 37.75,
+   "angle": 113.5,
+   "site": 101,
+   "name": "수서역",
+   "distance": 4.96,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 50,
+     "offsets": [
+      1.57,
+      0.46
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    341209,
+    341211
+   ],
+   "channel": [
+    341208,
+    341242,
+    341243,
+    341244
+   ],
+   "via": [
+    341207,
+    341209,
+    341211,
+    341416,
+    341417
+   ],
+   "ways": [
+    86099067
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 72.06,
+   "central_m": 92.91,
+   "offset_m": 21.07,
+   "angle": 86.2,
+   "site": 2157,
+   "name": "천호사거리",
+   "distance": 9.46,
+   "connections": [
+    {
+     "entry": 21,
+     "exit": 9,
+     "offsets": [
+      1.49,
+      2.48
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    341408,
+    341410
+   ],
+   "channel": [
+    341272,
+    341274,
+    341275
+   ],
+   "via": [
+    341273,
+    341408,
+    341410,
+    342205,
+    342203
+   ],
+   "ways": [
+    86099081
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 72.35,
+   "central_m": 94.13,
+   "offset_m": 26.23,
+   "angle": 80.2,
+   "site": 2157,
+   "name": "천호사거리",
+   "distance": 8.49,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 49,
+     "offsets": [
+      3.49,
+      2.58
+     ]
+    },
+    {
+     "entry": 61,
+     "exit": 50,
+     "offsets": [
+      3.49,
+      5.66
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    342206,
+    341411
+   ],
+   "channel": [
+    341276,
+    341315,
+    341316
+   ],
+   "via": [
+    341278,
+    342204,
+    342206,
+    341411,
+    342355
+   ],
+   "ways": [
+    86099106
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 68.17,
+   "central_m": 101.24,
+   "offset_m": 31.16,
+   "angle": 98.6,
+   "site": 2157,
+   "name": "천호사거리",
+   "distance": 8.49,
+   "connections": [
+    {
+     "entry": 41,
+     "exit": 32,
+     "offsets": [
+      0.82,
+      2.67
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    342428,
+    341212
+   ],
+   "channel": [
+    341412,
+    341414,
+    341415
+   ],
+   "via": [
+    341413,
+    341419,
+    342428,
+    341212,
+    341406
+   ],
+   "ways": [
+    219072036
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 65.57,
+   "central_m": 94.43,
+   "offset_m": 32.17,
+   "angle": 94.2,
+   "site": 2157,
+   "name": "천호사거리",
+   "distance": 14.5,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    344737,
+    344198
+   ],
+   "channel": [
+    694392,
+    699193,
+    699194,
+    699195,
+    699196,
+    699197,
+    699198,
+    699199
+   ],
+   "via": [
+    344721,
+    344737,
+    344198
+   ],
+   "ways": [
+    1212063839
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 56.36,
+   "central_m": 86.36,
+   "offset_m": 29.76,
+   "angle": 96.5,
+   "site": 1029,
+   "name": "풍납사거리",
+   "distance": 5.92,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    348011,
+    347970
+   ],
+   "channel": [
+    348014,
+    348016
+   ],
+   "via": [
+    348013,
+    348011,
+    347970,
+    347973
+   ],
+   "ways": [
+    1203134248
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 65.5,
+   "central_m": 90.7,
+   "offset_m": 29.14,
+   "angle": 88.3,
+   "site": 2137,
+   "name": "올림픽훼밀리타운",
+   "distance": 15.17,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    348050,
+    348038
+   ],
+   "channel": [
+    348048,
+    348054,
+    348055,
+    348056
+   ],
+   "via": [
+    348047,
+    348050,
+    348038,
+    348065
+   ],
+   "ways": [
+    1208044052
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 55.62,
+   "central_m": 91.29,
+   "offset_m": 31.48,
+   "angle": 110.3,
+   "site": 2137,
+   "name": "올림픽훼밀리타운",
+   "distance": 16.37,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    350477,
+    350569
+   ],
+   "channel": [
+    694398,
+    697029,
+    697030,
+    697031,
+    697032,
+    697033,
+    697034,
+    697035,
+    697036,
+    697037,
+    697038
+   ],
+   "via": [
+    350477,
+    350569,
+    350571,
+    350572
+   ],
+   "ways": [
+    791038163
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 92.23,
+   "central_m": 114.62,
+   "offset_m": 24.49,
+   "angle": 77.4,
+   "site": 2162,
+   "name": "복정역",
+   "distance": 4.21,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 71,
+     "offsets": [
+      0.46,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    350771,
+    350535
+   ],
+   "channel": [
+    694399,
+    694741,
+    694742,
+    694743,
+    694744,
+    694745,
+    694746,
+    694747,
+    694748,
+    694749,
+    694750,
+    694751
+   ],
+   "via": [
+    350771,
+    350535,
+    350537
+   ],
+   "ways": [
+    59274324
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 94.33,
+   "central_m": 109.77,
+   "offset_m": 21.93,
+   "angle": 64.3,
+   "site": 2162,
+   "name": "복정역",
+   "distance": 17.99,
+   "connections": [
+    {
+     "entry": 41,
+     "exit": 32,
+     "offsets": [
+      2.67,
+      1.78
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    355773,
+    355774
+   ],
+   "channel": [
+    355772,
+    356247,
+    356248,
+    356249,
+    356250,
+    356251,
+    356252,
+    356253,
+    356254
+   ],
+   "via": [
+    355771,
+    355773,
+    355774,
+    356310
+   ],
+   "ways": [
+    393849281
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 138.73,
+   "central_m": 170.41,
+   "offset_m": 37.1,
+   "angle": 76.5,
+   "site": 1369,
+   "name": "둔촌사거리",
+   "distance": 11.33,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    356309,
+    355775
+   ],
+   "channel": [
+    694410,
+    695540,
+    695541,
+    695542,
+    695543,
+    695544,
+    695545,
+    695546,
+    695547,
+    695548,
+    695549,
+    695550,
+    695551,
+    695552,
+    695553
+   ],
+   "via": [
+    356256,
+    356309,
+    355775,
+    356389,
+    356390
+   ],
+   "ways": [
+    393849274
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 110.23,
+   "central_m": 169.16,
+   "offset_m": 50.15,
+   "angle": 104.0,
+   "site": 1369,
+   "name": "둔촌사거리",
+   "distance": 11.33,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    356312,
+    356313
+   ],
+   "channel": [
+    694404,
+    695567,
+    695568,
+    695569,
+    695570,
+    695571,
+    695572,
+    695573,
+    695574,
+    695575,
+    695576,
+    695577,
+    695578,
+    695579,
+    695580,
+    695581,
+    695582,
+    695583,
+    695584
+   ],
+   "via": [
+    355807,
+    356311,
+    356312,
+    356313,
+    356385
+   ],
+   "ways": [
+    393849279
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 148.02,
+   "central_m": 181.52,
+   "offset_m": 40.04,
+   "angle": 75.4,
+   "site": 1369,
+   "name": "둔촌사거리",
+   "distance": 14.29,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    356386,
+    356314
+   ],
+   "channel": [
+    694405,
+    695554,
+    695555,
+    695556,
+    695557,
+    695558,
+    695559,
+    695560,
+    695561,
+    695562,
+    695563,
+    695564,
+    695565,
+    695566
+   ],
+   "via": [
+    355922,
+    356386,
+    356314,
+    356387
+   ],
+   "ways": [
+    393849277
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 118.96,
+   "central_m": 181.18,
+   "offset_m": 52.34,
+   "angle": 103.6,
+   "site": 1369,
+   "name": "둔촌사거리",
+   "distance": 14.29,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    356415,
+    356416
+   ],
+   "channel": [
+    694413,
+    696184,
+    696185,
+    696186,
+    696187,
+    696188,
+    696189,
+    696190,
+    696191,
+    696192,
+    696193,
+    696194,
+    696195,
+    696196,
+    696197,
+    696198,
+    696199,
+    696200,
+    696201,
+    696202,
+    696203,
+    696204,
+    696205,
+    696206,
+    696207,
+    696208,
+    696209,
+    696210
+   ],
+   "via": [
+    356412,
+    356413,
+    356414,
+    356415,
+    356416,
+    357268
+   ],
+   "ways": [
+    481379609
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 134.9,
+   "central_m": 178.95,
+   "offset_m": 41.89,
+   "angle": 92.6,
+   "site": 3296,
+   "name": "올림픽공원",
+   "distance": 13.56,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    357267,
+    356417
+   ],
+   "channel": [
+    694415,
+    696211,
+    696212,
+    696213,
+    696214,
+    696215,
+    696216,
+    696217,
+    696218,
+    696219,
+    696220,
+    696221,
+    696222,
+    696223,
+    696224,
+    696225,
+    696226,
+    696227,
+    696228,
+    696229
+   ],
+   "via": [
+    357254,
+    357267,
+    356417,
+    357323
+   ],
+   "ways": [
+    481379610
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 143.36,
+   "central_m": 189.61,
+   "offset_m": 43.4,
+   "angle": 90.1,
+   "site": 3296,
+   "name": "올림픽공원",
+   "distance": 13.56,
+   "connections": [
+    {
+     "entry": 41,
+     "exit": 35,
+     "offsets": [
+      1.45,
+      1.33
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    357798,
+    357273
+   ],
+   "channel": [
+    694414,
+    695971,
+    695972,
+    695973,
+    695974,
+    695975,
+    695976,
+    695977,
+    695978,
+    695979,
+    695980,
+    695981,
+    695982,
+    695983,
+    695984,
+    695985,
+    695986,
+    695987,
+    695988,
+    695989,
+    695990,
+    695991,
+    695992,
+    695993,
+    695994,
+    695995,
+    695996,
+    695997,
+    695998,
+    695999
+   ],
+   "via": [
+    356426,
+    357798,
+    357273,
+    357271,
+    357270
+   ],
+   "ways": [
+    474111280
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 144.77,
+   "central_m": 195.83,
+   "offset_m": 55.31,
+   "angle": 87.9,
+   "site": 3296,
+   "name": "올림픽공원",
+   "distance": 11.39,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    357883,
+    357884
+   ],
+   "channel": [
+    694418,
+    699109,
+    699110,
+    699111,
+    699112,
+    699113,
+    699114,
+    699115,
+    699116,
+    699117,
+    699118
+   ],
+   "via": [
+    357881,
+    357882,
+    357883,
+    357884,
+    358972,
+    358974,
+    358930
+   ],
+   "ways": [
+    1212042183
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 93.93,
+   "central_m": 129.66,
+   "offset_m": 38.02,
+   "angle": 89.1,
+   "site": 3898,
+   "name": "올림픽선수촌아파트",
+   "distance": 8.84,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    358971,
+    357885
+   ],
+   "channel": [
+    694420,
+    698974,
+    698975,
+    698976,
+    698977
+   ],
+   "via": [
+    358931,
+    358973,
+    358971,
+    357885
+   ],
+   "ways": [
+    1204410869
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 62.05,
+   "central_m": 88.67,
+   "offset_m": 31.59,
+   "angle": 91.7,
+   "site": 3898,
+   "name": "올림픽선수촌아파트",
+   "distance": 8.84,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    361716,
+    361715
+   ],
+   "channel": [
+    694422,
+    700126,
+    700127,
+    700128,
+    700129,
+    700130,
+    700131
+   ],
+   "via": [
+    361718,
+    361716,
+    361715,
+    361928
+   ],
+   "ways": [
+    1546495306
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 67.59,
+   "central_m": 97.42,
+   "offset_m": 31.17,
+   "angle": 96.5,
+   "site": 3455,
+   "name": "암사정수센터",
+   "distance": 1.53,
+   "connections": [
+    {
+     "entry": 41,
+     "exit": 30,
+     "offsets": [
+      0.05,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    362008,
+    362006
+   ],
+   "channel": [
+    362012,
+    362263,
+    362264,
+    362265,
+    362266,
+    362267,
+    362268
+   ],
+   "via": [
+    362010,
+    362008,
+    362006,
+    362675,
+    362676,
+    362677
+   ],
+   "ways": [
+    700797018
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 59.03,
+   "central_m": 95.88,
+   "offset_m": 26.57,
+   "angle": 118.2,
+   "site": 3065,
+   "name": "송례초교사거리",
+   "distance": 4.6,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 49,
+     "offsets": [
+      0.34,
+      1.42
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    365367,
+    365370
+   ],
+   "channel": [
+    365365,
+    366600,
+    366601,
+    366602,
+    366603,
+    366604
+   ],
+   "via": [
+    365364,
+    365367,
+    365370,
+    366596,
+    366578
+   ],
+   "ways": [
+    1335034143
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 99.67,
+   "central_m": 135.57,
+   "offset_m": 35.77,
+   "angle": 95.3,
+   "site": 1795,
+   "name": "길동사거리",
+   "distance": 9.8,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    366599,
+    365372
+   ],
+   "channel": [
+    366598,
+    366605
+   ],
+   "via": [
+    366597,
+    366599,
+    365372,
+    366506
+   ],
+   "ways": [
+    1335035127
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 81.86,
+   "central_m": 112.93,
+   "offset_m": 38.9,
+   "angle": 87.1,
+   "site": 1795,
+   "name": "길동사거리",
+   "distance": 6.72,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    369942,
+    369940
+   ],
+   "channel": [
+    694431,
+    698704,
+    698705,
+    698706,
+    698707,
+    698708,
+    698709,
+    698710
+   ],
+   "via": [
+    369944,
+    369942,
+    369940,
+    369988
+   ],
+   "ways": [
+    1011947976
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 41.41,
+   "central_m": 64.87,
+   "offset_m": 20.9,
+   "angle": 104.4,
+   "site": 335,
+   "name": "위례서로(3.4공구)",
+   "distance": 11.69,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 49,
+     "offsets": [
+      2.44,
+      2.93
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    372382,
+    372385
+   ],
+   "channel": [
+    694433,
+    699406,
+    699407,
+    699408,
+    699409,
+    699410,
+    699411,
+    699412,
+    699413,
+    699414
+   ],
+   "via": [
+    372380,
+    372382,
+    372385
+   ],
+   "ways": [
+    1335037839
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 38.2,
+   "central_m": 62.63,
+   "offset_m": 23.17,
+   "angle": 105.4,
+   "site": 179,
+   "name": "길동생태공원",
+   "distance": 2.36,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    378074,
+    378076
+   ],
+   "channel": [
+    377656,
+    377723,
+    377724,
+    377725,
+    377726,
+    377727,
+    377728,
+    377729,
+    377730
+   ],
+   "via": [
+    377657,
+    378072,
+    378074,
+    378076,
+    378083,
+    378081,
+    378079
+   ],
+   "ways": [
+    297132525
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 115.43,
+   "central_m": 148.89,
+   "offset_m": 32.94,
+   "angle": 78.9,
+   "site": 1713,
+   "name": "강일동입구",
+   "distance": 6.61,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 69,
+     "offsets": [
+      0.55,
+      0.7
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    378657,
+    378075
+   ],
+   "channel": [
+    375336,
+    375339,
+    375340,
+    377714,
+    377715,
+    377716,
+    377717,
+    377718,
+    377719,
+    377720,
+    377722
+   ],
+   "via": [
+    375338,
+    375793,
+    378655,
+    378657,
+    378075,
+    378073,
+    378071
+   ],
+   "ways": [
+    297132524
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 144.4,
+   "central_m": 178.87,
+   "offset_m": 37.1,
+   "angle": 77.8,
+   "site": 1713,
+   "name": "강일동입구",
+   "distance": 6.61,
+   "connections": [
+    {
+     "entry": 21,
+     "exit": 6,
+     "offsets": [
+      0.57,
+      0.62
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    379163,
+    379589
+   ],
+   "channel": [
+    694442,
+    695273,
+    695274,
+    695275,
+    695276,
+    694440,
+    695277,
+    695278
+   ],
+   "via": [
+    379166,
+    379164,
+    379163,
+    379589,
+    379592
+   ],
+   "ways": [
+    297313962
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 101.83,
+   "central_m": 122.43,
+   "offset_m": 33.18,
+   "angle": 70.3,
+   "site": 1382,
+   "name": "상일IC",
+   "distance": 6.97,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    380769,
+    380054
+   ],
+   "channel": [
+    694446,
+    698575,
+    698576,
+    698577,
+    698578,
+    698579,
+    698580,
+    698581,
+    698582,
+    698583,
+    694445,
+    698584
+   ],
+   "via": [
+    380767,
+    380769,
+    380054,
+    380058,
+    380060,
+    380062
+   ],
+   "ways": [
+    919083787
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 60.55,
+   "central_m": 76.25,
+   "offset_m": 20.75,
+   "angle": 76.7,
+   "site": 616,
+   "name": "창덕궁",
+   "distance": 8.32,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    388707,
+    388749
+   ],
+   "channel": [
+    388661,
+    388664,
+    388666
+   ],
+   "via": [
+    388662,
+    389757,
+    388707,
+    388749,
+    388688
+   ],
+   "ways": [
+    170407915
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 90.19,
+   "central_m": 123.77,
+   "offset_m": 41.56,
+   "angle": 85.2,
+   "site": 1816,
+   "name": "종로4가",
+   "distance": 10.2,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    390222,
+    388307
+   ],
+   "channel": [
+    388610,
+    388612,
+    388613,
+    388614,
+    388615
+   ],
+   "via": [
+    388611,
+    390238,
+    390222,
+    388307
+   ],
+   "ways": [
+    170403826
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 103.25,
+   "central_m": 143.16,
+   "offset_m": 44.31,
+   "angle": 95.8,
+   "site": 1816,
+   "name": "종로4가",
+   "distance": 7.44,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    390280,
+    388751
+   ],
+   "channel": [
+    694449,
+    694825,
+    694826,
+    694827,
+    694828,
+    691757
+   ],
+   "via": [
+    390279,
+    390280,
+    388751,
+    388706,
+    389756
+   ],
+   "ways": [
+    170407916,
+    1126465629
+   ],
+   "classes": [
+    "primary_link",
+    "primary_link"
+   ],
+   "direct_m": 84.78,
+   "central_m": 119.96,
+   "offset_m": 40.94,
+   "angle": 90.9,
+   "site": 1816,
+   "name": "종로4가",
+   "distance": 10.2,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    407741,
+    407745
+   ],
+   "channel": [
+    694458,
+    696944,
+    696945,
+    696946,
+    696947,
+    696948,
+    696949,
+    696950,
+    696951,
+    696952
+   ],
+   "via": [
+    407740,
+    408130,
+    408131,
+    407741,
+    407745,
+    405621,
+    405622
+   ],
+   "ways": [
+    632698282
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 46.41,
+   "central_m": 78.05,
+   "offset_m": 26.94,
+   "angle": 106.4,
+   "site": 985,
+   "name": "한성대입구역",
+   "distance": 4.55,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    416183,
+    416181
+   ],
+   "channel": [
+    416187,
+    417812,
+    417813,
+    417814,
+    417815,
+    417816,
+    417817,
+    417818,
+    417819,
+    417820
+   ],
+   "via": [
+    416185,
+    416183,
+    416181,
+    416201,
+    416202
+   ],
+   "ways": [
+    1395426738
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 77.46,
+   "central_m": 104.11,
+   "offset_m": 28.76,
+   "angle": 87.6,
+   "site": 2823,
+   "name": "동대문역사문화공원",
+   "distance": 6.68,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    417294,
+    417236
+   ],
+   "channel": [
+    417225,
+    417227,
+    417228,
+    417229,
+    417230,
+    417231,
+    417232,
+    417233,
+    417234
+   ],
+   "via": [
+    417226,
+    417294,
+    417236,
+    417752,
+    416163
+   ],
+   "ways": [
+    770890586
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 44.38,
+   "central_m": 60.54,
+   "offset_m": 14.92,
+   "angle": 94.8,
+   "site": 158,
+   "name": "청계6가",
+   "distance": 8.27,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    417296,
+    416138
+   ],
+   "channel": [
+    417215,
+    417217,
+    417218,
+    417219,
+    417220,
+    417221,
+    417222,
+    417223
+   ],
+   "via": [
+    417216,
+    417295,
+    417296,
+    416138,
+    416140,
+    416141,
+    416142,
+    416143
+   ],
+   "ways": [
+    770890584
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 127.64,
+   "central_m": 154.77,
+   "offset_m": 27.01,
+   "angle": 80.3,
+   "site": 2823,
+   "name": "동대문역사문화공원",
+   "distance": 5.56,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    417306,
+    416218
+   ],
+   "channel": [
+    694462,
+    698147,
+    698148,
+    698149,
+    698150,
+    698151,
+    698152,
+    698153,
+    698154,
+    698155,
+    698156,
+    698157,
+    698158,
+    698159,
+    698160,
+    698161
+   ],
+   "via": [
+    417306,
+    416218,
+    416493
+   ],
+   "ways": [
+    913835755
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 47.01,
+   "central_m": 63.79,
+   "offset_m": 17.95,
+   "angle": 88.4,
+   "site": 2865,
+   "name": "을지로5가",
+   "distance": 4.03,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    417320,
+    415945
+   ],
+   "channel": [
+    417268,
+    417270,
+    417271,
+    417272,
+    417273,
+    417274,
+    417275,
+    417276
+   ],
+   "via": [
+    417269,
+    417320,
+    415945,
+    415948,
+    415949
+   ],
+   "ways": [
+    770890592
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 87.34,
+   "central_m": 115.96,
+   "offset_m": 25.38,
+   "angle": 93.4,
+   "site": 2823,
+   "name": "동대문역사문화공원",
+   "distance": 5.51,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    417835,
+    416180
+   ],
+   "channel": [
+    417390,
+    417392,
+    417393,
+    417394,
+    417395,
+    417396,
+    417397,
+    417398,
+    417399,
+    417400,
+    417401
+   ],
+   "via": [
+    417391,
+    417834,
+    417835,
+    416180,
+    416184
+   ],
+   "ways": [
+    913709099
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 88.64,
+   "central_m": 119.77,
+   "offset_m": 27.4,
+   "angle": 97.4,
+   "site": 2823,
+   "name": "동대문역사문화공원",
+   "distance": 6.68,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    417851,
+    417240
+   ],
+   "channel": [
+    694465,
+    698065,
+    698066,
+    698067,
+    698068,
+    698069,
+    698070,
+    698071,
+    698072,
+    698073,
+    698074,
+    698075
+   ],
+   "via": [
+    417850,
+    417851,
+    417240
+   ],
+   "ways": [
+    913692893
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 38.71,
+   "central_m": 51.72,
+   "offset_m": 13.73,
+   "angle": 87.0,
+   "site": 20158,
+   "name": "청계6가(연등)",
+   "distance": 8.47,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    418058,
+    418061
+   ],
+   "channel": [
+    694466,
+    698076,
+    698077,
+    698078,
+    698079,
+    698080,
+    698081,
+    698082,
+    698083,
+    698084,
+    698085,
+    698086,
+    698087,
+    698088
+   ],
+   "via": [
+    418054,
+    418056,
+    418058,
+    418061
+   ],
+   "ways": [
+    913702834
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 75.2,
+   "central_m": 122.5,
+   "offset_m": 36.28,
+   "angle": 113.3,
+   "site": 2822,
+   "name": "광희동사거리",
+   "distance": 3.35,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    419691,
+    420103
+   ],
+   "channel": [
+    419932,
+    419934,
+    419935,
+    419936,
+    419684,
+    419685,
+    419686,
+    419687
+   ],
+   "via": [
+    419933,
+    419691,
+    420103,
+    420096
+   ],
+   "ways": [
+    785130603,
+    428260104
+   ],
+   "classes": [
+    "primary_link",
+    "primary_link"
+   ],
+   "direct_m": 78.08,
+   "central_m": 120.31,
+   "offset_m": 32.72,
+   "angle": 116.0,
+   "site": 2869,
+   "name": "퇴계로5가",
+   "distance": 3.77,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    420024,
+    418059
+   ],
+   "channel": [
+    420025,
+    420092,
+    420093,
+    420094,
+    419073,
+    420095
+   ],
+   "via": [
+    420024,
+    418059,
+    418057,
+    418055
+   ],
+   "ways": [
+    1395426737
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 91.18,
+   "central_m": 107.55,
+   "offset_m": 25.54,
+   "angle": 65.9,
+   "site": 2822,
+   "name": "광희동사거리",
+   "distance": 3.35,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    426722,
+    426461
+   ],
+   "channel": [
+    694477,
+    699429,
+    699430,
+    699431,
+    699432,
+    699433,
+    699434,
+    699435,
+    699436,
+    699437
+   ],
+   "via": [
+    426722,
+    426461,
+    426629
+   ],
+   "ways": [
+    1335891833
+   ],
+   "classes": [
+    "tertiary_link"
+   ],
+   "direct_m": 53.34,
+   "central_m": 84.1,
+   "offset_m": 24.52,
+   "angle": 109.7,
+   "site": 4006,
+   "name": "반포3동주민센터",
+   "distance": 2.02,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    427212,
+    427210
+   ],
+   "channel": [
+    427215,
+    428162,
+    428163,
+    428164,
+    428165,
+    428166,
+    428167,
+    428168,
+    428169,
+    428170,
+    428171,
+    428172,
+    428173,
+    428174
+   ],
+   "via": [
+    427214,
+    427212,
+    427210
+   ],
+   "ways": [
+    715692644
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 66.67,
+   "central_m": 92.15,
+   "offset_m": 25.15,
+   "angle": 92.5,
+   "site": 4019,
+   "name": "고속터미널",
+   "distance": 7.45,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    427434,
+    427435
+   ],
+   "channel": [
+    694479,
+    698058,
+    698059,
+    698060,
+    698061,
+    698062,
+    698063,
+    698064
+   ],
+   "via": [
+    427433,
+    427434,
+    427435
+   ],
+   "ways": [
+    913615131
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 45.92,
+   "central_m": 59.4,
+   "offset_m": 15.85,
+   "angle": 81.1,
+   "site": 4031,
+   "name": "강남터미널고가밑",
+   "distance": 17.08,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    427448,
+    427209
+   ],
+   "channel": [
+    427447,
+    428635,
+    428636,
+    428637,
+    428638,
+    428639,
+    428640,
+    428641,
+    428642,
+    428643,
+    428644,
+    428645
+   ],
+   "via": [
+    427446,
+    427448,
+    427209,
+    427213
+   ],
+   "ways": [
+    1263366777
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 77.63,
+   "central_m": 101.98,
+   "offset_m": 26.43,
+   "angle": 86.5,
+   "site": 4019,
+   "name": "고속터미널",
+   "distance": 7.45,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    427449,
+    427425
+   ],
+   "channel": [
+    427457,
+    428541,
+    428542,
+    428543,
+    428544,
+    428545,
+    428546,
+    428547,
+    428548,
+    428549,
+    428550,
+    428551,
+    428552
+   ],
+   "via": [
+    427455,
+    427453,
+    427451,
+    427449,
+    427425,
+    427930,
+    427928
+   ],
+   "ways": [
+    1122880432
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 83.94,
+   "central_m": 111.34,
+   "offset_m": 32.27,
+   "angle": 85.3,
+   "site": 4028,
+   "name": "삼호가든사거리",
+   "distance": 5.36,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    427990,
+    427462
+   ],
+   "channel": [
+    694482,
+    698045,
+    698046,
+    698047,
+    698048,
+    698049,
+    698050,
+    698051,
+    698052,
+    698053,
+    698054,
+    698055,
+    698056,
+    698057
+   ],
+   "via": [
+    427989,
+    427990,
+    427462,
+    427464
+   ],
+   "ways": [
+    913615050
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 41.27,
+   "central_m": 55.74,
+   "offset_m": 15.48,
+   "angle": 89.4,
+   "site": 4031,
+   "name": "강남터미널고가밑",
+   "distance": 16.72,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    428227,
+    427942
+   ],
+   "channel": [
+    694483,
+    697168,
+    697169,
+    697170,
+    697171,
+    697172,
+    697173,
+    697174,
+    697175,
+    697176,
+    697177,
+    697178,
+    697179,
+    697180,
+    697181,
+    697182,
+    697183,
+    697184
+   ],
+   "via": [
+    428226,
+    428227,
+    427942,
+    427944
+   ],
+   "ways": [
+    908623353
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 63.53,
+   "central_m": 83.17,
+   "offset_m": 20.4,
+   "angle": 88.1,
+   "site": 4031,
+   "name": "강남터미널고가밑",
+   "distance": 11.54,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    428235,
+    427439
+   ],
+   "channel": [
+    428175,
+    428177,
+    428178,
+    428179,
+    428180,
+    428181,
+    428182,
+    428183,
+    428184,
+    428185,
+    428186,
+    428187
+   ],
+   "via": [
+    428176,
+    428235,
+    427439,
+    428650
+   ],
+   "ways": [
+    715692647
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 69.54,
+   "central_m": 89.82,
+   "offset_m": 22.81,
+   "angle": 87.2,
+   "site": 4019,
+   "name": "고속터미널",
+   "distance": 10.28,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 70,
+     "offsets": [
+      1.12,
+      0.58
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    428390,
+    427939
+   ],
+   "channel": [
+    694484,
+    698034,
+    698035,
+    698036,
+    698037,
+    698038,
+    698039,
+    698040,
+    698041,
+    698042,
+    698043,
+    698044
+   ],
+   "via": [
+    428273,
+    428390,
+    427939,
+    428391
+   ],
+   "ways": [
+    913614846
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 32.11,
+   "central_m": 42.92,
+   "offset_m": 10.69,
+   "angle": 89.8,
+   "site": 4031,
+   "name": "강남터미널고가밑",
+   "distance": 14.48,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    428651,
+    427437
+   ],
+   "channel": [
+    428153,
+    428646,
+    428647,
+    428648,
+    428649
+   ],
+   "via": [
+    428154,
+    428651,
+    427437
+   ],
+   "ways": [
+    1263366778
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 56.09,
+   "central_m": 81.49,
+   "offset_m": 28.26,
+   "angle": 94.0,
+   "site": 4019,
+   "name": "고속터미널",
+   "distance": 10.28,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 50,
+     "offsets": [
+      2.68,
+      2.97
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    428744,
+    428747
+   ],
+   "channel": [
+    428745,
+    429745,
+    429746,
+    429747,
+    429748,
+    429749,
+    429750
+   ],
+   "via": [
+    428744,
+    428747,
+    429644
+   ],
+   "ways": [
+    913699396
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 47.18,
+   "central_m": 72.04,
+   "offset_m": 22.44,
+   "angle": 101.4,
+   "site": 4034,
+   "name": "서울성모병원",
+   "distance": 12.81,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    429645,
+    428746
+   ],
+   "channel": [
+    429641,
+    429669,
+    429670,
+    428271
+   ],
+   "via": [
+    429640,
+    429643,
+    429645,
+    428746,
+    429508,
+    427556
+   ],
+   "ways": [
+    845497258
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 81.62,
+   "central_m": 105.37,
+   "offset_m": 29.53,
+   "angle": 83.1,
+   "site": 4034,
+   "name": "서울성모병원",
+   "distance": 12.81,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 68,
+     "offsets": [
+      2.46,
+      2.79
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    429907,
+    429908
+   ],
+   "channel": [
+    694486,
+    698205,
+    698206,
+    698207,
+    698208,
+    698209,
+    698210,
+    698211
+   ],
+   "via": [
+    429907,
+    429908,
+    430664
+   ],
+   "ways": [
+    913860964
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 69.33,
+   "central_m": 93.99,
+   "offset_m": 25.82,
+   "angle": 89.8,
+   "site": 4039,
+   "name": "서초역사거리",
+   "distance": 9.12,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    429933,
+    429934
+   ],
+   "channel": [
+    694487,
+    697136,
+    697137,
+    697138,
+    697139,
+    697140,
+    697141,
+    697142
+   ],
+   "via": [
+    429932,
+    429933,
+    429934,
+    429949
+   ],
+   "ways": [
+    845497284
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 72.17,
+   "central_m": 97.16,
+   "offset_m": 25.75,
+   "angle": 89.3,
+   "site": 4039,
+   "name": "서초역사거리",
+   "distance": 7.61,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    429950,
+    429936
+   ],
+   "channel": [
+    694488,
+    697129,
+    697130,
+    697131,
+    697132,
+    697133,
+    697134,
+    697135
+   ],
+   "via": [
+    429948,
+    429950,
+    429936
+   ],
+   "ways": [
+    845497283
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 65.87,
+   "central_m": 89.91,
+   "offset_m": 25.63,
+   "angle": 89.6,
+   "site": 4039,
+   "name": "서초역사거리",
+   "distance": 7.61,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    430663,
+    429909
+   ],
+   "channel": [
+    694489,
+    697114,
+    697115,
+    697116,
+    697117,
+    697118,
+    697119,
+    697120,
+    697121,
+    697122,
+    697123,
+    697124,
+    697125,
+    697126,
+    697127,
+    697128
+   ],
+   "via": [
+    430665,
+    430663,
+    429909,
+    430672,
+    430673
+   ],
+   "ways": [
+    845497275
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 65.9,
+   "central_m": 88.67,
+   "offset_m": 22.7,
+   "angle": 90.1,
+   "site": 4039,
+   "name": "서초역사거리",
+   "distance": 9.12,
+   "connections": [
+    {
+     "entry": 21,
+     "exit": 9,
+     "offsets": [
+      1.06,
+      0.55
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    459373,
+    459375
+   ],
+   "channel": [
+    694499,
+    695096,
+    695097,
+    695098,
+    695099,
+    695100,
+    695101,
+    695102
+   ],
+   "via": [
+    459372,
+    459373,
+    459375,
+    459554
+   ],
+   "ways": [
+    218877836
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 65.09,
+   "central_m": 91.76,
+   "offset_m": 29.05,
+   "angle": 92.9,
+   "site": 2665,
+   "name": "예술의전당",
+   "distance": 13.62,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    459539,
+    459376
+   ],
+   "channel": [
+    694497,
+    696461,
+    696462,
+    696463,
+    696464,
+    696465,
+    696466,
+    696467,
+    696468,
+    696469,
+    696470,
+    696471,
+    696472,
+    696473
+   ],
+   "via": [
+    459215,
+    459539,
+    459376,
+    459534,
+    459535
+   ],
+   "ways": [
+    523257332
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 76.0,
+   "central_m": 94.5,
+   "offset_m": 21.4,
+   "angle": 79.2,
+   "site": 2665,
+   "name": "예술의전당",
+   "distance": 16.87,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    459585,
+    459332
+   ],
+   "channel": [
+    694501,
+    698194,
+    698195,
+    698196,
+    698197,
+    698198,
+    698199,
+    698200,
+    698201,
+    698202,
+    698203,
+    698204
+   ],
+   "via": [
+    459589,
+    459587,
+    459585,
+    459332,
+    459545
+   ],
+   "ways": [
+    913845516
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 55.62,
+   "central_m": 81.36,
+   "offset_m": 25.21,
+   "angle": 95.6,
+   "site": 3972,
+   "name": "우면삼거리",
+   "distance": 4.32,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    468800,
+    468797
+   ],
+   "channel": [
+    694508,
+    695288,
+    695289,
+    695290
+   ],
+   "via": [
+    468802,
+    468800,
+    468797,
+    469588
+   ],
+   "ways": [
+    310012423
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 51.0,
+   "central_m": 80.85,
+   "offset_m": 30.05,
+   "angle": 100.1,
+   "site": 4045,
+   "name": "법원검찰청",
+   "distance": 1.36,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    469589,
+    468799
+   ],
+   "channel": [
+    694509,
+    695291,
+    695292,
+    695293,
+    695294,
+    695295,
+    695296
+   ],
+   "via": [
+    469586,
+    469589,
+    468799,
+    469892
+   ],
+   "ways": [
+    310012424
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 55.74,
+   "central_m": 79.31,
+   "offset_m": 28.25,
+   "angle": 84.5,
+   "site": 4045,
+   "name": "법원검찰청",
+   "distance": 1.36,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    469592,
+    468798
+   ],
+   "channel": [
+    694510,
+    695279,
+    695280,
+    695281,
+    695282,
+    695283
+   ],
+   "via": [
+    469590,
+    469591,
+    469592,
+    468798,
+    469594
+   ],
+   "ways": [
+    310012418
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 52.92,
+   "central_m": 89.19,
+   "offset_m": 35.11,
+   "angle": 102.0,
+   "site": 4045,
+   "name": "법원검찰청",
+   "distance": 1.36,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    469593,
+    468796
+   ],
+   "channel": [
+    694511,
+    695284,
+    695285,
+    695286,
+    695287
+   ],
+   "via": [
+    469595,
+    469593,
+    468796,
+    468801
+   ],
+   "ways": [
+    310012419
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 61.12,
+   "central_m": 79.17,
+   "offset_m": 25.18,
+   "angle": 79.3,
+   "site": 4045,
+   "name": "법원검찰청",
+   "distance": 1.36,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    471632,
+    471588
+   ],
+   "channel": [
+    471631,
+    472078,
+    472079,
+    472080
+   ],
+   "via": [
+    471630,
+    471632,
+    471588,
+    471734
+   ],
+   "ways": [
+    330258692
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 40.96,
+   "central_m": 67.78,
+   "offset_m": 23.64,
+   "angle": 107.8,
+   "site": 2317,
+   "name": "용두동사거리",
+   "distance": 9.98,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    471718,
+    471633
+   ],
+   "channel": [
+    471721,
+    472075,
+    472076,
+    472077
+   ],
+   "via": [
+    471720,
+    471718,
+    471633,
+    471636
+   ],
+   "ways": [
+    330258691
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 62.67,
+   "central_m": 79.88,
+   "offset_m": 22.21,
+   "angle": 78.7,
+   "site": 2317,
+   "name": "용두동사거리",
+   "distance": 4.69,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    472982,
+    472985
+   ],
+   "channel": [
+    472981,
+    473063,
+    473064
+   ],
+   "via": [
+    472980,
+    472982,
+    472985,
+    473144,
+    473079
+   ],
+   "ways": [
+    914347675
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 36.64,
+   "central_m": 49.56,
+   "offset_m": 13.2,
+   "angle": 88.7,
+   "site": 2591,
+   "name": "시립동부병원앞",
+   "distance": 9.12,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    473145,
+    472983
+   ],
+   "channel": [
+    473057,
+    473060,
+    473061,
+    473062
+   ],
+   "via": [
+    473059,
+    473080,
+    473145,
+    472983,
+    472986
+   ],
+   "ways": [
+    914347427
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 32.32,
+   "central_m": 45.81,
+   "offset_m": 14.77,
+   "angle": 91.4,
+   "site": 2591,
+   "name": "시립동부병원앞",
+   "distance": 9.12,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    482180,
+    482183
+   ],
+   "channel": [
+    482174,
+    482452,
+    482453,
+    482454,
+    482455
+   ],
+   "via": [
+    482173,
+    482176,
+    482178,
+    482180,
+    482183
+   ],
+   "ways": [
+    1069458451
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 57.76,
+   "central_m": 70.15,
+   "offset_m": 13.61,
+   "angle": 83.8,
+   "site": 1168,
+   "name": "길음역",
+   "distance": 10.37,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    493801,
+    493799
+   ],
+   "channel": [
+    493805,
+    495263,
+    495264,
+    495265
+   ],
+   "via": [
+    493803,
+    493801,
+    493799,
+    493951
+   ],
+   "ways": [
+    914347674
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 48.6,
+   "central_m": 63.6,
+   "offset_m": 16.3,
+   "angle": 84.2,
+   "site": 2591,
+   "name": "시립동부병원앞",
+   "distance": 6.49,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    494849,
+    493798
+   ],
+   "channel": [
+    494848,
+    495258,
+    495259,
+    495260,
+    495261,
+    495262
+   ],
+   "via": [
+    494847,
+    494849,
+    493798,
+    493802
+   ],
+   "ways": [
+    914347428
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 45.26,
+   "central_m": 64.83,
+   "offset_m": 19.07,
+   "angle": 95.0,
+   "site": 2591,
+   "name": "시립동부병원앞",
+   "distance": 6.49,
+   "connections": [
+    {
+     "entry": 21,
+     "exit": 6,
+     "offsets": [
+      0.22,
+      0.61
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    505251,
+    504683
+   ],
+   "channel": [
+    694532,
+    696322,
+    694537,
+    696323,
+    696324,
+    696325,
+    694536,
+    696326,
+    696327,
+    696328
+   ],
+   "via": [
+    505249,
+    505250,
+    505251,
+    504683,
+    504685,
+    504686
+   ],
+   "ways": [
+    504510384
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 50.44,
+   "central_m": 71.38,
+   "offset_m": 21.83,
+   "angle": 93.0,
+   "site": 2199,
+   "name": "압구정역",
+   "distance": 5.89,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    506395,
+    506397
+   ],
+   "channel": [
+    504652,
+    504654,
+    505928,
+    505931,
+    505932
+   ],
+   "via": [
+    504653,
+    505232,
+    506394,
+    506395,
+    506397,
+    506988
+   ],
+   "ways": [
+    59054174
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 72.7,
+   "central_m": 85.35,
+   "offset_m": 24.68,
+   "angle": 58.9,
+   "site": 2270,
+   "name": "강남을지병원",
+   "distance": 6.06,
+   "connections": [
+    {
+     "entry": 41,
+     "exit": 32,
+     "offsets": [
+      0.79,
+      0.95
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    506404,
+    506400
+   ],
+   "channel": [
+    506275,
+    506277,
+    506278,
+    506279,
+    505070
+   ],
+   "via": [
+    506276,
+    506403,
+    506404,
+    506400,
+    506402,
+    505233
+   ],
+   "ways": [
+    174699488
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 69.24,
+   "central_m": 103.04,
+   "offset_m": 25.73,
+   "angle": 114.3,
+   "site": 2270,
+   "name": "강남을지병원",
+   "distance": 10.5,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    509355,
+    509358
+   ],
+   "channel": [
+    509356,
+    509625,
+    509626,
+    509627,
+    509628,
+    509629
+   ],
+   "via": [
+    509355,
+    509358,
+    509515
+   ],
+   "ways": [
+    913949669
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 64.12,
+   "central_m": 86.93,
+   "offset_m": 22.82,
+   "angle": 89.7,
+   "site": 2978,
+   "name": "강남역",
+   "distance": 16.66,
+   "connections": [
+    {
+     "entry": 21,
+     "exit": 12,
+     "offsets": [
+      3.08,
+      1.35
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    509506,
+    508907
+   ],
+   "channel": [
+    509016,
+    509018,
+    509019,
+    509020,
+    509021,
+    509022,
+    509023,
+    509024,
+    509025
+   ],
+   "via": [
+    509017,
+    509506,
+    508907,
+    508909,
+    508910
+   ],
+   "ways": [
+    239954010
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 98.65,
+   "central_m": 129.71,
+   "offset_m": 28.85,
+   "angle": 90.6,
+   "site": 2978,
+   "name": "강남역",
+   "distance": 7.66,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 52,
+     "offsets": [
+      1.35,
+      2.85
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    509526,
+    509353
+   ],
+   "channel": [
+    509525,
+    509636,
+    509637,
+    509638,
+    509639,
+    509640
+   ],
+   "via": [
+    509526,
+    509353,
+    509658
+   ],
+   "ways": [
+    914407834
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 76.15,
+   "central_m": 104.83,
+   "offset_m": 30.61,
+   "angle": 88.8,
+   "site": 2978,
+   "name": "강남역",
+   "distance": 10.35,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 70,
+     "offsets": [
+      0.89,
+      1.45
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    509540,
+    509065
+   ],
+   "channel": [
+    509068,
+    509070,
+    509071,
+    509072,
+    509073,
+    509074,
+    509075,
+    509076
+   ],
+   "via": [
+    509069,
+    509540,
+    509065
+   ],
+   "ways": [
+    305539406
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 84.45,
+   "central_m": 109.85,
+   "offset_m": 23.87,
+   "angle": 89.8,
+   "site": 2978,
+   "name": "강남역",
+   "distance": 15.06,
+   "connections": [
+    {
+     "entry": 41,
+     "exit": 30,
+     "offsets": [
+      2.31,
+      0.66
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    511877,
+    511880
+   ],
+   "channel": [
+    534769,
+    513172,
+    513173,
+    513174,
+    513175,
+    513176,
+    513177,
+    513178
+   ],
+   "via": [
+    534768,
+    511876,
+    511877,
+    511880,
+    513243
+   ],
+   "ways": [
+    815640301
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 87.73,
+   "central_m": 104.46,
+   "offset_m": 20.79,
+   "angle": 71.4,
+   "site": 2333,
+   "name": "동대문구청",
+   "distance": 5.01,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 47,
+     "offsets": [
+      0.7,
+      0.41
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    513300,
+    511988
+   ],
+   "channel": [
+    535996,
+    535999,
+    536000,
+    536001
+   ],
+   "via": [
+    535997,
+    536135,
+    513300,
+    511988,
+    513159,
+    535985
+   ],
+   "ways": [
+    815640307
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 51.79,
+   "central_m": 80.67,
+   "offset_m": 25.34,
+   "angle": 107.5,
+   "site": 2333,
+   "name": "동대문구청",
+   "distance": 10.48,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 67,
+     "offsets": [
+      0.6,
+      0.07
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    513331,
+    551069
+   ],
+   "channel": [
+    511839,
+    511842,
+    511844
+   ],
+   "via": [
+    511840,
+    513332,
+    513331,
+    551069,
+    513336
+   ],
+   "ways": [
+    183521041
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 35.86,
+   "central_m": 47.89,
+   "offset_m": 12.86,
+   "angle": 91.3,
+   "site": 2379,
+   "name": "청량리역",
+   "distance": 0.8,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    513515,
+    513516
+   ],
+   "channel": [
+    513514,
+    515368,
+    515369,
+    515370,
+    515371,
+    515372,
+    515373
+   ],
+   "via": [
+    513513,
+    513515,
+    513516,
+    513520
+   ],
+   "ways": [
+    760690426
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 53.27,
+   "central_m": 70.33,
+   "offset_m": 20.35,
+   "angle": 84.2,
+   "site": 2230,
+   "name": "방학사거리",
+   "distance": 10.11,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 68,
+     "offsets": [
+      0.77,
+      0.44
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    513519,
+    513517
+   ],
+   "channel": [
+    513525,
+    515374,
+    515375,
+    515376,
+    515377,
+    515378,
+    515379,
+    515380
+   ],
+   "via": [
+    513523,
+    513521,
+    513519,
+    513517,
+    513528,
+    513529
+   ],
+   "ways": [
+    760690427
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 61.18,
+   "central_m": 86.05,
+   "offset_m": 23.69,
+   "angle": 95.8,
+   "site": 2230,
+   "name": "방학사거리",
+   "distance": 10.11,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 51,
+     "offsets": [
+      0.93,
+      0.12
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    519230,
+    519233
+   ],
+   "channel": [
+    519228,
+    521440,
+    521441,
+    521442,
+    521443,
+    521444,
+    521445
+   ],
+   "via": [
+    519227,
+    519230,
+    519233,
+    521157
+   ],
+   "ways": [
+    914767253
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 59.85,
+   "central_m": 93.31,
+   "offset_m": 28.54,
+   "angle": 103.8,
+   "site": 2338,
+   "name": "세종대왕기념관",
+   "distance": 1.41,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    521061,
+    519663
+   ],
+   "channel": [
+    694541,
+    697051,
+    697052,
+    697053,
+    697054,
+    697055,
+    697056,
+    697057
+   ],
+   "via": [
+    519879,
+    521061,
+    519663,
+    521950
+   ],
+   "ways": [
+    810622937
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 54.88,
+   "central_m": 81.22,
+   "offset_m": 28.57,
+   "angle": 95.2,
+   "site": 388,
+   "name": "고려대역",
+   "distance": 3.37,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    521158,
+    519232
+   ],
+   "channel": [
+    520009,
+    521446,
+    521447,
+    521448,
+    521449,
+    521451,
+    521452
+   ],
+   "via": [
+    520008,
+    521158,
+    519232,
+    519236
+   ],
+   "ways": [
+    914768342
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 81.33,
+   "central_m": 95.49,
+   "offset_m": 21.93,
+   "angle": 65.5,
+   "site": 2338,
+   "name": "세종대왕기념관",
+   "distance": 1.41,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    524119,
+    522102
+   ],
+   "channel": [
+    694543,
+    700146,
+    700147,
+    700148,
+    700149,
+    700150,
+    700151,
+    700152,
+    700153,
+    700154,
+    700155,
+    700156,
+    700157
+   ],
+   "via": [
+    524121,
+    524119,
+    522102,
+    522106
+   ],
+   "ways": [
+    1560443669
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 56.55,
+   "central_m": 74.03,
+   "offset_m": 19.21,
+   "angle": 86.2,
+   "site": 389,
+   "name": "사대부고앞",
+   "distance": 3.09,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 43,
+     "offsets": [
+      0.32,
+      1.37
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    534143,
+    532819
+   ],
+   "channel": [
+    534075,
+    534077,
+    534078,
+    534079,
+    534080,
+    534081
+   ],
+   "via": [
+    534076,
+    534142,
+    534143,
+    532819,
+    532823,
+    532825
+   ],
+   "ways": [
+    488255993
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 94.17,
+   "central_m": 109.79,
+   "offset_m": 31.78,
+   "angle": 73.8,
+   "site": 429,
+   "name": "정의여중입구",
+   "distance": 9.11,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    534743,
+    534744
+   ],
+   "channel": [
+    534740,
+    534747,
+    534748,
+    534750
+   ],
+   "via": [
+    534739,
+    534742,
+    534743,
+    534744,
+    535903
+   ],
+   "ways": [
+    183272608
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 94.22,
+   "central_m": 117.01,
+   "offset_m": 27.48,
+   "angle": 79.4,
+   "site": 1137,
+   "name": "서울시설공단남단",
+   "distance": 1.84,
+   "connections": [
+    {
+     "entry": 21,
+     "exit": 9,
+     "offsets": [
+      2.54,
+      3.67
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    534916,
+    534581
+   ],
+   "channel": [
+    534919,
+    535961,
+    535962,
+    536297
+   ],
+   "via": [
+    534918,
+    534916,
+    534581,
+    534585,
+    534586
+   ],
+   "ways": [
+    526600773,
+    1474056950
+   ],
+   "classes": [
+    "primary_link",
+    "primary_link"
+   ],
+   "direct_m": 75.04,
+   "central_m": 94.81,
+   "offset_m": 25.39,
+   "angle": 76.6,
+   "site": 250,
+   "name": "서울시설공단북단",
+   "distance": 2.58,
+   "connections": [
+    {
+     "entry": 41,
+     "exit": 25,
+     "offsets": [
+      1.56,
+      0.65
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    535902,
+    534745
+   ],
+   "channel": [
+    534753,
+    536033,
+    536034,
+    536035,
+    536036
+   ],
+   "via": [
+    534752,
+    535902,
+    534745,
+    535905
+   ],
+   "ways": [
+    1212940495,
+    815640333
+   ],
+   "classes": [
+    "secondary_link",
+    "secondary_link"
+   ],
+   "direct_m": 65.36,
+   "central_m": 93.81,
+   "offset_m": 26.79,
+   "angle": 97.0,
+   "site": 1137,
+   "name": "서울시설공단남단",
+   "distance": 1.84,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 64,
+     "offsets": [
+      0.94,
+      1.2
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    535939,
+    534584
+   ],
+   "channel": [
+    694547,
+    698384,
+    698385,
+    698386,
+    698387,
+    698388,
+    698389,
+    698390,
+    698391,
+    698392,
+    698393,
+    698394,
+    698395,
+    698396,
+    698397,
+    698398,
+    698399,
+    698400
+   ],
+   "via": [
+    535939,
+    534584,
+    536028
+   ],
+   "ways": [
+    914659583
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 52.61,
+   "central_m": 65.9,
+   "offset_m": 17.67,
+   "angle": 78.1,
+   "site": 250,
+   "name": "서울시설공단북단",
+   "distance": 2.58,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 65,
+     "offsets": [
+      0.49,
+      1.02
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    536029,
+    534582
+   ],
+   "channel": [
+    536027,
+    536057,
+    536058,
+    536059,
+    536060,
+    536061,
+    536062,
+    536063,
+    536064
+   ],
+   "via": [
+    536026,
+    536029,
+    534582,
+    534917
+   ],
+   "ways": [
+    914657711
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 59.61,
+   "central_m": 89.17,
+   "offset_m": 25.61,
+   "angle": 102.9,
+   "site": 250,
+   "name": "서울시설공단북단",
+   "distance": 2.58,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 48,
+     "offsets": [
+      0.18,
+      0.48
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    541013,
+    541015
+   ],
+   "channel": [
+    694556,
+    699336,
+    699337,
+    699338,
+    699339,
+    699340,
+    699341,
+    699342,
+    699343,
+    699344,
+    699345,
+    699346,
+    699347,
+    699348,
+    699349,
+    699350,
+    699351,
+    699352,
+    699353,
+    699354,
+    699355,
+    699356,
+    699357,
+    699358,
+    699359,
+    699360
+   ],
+   "via": [
+    541011,
+    541012,
+    541013,
+    541015,
+    541343
+   ],
+   "ways": [
+    1251522289
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 45.22,
+   "central_m": 59.31,
+   "offset_m": 13.87,
+   "angle": 89.3,
+   "site": 2989,
+   "name": "염곡사거리",
+   "distance": 29.36,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    541189,
+    541000
+   ],
+   "channel": [
+    694560,
+    699292,
+    699293,
+    699294,
+    699295,
+    699296,
+    699297,
+    699298,
+    699299,
+    699300,
+    699301,
+    699302,
+    699303,
+    699304,
+    699305,
+    699306,
+    699307,
+    699308,
+    699309,
+    699310,
+    699311,
+    699312,
+    699313,
+    699314
+   ],
+   "via": [
+    541187,
+    541188,
+    541189,
+    541000,
+    541018
+   ],
+   "ways": [
+    1251522287
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 82.47,
+   "central_m": 101.29,
+   "offset_m": 18.18,
+   "angle": 84.2,
+   "site": 2989,
+   "name": "염곡사거리",
+   "distance": 21.23,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    541280,
+    541002
+   ],
+   "channel": [
+    694561,
+    699315,
+    699316,
+    699317,
+    699318,
+    699319,
+    699320,
+    699321,
+    699322,
+    699323,
+    699324,
+    699325,
+    699326,
+    699327,
+    699328,
+    699329,
+    699330,
+    699331,
+    699332,
+    699333,
+    699334,
+    699335
+   ],
+   "via": [
+    541279,
+    541280,
+    541002,
+    541178,
+    541179
+   ],
+   "ways": [
+    1251522288
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 51.65,
+   "central_m": 67.35,
+   "offset_m": 15.4,
+   "angle": 88.0,
+   "site": 2989,
+   "name": "염곡사거리",
+   "distance": 30.81,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    542651,
+    541999
+   ],
+   "channel": [
+    694563,
+    698401,
+    698402,
+    698403,
+    698404,
+    698405,
+    698406,
+    698407,
+    698408,
+    698409,
+    698410,
+    698411,
+    698412,
+    698413,
+    698414,
+    698415,
+    698416,
+    698417,
+    698418,
+    698419,
+    698420,
+    698421,
+    698422,
+    698423
+   ],
+   "via": [
+    542651,
+    541999,
+    542985
+   ],
+   "ways": [
+    914692598
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 96.77,
+   "central_m": 106.6,
+   "offset_m": 24.49,
+   "angle": 51.1,
+   "site": 3230,
+   "name": "응봉사거리",
+   "distance": 4.39,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 27,
+     "offsets": [
+      0.35,
+      3.14
+     ]
+    },
+    {
+     "entry": 62,
+     "exit": 26,
+     "offsets": [
+      3.05,
+      0.4
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    542659,
+    542952
+   ],
+   "channel": [
+    542658,
+    542817,
+    542818,
+    542819,
+    542820,
+    542821,
+    542822,
+    542823
+   ],
+   "via": [
+    542657,
+    542659,
+    542952,
+    542966,
+    542841,
+    542842,
+    542843,
+    542844,
+    542845
+   ],
+   "ways": [
+    914802145
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 80.14,
+   "central_m": 114.46,
+   "offset_m": 30.77,
+   "angle": 92.5,
+   "site": 821,
+   "name": "성동교",
+   "distance": 1.94,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    545469,
+    545471
+   ],
+   "channel": [
+    505229,
+    505867,
+    505868,
+    505869,
+    505870,
+    505871,
+    505872,
+    505873
+   ],
+   "via": [
+    505228,
+    505230,
+    505231,
+    545469,
+    545471,
+    505282,
+    505283
+   ],
+   "ways": [
+    914562051
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 66.51,
+   "central_m": 87.29,
+   "offset_m": 21.42,
+   "angle": 86.1,
+   "site": 46,
+   "name": "도산공원",
+   "distance": 8.07,
+   "connections": [
+    {
+     "entry": 41,
+     "exit": 33,
+     "offsets": [
+      0.95,
+      0.67
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    545523,
+    545525
+   ],
+   "channel": [
+    545521,
+    545880,
+    545881,
+    545882,
+    545883,
+    545884,
+    545885,
+    545886,
+    545887
+   ],
+   "via": [
+    545520,
+    545522,
+    545523,
+    545525,
+    546001
+   ],
+   "ways": [
+    914561295
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 68.16,
+   "central_m": 91.59,
+   "offset_m": 22.76,
+   "angle": 90.2,
+   "site": 46,
+   "name": "도산공원",
+   "distance": 11.08,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 51,
+     "offsets": [
+      0.62,
+      0.8
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    546000,
+    545813
+   ],
+   "channel": [
+    545889,
+    545891,
+    545892,
+    545893,
+    545894,
+    545895,
+    545896,
+    545897,
+    545898
+   ],
+   "via": [
+    545890,
+    545999,
+    546000,
+    545813,
+    545815
+   ],
+   "ways": [
+    914569969
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 79.94,
+   "central_m": 100.94,
+   "offset_m": 19.78,
+   "angle": 86.3,
+   "site": 46,
+   "name": "도산공원",
+   "distance": 14.09,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 73,
+     "offsets": [
+      0.46,
+      0.81
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    546649,
+    546601
+   ],
+   "channel": [
+    694566,
+    698363,
+    698364,
+    698365,
+    698366,
+    698367,
+    698368,
+    698369,
+    698370,
+    698371,
+    698372,
+    698373,
+    698374,
+    698375,
+    698376,
+    698377,
+    698378,
+    698379,
+    698380,
+    698381,
+    698382,
+    698383
+   ],
+   "via": [
+    546648,
+    546649,
+    546601,
+    546603
+   ],
+   "ways": [
+    914571221
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 43.43,
+   "central_m": 68.09,
+   "offset_m": 19.01,
+   "angle": 112.7,
+   "site": 32,
+   "name": "서울세관",
+   "distance": 13.82,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    547809,
+    547812
+   ],
+   "channel": [
+    694568,
+    698474,
+    698475,
+    698476,
+    698477,
+    698478,
+    698479,
+    698480,
+    698481,
+    698482,
+    698483,
+    698484,
+    698485,
+    698486,
+    698487,
+    698488,
+    698489,
+    698490
+   ],
+   "via": [
+    547809,
+    547812
+   ],
+   "ways": [
+    914904187
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 51.9,
+   "central_m": 81.55,
+   "offset_m": 26.0,
+   "angle": 105.1,
+   "site": 2984,
+   "name": "논현경복아파트",
+   "distance": 9.23,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    548306,
+    548308
+   ],
+   "channel": [
+    694569,
+    698491,
+    698492,
+    698493,
+    698494,
+    698495,
+    698496,
+    698497,
+    698498,
+    698499,
+    698500,
+    698501
+   ],
+   "via": [
+    548306,
+    548308
+   ],
+   "ways": [
+    914909449
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 41.23,
+   "central_m": 68.91,
+   "offset_m": 24.1,
+   "angle": 108.6,
+   "site": 2984,
+   "name": "논현경복아파트",
+   "distance": 10.13,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    553047,
+    553039
+   ],
+   "channel": [
+    694574,
+    698446,
+    698447,
+    698448,
+    698449,
+    698450,
+    698451,
+    698452,
+    698453,
+    698454,
+    698455,
+    698456,
+    698457,
+    698458,
+    698459,
+    698460
+   ],
+   "via": [
+    553044,
+    552611,
+    553047,
+    553039,
+    553042,
+    553043
+   ],
+   "ways": [
+    914777389
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 49.95,
+   "central_m": 70.65,
+   "offset_m": 19.47,
+   "angle": 105.8,
+   "site": 2381,
+   "name": "청량리굴다리",
+   "distance": 5.73,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 67,
+     "offsets": [
+      0.49,
+      0.37
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    560532,
+    560530
+   ],
+   "channel": [
+    560257,
+    560260,
+    560261,
+    560262,
+    560263,
+    560264,
+    560265,
+    560266,
+    560267
+   ],
+   "via": [
+    560258,
+    560534,
+    560532,
+    560530,
+    562155,
+    560155,
+    562153
+   ],
+   "ways": [
+    393772394
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 65.78,
+   "central_m": 102.23,
+   "offset_m": 30.96,
+   "angle": 100.6,
+   "site": 2393,
+   "name": "시조사삼거리",
+   "distance": 5.65,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    562158,
+    560529
+   ],
+   "channel": [
+    560245,
+    560249,
+    560250,
+    560251,
+    560252,
+    560253,
+    560254,
+    560255,
+    560256
+   ],
+   "via": [
+    560247,
+    562158,
+    560529,
+    560533,
+    560535
+   ],
+   "ways": [
+    393772391
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 85.93,
+   "central_m": 110.06,
+   "offset_m": 28.75,
+   "angle": 84.7,
+   "site": 2393,
+   "name": "시조사삼거리",
+   "distance": 5.65,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    568331,
+    568329
+   ],
+   "channel": [
+    568333,
+    568992,
+    568993,
+    568994,
+    568995,
+    568996,
+    568997,
+    568998
+   ],
+   "via": [
+    568331,
+    568329
+   ],
+   "ways": [
+    914782729
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 50.92,
+   "central_m": 72.43,
+   "offset_m": 24.42,
+   "angle": 91.0,
+   "site": 782,
+   "name": "월계2교",
+   "distance": 5.94,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    568946,
+    568327
+   ],
+   "channel": [
+    568944,
+    568999,
+    569000,
+    569001,
+    569002,
+    569003,
+    569004,
+    569005,
+    569006
+   ],
+   "via": [
+    568943,
+    568946,
+    568327
+   ],
+   "ways": [
+    914782945
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 71.59,
+   "central_m": 97.35,
+   "offset_m": 28.67,
+   "angle": 87.9,
+   "site": 782,
+   "name": "월계2교",
+   "distance": 5.94,
+   "connections": [
+    {
+     "entry": 1,
+     "exit": 67,
+     "offsets": [
+      0.08,
+      1.67
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    569478,
+    604491
+   ],
+   "channel": [
+    569288,
+    569435,
+    604646,
+    604647,
+    604648,
+    604649,
+    604650,
+    604651
+   ],
+   "via": [
+    569289,
+    569478,
+    604491,
+    604742,
+    604740
+   ],
+   "ways": [
+    915022349
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 72.41,
+   "central_m": 83.15,
+   "offset_m": 18.61,
+   "angle": 43.0,
+   "site": 1328,
+   "name": "인덕대학입구",
+   "distance": 9.11,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    580961,
+    580963
+   ],
+   "channel": [
+    580432,
+    580434,
+    580435,
+    580436,
+    580437,
+    580438
+   ],
+   "via": [
+    580433,
+    580961,
+    580963,
+    580984,
+    580985
+   ],
+   "ways": [
+    46677380
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 137.01,
+   "central_m": 156.43,
+   "offset_m": 26.99,
+   "angle": 61.7,
+   "site": 42,
+   "name": "영동대교남단",
+   "distance": 8.9,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    584720,
+    584685
+   ],
+   "channel": [
+    584718,
+    584777,
+    584778,
+    584779,
+    584780,
+    584781,
+    584782,
+    584783,
+    584784,
+    584785
+   ],
+   "via": [
+    584717,
+    584719,
+    584720,
+    584685
+   ],
+   "ways": [
+    914921211
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 70.91,
+   "central_m": 88.79,
+   "offset_m": 18.41,
+   "angle": 81.6,
+   "site": 2954,
+   "name": "매봉터널",
+   "distance": 9.02,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    584738,
+    584672
+   ],
+   "channel": [
+    584739,
+    584786,
+    584787,
+    584788,
+    584789,
+    584790,
+    584791,
+    584792
+   ],
+   "via": [
+    584738,
+    584672,
+    584674,
+    584675
+   ],
+   "ways": [
+    914921775
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 58.91,
+   "central_m": 84.62,
+   "offset_m": 23.42,
+   "angle": 97.7,
+   "site": 2954,
+   "name": "매봉터널",
+   "distance": 14.43,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    588802,
+    588804
+   ],
+   "channel": [
+    694589,
+    698502,
+    698503,
+    698504,
+    698505,
+    698506,
+    698507,
+    698508,
+    698509,
+    698510,
+    698511,
+    698512,
+    698513,
+    698514,
+    698515,
+    698516,
+    698517,
+    698518,
+    698519,
+    698520,
+    698521,
+    698522,
+    698523,
+    698524
+   ],
+   "via": [
+    588801,
+    588802,
+    588804,
+    589087
+   ],
+   "ways": [
+    914953184
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 87.83,
+   "central_m": 129.24,
+   "offset_m": 36.29,
+   "angle": 106.2,
+   "site": 1741,
+   "name": "온수골사거리",
+   "distance": 10.71,
+   "connections": [
+    {
+     "entry": 41,
+     "exit": 28,
+     "offsets": [
+      0.58,
+      1.03
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    589173,
+    589090
+   ],
+   "channel": [
+    589017,
+    589019,
+    589020,
+    589021,
+    589022,
+    589023,
+    589024,
+    589025
+   ],
+   "via": [
+    589018,
+    589173,
+    589090,
+    589093
+   ],
+   "ways": [
+    706753554
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 78.94,
+   "central_m": 115.7,
+   "offset_m": 29.48,
+   "angle": 108.2,
+   "site": 1741,
+   "name": "온수골사거리",
+   "distance": 10.54,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    607841,
+    607839
+   ],
+   "channel": [
+    607849,
+    608318,
+    608319
+   ],
+   "via": [
+    607847,
+    607845,
+    607843,
+    607841,
+    607839,
+    607911
+   ],
+   "ways": [
+    468668081
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 100.77,
+   "central_m": 125.67,
+   "offset_m": 36.45,
+   "angle": 68.1,
+   "site": 2366,
+   "name": "장한평역",
+   "distance": 9.94,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    607873,
+    607871
+   ],
+   "channel": [
+    694603,
+    698532,
+    694607,
+    698533,
+    698534,
+    698535,
+    698536,
+    698537,
+    698538,
+    698539,
+    698540,
+    698541,
+    698542,
+    698543,
+    698544,
+    698545,
+    698546,
+    698547
+   ],
+   "via": [
+    607875,
+    607873,
+    607871,
+    607970
+   ],
+   "ways": [
+    915102059
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 80.34,
+   "central_m": 122.17,
+   "offset_m": 41.67,
+   "angle": 100.8,
+   "site": 2331,
+   "name": "서울교통공사",
+   "distance": 11.54,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    608321,
+    607838
+   ],
+   "channel": [
+    608320,
+    608322
+   ],
+   "via": [
+    608321,
+    607838,
+    607842,
+    607844,
+    607846
+   ],
+   "ways": [
+    468668496
+   ],
+   "classes": [
+    "tertiary_link"
+   ],
+   "direct_m": 75.64,
+   "central_m": 125.89,
+   "offset_m": 50.37,
+   "angle": 112.0,
+   "site": 2366,
+   "name": "장한평역",
+   "distance": 9.94,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    608729,
+    608715
+   ],
+   "channel": [
+    607939,
+    607941
+   ],
+   "via": [
+    607940,
+    608728,
+    608729,
+    608715,
+    608717
+   ],
+   "ways": [
+    175357627
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 90.59,
+   "central_m": 121.53,
+   "offset_m": 40.02,
+   "angle": 85.1,
+   "site": 2366,
+   "name": "장한평역",
+   "distance": 10.42,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    608805,
+    608784
+   ],
+   "channel": [
+    608806,
+    608888,
+    608889
+   ],
+   "via": [
+    608805,
+    608784
+   ],
+   "ways": [
+    468746624
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 43.77,
+   "central_m": 65.72,
+   "offset_m": 20.37,
+   "angle": 99.8,
+   "site": 2991,
+   "name": "구룡터널",
+   "distance": 5.78,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    615247,
+    615251
+   ],
+   "channel": [
+    615248,
+    616590
+   ],
+   "via": [
+    615247,
+    615251
+   ],
+   "ways": [
+    1209941695
+   ],
+   "classes": [
+    "tertiary_link"
+   ],
+   "direct_m": 26.55,
+   "central_m": 30.88,
+   "offset_m": 8.88,
+   "angle": 63.2,
+   "site": 3005,
+   "name": "구서울의료원",
+   "distance": 3.05,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    616120,
+    615249
+   ],
+   "channel": [
+    616124,
+    616588,
+    616589
+   ],
+   "via": [
+    616122,
+    616120,
+    615249,
+    616036
+   ],
+   "ways": [
+    1209941694
+   ],
+   "classes": [
+    "tertiary_link"
+   ],
+   "direct_m": 38.85,
+   "central_m": 66.12,
+   "offset_m": 22.63,
+   "angle": 113.4,
+   "site": 3005,
+   "name": "구서울의료원",
+   "distance": 3.05,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    617160,
+    617134
+   ],
+   "channel": [
+    694613,
+    695922,
+    695923,
+    695924,
+    695925,
+    695926,
+    695927,
+    695928
+   ],
+   "via": [
+    617158,
+    617159,
+    617160,
+    617134,
+    617136
+   ],
+   "ways": [
+    471829174
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 56.56,
+   "central_m": 73.35,
+   "offset_m": 18.28,
+   "angle": 86.6,
+   "site": 2971,
+   "name": "삼성역",
+   "distance": 32.21,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    617470,
+    617117
+   ],
+   "channel": [
+    694614,
+    695911,
+    695912,
+    695913,
+    695914,
+    695915,
+    695916,
+    695917,
+    695918,
+    695919,
+    695920,
+    695921
+   ],
+   "via": [
+    617382,
+    617469,
+    617470,
+    617117,
+    617468
+   ],
+   "ways": [
+    471829173
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 47.77,
+   "central_m": 62.41,
+   "offset_m": 14.92,
+   "angle": 87.5,
+   "site": 2971,
+   "name": "삼성역",
+   "distance": 30.4,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    617653,
+    616961
+   ],
+   "channel": [
+    617630,
+    617633,
+    617634,
+    617635,
+    617636,
+    617637,
+    617638,
+    617639,
+    617640,
+    617641
+   ],
+   "via": [
+    617632,
+    617653,
+    616961
+   ],
+   "ways": [
+    921192696
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 55.43,
+   "central_m": 67.57,
+   "offset_m": 11.99,
+   "angle": 85.3,
+   "site": 2215,
+   "name": "현대백화점무역센터",
+   "distance": 13.28,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    618787,
+    618233
+   ],
+   "channel": [
+    618508,
+    618510,
+    618511,
+    618512,
+    618513,
+    618514,
+    618515
+   ],
+   "via": [
+    618509,
+    618786,
+    618787,
+    618233,
+    618235
+   ],
+   "ways": [
+    443039917
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 97.13,
+   "central_m": 127.09,
+   "offset_m": 27.31,
+   "angle": 93.3,
+   "site": 2951,
+   "name": "대치역",
+   "distance": 3.09,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    621149,
+    621147
+   ],
+   "channel": [
+    621152,
+    621154,
+    621155,
+    621156
+   ],
+   "via": [
+    621151,
+    621149,
+    621147,
+    621157
+   ],
+   "ways": [
+    909280581
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 79.63,
+   "central_m": 130.17,
+   "offset_m": 50.19,
+   "angle": 99.7,
+   "site": 2365,
+   "name": "장안동삼거리",
+   "distance": 9.57,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    621158,
+    621145
+   ],
+   "channel": [
+    619997,
+    621135,
+    621136,
+    621137
+   ],
+   "via": [
+    619998,
+    621142,
+    621158,
+    621145,
+    621143
+   ],
+   "ways": [
+    909280578
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 103.35,
+   "central_m": 120.0,
+   "offset_m": 31.19,
+   "angle": 63.1,
+   "site": 2365,
+   "name": "장안동삼거리",
+   "distance": 9.57,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    631940,
+    631938
+   ],
+   "channel": [
+    631950,
+    633912,
+    633913,
+    633914,
+    633915,
+    633916,
+    633917,
+    633918,
+    633919,
+    633920,
+    633921,
+    633922,
+    633923,
+    633924,
+    633925,
+    633926,
+    633927,
+    633928,
+    633929,
+    633930,
+    633931
+   ],
+   "via": [
+    631948,
+    631946,
+    631944,
+    631942,
+    631940,
+    631938,
+    632233,
+    632234,
+    632235
+   ],
+   "ways": [
+    810680686
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 103.6,
+   "central_m": 122.6,
+   "offset_m": 18.15,
+   "angle": 82.8,
+   "site": 456,
+   "name": "월릉교",
+   "distance": 5.12,
+   "connections": [
+    {
+     "entry": 21,
+     "exit": 9,
+     "offsets": [
+      0.32,
+      0.75
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    636442,
+    636445
+   ],
+   "channel": [
+    636440,
+    637575,
+    637576,
+    637577
+   ],
+   "via": [
+    636439,
+    636442,
+    636445
+   ],
+   "ways": [
+    1335877215
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 41.06,
+   "central_m": 60.45,
+   "offset_m": 16.15,
+   "angle": 104.9,
+   "site": 1746,
+   "name": "하계역",
+   "distance": 7.05,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    638846,
+    638849
+   ],
+   "channel": [
+    638842,
+    639557,
+    639558,
+    639559,
+    639560
+   ],
+   "via": [
+    638841,
+    638844,
+    638846,
+    638849,
+    638908,
+    638906
+   ],
+   "ways": [
+    393793281
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 112.89,
+   "central_m": 140.57,
+   "offset_m": 37.88,
+   "angle": 65.6,
+   "site": 2367,
+   "name": "장안동사거리",
+   "distance": 2.06,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    638851,
+    638850
+   ],
+   "channel": [
+    638857,
+    639550,
+    639551,
+    639552
+   ],
+   "via": [
+    638855,
+    638853,
+    638851,
+    638850,
+    638911
+   ],
+   "ways": [
+    393793281
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 99.9,
+   "central_m": 134.98,
+   "offset_m": 43.03,
+   "angle": 87.5,
+   "site": 2367,
+   "name": "장안동사거리",
+   "distance": 2.06,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    638909,
+    638848
+   ],
+   "channel": [
+    638905,
+    639544,
+    639545,
+    639546,
+    639547,
+    639548,
+    639549
+   ],
+   "via": [
+    638904,
+    638907,
+    638909,
+    638848,
+    638852,
+    638854
+   ],
+   "ways": [
+    393793281
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 97.34,
+   "central_m": 143.18,
+   "offset_m": 49.62,
+   "angle": 94.7,
+   "site": 2367,
+   "name": "장안동사거리",
+   "distance": 2.06,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    638910,
+    638847
+   ],
+   "channel": [
+    638914,
+    639553,
+    639554,
+    639555,
+    639556
+   ],
+   "via": [
+    638912,
+    638910,
+    638847,
+    638845,
+    638843
+   ],
+   "ways": [
+    393793281
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 81.31,
+   "central_m": 132.37,
+   "offset_m": 50.05,
+   "angle": 112.3,
+   "site": 2367,
+   "name": "장안동사거리",
+   "distance": 2.06,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    647273,
+    647245
+   ],
+   "channel": [
+    647256,
+    647258,
+    647259,
+    647260,
+    647261,
+    647262,
+    647263
+   ],
+   "via": [
+    647257,
+    647272,
+    647273,
+    647245,
+    647247
+   ],
+   "ways": [
+    967697628
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 55.93,
+   "central_m": 78.65,
+   "offset_m": 20.02,
+   "angle": 95.9,
+   "site": 1672,
+   "name": "어린이대공원역",
+   "distance": 7.41,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 47,
+     "offsets": [
+      3.52,
+      5.42
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    650756,
+    650758
+   ],
+   "channel": [
+    694624,
+    698715,
+    698716,
+    698717,
+    698718,
+    698719,
+    698720,
+    698721
+   ],
+   "via": [
+    650755,
+    650756,
+    650758
+   ],
+   "ways": [
+    1042080970
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 55.2,
+   "central_m": 73.73,
+   "offset_m": 19.17,
+   "angle": 91.0,
+   "site": 126,
+   "name": "종합운동장",
+   "distance": 11.6,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    652497,
+    652499
+   ],
+   "channel": [
+    694630,
+    699469,
+    699470,
+    699471,
+    699472,
+    699473,
+    699474,
+    699475,
+    699476,
+    699477,
+    699478,
+    699479
+   ],
+   "via": [
+    652495,
+    652496,
+    652497,
+    652499
+   ],
+   "ways": [
+    1336757587
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 53.31,
+   "central_m": 73.04,
+   "offset_m": 21.69,
+   "angle": 88.9,
+   "site": 2949,
+   "name": "학여울역",
+   "distance": 17.02,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    652719,
+    652409
+   ],
+   "channel": [
+    694632,
+    699460,
+    699461,
+    699462,
+    699463,
+    699464,
+    699465,
+    699466,
+    699467,
+    699468
+   ],
+   "via": [
+    652718,
+    652719,
+    652409,
+    652702
+   ],
+   "ways": [
+    1336757586
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 59.11,
+   "central_m": 78.5,
+   "offset_m": 21.77,
+   "angle": 82.4,
+   "site": 2949,
+   "name": "학여울역",
+   "distance": 11.79,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    653186,
+    653152
+   ],
+   "channel": [
+    694633,
+    699921,
+    699922,
+    699923,
+    699924,
+    699925,
+    699926,
+    699927
+   ],
+   "via": [
+    653184,
+    653186,
+    653152
+   ],
+   "ways": [
+    1491841405
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 49.12,
+   "central_m": 81.19,
+   "offset_m": 25.85,
+   "angle": 112.0,
+   "site": 2962,
+   "name": "일원초교",
+   "distance": 11.86,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    653295,
+    653274
+   ],
+   "channel": [
+    694634,
+    699491,
+    699492,
+    699493,
+    699494,
+    699495,
+    699496,
+    699497,
+    699498,
+    699499,
+    699500,
+    699501,
+    699502,
+    699503,
+    699504,
+    699505
+   ],
+   "via": [
+    653297,
+    653295,
+    653274,
+    653310
+   ],
+   "ways": [
+    1336757660
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 52.68,
+   "central_m": 70.81,
+   "offset_m": 19.25,
+   "angle": 88.7,
+   "site": 2961,
+   "name": "대모산입구역",
+   "distance": 14.22,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    653760,
+    653757
+   ],
+   "channel": [
+    653764,
+    655077,
+    655078,
+    655079,
+    655080,
+    655081,
+    655082,
+    655083,
+    655084,
+    655085,
+    655086
+   ],
+   "via": [
+    653762,
+    653760,
+    653757,
+    655072
+   ],
+   "ways": [
+    576291456
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 99.26,
+   "central_m": 133.19,
+   "offset_m": 36.96,
+   "angle": 87.6,
+   "site": 2721,
+   "name": "장안교",
+   "distance": 3.18,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 49,
+     "offsets": [
+      0.58,
+      0.85
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    653776,
+    653779
+   ],
+   "channel": [
+    694635,
+    700094,
+    700095,
+    700096,
+    700097,
+    700098
+   ],
+   "via": [
+    653772,
+    653774,
+    653776,
+    653779,
+    653833
+   ],
+   "ways": [
+    1537459953
+   ],
+   "classes": [
+    "secondary_link"
+   ],
+   "direct_m": 50.85,
+   "central_m": 87.91,
+   "offset_m": 33.16,
+   "angle": 109.7,
+   "site": 1231,
+   "name": "유수지주차장",
+   "distance": 4.69,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    655143,
+    653758
+   ],
+   "channel": [
+    655124,
+    655127,
+    655128,
+    655129
+   ],
+   "via": [
+    655125,
+    655143,
+    653758,
+    655894
+   ],
+   "ways": [
+    815819829
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 59.94,
+   "central_m": 101.67,
+   "offset_m": 41.4,
+   "angle": 107.0,
+   "site": 2721,
+   "name": "장안교",
+   "distance": 3.18,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    655895,
+    653756
+   ],
+   "channel": [
+    655130,
+    655133,
+    655134,
+    655135,
+    655136
+   ],
+   "via": [
+    655132,
+    655895,
+    653756,
+    653761
+   ],
+   "ways": [
+    815819830
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 80.32,
+   "central_m": 111.71,
+   "offset_m": 35.54,
+   "angle": 91.2,
+   "site": 2721,
+   "name": "장안교",
+   "distance": 3.18,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    659822,
+    659826
+   ],
+   "channel": [
+    694637,
+    695297,
+    695298,
+    695299,
+    695300,
+    695301,
+    694636,
+    695302,
+    695303,
+    695304,
+    695305,
+    695306,
+    695307,
+    695308
+   ],
+   "via": [
+    659820,
+    659822,
+    659826,
+    660723
+   ],
+   "ways": [
+    323040658
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 50.9,
+   "central_m": 78.73,
+   "offset_m": 23.66,
+   "angle": 108.0,
+   "site": 881,
+   "name": "면목2동",
+   "distance": 1.73,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    670675,
+    670611
+   ],
+   "channel": [
+    694641,
+    697078,
+    697079,
+    697080,
+    697081,
+    697082,
+    697083,
+    697084,
+    697085,
+    697086
+   ],
+   "via": [
+    670677,
+    670675,
+    670611,
+    670616
+   ],
+   "ways": [
+    816484831
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 63.06,
+   "central_m": 84.31,
+   "offset_m": 20.24,
+   "angle": 91.2,
+   "site": 877,
+   "name": "장평교",
+   "distance": 0.52,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    683489,
+    683223
+   ],
+   "channel": [
+    694646,
+    699506,
+    699507,
+    699508,
+    699509,
+    699510,
+    699511,
+    699512,
+    699513,
+    699514
+   ],
+   "via": [
+    683489,
+    683223
+   ],
+   "ways": [
+    1336757995
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 50.27,
+   "central_m": 71.11,
+   "offset_m": 23.0,
+   "angle": 91.1,
+   "site": 2994,
+   "name": "삼성서울병원앞",
+   "distance": 5.67,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    688488,
+    237645
+   ],
+   "channel": [
+    688489,
+    688490,
+    688491,
+    688492,
+    688493,
+    688494,
+    688495,
+    688496,
+    688497,
+    688498
+   ],
+   "via": [
+    688488,
+    237645
+   ],
+   "ways": [
+    911114423
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 84.88,
+   "central_m": 111.33,
+   "offset_m": 25.84,
+   "angle": 88.6,
+   "site": 3617,
+   "name": "상암사거리",
+   "distance": 5.86,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    688505,
+    236984
+   ],
+   "channel": [
+    688499,
+    688501,
+    688502,
+    688503,
+    688504
+   ],
+   "via": [
+    688500,
+    688505,
+    236984
+   ],
+   "ways": [
+    911114424
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 63.03,
+   "central_m": 93.33,
+   "offset_m": 28.89,
+   "angle": 97.4,
+   "site": 3617,
+   "name": "상암사거리",
+   "distance": 6.24,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    690907,
+    350463
+   ],
+   "channel": [
+    694656,
+    694731,
+    694732,
+    694733,
+    694734,
+    694735,
+    694736,
+    694737,
+    694738,
+    694739,
+    694740
+   ],
+   "via": [
+    690905,
+    690906,
+    690907,
+    350463
+   ],
+   "ways": [
+    59274323
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 92.95,
+   "central_m": 136.87,
+   "offset_m": 37.83,
+   "angle": 104.7,
+   "site": 2162,
+   "name": "복정역",
+   "distance": 17.06,
+   "connections": [
+    {
+     "entry": 61,
+     "exit": 53,
+     "offsets": [
+      2.03,
+      2.32
+     ]
+    },
+    {
+     "entry": 62,
+     "exit": 52,
+     "offsets": [
+      1.22,
+      0.92
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    691394,
+    372925
+   ],
+   "channel": [
+    694659,
+    699041,
+    699042,
+    699043,
+    699044,
+    699045,
+    699046,
+    699047,
+    699048,
+    699049
+   ],
+   "via": [
+    691393,
+    691394,
+    372925,
+    372928
+   ],
+   "ways": [
+    1206205747
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 78.14,
+   "central_m": 119.84,
+   "offset_m": 33.12,
+   "angle": 108.5,
+   "site": 4623,
+   "name": "마천터널",
+   "distance": 8.26,
+   "connections": [
+    {
+     "entry": 21,
+     "exit": 8,
+     "offsets": [
+      0.51,
+      0.04
+     ]
+    }
+   ]
+  },
+  {
+   "branched": false,
+   "corner": [
+    692664,
+    584688
+   ],
+   "channel": [
+    692662,
+    692665,
+    692666,
+    692667,
+    692668,
+    692669,
+    692670,
+    692671,
+    692672
+   ],
+   "via": [
+    692661,
+    692663,
+    692664,
+    584688,
+    584690
+   ],
+   "ways": [
+    914919949
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 68.89,
+   "central_m": 87.05,
+   "offset_m": 18.17,
+   "angle": 83.3,
+   "site": 2954,
+   "name": "매봉터널",
+   "distance": 11.45,
+   "connections": []
+  },
+  {
+   "branched": false,
+   "corner": [
+    692835,
+    608913
+   ],
+   "channel": [
+    692836,
+    692837
+   ],
+   "via": [
+    692835,
+    608913
+   ],
+   "ways": [
+    361606226
+   ],
+   "classes": [
+    "primary_link"
+   ],
+   "direct_m": 43.77,
+   "central_m": 61.19,
+   "offset_m": 15.55,
+   "angle": 95.1,
+   "site": 2991,
+   "name": "구룡터널",
+   "distance": 10.34,
+   "connections": []
+  }
+ ]
+}

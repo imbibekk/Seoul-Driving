@@ -1,0 +1,30 @@
+{
+  "assignments": 12708,
+  "eligible": [
+    "A004_A",
+    "Atlas shape",
+    "registered"
+  ],
+  "sites": 8610,
+  "segments": 9256,
+  "fragments": 6347,
+  "tiles": 531,
+  "excluded_m": 52673.11,
+  "circle_ways": 37,
+  "circle_fragments": 39,
+  "circle_source_count": 39,
+  "circle_visible": 21,
+  "circles_with_paint": 19,
+  "declined": {
+    "elevated, closed or already one way": 1,
+    "unconfirmed direction": 1
+  },
+  "inputs": {
+    "PilotRules.bin": "1cb818a0bae03de7e7acd7d5079983fcceed8907a50cb708284f8d646e5132d5",
+    "graph.bin": "c56bea2fa7950b3e729c14ef7217a04e2fe092eac3585a11b23c1319d8454ae9",
+    "matched.json": "fbb8d915f4dec4d4c28c508a7da8dd2227f41f16aa509982cda3ad67ef2fd424",
+    "CrossingAssignments.csv": "bc4288929b7bf06449e4075295aee6bc415e9a9e078a6a4d3487b226d0ef7288",
+    "CrossingGround.json": "1dd19c9fe36b8fa458186c23fb122f20d25605483144e0e7b63a031e1a023e6b",
+    "roads.npz": "af87f13751159ecaf97cbd6e36fce278772c18bb3cfdb0281ca1d0920066d521"
+  }
+}

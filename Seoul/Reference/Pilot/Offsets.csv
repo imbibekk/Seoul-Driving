@@ -1,0 +1,404 @@
+﻿index,id,type,name,district,gap_m,outside,chosen_edge,closest_edge,closest_way,road,class,closest_axis_m,closest_status
+464,platform-61,platform,지축,,344.852,1,700661,700661,545833464,동축로,residential,343.25,outside playable city
+569,platform-166,platform,미사,,992.484,1,379770,379770,907586054,풍산로,tertiary,997.66,outside playable city
+570,platform-167,platform,하남풍산,,1881.396,1,700780,700780,907196614,미사강변서로,residential,1879.88,outside playable city
+571,platform-168,platform,하남시청,,2327.213,1,691643,379877,908069312,조정대로,busway,2308.82,outside playable city
+572,platform-169,platform,하남검단산,,3789.623,1,691643,379877,908069312,조정대로,busway,3771.32,outside playable city
+619,platform-216,platform,장암,,1103.766,1,558197,558520,768712232,창포원로,tertiary,851.72,outside playable city
+657,platform-254,platform,철산,,811.093,1,273575,688926,478543920,서부간선로,trunk,806.79,outside playable city
+658,platform-255,platform,광명사거리,,295.628,1,21859,21859,249998720,개봉로1길,residential,295.63,outside playable city
+673,platform-270,platform,남위례,,1132.370,1,690925,350695,1207058660,,service,972.84,outside playable city
+674,platform-271,platform,산성,,1942.071,1,691151,691151,908686293,위례중앙로,secondary,1939.86,outside playable city
+675,platform-272,platform,남한산성입구,,2768.396,1,691151,691151,908686293,위례중앙로,secondary,2765.91,outside playable city
+676,platform-273,platform,단대오거리,,3352.667,1,691151,691151,908686293,위례중앙로,secondary,3350.32,outside playable city
+677,platform-274,platform,신흥,,3542.520,1,690925,350688,1207058660,,service,3354.66,outside playable city
+678,platform-275,platform,수진,,3514.373,1,340799,340880,1384129320,헌릉로758길,tertiary,3490.43,outside playable city
+679,platform-276,platform,모란,,3376.495,1,340764,340762,431942219,,residential,3377.41,outside playable city
+755,osmrail-355172812,osmrail,구일,Guro-gu,155.046,0,8265,8479,520935921,,trunk_link,127.81,"ramp, expressway, bridge or covered road"
+1162,dong-11290650,dong,정릉4동,Seongbuk-gu,620.110,0,388140,388281,380844036,보국문로,service,209.02,no usable route to the gate
+1178,dong-11305603,dong,번2동,Gangbuk-gu,160.521,0,530783,530783,380240546,오현로25마길,residential,158.49,connected road
+1179,dong-11305608,dong,번3동,Gangbuk-gu,217.997,0,529340,529340,380250082,월계로,residential,216.61,connected road
+1197,dong-11305645,dong,우이동,Gangbuk-gu,255.171,0,405090,405056,1159858389,,service,255.78,connected road
+1198,dong-11305660,dong,인수동,Gangbuk-gu,156.763,0,415003,415003,380780287,삼각산로,residential,154.76,connected road
+1209,dong-11170630,dong,이촌1동,Yongsan-gu,214.743,0,687494,687494,955603680,서빙고로62길,service,213.13,connected road
+1210,dong-11170640,dong,이촌2동,Yongsan-gu,188.790,0,103893,103661,474954574,강변북로,trunk,154.15,"ramp, expressway, bridge or covered road"
+1238,dong-11215770,dong,중곡4동,Gwangjin-gu,230.278,0,317765,317765,37399188,긴고랑로,residential,230.52,connected road
+1239,dong-11215780,dong,능동,Gwangjin-gu,182.307,0,677719,677720,417136973,천호대로116길,residential,183.48,connected road
+1253,dong-11260575,dong,면목3?8동,Jungnang-gu,160.258,0,309207,308921,470492223,용마산로84길,residential,73.76,no usable route to the gate
+1263,dong-11260690,dong,신내2동,Jungnang-gu,162.161,0,315326,315325,37400097,신내로15길,tertiary,163.76,connected road
+1274,dong-11350600,dong,공릉2동,Nowon-gu,227.527,0,317683,317683,381106507,,residential,225.06,connected road
+1279,dong-11350624,dong,중계4동,Nowon-gu,312.155,0,656633,656635,380640230,덕릉로86길,residential,307.47,connected road
+1280,dong-11350665,dong,상계3?4동,Nowon-gu,166.077,0,657991,658278,413992402,덕릉로141나길,service,51.48,insufficient vehicle clearance
+1287,dong-11380520,dong,불광1동,Eunpyeong-gu,307.056,0,139214,139567,901412402,,residential,285.11,no usable route to the gate
+1310,dong-11410660,dong,홍은1동,Seodaemun-gu,155.370,0,111099,111184,237395497,홍은중앙로7길,residential,57.21,no usable route to the gate
+1320,dong-11350630,dong,상계1동,Nowon-gu,607.095,0,590828,590717,781418404,,service,604.71,access or barrier
+1334,dong-11320521,dong,도봉1동,Dobong-gu,704.624,0,475394,475394,412503814,도봉로169라길,residential,702.56,connected road
+1373,dong-11650610,dong,방배2동,Seocho-gu,410.592,0,691798,691798,303542406,전원말길,residential,408.61,connected road
+1377,dong-11650652,dong,양재2동,Seocho-gu,390.343,0,701212,701212,375713527,,service,388.87,connected road
+1422,dong-11590650,dong,사당4동,Dongjak-gu,267.263,0,73097,73240,278200137,사당로16사길,service,3.82,insufficient vehicle clearance
+1426,dong-11590680,dong,신대방2동,Dongjak-gu,170.339,0,196047,195670,616210215,,service,75.49,access or barrier
+1429,dong-11620565,dong,성현동,Gwanak-gu,159.595,0,130751,131293,412719649,,service,14.81,access or barrier
+1436,dong-11620630,dong,남현동,Gwanak-gu,503.142,0,293728,75106,1585759896,,service,369.36,no usable route to the gate
+1444,dong-11620735,dong,대학동,Gwanak-gu,156.674,0,119802,119802,1513607848,,service,158.27,connected road
+1452,dong-11500620,dong,공항동,Gangseo-gu,639.191,0,62264,63550,799020324,,service,78.12,access or barrier
+1479,dong-11710566,dong,오륜동,Songpa-gu,164.622,0,357054,356486,239950534,,service,63.69,access or barrier
+1490,dong-11710520,dong,풍납2동,Songpa-gu,153.159,0,334872,334295,85983767,강동대로,primary,12.92,"ramp, expressway, bridge or covered road"
+1595,area-123,area,보라매공원,Dongjak-gu,218.751,0,227857,195672,616210215,,service,161.32,access or barrier
+1597,area-85,area,강서한강공원,Gangseo-gu,175.249,0,54686,700524,1188787882,,service,79.15,no usable route to the gate
+1599,area-111,area,잠원한강공원,Seocho-gu,194.489,0,465622,465333,59054208,,trunk_link,51.78,"ramp, expressway, bridge or covered road"
+1606,area-89,area,국립중앙박물관·용산가족공원,Yongsan-gu,233.676,0,301002,301034,364000358,,service,205.5,no usable route to the gate
+1607,area-125,area,안양천,Yeongdeungpo-gu,171.113,0,278883,278882,276658993,,service,171.09,connected road
+1619,area-8,area,경복궁,Jongno-gu,265.385,0,65254,285274,370282544,,service,223.53,no usable route to the gate
+1622,area-93,area,뚝섬한강공원,Gwangjin-gu,165.462,0,649559,650310,202271435,,trunk_link,97.28,"ramp, expressway, bridge or covered road"
+1630,area-32,area,서울식물원·마곡나루역,Gangseo-gu,171.754,0,33011,33010,952092564,마곡동로,secondary,176.93,connected road
+1635,area-58,area,가락시장,Songpa-gu,283.420,0,338388,338137,471413130,,service,72.67,access or barrier
+1643,area-104,area,어린이대공원,Gwangjin-gu,347.000,0,677938,648885,629324639,,service,271.56,access or barrier
+1645,area-96,area,북서울꿈의숲,Gangbuk-gu,150.703,0,529340,529340,380250082,월계로,residential,150.43,connected road
+1647,area-46,area,용산역,Yongsan-gu,189.083,0,101990,102902,862422400,,service,118.29,access or barrier
+1654,area-12,area,창덕궁·종묘,Jongno-gu,173.752,0,691649,691649,1499936623,율곡로,primary,173.36,connected road
+1657,area-87,area,광나루한강공원,Gangdong-gu,200.180,0,340918,690527,750358428,선사로,service,98.32,no usable route to the gate
+1658,area-79,area,창동 신경제 중심지,Nowon-gu,198.712,0,554536,554582,887784325,,service,8.92,no usable route to the gate
+1660,area-127,area,올림픽공원,Songpa-gu,463.983,0,344940,345280,239951577,,service,135.06,access or barrier
+1661,area-5,area,잠실 관광특구,Songpa-gu,252.338,0,344928,345241,239950532,,service,55.94,access or barrier
+1662,area-100,area,서울대공원,,3130.088,1,460218,460216,358488334,양재대로2길,tertiary,3131.56,outside playable city
+1664,area-91,area,남산공원,Jung-gu,165.857,0,394281,394091,357958296,남산남측순환로,service,149.52,no usable route to the gate
+1666,area-112,area,청계산,Seocho-gu,867.624,0,577282,692636,154281462,경부고속도로,motorway,820.51,"ramp, expressway, bridge or covered road"
+1667,area-102,area,아차산,,647.827,1,317765,317765,37399188,긴고랑로,residential,645.28,outside playable city
+1720,shortcut-27,shortcut,Mapo Bridge,Yeongdeungpo-gu,629.486,0,191646,155897,473697304,여의대로,primary,0.0,"ramp, expressway, bridge or covered road"
+1721,shortcut-28,shortcut,Namsan,Yongsan-gu,448.209,0,295018,393931,244386915,,service,0.0,no usable route to the gate
+5595,access-124-6,access,서대문독립공원,Seodaemun-gu,187.886,0,115597,92640,1563790967,,service,3.04,no usable route to the gate
+5598,access-124-9,access,서대문독립공원,Seodaemun-gu,159.616,0,115597,92646,1563790967,,service,3.04,no usable route to the gate
+6115,access-85-0,access,강서한강공원,Gangseo-gu,175.248,0,54686,700524,1188787882,,service,79.15,no usable route to the gate
+6253,access-89-11,access,국립중앙박물관·용산가족공원,Yongsan-gu,221.911,0,301023,301129,459650541,,service,3.04,no usable route to the gate
+6258,access-89-16,access,국립중앙박물관·용산가족공원,Yongsan-gu,196.900,0,301023,301127,459650541,,service,3.04,no usable route to the gate
+6463,access-94-5,access,망원한강공원,Mapo-gu,154.969,0,238359,259669,524280037,,trunk_link,4.32,"ramp, expressway, bridge or covered road"
+6464,access-94-6,access,망원한강공원,Mapo-gu,179.825,0,259354,688704,524280036,강변북로,trunk_link,1.27,"ramp, expressway, bridge or covered road"
+6465,access-94-7,access,망원한강공원,Mapo-gu,200.296,0,259354,259809,379664806,,trunk_link,4.32,"ramp, expressway, bridge or covered road"
+6466,access-94-8,access,망원한강공원,Mapo-gu,178.976,0,238359,259698,203973749,,trunk_link,4.32,"ramp, expressway, bridge or covered road"
+6468,access-94-10,access,망원한강공원,Mapo-gu,246.603,0,259354,260102,979458271,서부간선로,trunk,1.73,"ramp, expressway, bridge or covered road"
+6471,access-94-13,access,망원한강공원,Mapo-gu,238.928,0,259352,259706,524280036,강변북로,trunk_link,4.32,"ramp, expressway, bridge or covered road"
+6473,access-94-15,access,망원한강공원,Mapo-gu,170.885,0,259352,259513,203973749,,trunk_link,4.32,"ramp, expressway, bridge or covered road"
+6475,access-94-17,access,망원한강공원,Mapo-gu,291.741,0,259354,259807,379664806,,trunk_link,4.32,"ramp, expressway, bridge or covered road"
+6583,access-108-14,access,이촌한강공원,Yongsan-gu,171.215,0,103228,103681,532697906,서빙고로62길,service,2.72,no usable route to the gate
+6584,access-108-15,access,이촌한강공원,Yongsan-gu,189.534,0,103232,103680,532697906,서빙고로62길,service,2.72,no usable route to the gate
+6585,access-108-16,access,이촌한강공원,Yongsan-gu,203.115,0,103236,103679,532697906,서빙고로62길,service,2.72,no usable route to the gate
+6586,access-108-17,access,이촌한강공원,Yongsan-gu,209.700,0,103236,103678,532697906,서빙고로62길,service,2.72,no usable route to the gate
+6702,access-95-7,access,반포한강공원,Seocho-gu,167.208,0,426723,427136,1336765176,,service,3.05,access or barrier
+6704,access-95-9,access,반포한강공원,Seocho-gu,179.797,0,426524,427132,1336765176,,service,3.04,access or barrier
+6707,access-95-12,access,반포한강공원,Seocho-gu,192.470,0,426524,427128,1336765176,,service,3.04,access or barrier
+6708,access-95-13,access,반포한강공원,Seocho-gu,199.956,0,426524,427125,1336765176,,service,3.04,access or barrier
+6710,access-95-15,access,반포한강공원,Seocho-gu,174.693,0,426524,427122,1336765177,,service,3.04,access or barrier
+6711,access-95-16,access,반포한강공원,Seocho-gu,202.264,0,426524,427118,1336765176,,service,3.04,access or barrier
+6749,access-58-0,access,가락시장,Songpa-gu,213.960,0,338388,338137,471413130,,service,3.04,access or barrier
+6750,access-58-1,access,가락시장,Songpa-gu,178.435,0,338245,338102,471413126,,service,3.04,access or barrier
+6751,access-58-2,access,가락시장,Songpa-gu,212.700,0,338245,338255,471413130,,service,3.04,access or barrier
+6752,access-58-3,access,가락시장,Songpa-gu,150.214,0,338388,338100,169915118,,service,3.04,access or barrier
+6753,access-58-4,access,가락시장,Songpa-gu,193.869,0,339006,338542,169915115,,service,3.04,access or barrier
+6756,access-58-7,access,가락시장,Songpa-gu,177.477,0,338384,338098,471413127,,service,3.04,access or barrier
+6757,access-58-8,access,가락시장,Songpa-gu,213.035,0,338384,338261,471413130,,service,3.04,access or barrier
+6759,access-58-10,access,가락시장,Songpa-gu,192.254,0,347465,347446,169915115,,service,3.04,access or barrier
+6763,access-58-14,access,가락시장,Songpa-gu,215.009,0,338496,338138,471413130,,service,3.04,access or barrier
+6765,access-58-16,access,가락시장,Songpa-gu,150.311,0,338384,338093,169915118,,service,3.04,access or barrier
+6766,access-58-17,access,가락시장,Songpa-gu,151.560,0,338492,338535,169915119,,service,3.04,access or barrier
+6965,access-46-0,access,용산역,Yongsan-gu,191.456,0,103316,102902,862422400,,service,3.04,access or barrier
+6966,access-46-1,access,용산역,Yongsan-gu,190.669,0,103316,102905,862422400,,service,3.04,access or barrier
+6967,access-46-2,access,용산역,Yongsan-gu,177.200,0,103730,102903,862422400,,service,3.05,access or barrier
+6968,access-46-3,access,용산역,Yongsan-gu,160.068,0,101992,102897,862422400,,service,3.04,access or barrier
+6971,access-46-6,access,용산역,Yongsan-gu,153.034,0,103730,103072,1571289039,,service,3.04,no usable route to the gate
+7018,access-61-17,access,김포공항,Gangseo-gu,165.056,0,61458,62805,465478330,,service,3.04,no usable route to the gate
+7023,access-101-4,access,서울숲공원,Seongdong-gu,235.355,0,543287,543131,59079424,,trunk_link,5.92,"ramp, expressway, bridge or covered road"
+7024,access-101-5,access,서울숲공원,Seongdong-gu,217.169,0,543287,543217,59079424,,trunk_link,5.92,"ramp, expressway, bridge or covered road"
+7025,access-101-6,access,서울숲공원,Seongdong-gu,256.442,0,543287,543130,59059286,,trunk_link,5.92,"ramp, expressway, bridge or covered road"
+7026,access-101-7,access,서울숲공원,Seongdong-gu,195.399,0,543287,543218,59079424,,trunk_link,5.92,"ramp, expressway, bridge or covered road"
+7028,access-101-9,access,서울숲공원,Seongdong-gu,282.515,0,543287,543129,59059286,,trunk_link,5.92,"ramp, expressway, bridge or covered road"
+7029,access-101-10,access,서울숲공원,Seongdong-gu,317.188,0,543287,543128,59059286,,trunk_link,5.92,"ramp, expressway, bridge or covered road"
+7031,access-101-12,access,서울숲공원,Seongdong-gu,211.509,0,543287,543172,59079400,,trunk_link,2.72,"ramp, expressway, bridge or covered road"
+7032,access-101-13,access,서울숲공원,Seongdong-gu,179.989,0,543287,543535,769547607,,trunk_link,4.32,"ramp, expressway, bridge or covered road"
+7033,access-101-14,access,서울숲공원,Seongdong-gu,356.311,0,543287,543127,59059286,,trunk_link,5.92,"ramp, expressway, bridge or covered road"
+7035,access-101-16,access,서울숲공원,Seongdong-gu,382.708,0,543287,543126,59059286,,trunk_link,5.92,"ramp, expressway, bridge or covered road"
+7153,access-87-8,access,광나루한강공원,Gangdong-gu,235.524,0,374943,370610,1276769704,,motorway_link,2.72,"ramp, expressway, bridge or covered road"
+7154,access-79-0,access,창동 신경제 중심지,Nowon-gu,192.934,0,554536,553965,887784325,,service,3.04,no usable route to the gate
+7155,access-79-1,access,창동 신경제 중심지,Nowon-gu,203.652,0,554539,554588,887784326,,service,3.04,no usable route to the gate
+7156,access-79-2,access,창동 신경제 중심지,Nowon-gu,177.259,0,554536,553952,380628637,,service,3.04,no usable route to the gate
+7157,access-79-3,access,창동 신경제 중심지,Nowon-gu,199.275,0,570074,553964,887784322,,service,3.04,no usable route to the gate
+7158,access-79-4,access,창동 신경제 중심지,Nowon-gu,226.275,0,554539,554589,887784326,,service,3.04,no usable route to the gate
+7159,access-79-5,access,창동 신경제 중심지,Nowon-gu,183.643,0,554539,554585,887784325,,service,3.04,no usable route to the gate
+7160,access-79-6,access,창동 신경제 중심지,Nowon-gu,177.918,0,570074,554579,887784322,,service,3.04,insufficient vehicle clearance
+7161,access-79-7,access,창동 신경제 중심지,Nowon-gu,228.134,0,554539,554593,887784326,,service,3.05,no usable route to the gate
+7162,access-79-8,access,창동 신경제 중심지,Nowon-gu,226.902,0,554539,554595,887784326,,service,3.04,no usable route to the gate
+7163,access-79-9,access,창동 신경제 중심지,Nowon-gu,187.227,0,554540,554586,887784325,,service,3.04,no usable route to the gate
+7164,access-79-10,access,창동 신경제 중심지,Nowon-gu,173.389,0,588693,588084,380628635,,service,3.04,no usable route to the gate
+7165,access-79-11,access,창동 신경제 중심지,Nowon-gu,178.549,0,588611,588082,380628635,,service,3.04,no usable route to the gate
+7190,access-127-0,access,올림픽공원,Songpa-gu,367.175,0,344939,345283,239951577,,service,3.04,access or barrier
+7191,access-127-1,access,올림픽공원,Songpa-gu,383.151,0,344939,345280,239951577,,service,3.04,access or barrier
+7192,access-127-2,access,올림픽공원,Songpa-gu,397.719,0,344939,345278,239951577,,service,3.04,access or barrier
+7193,access-127-3,access,올림픽공원,Songpa-gu,406.207,0,344938,345277,239951577,,service,3.04,access or barrier
+7194,access-127-4,access,올림픽공원,Songpa-gu,383.969,0,344938,345319,239951580,,service,3.04,access or barrier
+7195,access-127-5,access,올림픽공원,Songpa-gu,301.897,0,344939,345287,239951577,,service,3.04,access or barrier
+7196,access-127-6,access,올림픽공원,Songpa-gu,367.526,0,344938,345216,239950532,,service,3.04,access or barrier
+7197,access-127-7,access,올림픽공원,Songpa-gu,398.208,0,344938,345268,239951577,,service,3.03,access or barrier
+7198,access-127-8,access,올림픽공원,Songpa-gu,345.841,0,344938,345221,239950532,,service,3.03,access or barrier
+7199,access-127-9,access,올림픽공원,Songpa-gu,316.736,0,344938,345225,239950532,,service,3.04,access or barrier
+7200,access-127-10,access,올림픽공원,Songpa-gu,248.525,0,344940,345289,239951577,,service,3.04,access or barrier
+7201,access-127-11,access,올림픽공원,Songpa-gu,399.468,0,344938,345205,239950532,,service,3.04,access or barrier
+7202,access-127-12,access,올림픽공원,Songpa-gu,227.957,0,344940,345292,239951577,,service,3.04,access or barrier
+7203,access-127-13,access,올림픽공원,Songpa-gu,405.407,0,344938,345203,239950532,,service,3.04,access or barrier
+7204,access-127-14,access,올림픽공원,Songpa-gu,280.471,0,344938,345229,239950532,,service,3.04,access or barrier
+7205,access-127-15,access,올림픽공원,Songpa-gu,409.790,0,344938,345202,239950532,,service,3.04,access or barrier
+7206,access-127-16,access,올림픽공원,Songpa-gu,191.868,0,344940,345297,239951577,,service,3.04,access or barrier
+7207,access-127-17,access,올림픽공원,Songpa-gu,243.377,0,344938,345233,239950532,,service,3.04,access or barrier
+7208,access-5-0,access,잠실 관광특구,Songpa-gu,202.256,0,344928,345242,239950532,,service,3.04,access or barrier
+7209,access-5-1,access,잠실 관광특구,Songpa-gu,209.661,0,344938,345240,239950532,,service,3.05,access or barrier
+7210,access-5-2,access,잠실 관광특구,Songpa-gu,220.362,0,344925,345440,474020307,,service,3.04,access or barrier
+7211,access-5-3,access,잠실 관광특구,Songpa-gu,193.308,0,344927,345441,474020307,,service,3.04,access or barrier
+7212,access-5-4,access,잠실 관광특구,Songpa-gu,169.292,0,344928,345245,239950532,,service,3.04,access or barrier
+7213,access-5-5,access,잠실 관광특구,Songpa-gu,220.030,0,344938,345237,239950532,,service,3.04,access or barrier
+7214,access-5-6,access,잠실 관광특구,Songpa-gu,245.842,0,344925,356696,474020307,,service,3.04,access or barrier
+7215,access-5-7,access,잠실 관광특구,Songpa-gu,216.493,0,344925,345260,239950534,,service,4.32,access or barrier
+7216,access-5-8,access,잠실 관광특구,Songpa-gu,157.075,0,344928,345257,239950534,,service,3.04,access or barrier
+7217,access-5-9,access,잠실 관광특구,Songpa-gu,231.324,0,344938,345235,239950532,,service,3.04,access or barrier
+7219,access-5-11,access,잠실 관광특구,Songpa-gu,248.696,0,344924,356695,239951597,,service,3.04,no usable route to the gate
+7220,access-5-12,access,잠실 관광특구,Songpa-gu,243.377,0,344938,345233,239950532,,service,3.04,access or barrier
+7221,access-5-13,access,잠실 관광특구,Songpa-gu,264.964,0,344938,345231,239950532,,service,3.04,access or barrier
+7223,access-5-15,access,잠실 관광특구,Songpa-gu,300.315,0,344938,345227,239950532,,service,3.04,access or barrier
+7224,access-5-16,access,잠실 관광특구,Songpa-gu,401.774,0,344928,356466,239950532,,service,3.04,access or barrier
+7225,access-5-17,access,잠실 관광특구,Songpa-gu,399.436,0,344928,356464,239950532,,service,3.04,access or barrier
+7244,access-91-0,access,남산공원,Jung-gu,313.852,0,394281,394093,357958296,남산남측순환로,service,2.72,no usable route to the gate
+7245,access-91-1,access,남산공원,Jung-gu,316.564,0,394281,394089,357958296,남산남측순환로,service,2.72,no usable route to the gate
+7246,access-91-2,access,남산공원,Jung-gu,323.728,0,394281,394088,357958296,남산남측순환로,service,2.72,no usable route to the gate
+7247,access-91-3,access,남산공원,Jung-gu,322.381,0,394281,394095,357958296,남산남측순환로,service,2.72,no usable route to the gate
+7249,access-91-5,access,남산공원,Jung-gu,332.449,0,394281,394099,357958296,남산남측순환로,service,2.72,no usable route to the gate
+7251,access-91-7,access,남산공원,Jung-gu,340.665,0,394281,394087,357958296,남산남측순환로,service,2.72,no usable route to the gate
+7252,access-91-8,access,남산공원,Jung-gu,333.022,0,394281,394101,357958296,남산남측순환로,service,2.71,no usable route to the gate
+7253,access-91-9,access,남산공원,Jung-gu,334.725,0,394281,394102,357958296,남산남측순환로,service,2.72,no usable route to the gate
+7255,access-91-11,access,남산공원,Jung-gu,338.876,0,394283,394103,357958296,남산남측순환로,service,2.72,no usable route to the gate
+7257,access-91-13,access,남산공원,Jung-gu,357.244,0,394281,394086,357958296,남산남측순환로,service,2.72,no usable route to the gate
+7260,access-91-16,access,남산공원,Jung-gu,350.895,0,394283,394105,379943295,,service,3.04,access or barrier
+7518,bus-100900041,bus,수성동계곡,Jongno-gu,196.135,0,87165,85916,223421023,옥인길,residential,11.08,no usable route to the gate
+7550,bus-100900074,bus,감나무골공원,Jongno-gu,165.830,0,69807,69390,848767985,평창길,residential,5.58,no usable route to the gate
+7555,bus-100900079,bus,힐탑,Jongno-gu,156.464,0,69217,69262,848767985,평창길,residential,5.12,no usable route to the gate
+7572,bus-100900098,bus,평창동산림제3초소,Jongno-gu,194.631,0,69691,288043,86165633,평창7길,residential,2.14,no usable route to the gate
+7583,bus-100900109,bus,참샘골공원,Jongno-gu,155.429,0,68805,68953,517329804,평창길,residential,4.97,no usable route to the gate
+8093,bus-102000226,bus,남산서울타워,Jung-gu,333.847,0,394283,393968,357958296,남산남측순환로,service,10.7,no usable route to the gate
+9635,bus-106000485,bus,양원숲초등학교,Jungnang-gu,150.879,0,330326,329077,1035319426,봉화산로,tertiary,10.31,insufficient vehicle clearance
+9922,bus-107000292,bus,국민대후문,Seongbuk-gu,227.219,0,412020,387996,550486468,,service,1.88,access or barrier
+9923,bus-107000293,bus,국민대후문,Seongbuk-gu,192.844,0,412020,411881,380843961,정릉로9길,tertiary,0.24,no usable route to the gate
+10002,bus-107900047,bus,정수빌라,Seongbuk-gu,177.675,0,411386,411046,518705506,정릉로24길,residential,3.46,insufficient vehicle clearance
+10200,bus-107900273,bus,산림초소,Seongbuk-gu,228.747,0,387497,387650,415668524,보국문로29길,residential,2.96,insufficient vehicle clearance
+10201,bus-107900274,bus,넓은마당,Seongbuk-gu,174.797,0,387497,412074,380843999,보국문로29길,residential,3.42,no usable route to the gate
+10204,bus-107900277,bus,넓은마당,Seongbuk-gu,169.229,0,387497,387907,415668524,보국문로29길,residential,0.82,no usable route to the gate
+11001,bus-109900104,bus,꽃동네,Dobong-gu,156.385,0,492572,453345,381407347,우이천로38길,residential,4.87,insufficient vehicle clearance
+12284,bus-112900014,bus,이진아기념도서관,Seodaemun-gu,161.524,0,684499,91886,516398288,독립문공원길,residential,2.13,no usable route to the gate
+12377,bus-112900116,bus,홍은동국민주택,Seodaemun-gu,156.252,0,114002,113953,516177108,홍은중앙로,residential,15.94,no usable route to the gate
+12379,bus-112900119,bus,이진아기념도서관,Seodaemun-gu,153.709,0,684497,91884,516398288,독립문공원길,residential,7.32,no usable route to the gate
+12457,bus-112900205,bus,개미마을,Seodaemun-gu,175.745,0,110324,110710,880723088,세검정로4길,residential,10.99,no usable route to the gate
+12458,bus-112900206,bus,개미마을,Seodaemun-gu,175.562,0,110324,110820,880723088,세검정로4길,residential,3.07,no usable route to the gate
+12469,bus-112900217,bus,홍은동국민주택,Seodaemun-gu,154.253,0,114002,113957,516177108,홍은중앙로,residential,7.09,no usable route to the gate
+12898,bus-113900130,bus,홍대후문,Mapo-gu,180.160,0,189237,190212,1492785825,,service,0.03,no usable route to the gate
+13066,bus-113900307,bus,홍대후문,Mapo-gu,192.204,0,189237,189286,299959891,와우산로30길,residential,4.38,no usable route to the gate
+13454,bus-115000059,bus,강서농수산물도매시장,Gangseo-gu,178.175,0,48903,49715,517261858,,service,1.02,access or barrier
+13865,bus-115900148,bus,강서농수산물도매시장종점,Gangseo-gu,168.493,0,48921,48794,465103752,,service,1.52,access or barrier
+14987,bus-118000192,bus,선유도공원,Yeongdeungpo-gu,401.517,0,248015,247885,338588818,,service,6.54,access or barrier
+14988,bus-118000193,bus,선유도공원,Yeongdeungpo-gu,388.414,0,248015,247943,539448098,,service,10.62,access or barrier
+15608,bus-119900159,bus,LG아파트상가,Dongjak-gu,159.264,0,107949,108160,467306994,사당로2다길,residential,0.37,insufficient vehicle clearance
+15702,bus-119900262,bus,신남성초교입구,Dongjak-gu,156.755,0,84655,108213,467307118,사당로2가길,residential,4.4,no usable route to the gate
+15712,bus-119900275,bus,신남성초교입구,Dongjak-gu,160.115,0,85310,107775,467307118,사당로2가길,residential,14.18,no usable route to the gate
+16482,bus-121000314,bus,동작대교전망카페,Dongjak-gu,267.138,0,303201,303266,931397910,동작대로,primary,8.16,"ramp, expressway, bridge or covered road"
+16483,bus-121000315,bus,동작대교전망카페,Seocho-gu,307.136,0,303201,689434,1212097850,,primary_link,0.69,"ramp, expressway, bridge or covered road"
+16529,bus-121001309,bus,삼성전자서울R&D,Seocho-gu,218.194,0,499973,500041,990620899,성촌길,residential,7.56,insufficient vehicle clearance
+16842,bus-121900331,bus,서초종합체육관,Seocho-gu,190.533,0,541210,692222,154281462,경부고속도로,motorway,183.37,"ramp, expressway, bridge or covered road"
+17216,bus-122000408,bus,한남대교전망카페.압구정선착장,Gangnam-gu,155.670,0,465569,465436,59054221,한남대로,primary,11.5,"ramp, expressway, bridge or covered road"
+17287,bus-122000750,bus,디에이치퍼스티어아이파크,Gangnam-gu,220.625,0,608817,608922,813345856,,residential,10.87,insufficient vehicle clearance
+17293,bus-122000757,bus,한강버스압구정선착장B,Gangnam-gu,165.394,0,465564,465407,59054216,,trunk_link,76.28,"ramp, expressway, bridge or covered road"
+17302,bus-122900008,bus,암센터정문,Gangnam-gu,177.901,0,683486,683573,1252229846,,service,4.74,access or barrier
+18311,pier-103000519,pier,한강버스.서울숲선착장,Seongdong-gu,241.311,0,543680,692385,59079409,,trunk_link,53.05,"ramp, expressway, bridge or covered road"
+18312,pier-104000315,pier,한강버스.뚝섬선착장,Gwangjin-gu,343.797,0,649562,615058,202271434,분당수서로,trunk,82.31,"ramp, expressway, bridge or covered road"
+18313,pier-113000513,pier,한강버스.망원선착장,Mapo-gu,237.374,0,262854,262823,333733073,서부간선로,trunk,158.34,"ramp, expressway, bridge or covered road"
+18314,pier-115000952,pier,한강버스.마곡선착장,Gangseo-gu,182.413,0,19255,19145,465528841,올림픽대로,trunk,98.89,"ramp, expressway, bridge or covered road"
+18315,pier-118000622,pier,한강버스.여의도선착장,Yeongdeungpo-gu,297.213,0,156256,156681,591933957,,service,256.13,access or barrier
+18316,pier-122000752,pier,한강버스.압구정선착장,Gangnam-gu,283.305,0,465564,465365,59054214,,trunk_link,187.12,"ramp, expressway, bridge or covered road"
+18317,pier-123000689,pier,한강버스.잠실선착장,Songpa-gu,192.790,0,681575,681575,713332243,,service,193.56,connected road
+19746,bike-2247,bike,섬들근린공원,Seocho-gu,238.585,0,499957,499921,370226445,태봉로2길,residential,13.28,insufficient vehicle clearance
+20563,bike-4319,bike,삼성전자R&D어린이집 뒤,Seocho-gu,240.633,0,460062,459824,344929055,성촌1길,service,18.42,insufficient vehicle clearance
+20572,bike-4334,bike,인재개발원 데이터센터,Seocho-gu,290.561,0,459605,459427,368613234,,service,12.89,no usable route to the gate
+20817,bike-4800,bike,필동 삼거리,Jung-gu,198.600,0,390816,390703,237470575,서애로,residential,5.41,no usable route to the gate
+20915,bike-4940,bike,한강버스 압구정 선착장,Gangnam-gu,201.182,0,465564,465407,59054216,,trunk_link,110.28,"ramp, expressway, bridge or covered road"
+20966,bike-5153,bike,한강버스 뚝섬 선착장,Gwangjin-gu,248.243,0,692867,613905,202271435,,trunk_link,23.18,"ramp, expressway, bridge or covered road"
+21034,bike-5781,bike,올림픽공원 수영장,Songpa-gu,221.790,0,356367,355814,239950534,,service,55.05,access or barrier
+21074,bike-5891,bike,한강버스 여의도 선착장,Yeongdeungpo-gu,205.975,0,156624,156677,591933957,,service,199.15,access or barrier
+21359,walk-2-3,walk,노량진로6길 53,Dongjak-gu,193.699,0,158401,158413,284793437,노량진로6길,residential,7.29,insufficient vehicle clearance
+21512,walk-19-9,walk,화랑로18길 74,Seongbuk-gu,150.034,0,564284,564330,379757618,화랑로18길,residential,7.57,no usable route to the gate
+21527,walk-12-10,walk,평창6길 22,Jongno-gu,168.427,0,69457,69076,220705405,평창6길,residential,7.25,no usable route to the gate
+21578,heritage--1_-1-1334,heritage,경성전,Jongno-gu,245.109,0,64481,65589,1147603099,,service,207.74,access or barrier
+21579,heritage--1_-1-1335,heritage,근정전,Jongno-gu,230.374,0,285085,65227,446747955,,service,158.78,access or barrier
+21580,heritage--1_-1-1336,heritage,천추전,Jongno-gu,242.904,0,65472,65589,1147603099,,service,186.04,access or barrier
+21581,heritage--1_-1-1337,heritage,흠경각,Jongno-gu,243.452,0,63858,65589,1147603099,,service,231.21,access or barrier
+21582,heritage--1_-1-1338,heritage,함원전,Jongno-gu,246.439,0,65254,285276,370282544,,service,234.94,no usable route to the gate
+21583,heritage--1_-1-1339,heritage,응지당,Jongno-gu,252.566,0,63858,285276,370282544,,service,222.91,no usable route to the gate
+21584,heritage--1_-1-1340,heritage,수정전,Jongno-gu,179.492,0,65472,65589,1147603099,,service,129.54,access or barrier
+21585,heritage--1_-1-1341,heritage,경회루,Jongno-gu,187.318,0,63858,63858,1147603094,효자로,tertiary,192.49,connected road
+21586,heritage--1_-1-1541,heritage,근정문,Jongno-gu,230.788,0,285079,65227,446747955,,service,104.74,access or barrier
+21587,heritage--1_-1-1542,heritage,함화당,Jongno-gu,237.449,0,66881,66883,840875185,청와대로,tertiary,238.79,connected road
+21588,heritage--1_-1-1543,heritage,집경당,Jongno-gu,237.128,0,286996,66881,840875185,청와대로,tertiary,238.71,connected road
+21589,heritage--1_-1-1545,heritage,유화문,Jongno-gu,197.376,0,65467,65227,446747955,,service,47.21,access or barrier
+21593,heritage--1_-1-2312,heritage,흥례문,Jongno-gu,168.641,0,284512,65225,446747955,,service,95.99,access or barrier
+21604,heritage--1_0-290,heritage,숭정전,Jongno-gu,163.738,0,70345,70800,1168305936,,service,82.32,insufficient vehicle clearance
+21607,heritage--1_0-294,heritage,(경희궁지내),Jongno-gu,150.178,0,70195,70800,1168305936,,service,68.05,insufficient vehicle clearance
+21608,heritage--1_0-387,heritage,태령전,Jongno-gu,164.206,0,70345,70418,238544448,,service,75.26,access or barrier
+21609,heritage-0_-1-1301,heritage,자경전,Jongno-gu,164.978,0,285089,285264,370282544,,service,121.18,no usable route to the gate
+21610,heritage-0_-1-1302,heritage,연생전,Jongno-gu,200.663,0,285087,285276,370282544,,service,166.54,no usable route to the gate
+21611,heritage-0_-1-1303,heritage,사정전,Jongno-gu,232.202,0,285086,65227,446747955,,service,206.69,access or barrier
+21612,heritage-0_-1-1304,heritage,만춘전,Jongno-gu,201.652,0,285086,285276,370282544,,service,179.37,no usable route to the gate
+21614,heritage-0_-1-1306,heritage,연길당,Jongno-gu,204.446,0,285087,285276,370282544,,service,165.5,no usable route to the gate
+21616,heritage-0_-1-1309,heritage,강녕전,Jongno-gu,234.818,0,285087,285276,370282544,,service,196.73,no usable route to the gate
+21617,heritage-0_-1-1321,heritage,교태전,Jongno-gu,241.181,0,285087,285276,370282544,,service,195.6,no usable route to the gate
+21621,heritage-0_-1-1493,heritage,사정문,Jongno-gu,231.413,0,285085,65227,446747955,,service,188.59,access or barrier
+21622,heritage-0_-1-1724,heritage,흥복전,Jongno-gu,266.061,0,285090,285264,370282544,,service,224.08,no usable route to the gate
+21625,heritage-0_-1-1933,heritage,내소주방,Jongno-gu,153.465,0,285087,285276,370282544,,service,116.09,no usable route to the gate
+21627,heritage-1_-1-0,heritage,양화당,Jongno-gu,211.943,0,380788,380786,517641034,창경궁로,primary,213.41,connected road
+21628,heritage-1_-1-1,heritage,환경전,Jongno-gu,197.391,0,380788,380788,517641034,창경궁로,primary,198.99,connected road
+21629,heritage-1_-1-2,heritage,통명전,Jongno-gu,241.900,0,380788,380786,517641034,창경궁로,primary,243.37,connected road
+21631,heritage-1_-1-4,heritage,영춘헌,Jongno-gu,158.878,0,380788,380786,517641034,창경궁로,primary,160.4,connected road
+21633,heritage-1_-1-13,heritage,인정전,Jongno-gu,160.483,0,379958,379959,37400958,창덕궁길,tertiary,158.46,insufficient vehicle clearance
+21635,heritage-1_-1-17,heritage,숭문당,Jongno-gu,176.417,0,380790,380790,517641034,창경궁로,primary,178.02,connected road
+21636,heritage-1_-1-22,heritage,창경궁 함인정,Jongno-gu,198.766,0,380789,380788,517641034,창경궁로,primary,200.32,connected road
+21637,heritage-1_-1-23,heritage,경춘전,Jongno-gu,216.207,0,691649,691649,1499936623,율곡로,primary,215.04,connected road
+21642,heritage-1_-1-172,heritage,창경궁,Jongno-gu,150.426,0,691649,691649,1499936623,율곡로,primary,148.49,connected road
+21646,heritage-1_-1-178,heritage,창경궁,Jongno-gu,161.488,0,380791,380791,517641034,창경궁로,primary,163.09,connected road
+21648,heritage-1_-1-180,heritage,창경궁,Jongno-gu,171.895,0,380790,380789,517641034,창경궁로,primary,173.43,connected road
+21649,heritage-1_-1-181,heritage,창경궁,Jongno-gu,170.107,0,380789,380789,517641034,창경궁로,primary,171.7,connected road
+21651,heritage-1_-1-183,heritage,창경궁,Jongno-gu,215.774,0,691649,691649,1499936623,율곡로,primary,215.38,connected road
+21655,heritage-1_-1-220,heritage,선정전 북행각,Jongno-gu,195.150,0,691651,380913,1214927457,,service,192.89,access or barrier
+21657,heritage-1_-1-225,heritage,창덕궁,Jongno-gu,180.010,0,691649,691649,1499936623,율곡로,primary,179.13,connected road
+21658,heritage-1_-1-226,heritage,창덕궁,Jongno-gu,279.824,0,691649,379959,37400958,창덕궁길,tertiary,275.9,insufficient vehicle clearance
+21660,heritage-1_-1-228,heritage,창덕궁,Jongno-gu,277.082,0,381210,381910,378308784,창경궁로27길,service,245.68,insufficient vehicle clearance
+21662,heritage-1_-1-230,heritage,창덕궁,Jongno-gu,180.433,0,691649,691649,1499936623,율곡로,primary,179.05,connected road
+21667,heritage-1_-1-236,heritage,창덕궁,Jongno-gu,182.764,0,691649,691649,1499936623,율곡로,primary,181.6,connected road
+21670,heritage-1_-1-239,heritage,창덕궁,Jongno-gu,233.762,0,691650,691649,1499936623,율곡로,primary,233.47,connected road
+21673,heritage-1_-1-242,heritage,창덕궁,Jongno-gu,287.584,0,379958,379959,37400958,창덕궁길,tertiary,261.96,insufficient vehicle clearance
+21674,heritage-1_-1-243,heritage,창덕궁,Jongno-gu,314.694,0,380959,379974,37400958,창덕궁길,tertiary,313.65,no usable route to the gate
+21677,heritage-1_-1-248,heritage,창덕궁,Jongno-gu,338.961,0,380958,379976,37400958,창덕궁길,tertiary,293.47,insufficient vehicle clearance
+21678,heritage-1_-1-249,heritage,창덕궁,Jongno-gu,240.392,0,379958,379959,37400958,창덕궁길,tertiary,223.68,insufficient vehicle clearance
+21679,heritage-1_-1-250,heritage,창덕궁,Jongno-gu,176.329,0,691649,691649,1499936623,율곡로,primary,176.18,connected road
+21685,heritage-1_-1-256,heritage,창덕궁,Jongno-gu,175.719,0,691649,691649,1499936623,율곡로,primary,175.72,connected road
+21686,heritage-1_-1-257,heritage,창덕궁,Jongno-gu,177.958,0,691649,691649,1499936623,율곡로,primary,177.4,connected road
+21689,heritage-1_-1-260,heritage,창덕궁,Jongno-gu,217.338,0,379958,379959,37400958,창덕궁길,tertiary,212.7,insufficient vehicle clearance
+21693,heritage-1_-1-891,heritage,종묘,Jongno-gu,168.323,0,380156,380156,233526454,서순라길,residential,169.76,connected road
+21704,heritage-1_-2-50,heritage,창경궁,Jongno-gu,199.002,0,381210,381910,378308784,창경궁로27길,service,181.84,insufficient vehicle clearance
+21705,heritage-1_-2-51,heritage,창경궁,Jongno-gu,188.111,0,381912,381910,378308784,창경궁로27길,service,158.84,insufficient vehicle clearance
+21707,heritage-1_-2-66,heritage,창덕궁,Jongno-gu,165.379,0,286000,287251,1119192024,,service,85.77,no usable route to the gate
+21748,space-w282907453--5_8-2,space,중앙바닥분수,Dongjak-gu,193.117,0,227857,195670,616210215,,service,147.16,access or barrier
+21753,space-w485885917-3_10-17,space,세계음악분수,Seocho-gu,173.611,0,420616,709790,723914139,우면산로,trunk,28.65,"ramp, expressway, bridge or covered road"
+21755,space-w1561896054--3_-2-18,space,쉼터,Seodaemun-gu,197.526,0,110324,110382,463566915,세검정로4길,residential,49.62,no usable route to the gate
+21759,space-w1564626091--3_0-18,space,풍샘 운동장,Seodaemun-gu,299.577,0,115253,115176,774229469,봉원사길,residential,256.98,no usable route to the gate
+21767,space-w1567244909--4_-1-18,space,맥천배드민턴 코트,Seodaemun-gu,224.247,0,133480,131978,516174750,모래내로24길,living_street,223.2,connected road
+21770,space-w1566666191--4_0-18,space,명천 배드민턴클럽 코트,Seodaemun-gu,191.971,0,142356,142352,246158669,무악숲길,service,192.97,connected road
+21776,space-w1567235790--4_-1-18,space,샤론 배드민턴 코트,Seodaemun-gu,227.894,0,131979,132702,379154755,모래내로20길,residential,196.22,no usable route to the gate
+21782,space-w1561921576--2_-2-18,space,홍심약수터 체육시설,Seodaemun-gu,363.333,0,110321,86879,463566345,세검정로4길,residential,193.98,no usable route to the gate
+21804,space-w1566676195--3_-1-18,space,옥천 배드민턴클럽 코트,Seodaemun-gu,254.721,0,132152,132152,224133007,연희로28길,residential,252.49,connected road
+21810,space-w1567299152--3_-1-18,space,안산영삼회 족구장,Seodaemun-gu,307.092,0,133480,131978,516174750,모래내로24길,living_street,308.33,connected road
+21813,space-w1560630988--3_-1-18,space,다목적 운동장,Seodaemun-gu,186.232,0,108972,108972,1214479805,통일로,primary,186.23,connected road
+21815,space-w774229466--3_0-18,space,우리클럽 배드민턴 코트,Seodaemun-gu,237.576,0,115253,115249,774229472,봉원사길,residential,215.08,no usable route to the gate
+21823,space-w1552464447-2_3-24,space,한남배드민턴클럽,Yongsan-gu,159.481,0,423290,424286,1389001676,,service,145.28,no usable route to the gate
+21828,space-w774229467--3_0-18,space,안산 배드민턴 클럽,Seodaemun-gu,333.707,0,115253,115249,774229472,봉원사길,residential,310.35,no usable route to the gate
+21829,space-w1554750877--1_-3-12,space,쉼터,Jongno-gu,183.318,0,67820,67820,1175046337,북악산로,tertiary,181.72,connected road
+21832,space-w767762536-16_2-5,space,명일근린공원 배드민턴 코트,Gangdong-gu,224.148,0,375830,375829,37401166,구천면로,residential,225.42,connected road
+21842,space-w1554750674--1_-3-12,space,청운대 쉼터,Jongno-gu,228.990,0,67802,67804,1175046337,북악산로,tertiary,227.19,connected road
+21857,space-w774229465--3_0-18,space,안산공원 테니스코트,Seodaemun-gu,223.935,0,115253,115249,774229472,봉원사길,residential,199.92,no usable route to the gate
+21867,space-w1457060780-9_8-6,space,게이트볼장,Gangnam-gu,150.433,0,683067,682893,1198658484,,service,61.07,access or barrier
+21881,space-w471458675--12_3-7,space,무궁화 배드민턴장,Gangseo-gu,200.579,0,24280,24181,278177978,까치산로18길,residential,24.54,no usable route to the gate
+21901,space-w1174956755--12_3-7,space,백석 족구장,Gangseo-gu,163.672,0,24280,24160,278177964,까치산로18길,residential,54.35,no usable route to the gate
+21927,space-w1218473219-8_6-21,space,인라인 연습장,Songpa-gu,183.344,0,651073,650730,46709889,올림픽대로,trunk,68.75,"ramp, expressway, bridge or covered road"
+21930,space-w174866923-8_5-11,space,농구장,Gwangjin-gu,165.688,0,649551,650560,770306762,강변북로,trunk,129.12,"ramp, expressway, bridge or covered road"
+21936,space-w913397527-9_7-21,space,서울버들초등학교 운동장,Songpa-gu,157.697,0,680966,680966,70998326,올림픽로,primary,157.7,connected road
+21968,space-w174866932-8_5-11,space,테니스장,Gwangjin-gu,168.309,0,649549,650560,770306762,강변북로,trunk,130.61,"ramp, expressway, bridge or covered road"
+21983,space-w870798731-3_5-6,space,농구장,Gangnam-gu,164.197,0,465564,465407,59054216,,trunk_link,69.87,"ramp, expressway, bridge or covered road"
+21989,space-w1160621703-11_-4-14,space,운동장,Jungnang-gu,178.572,0,329762,329078,1035319426,봉화산로,tertiary,34.21,insufficient vehicle clearance
+22011,space-w954120864-12_3-21,space,어린이야구장,Songpa-gu,164.195,0,341962,341254,975333474,,trunk_link,63.2,"ramp, expressway, bridge or covered road"
+22030,space-w136990293-3_5-6,space,축구장,Gangnam-gu,173.978,0,465565,465371,59054214,,trunk_link,69.04,"ramp, expressway, bridge or covered road"
+22036,space-w531473957-12_3-5,space,인라인스케이트장,Gangdong-gu,203.011,0,341313,341144,37928443,구천면로,secondary,35.22,"ramp, expressway, bridge or covered road"
+22048,space-w954120831-12_3-21,space,광나루야구장,Songpa-gu,193.751,0,342091,342317,975333473,,trunk_link,100.31,"ramp, expressway, bridge or covered road"
+22051,space-w253472243--14_5-22,space,다목적운동장,Yangcheon-gu,248.068,0,42015,686853,206398781,경인고속도로,motorway,210.31,"ramp, expressway, bridge or covered road"
+22066,space-w166431162--6_9-2,space,보람인조잔디구장,Dongjak-gu,163.864,0,197556,229405,173925504,,service,147.38,access or barrier
+22103,space-w1561896068--3_-2-18,space,동아줄 오르기,Seodaemun-gu,180.259,0,110324,110384,463566915,세검정로4길,residential,48.16,no usable route to the gate
+22125,space-w688257478--14_10-9,space,하버라인 9단지 놀이터,Guro-gu,172.829,0,47635,47656,730449379,항동로,residential,56.5,no usable route to the gate
+22128,space-w1561896062--3_-2-18,space,호랑이 나팔,Seodaemun-gu,165.286,0,110324,110386,463566915,세검정로4길,residential,46.7,no usable route to the gate
+22144,space-w1561896052--3_-2-18,space,호랑이 함정 쉼터,Seodaemun-gu,184.221,0,110324,110384,463566915,세검정로4길,residential,63.74,no usable route to the gate
+22146,space-w1103222085-7_4-11,space,어린이 물놀이터,Gwangjin-gu,192.150,0,692867,613915,202271435,,trunk_link,45.8,"ramp, expressway, bridge or covered road"
+22192,space-w1561896073--3_-2-18,space,물길놀이,Seodaemun-gu,180.010,0,110324,110386,463566915,세검정로4길,residential,31.26,no usable route to the gate
+22233,space-w304321898--7_3-23,space,선유도공원 환경놀이마당,Yeongdeungpo-gu,365.118,0,263190,247888,338588818,,service,216.82,access or barrier
+22268,space-w469354396-11_5-21,space,암벽 놀이터,Songpa-gu,165.943,0,335690,335133,239949640,,service,84.76,no usable route to the gate
+22270,space-w629022581-9_2-11,space,꿈틀꿈틀놀이터,Gwangjin-gu,244.235,0,648874,648885,629324639,,service,156.32,access or barrier
+22353,space-w38170299--8_1-15,space,모험놀이터,Mapo-gu,163.700,0,239416,259887,787875997,,trunk_link,48.56,"ramp, expressway, bridge or covered road"
+22380,space-w468438511--9_4-22,space,달님어린이공원,Yangcheon-gu,154.950,0,276528,277024,664365160,,service,65.64,access or barrier
+22382,space-w629126635-9_2-11,space,단풍잎놀이터,Gwangjin-gu,185.836,0,677940,677940,1106240135,능동로24길,residential,184.19,connected road
+22391,space-w1568644800--3_-1-18,space,생활체육시설,Seodaemun-gu,398.322,0,109021,109079,1568237012,,residential,340.81,no usable route to the gate
+22394,space-w1580920793-11_-2-14,space,생활체육시설,Jungnang-gu,530.538,0,326352,308574,239719117,용마산로94길,residential,526.1,no usable route to the gate
+22395,space-w1567299159--3_-1-18,space,생활체육시설,Seodaemun-gu,260.735,0,133480,131978,516174750,모래내로24길,living_street,261.57,connected road
+22397,space-w1581907495-15_1-5,space,생활체육시설,Gangdong-gu,152.542,0,370674,691304,901451806,,motorway_link,95.7,"ramp, expressway, bridge or covered road"
+22399,space-w1564563251--3_-1-18,space,생활체육시설,Seodaemun-gu,318.190,0,115253,115176,774229469,봉원사길,residential,236.54,no usable route to the gate
+22400,space-w1584851963-2_11-17,space,지붕형 생활체육시설,Seocho-gu,161.938,0,420693,420693,1011900164,남부순환로,primary,163.54,connected road
+22401,space-w1584335178-7_11-6,space,생활체육시설,Gangnam-gu,406.030,0,692839,692849,625120748,분당내곡로,trunk,193.68,"ramp, expressway, bridge or covered road"
+22405,space-w1564583041--3_0-18,space,생활체육시설,Seodaemun-gu,269.278,0,115253,115176,774229469,봉원사길,residential,215.67,no usable route to the gate
+22406,space-w1567244905--3_-1-18,space,생활체육시설,Seodaemun-gu,235.537,0,133480,131978,516174750,모래내로24길,living_street,234.76,connected road
+22416,space-w1566676203--3_-1-18,space,생활체육시설,Seodaemun-gu,246.595,0,132152,132152,224133007,연희로28길,residential,244.22,connected road
+22418,space-w1548774914-2_3-24,space,맨발길 체험장,Yongsan-gu,187.068,0,425336,425246,420183938,한남대로28길,residential,117.19,no usable route to the gate
+22419,space-w1566666185--4_0-18,space,생활체육시설,Seodaemun-gu,174.685,0,142356,142354,246158669,무악숲길,service,175.95,connected road
+22421,space-w1567299157--3_-1-18,space,생활체육시설,Seodaemun-gu,266.709,0,133480,131978,516174750,모래내로24길,living_street,267.62,connected road
+22423,space-w1561003631-2_3-24,space,생활체육시설,Yongsan-gu,190.055,0,423065,701881,37399710,삼일대로,primary,17.53,"ramp, expressway, bridge or covered road"
+22424,space-w1567236525--4_-1-18,space,생활체육시설,Seodaemun-gu,218.846,0,133199,133198,379199177,연희로32길,residential,220.45,connected road
+22426,space-w1564626098--3_-1-18,space,창천 생활체육시설,Seodaemun-gu,351.573,0,115253,115249,774229472,봉원사길,residential,328.06,no usable route to the gate
+22432,space-w1579736773-9_-9-16,space,생활체육시설,Nowon-gu,322.393,0,670223,670237,414485147,중계로16나길,residential,282.24,insufficient vehicle clearance
+22433,space-w1564582348--3_0-18,space,생활체육시설,Seodaemun-gu,289.678,0,115253,115176,774229469,봉원사길,residential,247.41,no usable route to the gate
+22434,space-w369969740-1_2-13,space,생활체육시설,Jung-gu,317.125,0,394281,394087,357958296,남산남측순환로,service,32.5,no usable route to the gate
+22435,space-w1564639053--3_-1-18,space,무악정 체육시설,Seodaemun-gu,271.928,0,132152,132152,224133007,연희로28길,residential,269.47,connected road
+22437,space-w1583020654-16_2-5,space,생활체육시설,Gangdong-gu,242.829,0,372123,372122,1553775321,,service,242.65,connected road
+22438,space-w1583828701-10_10-6,space,생활체육시설,Gangnam-gu,320.122,0,318261,318375,469844377,,service,298.41,no usable route to the gate
+22446,space-w1564582338--3_0-18,space,생활체육시설,Seodaemun-gu,254.624,0,115253,115249,774229472,봉원사길,residential,230.98,no usable route to the gate
+22451,space-w1564384286--3_0-18,space,능안정 운동시설,Seodaemun-gu,169.416,0,115656,684877,204778128,성산로,primary,118.49,"ramp, expressway, bridge or covered road"
+22452,space-w1367933799-7_-7-16,space,상록클럽,Nowon-gu,172.873,0,604643,604632,871551487,마들로,secondary,161.41,no usable route to the gate
+22453,space-w1564560722--3_-1-18,space,안산정 생활체육시설,Seodaemun-gu,375.226,0,115253,115176,774229469,봉원사길,residential,293.45,no usable route to the gate
+22454,space-w1566659660--3_0-18,space,숲속생활체육시설,Seodaemun-gu,232.783,0,142350,115627,1564644781,,service,208.2,no usable route to the gate
+22467,space-w691611262-11_8-21,space,정원,Songpa-gu,170.720,0,338397,338397,1196780726,,service,168.68,connected road
+22472,space-w697743562-11_8-21,space,프라이빗가든,Songpa-gu,175.556,0,338284,338305,697743586,,service,151.57,access or barrier
+22473,space-w700032752-11_8-21,space,시크릿가든,Songpa-gu,175.162,0,338279,338279,522343768,양재대로,primary,176.76,connected road
+22475,space-w775252542-1_1-13,space,나무,Jung-gu,228.198,0,394229,392452,776731992,필동로3길,service,19.28,access or barrier
+22490,space-w691174975-11_8-21,space,파인포레스트,Songpa-gu,173.739,0,338347,338348,886405241,,service,122.89,no usable route to the gate
+22493,space-w260779018--13_5-22,space,미디어벽천,Yangcheon-gu,155.569,0,42015,686853,206398781,경인고속도로,motorway,120.15,"ramp, expressway, bridge or covered road"
+22495,space-w304321893--7_3-23,space,선유도 수생식물원,Yeongdeungpo-gu,440.714,0,263188,247888,338588818,,service,116.2,access or barrier
+22496,space-w304321885--7_3-23,space,선유도공원 수질정화원,Yeongdeungpo-gu,452.609,0,248015,247885,338588818,,service,75.15,access or barrier
+22507,space-w382079384-0_5-24,space,국립중앙박물관 석조물정원,Yongsan-gu,179.391,0,301002,301001,333972429,서빙고로,primary,184.44,connected road
+22514,space-w260779017--13_5-22,space,몬드리안정원,Yangcheon-gu,171.877,0,40907,40907,47519484,남부순환로64길,residential,170.44,connected road
+22515,space-w588133092--1_-2-12,space,소정원,Jongno-gu,184.698,0,66814,66520,468231662,,service,35.37,access or barrier
+22524,space-w345476687-2_-4-19,space,신덕왕후릉,Seongbuk-gu,244.054,0,408826,408444,345476691,아리랑로19길,residential,211.83,no usable route to the gate
+22546,space-w1059113279-0_-2-12,space,녹지원,Jongno-gu,151.017,0,66883,66241,460245503,,service,32.96,access or barrier
+22548,space-w473352558-12_6-21,space,야생화 체험장,Songpa-gu,470.653,0,344940,345280,239951577,,service,119.0,access or barrier
+22550,space-w470913117--1_-2-12,space,대정원,Jongno-gu,181.128,0,66945,66534,583412452,,service,36.16,access or barrier
+22552,space-w629022507-9_2-11,space,UN평화동산,Gwangjin-gu,234.404,0,677938,677938,1106240135,능동로24길,residential,232.39,connected road
+22553,space-w246152652--9_0-15,space,바람의광장,Mapo-gu,233.279,0,273150,273150,334293517,노을길,unclassified,234.18,connected road
+22554,space-w1079986306-5_3-20,space,가족마당,Seongdong-gu,216.038,0,692361,542236,382458504,서울숲2길,service,214.02,no usable route to the gate
+22555,space-w919393791-2_6-17,space,반포한강공원,Seocho-gu,230.376,0,426524,427126,1336765176,,service,38.3,access or barrier
+22560,space-w633541738--13_0-7,space,초지원,Gangseo-gu,183.764,0,32905,32905,495779063,마곡중앙12로,residential,185.36,connected road
+22561,space-w286555228--6_9-2,space,보람중앙잔디광장,Dongjak-gu,236.525,0,227857,227855,166431176,여의대방로20길,residential,235.1,connected road
+22567,space-w1580157221-11_-1-14,space,용마산스카이워크,Jungnang-gu,528.824,0,326352,308935,470492223,용마산로84길,residential,472.87,insufficient vehicle clearance
+22572,space-w1150122801--5_13-8,space,마당,Geumcheon-gu,406.954,0,688264,688263,1436691209,,secondary,405.23,connected road
+22573,space-w1140665429--5_13-8,space,마당,Geumcheon-gu,390.292,0,688264,688263,1436691209,,secondary,388.65,connected road
+22577,space-w382079379-0_5-24,space,용산가족공원 태극기광장,Yongsan-gu,215.484,0,301023,301129,459650541,,service,63.21,no usable route to the gate
+22594,space-w573181557-1_-5-19,space,민주광장,Seongbuk-gu,209.750,0,691744,387985,474844543,,service,15.42,access or barrier
+22597,space-w691912371-11_8-21,space,블루아트스퀘어,Songpa-gu,178.908,0,338341,338348,886405241,,service,120.49,no usable route to the gate
+22613,space-w805211545-8_6-21,space,청소년광장,Songpa-gu,285.687,0,650740,696109,475475354,,trunk_link,55.49,"ramp, expressway, bridge or covered road"
+22624,space-w473971980-12_6-21,space,평화의광장,Songpa-gu,189.813,0,344949,345196,239950531,,service,32.03,access or barrier
+22625,space-w379943264-1_2-13,space,서울타워 주차장,Jung-gu,358.723,0,394283,393968,357958296,남산남측순환로,service,10.67,no usable route to the gate
+22680,bus-101000323,bus,남산서울타워,Jung-gu,344.285,0,394283,394105,379943295,,service,9.3,access or barrier
+22697,bus-110000102,bus,수락리버시티아파트,,57.681,1,692569,692569,1430990006,동일로,primary,56.05,outside playable city
+22728,bus-115507770,bus,김포공항국내선(11-2번홈),Gangseo-gu,160.414,0,62824,61852,227085078,하늘길,service,10.77,"ramp, expressway, bridge or covered road"
+22729,bus-115507760,bus,김포공항국내선(11-3번홈),Gangseo-gu,152.895,0,61749,61851,227085078,하늘길,service,9.66,"ramp, expressway, bridge or covered road"
+22739,bus-116000147,bus,구일우성아파트,,47.377,1,284284,689082,219866794,남부순환로,primary,13.97,outside playable city
+22749,bus-117000907,bus,독산주공14단지,,18.321,1,700701,700701,520714368,안양천로,primary,23.37,outside playable city
+22750,bus-117000906,bus,독산주공14단지,,12.895,1,700701,700701,520714368,안양천로,primary,7.84,outside playable city
+22754,bus-117900165,bus,안양천로입구,,6.128,1,700301,700301,429690112,안양천로,primary,7.73,outside playable city
+22806,bus-123000665,bus,위례호반써밋,,31.611,1,691401,691401,981647261,위례대로,primary,31.6,outside playable city
+22809,bus-123000644,bus,위례31단지정문,,19.070,1,350526,350526,562624189,,tertiary,24.24,outside playable city
+22812,bus-123000704,bus,효죽동입구,,39.110,1,700762,700762,907766846,동남로,secondary,38.65,outside playable city
+22823,bus-124000369,bus,초이동,,142.875,1,691536,691536,908608545,천호대로,primary,140.85,outside playable city
+22824,bus-124000370,bus,초이동,,88.080,1,691536,691536,908608545,천호대로,primary,85.92,outside playable city

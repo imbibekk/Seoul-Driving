@@ -1,0 +1,897 @@
+{
+ "method": "Public Kakao Map and Skyview visual checks. The local projected footprints, pins and paths come from existing game sources and OpenStreetMap contributors. Appearance, proportions of trim, signs, planting and roof details are artistic estimates. No photographic textures or external map geometry copied.",
+ "osm_sha256": "21a7e527aeca7ceccc4f5da287d2cb5393255d9784e7b63cf41604415ecf2604",
+ "evidence": [
+  [
+   "Gate and name wall",
+   "https://admission.yonsei.ac.kr/seoul/upload/info/20150828183538uz52kn.pdf#page=19"
+  ],
+  [
+   "Entrance stone and lettering",
+   "https://www.mt.co.kr/society/2025/11/10/2025111013592342541"
+  ],
+  [
+   "Plaza paving",
+   "https://note.com/complex_catenary/n/nfa049d518e0a"
+  ],
+  [
+   "Underwood Hall",
+   "https://external.yonsei.ac.kr/external/life/publications.do?articleNo=72742&attachNo=55934&mode=download#page=14"
+  ],
+  [
+   "Shopping centre",
+   "https://www.sedaily.com/NewsView/1VPGUUXPR5"
+  ],
+  [
+   "Sinchon plaza",
+   "https://magazine.seoulselection.com/2013/03/20/sinchon-%EC%8B%A0%EC%B4%8C/"
+  ],
+  [
+   "KT West renovation",
+   "https://www.corebeat.co.kr/article/625"
+  ],
+  [
+   "Museum facade",
+   "https://www.much.go.kr/MUCH/contents/M07060000000.do"
+  ],
+  [
+   "Sinchon sculpture",
+   "https://chunchu.yonsei.ac.kr/news/articleView.html?idxno=32028"
+  ],
+  [
+   "Eagle and stepped base",
+   "https://data.si.re.kr/photo/06n02509dc70000"
+  ],
+  [
+   "Church sanctuary",
+   "https://www.changchun.or.kr/main/sub.html?Mode=view&boardID=www40&num=2082"
+  ],
+  [
+   "Bookshop entrance",
+   "https://mediahub.seoul.go.kr/archives/1076243"
+  ],
+  [
+   "Sinchon store entrance",
+   "https://www.hanchao.com/contents/shop_photo.html?id=1943"
+  ]
+ ],
+ "anchors": {
+  "Gate": {
+   "source": "w1356777129",
+   "xy": [
+    [
+     -3552.291,
+     1506.883
+    ],
+    [
+     -3546.221,
+     1508.197
+    ],
+    [
+     -3540.662,
+     1509.577
+    ]
+   ]
+  },
+  "WestPier": {
+   "source": "w1356900702",
+   "xy": [
+    [
+     -3551.497,
+     1503.878
+    ],
+    [
+     -3552.291,
+     1506.883
+    ],
+    [
+     -3553.288,
+     1510.835
+    ]
+   ]
+  },
+  "EastPier": {
+   "source": "w1356900703",
+   "xy": [
+    [
+     -3539.886,
+     1506.505
+    ],
+    [
+     -3540.662,
+     1509.577
+    ],
+    [
+     -3541.589,
+     1513.507
+    ]
+   ]
+  },
+  "GateMarker": {
+   "source": "n12558747826",
+   "xy": [
+    [
+     -3561.643,
+     1517.358
+    ]
+   ]
+  },
+  "WestBank": {
+   "source": "w675328107",
+   "xy": [
+    [
+     -3587.088,
+     1522.735
+    ],
+    [
+     -3576.077,
+     1515.677
+    ],
+    [
+     -3571.481,
+     1511.57
+    ],
+    [
+     -3568.357,
+     1506.85
+    ],
+    [
+     -3567.008,
+     1501.095
+    ],
+    [
+     -3564.158,
+     1501.696
+    ],
+    [
+     -3562.305,
+     1501.985
+    ],
+    [
+     -3564.078,
+     1508.575
+    ],
+    [
+     -3567.06,
+     1513.807
+    ],
+    [
+     -3571.542,
+     1518.449
+    ],
+    [
+     -3582.518,
+     1525.095
+    ],
+    [
+     -3582.836,
+     1526.732
+    ],
+    [
+     -3583.065,
+     1530.65
+    ]
+   ]
+  },
+  "EastBank": {
+   "source": "w1445706902",
+   "xy": [
+    [
+     -3528.99,
+     1505.135
+    ],
+    [
+     -3528.884,
+     1510.69
+    ],
+    [
+     -3528.655,
+     1514.642
+    ],
+    [
+     -3527.94,
+     1517.87
+    ],
+    [
+     -3526.828,
+     1520.097
+    ],
+    [
+     -3525.558,
+     1522.702
+    ],
+    [
+     -3523.89,
+     1525.273
+    ],
+    [
+     -3522.187,
+     1528.023
+    ]
+   ]
+  },
+  "Court": {
+   "source": "w675327874",
+   "xy": [
+    [
+     -3539.789,
+     1483.473
+    ],
+    [
+     -3550.765,
+     1490.085
+    ],
+    [
+     -3560.117,
+     1496.23
+    ],
+    [
+     -3562.305,
+     1501.985
+    ],
+    [
+     -3564.078,
+     1508.575
+    ],
+    [
+     -3567.06,
+     1513.807
+    ],
+    [
+     -3571.542,
+     1518.449
+    ],
+    [
+     -3582.518,
+     1525.095
+    ],
+    [
+     -3582.836,
+     1526.732
+    ],
+    [
+     -3583.065,
+     1530.65
+    ],
+    [
+     -3562.226,
+     1532.965
+    ],
+    [
+     -3552.009,
+     1533.901
+    ],
+    [
+     -3531.443,
+     1535.437
+    ],
+    [
+     -3522.523,
+     1535.715
+    ],
+    [
+     -3516.188,
+     1535.915
+    ],
+    [
+     -3520.088,
+     1530.639
+    ],
+    [
+     -3522.187,
+     1528.023
+    ],
+    [
+     -3523.89,
+     1525.273
+    ],
+    [
+     -3525.558,
+     1522.702
+    ],
+    [
+     -3526.828,
+     1520.097
+    ],
+    [
+     -3527.94,
+     1517.87
+    ],
+    [
+     -3528.655,
+     1514.642
+    ],
+    [
+     -3528.884,
+     1510.69
+    ],
+    [
+     -3528.99,
+     1505.135
+    ],
+    [
+     -3532.704,
+     1496.876
+    ],
+    [
+     -3535.528,
+     1490.953
+    ],
+    [
+     -3539.789,
+     1483.473
+    ]
+   ]
+  },
+  "Periscope": {
+   "source": "n11902890688",
+   "xy": [
+    [
+     -3550.429,
+     1891.672
+    ]
+   ]
+  },
+  "Square": {
+   "source": "w1358559640",
+   "xy": [
+    [
+     -3547.447,
+     1855.793
+    ],
+    [
+     -3588.721,
+     1889.713
+    ],
+    [
+     -3589.7,
+     1922.085
+    ],
+    [
+     -3564.405,
+     1901.234
+    ],
+    [
+     -3547.544,
+     1901.19
+    ],
+    [
+     -3547.165,
+     1884.982
+    ],
+    [
+     -3547.094,
+     1857.53
+    ],
+    [
+     -3547.447,
+     1855.793
+    ]
+   ]
+  },
+  "Bookshop": {
+   "source": "n13206308287",
+   "xy": [
+    [
+     -3527.975,
+     2028.106
+    ]
+   ]
+  },
+  "Link": {
+   "source": "w1436179981",
+   "xy": [
+    [
+     -3579.809,
+     1919.725
+    ],
+    [
+     -3606.904,
+     1963.83
+    ]
+   ]
+  },
+  "EaglePoint": {
+   "source": "n4631208321",
+   "xy": [
+    [
+     -3493.663,
+     1201.555
+    ]
+   ]
+  },
+  "EaglePlinth": {
+   "source": "w1436156886",
+   "xy": [
+    [
+     -3489.772,
+     1199.328
+    ],
+    [
+     -3489.384,
+     1200.698
+    ],
+    [
+     -3489.437,
+     1202.122
+    ],
+    [
+     -3489.94,
+     1203.458
+    ],
+    [
+     -3490.84,
+     1204.571
+    ],
+    [
+     -3492.119,
+     1205.384
+    ],
+    [
+     -3493.61,
+     1205.718
+    ],
+    [
+     -3495.119,
+     1205.54
+    ],
+    [
+     -3496.486,
+     1204.861
+    ],
+    [
+     -3497.545,
+     1203.77
+    ],
+    [
+     -3498.172,
+     1202.378
+    ],
+    [
+     -3498.313,
+     1200.864
+    ],
+    [
+     -3497.925,
+     1199.395
+    ],
+    [
+     -3497.078,
+     1198.126
+    ],
+    [
+     -3495.851,
+     1197.224
+    ],
+    [
+     -3494.492,
+     1196.79
+    ],
+    [
+     -3493.063,
+     1196.812
+    ],
+    [
+     -3491.713,
+     1197.28
+    ],
+    [
+     -3490.584,
+     1198.148
+    ],
+    [
+     -3489.772,
+     1199.328
+    ]
+   ]
+  }
+ },
+ "buildings": [
+  {
+   "key": "Stimson",
+   "id": "b:-4_0:110",
+   "name": "스팀슨관",
+   "source": "g46342-3",
+   "bounds": [
+    -3432.44,
+    864.38,
+    -3410.44,
+    901.8
+   ],
+   "points": 8,
+   "map": "https://map.kakao.com/link/map/%EC%8A%A4%ED%8C%80%EC%8A%A8%EA%B4%80,37.5660661,126.9382228"
+  },
+  {
+   "key": "Underwood",
+   "id": "b:-4_0:112",
+   "name": "언더우드관",
+   "source": "g46347-4",
+   "bounds": [
+    -3400.91,
+    832.95,
+    -3346.94,
+    859.84
+   ],
+   "points": 6,
+   "map": "https://map.kakao.com/link/map/%EC%96%B8%EB%8D%94%EC%9A%B0%EB%93%9C%EA%B4%80,37.5663973,126.9387594"
+  },
+  {
+   "key": "Appenzeller",
+   "id": "b:-4_0:115",
+   "name": "아펜젤러관",
+   "source": "g46352-3",
+   "bounds": [
+    -3361.06,
+    882.68,
+    -3338.55,
+    921.49
+   ],
+   "points": 12,
+   "map": "https://map.kakao.com/link/map/%EC%95%84%ED%8E%9C%EC%A0%A4%EB%9F%AC%EA%B4%80,37.5658971,126.9390322"
+  },
+  {
+   "key": "Uplex",
+   "id": "b:-4_1:19",
+   "name": "현대백화점 유플렉스 신촌점",
+   "source": "w356392577-0",
+   "bounds": [
+    -3579.91,
+    1902.15,
+    -3546.66,
+    1935.18
+   ],
+   "points": 10,
+   "map": "https://map.kakao.com/link/map/%ED%98%84%EB%8C%80%EB%B0%B1%ED%99%94%EC%A0%90%20%EC%9C%A0%ED%94%8C%EB%A0%89%EC%8A%A4%20%EC%8B%A0%EC%B4%8C%EC%A0%90,37.5567557,126.9366316"
+  },
+  {
+   "key": "HyundaiStore",
+   "id": "b:-4_1:176",
+   "name": "현대백화점 신촌점",
+   "source": "r19696463-0",
+   "bounds": [
+    -3668.68,
+    1949.93,
+    -3598.07,
+    2037.29
+   ],
+   "points": 15,
+   "map": "https://map.kakao.com/link/map/%ED%98%84%EB%8C%80%EB%B0%B1%ED%99%94%EC%A0%90%20%EC%8B%A0%EC%B4%8C%EC%A0%90,37.5560895,126.9358429"
+  },
+  {
+   "key": "Engineering",
+   "id": "b:-4_1:517",
+   "name": "연세공학원",
+   "source": "g46650-4",
+   "bounds": [
+    -3718.57,
+    1415.71,
+    -3605.58,
+    1504.59
+   ],
+   "points": 40,
+   "map": "https://map.kakao.com/link/map/%EC%97%B0%EC%84%B8%EA%B3%B5%ED%95%99%EC%9B%90,37.5608587,126.9354760"
+  },
+  {
+   "key": "ChurchAnnex",
+   "id": "b:-4_1:998",
+   "name": "창천교회 (동관)",
+   "source": "g47477-4",
+   "bounds": [
+    -3445.0,
+    1636.62,
+    -3424.78,
+    1657.97
+   ],
+   "points": 11,
+   "map": "https://map.kakao.com/link/map/%EC%B0%BD%EC%B2%9C%EA%B5%90%ED%9A%8C,37.5592093,126.9380601"
+  },
+  {
+   "key": "Museum",
+   "id": "b:0_0:682",
+   "name": "대한민국역사박물관",
+   "source": "141957171",
+   "bounds": [
+    59.04,
+    -22.75,
+    106.15,
+    40.54
+   ],
+   "points": 11,
+   "map": "https://map.kakao.com/link/map/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%97%AD%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80,37.5739605,126.9778545"
+  },
+  {
+   "key": "WestTower",
+   "id": "b:0_0:686",
+   "name": "KT 광화문 West",
+   "source": "141957176",
+   "bounds": [
+    58.21,
+    160.35,
+    96.19,
+    250.85
+   ],
+   "points": 8,
+   "map": "https://map.kakao.com/link/map/KT%20%EA%B4%91%ED%99%94%EB%AC%B8%20West,37.5721531,126.9778752"
+  },
+  {
+   "key": "Books",
+   "id": "b:-4_2:7",
+   "name": "홍익문고",
+   "source": "w356219103-0",
+   "bounds": [
+    -3530.76,
+    2024.64,
+    -3519.51,
+    2032.68
+   ],
+   "points": 4,
+   "map": "https://map.kakao.com/link/map/%ED%99%8D%EC%9D%B5%EB%AC%B8%EA%B3%A0,37.5557760,126.9370439"
+  },
+  {
+   "key": "Church",
+   "id": "b:-4_1:7",
+   "source": "w324258395-0",
+   "name": "창천교회",
+   "bounds": [
+    -3491.64,
+    1637.25,
+    -3450.77,
+    1662.52
+   ],
+   "points": 4,
+   "map": "https://map.kakao.com/link/map/%EC%B0%BD%EC%B2%9C%EA%B5%90%ED%9A%8C,37.5591789,126.9376567"
+  }
+ ],
+ "districts": [
+  {
+   "district": "Dobong-gu",
+   "name": "도봉기적의도서관",
+   "record": [
+    "6_-12",
+    728
+   ],
+   "check": "Library facing the riverside road. Segmented roof with dark panel groups.",
+   "map": "https://map.kakao.com/link/map/%EB%8F%84%EB%B4%89%EA%B8%B0%EC%A0%81%EC%9D%98%EB%8F%84%EC%84%9C%EA%B4%80,37.6807961,127.0503638"
+  },
+  {
+   "district": "Dongdaemun-gu",
+   "name": "답십리 영화미디어아트센터",
+   "record": [
+    "7_0",
+    2050
+   ],
+   "check": "Hipped roof with panel array on the media centre. Trees on west side.",
+   "map": "https://map.kakao.com/link/map/%EB%8B%B5%EC%8B%AD%EB%A6%AC%20%EC%98%81%ED%99%94%EB%AF%B8%EB%94%94%EC%96%B4%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0,37.5718095,127.0635809"
+  },
+  {
+   "district": "Dongjak-gu",
+   "name": "사당문화회관",
+   "record": [
+    "-1_9",
+    1318
+   ],
+   "check": "Low pool hall and adjoining volumes on a diagonal street.",
+   "map": "https://map.kakao.com/link/map/%EC%82%AC%EB%8B%B9%EB%AC%B8%ED%99%94%ED%9A%8C%EA%B4%80,37.4846701,126.9696852"
+  },
+  {
+   "district": "Eunpyeong-gu",
+   "name": "구립은평뉴타운 도서관",
+   "record": [
+    "-4_-8",
+    142
+   ],
+   "check": "Long library against the wooded bank, street on the southeast.",
+   "map": "https://map.kakao.com/link/map/%EA%B5%AC%EB%A6%BD%EC%9D%80%ED%8F%89%EB%89%B4%ED%83%80%EC%9A%B4%20%EB%8F%84%EC%84%9C%EA%B4%80,37.6372313,126.9332417"
+  },
+  {
+   "district": "Gangbuk-gu",
+   "name": "강북웰빙스포츠센터",
+   "record": [
+    "5_-7",
+    230
+   ],
+   "check": "Long light ribbed roof on the hall. A smaller dark wing adjoins it.",
+   "map": "https://map.kakao.com/link/map/%EA%B0%95%EB%B6%81%EC%9B%B0%EB%B9%99%EC%8A%A4%ED%8F%AC%EC%B8%A0%EC%84%BC%ED%84%B0,37.6305295,127.0380460"
+  },
+  {
+   "district": "Gangdong-gu",
+   "name": "해공도서관",
+   "record": [
+    "13_3",
+    1714
+   ],
+   "check": "Library along the road edge of wooded grounds.",
+   "map": "https://map.kakao.com/link/map/%ED%95%B4%EA%B3%B5%EB%8F%84%EC%84%9C%EA%B4%80,37.5439923,127.1255331"
+  },
+  {
+   "district": "Gangnam-gu",
+   "name": "국립어린이청소년도서관",
+   "record": [
+    "4_8",
+    625
+   ],
+   "check": "Pale flat roof with setbacks near the junction.",
+   "map": "https://map.kakao.com/link/map/%EA%B5%AD%EB%A6%BD%EC%96%B4%EB%A6%B0%EC%9D%B4%EC%B2%AD%EC%86%8C%EB%85%84%EB%8F%84%EC%84%9C%EA%B4%80,37.5010816,127.0298830"
+  },
+  {
+   "district": "Gangseo-gu",
+   "name": "겸재정선미술관",
+   "record": [
+    "-13_0",
+    396
+   ],
+   "check": "Open rectangular centre with greenery near the museum.",
+   "map": "https://map.kakao.com/link/map/%EA%B2%B8%EC%9E%AC%EC%A0%95%EC%84%A0%EB%AF%B8%EC%88%A0%EA%B4%80,37.5723681,126.8384429"
+  },
+  {
+   "district": "Geumcheon-gu",
+   "name": "금천구민문화체육센터",
+   "record": [
+    "-7_11",
+    1061
+   ],
+   "check": "Light pool hall roof and curved side on the forest edge.",
+   "map": "https://map.kakao.com/link/map/%EA%B8%88%EC%B2%9C%EA%B5%AC%EB%AF%BC%EB%AC%B8%ED%99%94%EC%B2%B4%EC%9C%A1%EC%84%BC%ED%84%B0,37.4702825,126.9076081"
+  },
+  {
+   "district": "Guro-gu",
+   "name": "궁동어린이도서관",
+   "record": [
+    "-14_7",
+    44
+   ],
+   "check": "Dark rectangular panel array above a small building near the road.",
+   "map": "https://map.kakao.com/link/map/%EA%B6%81%EB%8F%99%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%8F%84%EC%84%9C%EA%B4%80,37.5021419,126.8291160"
+  },
+  {
+   "district": "Gwanak-gu",
+   "name": "호림박물관",
+   "record": [
+    "-6_10",
+    2165
+   ],
+   "check": "Rounded end to the main volume and a circular roof feature.",
+   "map": "https://map.kakao.com/link/map/%ED%98%B8%EB%A6%BC%EB%B0%95%EB%AC%BC%EA%B4%80,37.4811112,126.9184844"
+  },
+  {
+   "district": "Gwangjin-gu",
+   "name": "광진문화예술회관 및 구의회청사",
+   "record": [
+    "8_4",
+    367
+   ],
+   "check": "Atrium on street side with a grid of rooflight frames.",
+   "map": "https://map.kakao.com/link/map/%EA%B4%91%EC%A7%84%EB%AC%B8%ED%99%94%EC%98%88%EC%88%A0%ED%9A%8C%EA%B4%80%20%EB%B0%8F%20%EA%B5%AC%EC%9D%98%ED%9A%8C%EC%B2%AD%EC%82%AC,37.5373540,127.0704336"
+  },
+  {
+   "district": "Jongno-gu",
+   "name": "서울문화재단 대학로",
+   "record": [
+    "2_-2",
+    51
+   ],
+   "check": "Dark roof among the Daehangno arts centre buildings.",
+   "map": "https://map.kakao.com/link/map/%EC%84%9C%EC%9A%B8%EB%AC%B8%ED%99%94%EC%9E%AC%EB%8B%A8%20%EB%8C%80%ED%95%99%EB%A1%9C,37.5835359,127.0037750"
+  },
+  {
+   "district": "Jung-gu",
+   "name": "충무아트센터",
+   "record": [
+    "3_0",
+    2121
+   ],
+   "check": "Strip of rooftop panels and a planted terrace beside a green court.",
+   "map": "https://map.kakao.com/link/map/%EC%B6%A9%EB%AC%B4%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0,37.5659298,127.0150019"
+  },
+  {
+   "district": "Jungnang-gu",
+   "name": "중랑구청",
+   "record": [
+    "10_-4",
+    1002
+   ],
+   "check": "Civic complex on a diagonal with planted roof area.",
+   "map": "https://map.kakao.com/link/map/%EC%A4%91%EB%9E%91%EA%B5%AC%EC%B2%AD,37.6068339,127.0924608"
+  },
+  {
+   "district": "Mapo-gu",
+   "name": "마포중앙도서관 및 청소년교육센터",
+   "record": [
+    "-7_1",
+    1965
+   ],
+   "check": "Library forecourt set back from the main street beside a school.",
+   "map": "https://map.kakao.com/link/map/%EB%A7%88%ED%8F%AC%EC%A4%91%EC%95%99%EB%8F%84%EC%84%9C%EA%B4%80%20%EB%B0%8F%20%EC%B2%AD%EC%86%8C%EB%85%84%EA%B5%90%EC%9C%A1%EC%84%BC%ED%84%B0,37.5633891,126.9084452"
+  },
+  {
+   "district": "Nowon-gu",
+   "name": "노원구민회관",
+   "record": [
+    "7_-8",
+    326
+   ],
+   "check": "Pale square end roof beside the avenue, separate narrow link.",
+   "map": "https://map.kakao.com/link/map/%EB%85%B8%EC%9B%90%EA%B5%AC%EB%AF%BC%ED%9A%8C%EA%B4%80,37.6390184,127.0665559"
+  },
+  {
+   "district": "Seocho-gu",
+   "name": "심산기념문화센터",
+   "record": [
+    "1_8",
+    801
+   ],
+   "check": "Dark panel field with diagonal white gaps over the east end.",
+   "map": "https://map.kakao.com/link/map/%EC%8B%AC%EC%82%B0%EA%B8%B0%EB%85%90%EB%AC%B8%ED%99%94%EC%84%BC%ED%84%B0,37.4992703,126.9916057"
+  },
+  {
+   "district": "Seodaemun-gu",
+   "name": "서대문자연사박물관",
+   "record": [
+    "-4_-1",
+    311
+   ],
+   "check": "Museum on the wooded hill with a sequence of dark roof sections.",
+   "map": "https://map.kakao.com/link/map/%EC%84%9C%EB%8C%80%EB%AC%B8%EC%9E%90%EC%97%B0%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80,37.5767421,126.9381123"
+  },
+  {
+   "district": "Seongbuk-gu",
+   "name": "성북정보도서관",
+   "record": [
+    "6_-4",
+    468
+   ],
+   "check": "Long green roof bordered by residential streets and a wooded slope.",
+   "map": "https://map.kakao.com/link/map/%EC%84%B1%EB%B6%81%EC%A0%95%EB%B3%B4%EB%8F%84%EC%84%9C%EA%B4%80,37.6050581,127.0506500"
+  },
+  {
+   "district": "Seongdong-gu",
+   "name": "성동문화회관",
+   "record": [
+    "5_1",
+    2037
+   ],
+   "check": "Roof court and service area on the side of the arts hall.",
+   "map": "https://map.kakao.com/link/map/%EC%84%B1%EB%8F%99%EB%AC%B8%ED%99%94%ED%9A%8C%EA%B4%80,37.5595070,127.0359621"
+  },
+  {
+   "district": "Songpa-gu",
+   "name": "송파도서관",
+   "record": [
+    "13_8",
+    1165
+   ],
+   "check": "Pale green roof on the forest side with a darker end section.",
+   "map": "https://map.kakao.com/link/map/%EC%86%A1%ED%8C%8C%EB%8F%84%EC%84%9C%EA%B4%80,37.4998408,127.1346336"
+  },
+  {
+   "district": "Yangcheon-gu",
+   "name": "양천문화회관",
+   "record": [
+    "-11_6",
+    208
+   ],
+   "check": "Curved volume beside rectangular portions of the centre.",
+   "map": "https://map.kakao.com/link/map/%EC%96%91%EC%B2%9C%EB%AC%B8%ED%99%94%ED%9A%8C%EA%B4%80,37.5162413,126.8633974"
+  },
+  {
+   "district": "Yeongdeungpo-gu",
+   "name": "영등포문화원",
+   "record": [
+    "-6_6",
+    184
+   ],
+   "check": "Panel rows over the hall at the edge of a park.",
+   "map": "https://map.kakao.com/link/map/%EC%98%81%EB%93%B1%ED%8F%AC%EB%AC%B8%ED%99%94%EC%9B%90,37.5161087,126.9120388"
+  },
+  {
+   "district": "Yongsan-gu",
+   "name": "남산도서관",
+   "record": [
+    "0_2",
+    257
+   ],
+   "check": "Broad green roof and light entrance wing facing the car park.",
+   "map": "https://map.kakao.com/link/map/%EB%82%A8%EC%82%B0%EB%8F%84%EC%84%9C%EA%B4%80,37.5528227,126.9817380"
+  }
+ ]
+}

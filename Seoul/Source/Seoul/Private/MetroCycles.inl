@@ -10,7 +10,7 @@ UInstancedStaticMeshComponent* racks[3]{};
 UStaticMeshComponent* cycleParts[8]{};
 TArray<int> nearbyRacks;
 P lastDockScan=P(1.e8,1.e8),cycleHome;
-Hongdae::WalkCycle pedalPose,balancePose;
+Hongdae::WalkCycle pedalPose,balancePose,scootMoving,scootStopped;
 TArray<P> cyclePosts;
 double planted=1.;
 SeoulCycle::Bike bicycle;
@@ -28,6 +28,10 @@ bool loadCycles(){
   auto& q=docks.AddDefaulted_GetRef();
   q.id=file.i();q.district=file.i();q.slots=file.i();q.capacity=file.i();
   q.centre=file.point();q.start=file.point();q.u=file.point();
+  // Rack 667 sits above the wall of the Jegi-ro approach. Use its
+  // inland side for dismounts, preserving the mapped rack and bearing.
+  if(q.id==667&&(q.centre-P(6170.139,-1406.868)).SizeSquared()<.01)
+   q.start=q.centre*2.-q.start;
   if(q.district<0||q.district>=25||q.slots<1||q.slots>5||FMath::Abs(1.-q.u.SizeSquared())>.0001||!available.Contains(cell(q.centre)))return false;
  }
  for(int i=0;i<25;i++)if(docks[cycleStops[i]].district!=i)return false;
@@ -62,6 +66,12 @@ bool loadCycles(){
   if(decal){decal->SetVisibility(false);decal->SetFadeScreenSize(.002f);}
  }
  cycleParts[0]->SetReceivesDecals(false);
+ auto scooterData=[&](Hongdae::WalkCycle& clip,const TCHAR* path){
+  if(!FFileHelper::LoadFileToArray(data,*(FPaths::ProjectContentDir()/path)))return false;
+  Hongdae::WalkReader input{data.GetData(),size_t(data.Num())};
+  return clip.read(input)&&!input.left&&clip.triangles==pedalPose.triangles&&clip.uv==pedalPose.uv;
+ };
+ if(!scooterData(scootMoving,TEXT("StreetData/scoot.bin"))||!scooterData(scootStopped,TEXT("StreetData/scoot_stop.bin")))return false;
  UE_LOG(LogTemp,Display,TEXT("BIKE_DATA %d %d"),docks.Num(),pedalPose.count);
  return true;
 }
@@ -78,15 +88,23 @@ int closestDock(P point,int skip=-1)const{
  return result;
 }
 #include "MetroBikeSigns.inl"
-void cycleStands(P place,bool force=false){
- if(!force&&(place-lastDockScan).SizeSquared()<26.*26.)return;
- lastDockScan=place;nearbyRacks.Reset();cyclePosts.Reset();
- for(auto& entry:tiles)for(P at:entry.Value.posts)if((at-place).SizeSquared()<55.*55.)cyclePosts.Add(at);
- TArray<FTransform> rows[3];
+void dockCollisions(P place){
+ nearbyRacks.Reset();cyclePosts.Reset();
+ for(auto& entry:tiles){
+  if((entry.Value.origin+P(500,500)-place).GetAbsMax()>586.)continue;
+  for(P at:entry.Value.posts)if((at-place).SizeSquared()<55.*55.)cyclePosts.Add(at);
+ }
  for(int j=0;j<docks.Num();j++){
   const auto& d=docks[j];
-  if((d.centre-place).SizeSquared()>191.*191.||!tiles.Contains(cell(d.centre)))continue;
-  nearbyRacks.Add(j);
+  if((d.centre-place).SizeSquared()<=191.*191.&&tiles.Contains(cell(d.centre)))nearbyRacks.Add(j);
+ }
+}
+void cycleStands(P place,bool force=false){
+ if(!force&&(place-lastDockScan).SizeSquared()<26.*26.)return;
+ lastDockScan=place;dockCollisions(place);
+ TArray<FTransform> rows[3];
+ for(int j:nearbyRacks){
+  const auto& d=docks[j];
   P side=d.side();
   double yaw=FMath::RadiansToDegrees(atan2(side.Y,side.X));
   auto add=[&](int index,P p,double angle){
@@ -113,13 +131,13 @@ bool hitsDock(P p,double radius)const{
  }
  return false;
 }
-void riderPose(){
+void riderPose(bool motorized=false){
  positions.SetNumUninitialized(pedalPose.count);normals.SetNumUninitialized(pedalPose.count);
- FQuat steer=FQuat(V(-.207,0,.978).GetSafeNormal(),bicycle.steer);V pivot(.535,0,.326);
- if(planted>.0001)balancePose.sample(bicycle.crank/SeoulCycle::tau,[&](uint32 j,double x,double y,double z,double a,double b,double c){
+ FQuat steer=FQuat(V(-.207,0,.978).GetSafeNormal(),bicycle.steer);V pivot=motorized?V(.59,0,.276):V(.535,0,.326);
+ if(planted>.0001)(motorized?scootStopped:balancePose).sample(bicycle.crank/SeoulCycle::tau,[&](uint32 j,double x,double y,double z,double a,double b,double c){
   positions[j]=V(x,y,z);normals[j]=V(a,b,c);
  });
- pedalPose.sample(bicycle.crank/SeoulCycle::tau,[&](uint32 j,double x,double y,double z,double a,double b,double c){
+ (motorized?scootMoving:pedalPose).sample(bicycle.crank/SeoulCycle::tau,[&](uint32 j,double x,double y,double z,double a,double b,double c){
   V point(x,y,z),n(a,b,c);
   if(planted>.0001){point=FMath::Lerp(point,positions[j],planted);n=FMath::Lerp(n,normals[j],planted);}
   double grip=FMath::SmoothStep(.09,.302,x)*FMath::SmoothStep(.14,.227,FMath::Abs(y))*(1.-FMath::SmoothStep(1.16,1.39,z))*FMath::SmoothStep(.87,1.012,z);

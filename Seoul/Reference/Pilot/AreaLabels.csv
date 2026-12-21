@@ -1,0 +1,38 @@
+﻿kind,number,id,name,code,dong,gu,district,edge_distance_m,near_boundary
+start,0,start-palace,광화문,1111061500,종로1·2·3·4가동,종로구,Jongno-gu,24.89,0
+start,1,landmark-0,도봉기적의도서관,1132052200,도봉2동,도봉구,Dobong-gu,36.0,0
+start,2,landmark-1,답십리 영화미디어아트센터,1123061000,답십리2동,동대문구,Dongdaemun-gu,184.59,0
+start,3,landmark-2,사당문화회관,1159065100,사당5동,동작구,Dongjak-gu,57.55,0
+start,4,landmark-3,구립은평뉴타운 도서관,1138069000,진관동,은평구,Eunpyeong-gu,1026.91,0
+start,5,landmark-4,강북웰빙스포츠센터,1130560300,번2동,강북구,Gangbuk-gu,218.62,0
+start,6,landmark-5,해공도서관,1174061000,천호2동,강동구,Gangdong-gu,446.81,0
+start,7,landmark-6,국립어린이청소년도서관,1168064000,역삼1동,강남구,Gangnam-gu,327.41,0
+start,8,landmark-7,겸재정선미술관,1150060300,가양1동,강서구,Gangseo-gu,637.41,0
+start,9,landmark-8,금천구민문화체육센터,1154564000,독산4동,금천구,Geumcheon-gu,138.87,0
+start,10,landmark-9,궁동어린이도서관,1153079000,수궁동,구로구,Guro-gu,462.35,0
+start,11,landmark-10,호림박물관,1162076500,미성동,관악구,Gwanak-gu,155.81,0
+start,12,landmark-11,광진문화예술회관 및 구의회청사,1121584000,자양3동,광진구,Gwangjin-gu,84.59,0
+start,13,landmark-12,서울문화재단 대학로,1111064000,이화동,종로구,Jongno-gu,67.39,0
+start,14,landmark-13,충무아트센터,1114061500,신당동,중구,Jung-gu,187.98,0
+start,15,landmark-14,중랑구청,1126069000,신내2동,중랑구,Jungnang-gu,51.45,0
+start,16,landmark-15,마포중앙도서관 및 청소년교육센터,1144072000,성산1동,마포구,Mapo-gu,170.58,0
+start,17,landmark-16,노원구민회관,1135062500,중계2·3동,노원구,Nowon-gu,42.32,0
+start,18,landmark-17,심산기념문화센터,1165057000,반포2동,서초구,Seocho-gu,35.97,0
+start,19,landmark-18,서대문자연사박물관,1141061500,연희동,서대문구,Seodaemun-gu,414.96,0
+start,20,landmark-19,성북정보도서관,1129072500,월곡2동,성북구,Seongbuk-gu,93.95,0
+start,21,landmark-20,성동문화회관,1120056000,행당1동,성동구,Seongdong-gu,193.47,0
+start,22,landmark-21,송파도서관,1171057000,오금동,송파구,Songpa-gu,142.63,0
+start,23,landmark-22,양천문화회관,1147067000,신정6동,양천구,Yangcheon-gu,47.81,0
+start,24,landmark-23,영등포문화원,1156051500,영등포본동,영등포구,Yeongdeungpo-gu,103.91,0
+start,25,landmark-24,남산도서관,1117051000,후암동,용산구,Yongsan-gu,109.62,0
+destination,1,bus-101000335,명동역7번출구,1114055000,명동,중구,Jung-gu,285.03,0
+destination,2,bus-113000133,홍대입구역1번출구,1144066000,서교동,마포구,Mapo-gu,327.61,0
+destination,3,bus-100000405,광장시장,1111061500,종로1·2·3·4가동,종로구,Jongno-gu,59.19,0
+destination,4,bus-103000138,성수역1번출구,1120069000,성수2가3동,성동구,Seongdong-gu,263.5,0
+destination,5,junction-2661,코엑스서문,1168058000,삼성1동,강남구,Gangnam-gu,269.89,0
+destination,6,junction-2978,강남역,1168064000,역삼1동,강남구,Gangnam-gu,1.51,1
+destination,7,bus-122000633,압구정역,1168054500,압구정동,강남구,Gangnam-gu,252.61,0
+destination,8,junction-2829,동대문역사문화공원역,1114059000,광희동,중구,Jung-gu,51.14,0
+destination,9,bus-101000046,남대문시장.회현역,1114054000,회현동,중구,Jung-gu,265.38,0
+destination,10,junction-3359,올림픽공원북2문,1171056600,오륜동,송파구,Songpa-gu,14.56,1
+destination,11,start-yonsei,연세대학교 정문,1141058500,신촌동,서대문구,Seodaemun-gu,470.56,0

@@ -1,0 +1,264 @@
+{
+  "place": "봉원고가도로 · 성산로",
+  "source": "Seoul OA-15537/9 A058_L and the connected OSM network",
+  "notes": "Lateral fitting to recorded edge and divider paint, blended with the mapped road. The first deck and ground paint separation locates the barrier transition. Elevations are modelled.",
+  "archive": "6a930a8b70b76f6fd0e2ee5576f2ca666620396ac3653e9a7ca28bdec8a00120",
+  "prior_graph": "69b7d66ec87ee3774943091056b6b19b6e7d87725e9a9e617e22bdac5cfc13b1",
+  "atlas": "2810b21b286dfa533b080d09bd1559025b87768c17c73970e3c7c0c94c870329",
+  "matches": [
+    {
+      "ordinal": 96572,
+      "kind": 9,
+      "paint": 1,
+      "level": 1,
+      "begin_m": [
+        13.579,
+        -14.71
+      ],
+      "end_m": [
+        112.198,
+        -14.222
+      ]
+    },
+    {
+      "ordinal": 180066,
+      "kind": 6,
+      "paint": 2,
+      "level": 1,
+      "begin_m": [
+        -26.352,
+        1.605
+      ],
+      "end_m": [
+        117.913,
+        11.315
+      ]
+    },
+    {
+      "ordinal": 180067,
+      "kind": 7,
+      "paint": 1,
+      "level": 1,
+      "begin_m": [
+        42.324,
+        6.444
+      ],
+      "end_m": [
+        253.19,
+        -0.708
+      ]
+    },
+    {
+      "ordinal": 180070,
+      "kind": 7,
+      "paint": 1,
+      "level": 1,
+      "begin_m": [
+        281.497,
+        -17.184
+      ],
+      "end_m": [
+        43.66,
+        -8.755
+      ]
+    },
+    {
+      "ordinal": 128691,
+      "kind": 6,
+      "paint": 2,
+      "level": 2,
+      "begin_m": [
+        411.412,
+        -23.324
+      ],
+      "end_m": [
+        41.222,
+        -4.214
+      ]
+    },
+    {
+      "ordinal": 128692,
+      "kind": 6,
+      "paint": 2,
+      "level": 2,
+      "begin_m": [
+        499.811,
+        -23.012
+      ],
+      "end_m": [
+        41.613,
+        2.76
+      ]
+    },
+    {
+      "ordinal": 178200,
+      "kind": 7,
+      "paint": 1,
+      "level": 2,
+      "begin_m": [
+        463.876,
+        -17.095
+      ],
+      "end_m": [
+        42.318,
+        5.981
+      ]
+    },
+    {
+      "ordinal": 187954,
+      "kind": 7,
+      "paint": 1,
+      "level": 2,
+      "begin_m": [
+        287.429,
+        -16.441
+      ],
+      "end_m": [
+        43.895,
+        -7.296
+      ]
+    },
+    {
+      "ordinal": 180068,
+      "kind": 1,
+      "paint": 3,
+      "level": 2,
+      "begin_m": [
+        286.463,
+        -10.243
+      ],
+      "end_m": [
+        42.581,
+        -0.55
+      ]
+    }
+  ],
+  "cut_m": 43.89,
+  "spans": [
+    {
+      "way": 1504807475,
+      "n": 104,
+      "apron_m": 89.07,
+      "landing": [
+        -2807.082,
+        1066.985
+      ],
+      "upper_bound_grade": 0.0919,
+      "height_delta_m": 3.977
+    },
+    {
+      "way": 1504803469,
+      "n": 90,
+      "apron_m": 44.36,
+      "landing": [
+        -2800.4,
+        1069.861
+      ],
+      "upper_bound_grade": 0.0913,
+      "height_delta_m": 2.989
+    }
+  ],
+  "changes": [
+    {
+      "node": 56800,
+      "ways": [
+        1178747966,
+        1496993698,
+        1496993699
+      ],
+      "before": [
+        -2833.050048828125,
+        1090.7900390625
+      ],
+      "after": [
+        -2831.037109375,
+        1092.1224365234375
+      ],
+      "mesh": [
+        [
+          1178747966,
+          "-3_1",
+          266,
+          0
+        ],
+        [
+          1496993698,
+          "-3_1",
+          338,
+          1
+        ],
+        [
+          1496993699,
+          "-3_1",
+          339,
+          0
+        ]
+      ],
+      "moved_m": 2.414
+    },
+    {
+      "node": 56798,
+      "ways": [
+        1178743287,
+        1496993697,
+        1496993698
+      ],
+      "before": [
+        -2772.110107421875,
+        1003.0599975585938
+      ],
+      "after": [
+        -2771.0302734375,
+        1003.7747802734375
+      ],
+      "mesh": [
+        [
+          1178743287,
+          "-3_1",
+          265,
+          0
+        ],
+        [
+          1496993697,
+          "-3_1",
+          337,
+          1
+        ],
+        [
+          1496993698,
+          "-3_1",
+          338,
+          0
+        ]
+      ],
+      "moved_m": 1.295
+    },
+    {
+      "node": 56908,
+      "ways": [
+        1496993682
+      ],
+      "before": [
+        -2791.06005859375,
+        1069.4200439453125
+      ],
+      "after": [
+        -2789.041259765625,
+        1070.75634765625
+      ],
+      "mesh": [
+        [
+          1496993682,
+          "-3_1",
+          332,
+          1
+        ]
+      ],
+      "moved_m": 2.421
+    }
+  ],
+  "products": {
+    "PilotForks.bin": "1e5a31962c17183cbd8d0c5d0aa4228fb42b5ff58abf143e1602231fc9d74e9f",
+    "PilotApproaches.bin": "23dc63aef74a28bbc8eb8c596eadde6b0bdd65115e1f407b9a85fc668033716b"
+  }
+}

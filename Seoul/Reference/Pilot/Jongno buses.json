@@ -1,0 +1,411 @@
+{
+  "stops": [
+    {
+      "node": "100000387",
+      "ars": "01012",
+      "stop": "종로1가.종각역",
+      "category": "중앙차로",
+      "outside": "0",
+      "source": "agreement_5m",
+      "east": "408.35",
+      "south": "415.111",
+      "route_east": "408.35",
+      "route_south": "415.111",
+      "offset_m": "0.0"
+    },
+    {
+      "node": "100000385",
+      "ars": "01010",
+      "stop": "광화문역",
+      "category": "중앙차로",
+      "outside": "0",
+      "source": "agreement_5m",
+      "east": "77.667",
+      "south": "418.601",
+      "route_east": "77.667",
+      "route_south": "418.601",
+      "offset_m": "0.001"
+    }
+  ],
+  "services": [
+    {
+      "leg": 19,
+      "route": 100100006,
+      "number": 101,
+      "sequence": 37,
+      "section": 100701575,
+      "profile": 0
+    },
+    {
+      "leg": 20,
+      "route": 100100006,
+      "number": 101,
+      "sequence": 38,
+      "section": 100701576,
+      "profile": 1
+    },
+    {
+      "leg": 21,
+      "route": 100100006,
+      "number": 101,
+      "sequence": 39,
+      "section": 100701614,
+      "profile": 2
+    },
+    {
+      "leg": 79,
+      "route": 100100008,
+      "number": 103,
+      "sequence": 31,
+      "section": 100701575,
+      "profile": 0
+    },
+    {
+      "leg": 80,
+      "route": 100100008,
+      "number": 103,
+      "sequence": 32,
+      "section": 100701576,
+      "profile": 1
+    },
+    {
+      "leg": 81,
+      "route": 100100008,
+      "number": 103,
+      "sequence": 33,
+      "section": 100701585,
+      "profile": 3
+    },
+    {
+      "leg": 670,
+      "route": 100100029,
+      "number": 150,
+      "sequence": 30,
+      "section": 100701575,
+      "profile": 0
+    },
+    {
+      "leg": 671,
+      "route": 100100029,
+      "number": 150,
+      "sequence": 31,
+      "section": 100701576,
+      "profile": 1
+    },
+    {
+      "leg": 672,
+      "route": 100100029,
+      "number": 150,
+      "sequence": 32,
+      "section": 100701585,
+      "profile": 3
+    },
+    {
+      "leg": 834,
+      "route": 100100033,
+      "number": 160,
+      "sequence": 30,
+      "section": 100701575,
+      "profile": 0
+    },
+    {
+      "leg": 835,
+      "route": 100100033,
+      "number": 160,
+      "sequence": 31,
+      "section": 100701576,
+      "profile": 1
+    },
+    {
+      "leg": 836,
+      "route": 100100033,
+      "number": 160,
+      "sequence": 32,
+      "section": 100701585,
+      "profile": 3
+    },
+    {
+      "leg": 1056,
+      "route": 100100042,
+      "number": 260,
+      "sequence": 35,
+      "section": 100701575,
+      "profile": 0
+    },
+    {
+      "leg": 1057,
+      "route": 100100042,
+      "number": 260,
+      "sequence": 36,
+      "section": 100701576,
+      "profile": 1
+    },
+    {
+      "leg": 1058,
+      "route": 100100042,
+      "number": 260,
+      "sequence": 37,
+      "section": 100701585,
+      "profile": 3
+    },
+    {
+      "leg": 1252,
+      "route": 100100046,
+      "number": 270,
+      "sequence": 76,
+      "section": 100701575,
+      "profile": 0
+    },
+    {
+      "leg": 1253,
+      "route": 100100046,
+      "number": 270,
+      "sequence": 77,
+      "section": 100701576,
+      "profile": 1
+    },
+    {
+      "leg": 1254,
+      "route": 100100046,
+      "number": 270,
+      "sequence": 78,
+      "section": 100701585,
+      "profile": 3
+    },
+    {
+      "leg": 1280,
+      "route": 100100047,
+      "number": 271,
+      "sequence": 32,
+      "section": 100701575,
+      "profile": 0
+    },
+    {
+      "leg": 1281,
+      "route": 100100047,
+      "number": 271,
+      "sequence": 33,
+      "section": 100701576,
+      "profile": 1
+    },
+    {
+      "leg": 1282,
+      "route": 100100047,
+      "number": 271,
+      "sequence": 34,
+      "section": 100701585,
+      "profile": 3
+    },
+    {
+      "leg": 1387,
+      "route": 100100049,
+      "number": 273,
+      "sequence": 41,
+      "section": 100701575,
+      "profile": 0
+    },
+    {
+      "leg": 1388,
+      "route": 100100049,
+      "number": 273,
+      "sequence": 42,
+      "section": 100701576,
+      "profile": 1
+    },
+    {
+      "leg": 1389,
+      "route": 100100049,
+      "number": 273,
+      "sequence": 43,
+      "section": 100701585,
+      "profile": 3
+    },
+    {
+      "leg": 1614,
+      "route": 100100061,
+      "number": 370,
+      "sequence": 42,
+      "section": 100701575,
+      "profile": 0
+    },
+    {
+      "leg": 1615,
+      "route": 100100061,
+      "number": 370,
+      "sequence": 43,
+      "section": 100701576,
+      "profile": 1
+    },
+    {
+      "leg": 1616,
+      "route": 100100061,
+      "number": 370,
+      "sequence": 44,
+      "section": 100701585,
+      "profile": 3
+    },
+    {
+      "leg": 1862,
+      "route": 100100073,
+      "number": 470,
+      "sequence": 63,
+      "section": 100701575,
+      "profile": 0
+    },
+    {
+      "leg": 1863,
+      "route": 100100073,
+      "number": 470,
+      "sequence": 64,
+      "section": 100701576,
+      "profile": 1
+    },
+    {
+      "leg": 2216,
+      "route": 100100086,
+      "number": 601,
+      "sequence": 41,
+      "section": 100701575,
+      "profile": 0
+    },
+    {
+      "leg": 2217,
+      "route": 100100086,
+      "number": 601,
+      "sequence": 42,
+      "section": 100701576,
+      "profile": 1
+    },
+    {
+      "leg": 2819,
+      "route": 100100111,
+      "number": 720,
+      "sequence": 80,
+      "section": 100701575,
+      "profile": 0
+    },
+    {
+      "leg": 2820,
+      "route": 100100111,
+      "number": 720,
+      "sequence": 81,
+      "section": 100701576,
+      "profile": 1
+    },
+    {
+      "leg": 2821,
+      "route": 100100111,
+      "number": 720,
+      "sequence": 82,
+      "section": 100701614,
+      "profile": 2
+    },
+    {
+      "leg": 2866,
+      "route": 100100112,
+      "number": 721,
+      "sequence": 68,
+      "section": 100701575,
+      "profile": 0
+    },
+    {
+      "leg": 2867,
+      "route": 100100112,
+      "number": 721,
+      "sequence": 69,
+      "section": 100701576,
+      "profile": 1
+    },
+    {
+      "leg": 2868,
+      "route": 100100112,
+      "number": 721,
+      "sequence": 70,
+      "section": 100701585,
+      "profile": 3
+    },
+    {
+      "leg": 4243,
+      "route": 123000010,
+      "number": 741,
+      "sequence": 74,
+      "section": 100701575,
+      "profile": 0
+    },
+    {
+      "leg": 4244,
+      "route": 123000010,
+      "number": 741,
+      "sequence": 75,
+      "section": 100701576,
+      "profile": 1
+    },
+    {
+      "leg": 4245,
+      "route": 123000010,
+      "number": 741,
+      "sequence": 76,
+      "section": 100701614,
+      "profile": 2
+    }
+  ],
+  "legs": 40,
+  "shared_services": 14,
+  "platforms": [
+    {
+      "node": 100000387,
+      "centre": [
+        408.353,
+        418.609
+      ],
+      "axis": [
+        -0.999944,
+        -0.010562
+      ],
+      "registration_gap_m": 3.498
+    },
+    {
+      "node": 100000385,
+      "centre": [
+        77.695,
+        417.615
+      ],
+      "axis": [
+        -0.999965,
+        -0.0084
+      ],
+      "registration_gap_m": 0.987
+    }
+  ],
+  "ignored_leg": {
+    "number": 109,
+    "reason": "regular kerb stops 01763 to 01118"
+  },
+  "a2_source": "9eba4c7b370fa43f542f35eeb05b436834c109d1",
+  "a2_samples": 74,
+  "control_samples": 14,
+  "evaluation_samples": 32,
+  "b2_samples": 182,
+  "largest_b2_gap_m": 46.0,
+  "typical_separation_m": 1.681,
+  "along_x": [
+    153.0,
+    227.0
+  ],
+  "osm_busway": 1205728389,
+  "median_lateral_before_m": 7.591,
+  "median_lateral_after_m": 0.0,
+  "max_lateral_before_m": 8.166,
+  "max_lateral_after_m": 0.011,
+  "old_m": 331.11,
+  "new_m": 330.662,
+  "stop_group": 975,
+  "kakao": "https://map.kakao.com/link/roadview/37.5702861,126.9790081",
+  "note": "June 2026 Roadview review. NGII A2 anchors the west end. A model offset from B2 centre markings continues the lane across gaps. The door locations beside the two registered stops and island dimensions are estimates. Residuals use withheld samples from the same A2 export on the indicated interval only.",
+  "sources": {
+    "BusChecks.csv": "daa65dedc1b46f9208f707729f9c9dda7616171d2c44f43aac20c70a4151ef9c",
+    "Bus.bin": "39a69267c6c90a30362b45b82f568cdb66647f64e0e0678457290ff447feca15",
+    "transit.bin": "26f64b45ae8b5f978b6bff41b98af5a366b2800f2ce9211de0e64514fd29d80c",
+    "services.txt": "231e3e94117db4c81f4992f3508fb612376165148a024137d146998c8ac4ed26"
+  }
+}

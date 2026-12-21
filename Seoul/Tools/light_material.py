@@ -8,6 +8,8 @@ exec(source.split("graph('RainRoad')")[0])
 def tex(t,kind='COLOR',key=None,y=1700):
  return node('TextureObjectParameter' if key else 'TextureObject',-3200,y,texture=assets.load_asset(out+'Textures/'+t),sampler_type=getattr(ue.MaterialSamplerType,'SAMPLERTYPE_'+kind),**({'parameter_name':key} if key else {}))
 def vector(k,y):return node('VectorParameter',-2740,y,parameter_name=k,default_value=ue.LinearColor(0.,0.,0.,1.))
+def light_vectors():
+ return dict(SunDir=vector('SunDir',6100),SunGain=param('SunGain',-2100,6340),ShowTint=vector('ShowTint',6530),ShowPos=vector('ShowPos',6800))
 def init():
  global loc,depth,enabled,energy,wet,film
  loc=args.get('Location') or node('WorldPosition',-3300,-1540,world_position_shader_offset=ue.WorldPositionIncludedOffsets.WPT_EXCLUDE_ALL_SHADER_OFFSETS)
@@ -62,6 +64,8 @@ floorlight(road,glow,'road')
 season=read('season_material.py')
 exec(season[season.index('groundText='):season.index('ground=custom(args')])
 init();rainfall()
+args.update(**light_vectors(),WorldPos=loc,Night=param('Dusk',-2160,7160),Heights=tex('CitySilhouette','LINEAR_GRAYSCALE',y=7500),FerryPos=vector('FerryPos',7780),RailPos=vector('RailPos',8040),OtherPos=vector('OtherPos',8250))
+groundText=groundText.replace('return float4(lerp(soil',read('sky_river.ush')+'\nreturn float4(lerp(soil')
 ground=custom(args,groundText,4,-952,-518)
 exec(season[season.index('lights=custom'):season.index('plug(lights')])
 floorlight(ground,lights,'field','square_concrete_pavers_nor_gl')
@@ -75,7 +79,7 @@ graph('SeoulFront')
 fac=read('facade_material.py')
 exec(fac[fac.index("args=dict("):fac.index("skin=custom(")])
 init()
-args.update(Wet=wet,LightPass=enabled)
+args.update(Wet=wet,LightPass=enabled,**light_vectors(),UseTime=param('UseTime',-2730,7220),Demand=param('Demand',-2730,7470))
 skin=custom(args,read('facade.ush').replace('float3 base=wall;',read('light_wall.ush')+'\nfloat3 base=wall;'),4,-1430,-611)
 for i,(pin,code) in enumerate([('BASE_COLOR','S.rgb*(1.-.87*S.a)*(.80+.2*E.a)'),('EMISSIVE_COLOR','S.rgb*(lerp(.046,.81,S.a)+E.rgb*.66*(1.-S.a))'),('ROUGHNESS','lerp(.756-.177*W*Gain,.124-.045*W*Gain,S.a)'),('METALLIC','lerp(.056,.35,S.a)'),('AMBIENT_OCCLUSION','.64+.36*E.a')]):
  plug(custom(dict(S=skin,E=energy,W=wet,Gain=enabled),'return '+code+';',3 if i<2 else 1,-736,-970+i*265),pin)

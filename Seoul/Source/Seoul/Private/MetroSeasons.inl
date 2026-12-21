@@ -56,6 +56,13 @@ bool seasonsData(){
   if(!mesh)return false;
   owner->CrownMeshes.Add(mesh);
  }
+ if(!readAvenue()||owner->CrownMeshes.Num()!=16)return false;
+ if(treeChecks)for(const TCHAR* prefix:{TEXT("Lift"),TEXT("Edge"),TEXT("Narrow")})for(auto* variant:variants){
+  auto ref=FString::Printf(TEXT("/Game/Seoul/Meshes/SM_Avenue%s%s.SM_Avenue%s%s"),prefix,variant,prefix,variant);
+  auto* mesh=LoadObject<UStaticMesh>(nullptr,*ref);
+  if(!mesh)return false;
+  owner->CrownMeshes.Add(mesh);
+ }
  auto resident=[&](UMaterialInterface* source)->UMaterialInstanceDynamic*{
   if(!source)return nullptr;
   auto* m=UMaterialInstanceDynamic::Create(source,owner);owner->Palette.Add(m);return m;
@@ -71,7 +78,15 @@ bool seasonsData(){
  for(int i=0;i<2;i++){
   auto* mesh=owner->CrownMeshes[i].Get();
   int slot=mesh->GetMaterialIndex(i?TEXT("M_HillPine"):TEXT("M_HillOak"));
-  if(slot<0||mesh->GetNumLODs()!=3)return false;
+  // With a cooked Mac build and NullRHI, Unreal loads the mesh and
+  // slots without resident render buffers. Validate every visible LOD
+  // when rendering. The traffic batch still needs the material slots.
+  const int lods=mesh->GetNumLODs();
+  const bool noBuffers=lods==0&&!FApp::CanEverRender()&&FParse::Param(FCommandLine::Get(),TEXT("nullrhi"));
+  if(slot<0||(lods!=3&&!noBuffers)){
+   UE_LOG(LogTemp,Error,TEXT("SEASON_MESH_BAD mesh=%d slot=%d lods=%d render=%d"),i,slot,lods,int(FApp::CanEverRender()));
+   return false;
+  }
   crowns[i]=resident(mesh->GetMaterial(slot));if(!crowns[i])return false;
  }
  auto* material=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Seoul/Materials/M_Annual.M_Annual"));
@@ -87,17 +102,20 @@ bool seasonsData(){
  if(checking){UE_LOG(LogTemp,Display,TEXT("SEASON_DATA 8784 24 11"));}
  return true;
 }
-void streetForest(Tile& t,FIntPoint k,TArray<FTransform> (&batches)[11]){
+void streetForest(Tile& t,FIntPoint k,TArray<FTransform> (&batches)[11],TArray<FTransform> (&avenue)[33]){
  const FName slots[]={TEXT("M_Bud"),TEXT("M_Shade"),TEXT("M_Sun")};
- for(int i=0;i<11;i++)if(batches[i].Num()){
+ for(int which=0;which<44;which++){
+  const int i=which%11;
+  auto& group=which<11?batches[which]:avenue[which-11];
+  if(group.IsEmpty())continue;
   auto* comp=NewObject<UInstancedStaticMeshComponent>(owner);
-  comp->SetStaticMesh(owner->CrownMeshes[i+2]);
+  comp->SetStaticMesh(owner->CrownMeshes[which<11?i+2:16+which-11]);
   comp->SetCollisionEnabled(ECollisionEnabled::NoCollision);comp->SetCanEverAffectNavigation(false);
   comp->SetCullDistances(24500,36500);comp->SetCastShadow(true);
   comp->InstancingRandomSeed=1+(k.X+24)*1257+(k.Y+24)*17+i;
   if(i==5)comp->SetMaterialByName(TEXT("M_Annual"),sprays[i][0]);
   else for(int j=0;j<3;j++)comp->SetMaterialByName(slots[j],sprays[i][j]);
-  comp->AddInstances(batches[i],false,false,false);comp->RegisterComponent();t.planted[i]=comp;
+  comp->AddInstances(group,false,false,false);comp->RegisterComponent();t.planted[which<11?i:which+1]=comp;
  }
 }
 bool takeTrip(int index){

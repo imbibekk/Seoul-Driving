@@ -1,0 +1,15 @@
+{
+ "inventory": "Seoul OA-21288 / 2026-11-02",
+ "inventory_sha256": "0d40fd7556c8864efba0adf5ce68e93e4635830a5018e32164e0275d0e7f3df6",
+ "shapes_sha256": "1b8dca4e4622c71fb5d637501af73bc8d03ee4536b7fdcee7f219f2197ff70d6",
+ "inventory_nodes": 407,
+ "matched_node_ars": 383,
+ "model": {
+  "curb_estimate": 321,
+  "mapped_axis_estimated_width": 50,
+  "paired_median_paint": 1,
+  "no_matched_stop": 24,
+  "mapped_polygon": 11
+ },
+ "sha256": "64efbe076f9cbee7a60815185a29b73594be345620e13ef93f623107b8101575"
+}

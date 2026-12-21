@@ -1,0 +1,9 @@
+﻿start,id,from_no,end,entry,branch_samples,trunk_samples,status,hash,edges,planned_m,driven_m,endpoint_m,simulation_s,static_guard,vehicle_guard,walker_guard,red
+Myeongdong,7866,1,궁동어린이도서관,Yeoui-daero,7,35,arrived,5594077742143909753,1842,19885.52,19881.56,1.205,2686.35,0,0,0,0
+Gwangjang Market,22653,3,궁동어린이도서관,Yeoui-daero,8,35,arrived,7499287008104370280,1925,22048.35,22041.67,1.206,3016.2,0,0,0,0
+Seongsu,8352,4,궁동어린이도서관,Yeoui-daero,8,34,arrived,3203203965393937172,2392,28209.14,28205.39,1.143,3048.0,0,0,0,0
+COEX west gate,3214,5,궁동어린이도서관,Olympic-daero,13,34,arrived,17515335505652184925,1888,27624.48,27620.63,1.203,3556.2,0,0,0,0
+Apgujeong,17236,7,궁동어린이도서관,Olympic-daero,13,34,arrived,1698610505589625161,1806,23737.03,23734.31,1.194,2416.27,0,0,0,0
+Dongdaemun DDP,2230,8,궁동어린이도서관,Yeoui-daero,8,35,arrived,14788750238207526218,1905,22115.25,22110.09,1.149,3099.67,0,0,0,0
+Namdaemun Market,7718,9,궁동어린이도서관,Yeoui-daero,7,35,arrived,12913118371648022843,1818,19129.97,19126.31,1.151,2626.27,0,0,0,0
+Olympic Park N2,2305,10,궁동어린이도서관,Olympic-daero,12,35,arrived,7807552269078335825,2093,34020.0,34016.55,1.145,3346.27,0,0,0,0

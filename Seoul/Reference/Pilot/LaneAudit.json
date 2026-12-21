@@ -1,0 +1,58 @@
+{
+  "segments": 125679,
+  "by_status": {
+    "unmarked": 72465,
+    "one_source": 33676,
+    "agreed": 9044,
+    "one_disagrees": 5898,
+    "conflict": 4520,
+    "review": 76
+  },
+  "by_status_ways": {
+    "unmarked": 12310,
+    "one_source": 4418,
+    "agreed": 1151,
+    "one_disagrees": 1180,
+    "conflict": 921,
+    "review": 23
+  },
+  "directed_km": {
+    "unmarked": 1920.188,
+    "one_source": 1034.25,
+    "agreed": 279.407,
+    "one_disagrees": 166.196,
+    "conflict": 164.797,
+    "review": 2.258
+  },
+  "adjusted_sections": 79,
+  "adjusted_edges": 557,
+  "adjustments": {
+    "explicit OSM single-lane ramp": 287,
+    "OSM and ITS": 32,
+    "OSM and ITS continuation": 153,
+    "Seoul paired margins, centre line and VWorld visual check": 35,
+    "ITS 1130010400 through lanes beside 1130042400, VWorld visual check": 2,
+    "Olympic continuity": 5,
+    "Dongnam-ro through lanes at Godeok. MOCT_LINK approaches, VWorld and adjoining tile": 25,
+    "OSM and ITS junction interval": 15,
+    "Uicheon-ro approach. Opposing national links, A058_L and OSM": 3
+  },
+  "source": "OpenStreetMap lanes and ITS MOCT_LINK, 2026-12-01. The two sources may differ in date and junction conventions.",
+  "method": "At least four of five probes matched per required direction, with the same name, orientation and lane count. Two-way comparisons require both directions.",
+  "meaning": {
+    "agreed": "Game and both sources agree.",
+    "one_source": "One count available and consistent.",
+    "unmarked": "No comparable total.",
+    "one_disagrees": "One available total differs from the game.",
+    "conflict": "The two sources disagree.",
+    "review": "Sources agree on a different count. Check the entire section before changing it."
+  },
+  "lanes_sha": "f7a4a38c2653873d8ce7e679e9f531a78a9d1a86aab58b6997f73a19045baaeb",
+  "restripe_sha": "1a407afb413a3b9b0b3327f883dd3c46780d94b3e2484f8cf9ac743b6f096852",
+  "its_source_sha": "e636aa6a57871ffbe6eae33ff7d4edaf8a52d4b16391217333ec0d39b344e1d7",
+  "graph": "c56bea2fa7950b3e729c14ef7217a04e2fe092eac3585a11b23c1319d8454ae9",
+  "evidence": "bbe0c55e5efb814ed34cdcd449a6930fb87cf020075346b915865c874c127696",
+  "files": {
+    "LaneAudit.csv": "fefaadffd642ed8436af6aebc3a40d60056d3864eade21940b9b5779459046e1"
+  }
+}

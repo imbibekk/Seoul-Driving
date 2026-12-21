@@ -38,6 +38,7 @@ public:
  UPROPERTY() TArray<TObjectPtr<UStaticMesh>> CycleAssets;
  UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> Finishes;
  UPROPERTY() TObjectPtr<UTexture2D> Atlas;
+ UPROPERTY() TObjectPtr<UTexture2D> TransportBase;
  UPROPERTY() TObjectPtr<UTexture2D> BusLabels;
  UPROPERTY() TObjectPtr<UTexture2D> LetterSheet;
  UPROPERTY() TArray<TObjectPtr<UStaticMesh>> CrownMeshes;

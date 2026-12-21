@@ -1,0 +1,72 @@
+[
+ [
+  "bus-101000335",
+  "Myeongdong",
+  "명동",
+  1,
+  null
+ ],
+ [
+  "bus-113000133",
+  "Hongdae",
+  "서교동",
+  2,
+  null
+ ],
+ [
+  "bus-100000405",
+  "Gwangjang Market",
+  "종로1·2·3·4가동",
+  null,
+  50.5
+ ],
+ [
+  "bus-103000138",
+  "Seongsu",
+  "성수2가제3동",
+  13,
+  63.3
+ ],
+ [
+  "junction-2661",
+  "COEX west gate",
+  "삼성1동",
+  null,
+  51.1
+ ],
+ [
+  "junction-2978",
+  "Gangnam Station",
+  "역삼1동",
+  4,
+  null
+ ],
+ [
+  "bus-122000633",
+  "Apgujeong",
+  "압구정동",
+  5,
+  null
+ ],
+ [
+  "junction-2829",
+  "Dongdaemun DDP",
+  "광희동",
+  6,
+  45.2
+ ],
+ [
+  "bus-101000046",
+  "Namdaemun Market",
+  "회현동",
+  14,
+  48.1
+ ],
+ [
+  "junction-3359",
+  "Olympic Park N2",
+  "오륜동",
+  47,
+  43
+ ]
+]

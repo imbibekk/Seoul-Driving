@@ -1,25 +1,49 @@
 // The city challenge uses a finite stretch of actual directed lane geometry.
 // Ordinary GPS trips and the challenge share a trace, distance cues and a stop marker.
  Route gps;
+ std::vector<SeoulRoads::Guidance> hints;
  FString destination;
  bool race=false;
  int checkpoint=0,journeys=0;
  double gpsS=0,finishTime=0,offRoute=0,hold=0,journeyTime=0;
  void clearRoute(){
-  gps=Route{};destination.Empty();race=false;checkpoint=0;gpsS=0;finishTime=0;offRoute=0;hold=0;journeyTime=0;
+  gps=Route{};hints.clear();destination.Empty();race=false;checkpoint=0;gpsS=0;finishTime=0;offRoute=0;hold=0;journeyTime=0;
  }
  bool routing()const{return gps.track.size()>1;}
  void flash(FString text,double duration=2.8){msg=MoveTemp(text);notice=duration;}
  SeoulRoads::Fix fix()const{
-  return network.snap(xy(here()),XY{cos(car.heading),sin(car.heading)},100.,lastZ);
+  return network.snap(xy(here()),XY{cos(car.heading),sin(car.heading)},100.,lastZ,true);
  }
  bool guide(P target,FString label,bool rerouting=false){
-  auto start=fix(),end=network.snap(xy(target),{},135.);
+  auto start=fix(),end=network.snap(xy(target),{},135.,-5000.,true);
   if(start.id<0||end.id<0||!within(target)){flash(TEXT("No connected road nearby"));return false;}
-  auto ids=network.connect(start,end);
-  auto directions=network.trace(ids,start.s,end.s);
+  std::vector<int> ids;Route directions;
+  if(!originalRoutes&&!car.walking){
+   if(!pilotLoad()){flash(TEXT("Verified road data unavailable"));return false;}
+   auto a=pilotPlan->snap(xy(here()),24.,{cos(car.heading),sin(car.heading)},lastZ);
+   auto b=pilotPlan->snap(xy(target),135.,{},-5000.,true);
+   if(a.id>=0&&b.id>=0){
+    if((xy(target)-SeoulPilot::campus).length()<12.){
+     b=pilotPlan->end;ids=pilotPlan->route(a);
+    }else{
+     // Reroutes reuse the alternate tree storage and the full city's reverse
+     // index. The partial tree cannot be used for a later agent destination.
+     pilotAlternateIndex=-1;
+     if(!pilotAlternate)pilotAlternate=MakeUnique<SeoulPilot::Destination>(network,pilotRules,pilotPlan.Get());
+     if(pilotAlternate->plan(b,a.id))ids=pilotAlternate->route(a);
+    }
+    if(!ids.empty())directions=pilotRules.trace(network,ids,a.s,b.s);
+   }
+   if(ids.empty()){
+    if(!rerouting)flash(TEXT("No verified route from this lane"));
+    return false;
+   }
+  }else{
+   ids=network.connect(start,end,true);
+   directions=network.trace(ids,start.s,end.s);
+  }
   if(directions.length()<6.){if(!rerouting)flash(TEXT("Choose a destination farther away"));return false;}
-  clearRoute();gps=MoveTemp(directions);destination=label;
+  clearRoute();gps=MoveTemp(directions);destination=label;hints=SeoulRoads::guidance(network,gps);
   if(checking)UE_LOG(LogTemp,Display,TEXT("NAV_ROUTE %.1f m via %d arcs"),gps.length(),int(ids.size()));
   if(rerouting)flash(TEXT("Route updated"),1.4);
   return true;
@@ -66,6 +90,14 @@
   if(checking)UE_LOG(LogTemp,Display,TEXT("RUN_STARTED %.2f seconds %.2f m"),finishTime,gps.length());
   return true;
  }
+ // Projecting only onto the plan view lets a surface street advance the
+ // GPS past a tunnel or a flyover. Use elevation whenever either side is
+ // a rebuilt road, with a little room for the grade across a lane change.
+ bool routeLevel(const SeoulRoads::Sample& sample,P p,double z)const{
+  if(FMath::Abs(z-.137-sample.z)<=2.55)return true;
+  if(network.links[sample.id].flags&SeoulRoads::Network::gradedFlag)return false;
+  return !layerAt(p,z).road;
+ }
  void navigator(double dt){
   if(!routing())return;
   if(race){
@@ -73,7 +105,8 @@
    if(journeyTime>finishTime){clearRoute();flash(TEXT("Time up   /   T to retry"));return;}
   }
   auto nearest=gps.nearest(xy(here()),FMath::Max(0.,gpsS-65.),gpsS+164.);
-  if(nearest.id>=0&&nearest.score<32.*32.){gpsS=nearest.s;offRoute=0;}
+  const bool routeMatched=nearest.id>=0&&nearest.score<32.*32.&&routeLevel(gps.at(nearest.s),here(),lastZ);
+  if(routeMatched){gpsS=nearest.s;offRoute=0;}
   else{
    offRoute+=dt;
    if(!race&&offRoute>1.45&&!car.walking){
@@ -83,7 +116,7 @@
   }
   double distance=(marker()-here()).Size();
   if(!race){
-   if(distance<13.&&gpsS>gps.length()-33.){clearRoute();flash(TEXT("Destination reached"));}return;
+   if(routeMatched&&distance<13.&&gpsS>gps.length()-33.&&routeLevel(gps.track.back(),here(),lastZ)){clearRoute();flash(TEXT("Destination reached"));}return;
   }
   if(car.walking||distance>11.||FMath::Abs(lastZ-gps.at(gps.length()*(checkpoint+1)/3.).z)>4.){hold=0;return;}
   if(checkpoint<2){

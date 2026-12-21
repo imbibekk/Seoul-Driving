@@ -1,0 +1,49 @@
+{
+  "total": 22848,
+  "groups": {
+    "start": 2,
+    "rail": 401,
+    "platform": 341,
+    "osmrail": 378,
+    "dong": 425,
+    "area": 121,
+    "district": 25,
+    "shortcut": 32,
+    "landmark": 25,
+    "junction": 1698,
+    "exit": 1821,
+    "access": 2032,
+    "bus": 11216,
+    "pier": 8,
+    "bike": 2789,
+    "cafe": 25,
+    "order": 150,
+    "walk": 271,
+    "visit": 25,
+    "heritage": 160,
+    "space": 903
+  },
+  "outside": {
+    "platform": 15,
+    "area": 2,
+    "bus": 10
+  },
+  "districts": 25,
+  "bus_review": {
+    "agreement_5m": 10763,
+    "inventory_only": 207,
+    "route_pin_disputed": 253,
+    "outside": 10,
+    "route_only": 1,
+    "inventory_nodes": 11223
+  },
+  "bus_review_sha256": "daa65dedc1b46f9208f707729f9c9dda7616171d2c44f43aac20c70a4151ef9c",
+  "source": {
+    "OA-21232.csv": "bd20809626417942cf8c76c81818fdec221336067ad3a38c30f04c914cbc3afb",
+    "OA-22160.csv": "1cca3a20fba4e20462b9484453a4cf878eaa888be40617d3f0f0b2dd09e9bdaf",
+    "OA-15067-60.xlsx": "0de717f98670070f9152bd89a024591e46ca908ab837c989c91440f8bb370420"
+  },
+  "bikes_sha256": "a2dcee10a341ac9d6beaf14f83c1e46b38bc96ffc8289340508b01cac0d464f1",
+  "osm_sha256": "21a7e527aeca7ceccc4f5da287d2cb5393255d9784e7b63cf41604415ecf2604",
+  "origin_sha256": "5e979c2da7bb920accac46914ff34e57cb07d39211c068632cb624fe5c614084"
+}

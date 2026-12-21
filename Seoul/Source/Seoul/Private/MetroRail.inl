@@ -3,6 +3,7 @@ struct RailStop {double s;Sign name;FString latin;};
 struct Track {
  int line=0;TArray<double> arc;TArray<V> points,supports;
  TArray<RailStop> stations;
+ TArray<int> sectionSeconds,sectionMetres;
  uint32 color()const{return line==2?0x029457:0x1887c4;}
  V at(double s)const{
   int lo=0,hi=arc.Num()-1;
@@ -16,9 +17,12 @@ struct Track {
  P groundAt(double s)const{V a=at(s);return P(a.X,a.Y);}
  int last()const{return stations.Num()-1;}
  double leg(int i,int direction)const{return FMath::Abs(stations[i+direction].s-stations[i].s);}
+ ElevatedRail::Run run(int i,int direction)const{
+  return ElevatedRail::Run(leg(i,direction),sectionSeconds[FMath::Min(i,i+direction)]);
+ }
  double departure(int from,int direction)const{
   double t=0;
-  for(int i=direction==1?0:last();i!=from;i+=direction)t+=ElevatedRail::stopTime+ElevatedRail::Run(leg(i,direction)).duration;
+  for(int i=direction==1?0:last();i!=from;i+=direction)t+=ElevatedRail::stopTime+run(i,direction).duration;
   return t;
  }
 };
@@ -32,7 +36,7 @@ RailPose trainPose(const Track& r,double t,int way,bool loop)const{
   if(t<stopTime||!r.stations.IsValidIndex(i+way)){
    q.doors=door(FMath::Min(t,3.5+(r.stations.IsValidIndex(i+way)?4.:0.)));q.stopAge=t;return q;
   }
-  t-=stopTime;Run sectionRun(r.leg(i,way));
+  t-=stopTime;auto sectionRun=r.run(i,way);
   if(t<sectionRun.duration){auto state=sectionRun.at(t);q.into=state.distance;q.s+=way*q.into;q.speed=state.velocity;return q;}
   t-=sectionRun.duration;
  }

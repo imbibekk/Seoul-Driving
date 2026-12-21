@@ -1,0 +1,53 @@
+{
+ "reason": "The first Unreal clearance pass found the following new contacts. Keep the original registration wherever the new target would introduce an obstacle, keep any linked pair together, then repeat the entire clearance sweep.",
+ "baseline": "bb4ecec82ebb0c6ceb55ee851bdaaeb5e3fec9af9827a8569cb273155b2103e6",
+ "trial": "6899a22803e84c52bc612109325a7042e36da615052105b7e76f04f079b8eccf",
+ "graph": "67b4e93380c0ce65b4e4627f39dd76d7e60edb6ad2521d63276a4fb17710ddc7",
+ "collisions": [
+  {
+   "edge": 15062,
+   "cause": "pole_or_landmark",
+   "at": [
+    -10210.436,
+    6328.356
+   ],
+   "nodes": [
+    7360,
+    7361
+   ]
+  },
+  {
+   "edge": 41031,
+   "cause": "pole_or_landmark",
+   "at": [
+    -12460.826,
+    5790.984
+   ],
+   "nodes": [
+    19150
+   ]
+  },
+  {
+   "edge": 555789,
+   "cause": "pole_or_landmark",
+   "at": [
+    6848.461,
+    -11724.139
+   ],
+   "nodes": [
+    276568
+   ]
+  },
+  {
+   "edge": 555814,
+   "cause": "pole_or_landmark",
+   "at": [
+    6849.286,
+    -11751.696
+   ],
+   "nodes": [
+    276568
+   ]
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "url": "https://data.seoul.go.kr/dataList/OA-15537/S/1/datasetView.do",
+ "source": "Seoul OA-15537 A058_L, 2021 geometry and 2023 workbook",
+ "note": "The new CSV has facility identifiers but no polyline coordinates. Retained lines have matching identities and classifications. If the recorded length changed, it must agree with the surveyed shape within 1 m plus 2 percent. The base rendering can still represent unobserved boundaries procedurally.",
+ "inventory": {
+  "rows": 665699,
+  "displayed": 369927,
+  "other": 295772,
+  "ambiguous_ids": 182
+ },
+ "shape_count": 341957,
+ "records": 168394,
+ "used": 64729,
+ "classification": {
+  "consistent": 49468,
+  "absent": 4174,
+  "length_check": 4689,
+  "length_conflict": 5036,
+  "category": 1047,
+  "revision": 258,
+  "ambiguous": 57
+ },
+ "kept": 54157,
+ "segments": {
+  "7": 15363,
+  "6": 164060,
+  "4": 20409,
+  "10": 52271,
+  "1": 33593,
+  "9": 93822,
+  "8": 13854,
+  "5": 6693,
+  "17": 8381
+ },
+ "excluded_segments": {
+  "4": 1939,
+  "1": 7546,
+  "9": 21227,
+  "6": 28150,
+  "8": 2292,
+  "10": 14138,
+  "17": 2025,
+  "7": 1850,
+  "5": 1274
+ },
+ "excluded_reservations": 79,
+ "field": "16a29eb9ef2509332f18cdc607eacb71d20e9ca19f04d7a1cb92be2f58db0e85",
+ "register": "b013278e1882b107f8c01ccabc28b3576534404fd5db65ea8553a5bf6df1526a",
+ "sha256": "db5938dbc411743132b669ad8a4b0f4d160035d826fb0d983b69ba3027c22ce4",
+ "csv_sha256": "d09de6407b406b7aa788c464ad90c8852d09eba0508ac9c30f20f9061b202ea8"
+}

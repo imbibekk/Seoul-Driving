@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seoul Delivery · City model</title>
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--ink:#102f32;--accent:#08665f;--paper:#fffffc;--line:#d5dfd9;color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#e6e8df}
+button,input,select,a{font:inherit;color:inherit}button,a,select{cursor:pointer}button{background:none;border:0;padding:0}a{text-decoration:none}button:hover{background:#eaf1ed}
+[hidden]{display:none!important}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #df9326;outline-offset:2px}
+canvas,#labels,#status{position:absolute;inset:0}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#labels{pointer-events:none;overflow:hidden}.label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:12px;font-weight:680;letter-spacing:-.02em;text-shadow:0 0 3px white,0 1px 2px white,1px 0 white,-1px 0 white,0 -1px white;color:#314d50}
+.label.hot{padding:6px 11px;color:white;text-shadow:none;background:#004f51;border-radius:6px;box-shadow:0 4px 12px #002b3550;z-index:2;font-size:14px}.label.hot:after{content:"";position:absolute;left:calc(50% - 5px);bottom:-5px;width:10px;height:10px;background:#004f51;transform:rotate(45deg)}
+.card,#info{background:var(--paper);border:1px solid #0725221c;border-radius:16px;box-shadow:0 6px 22px #0c33351c,0 2px 5px #11313212}
+aside{width:min(332px,calc(100% - 90px));position:absolute;left:22px;top:22px}
+header{display:flex;align-items:center;gap:10px;padding:16px 16px 13px}header b{font-size:20px;letter-spacing:-.8px}header span{margin-left:auto;color:#50746d;font-size:10px;font-weight:700;letter-spacing:.12em}
+#finder{position:relative;display:grid;gap:8px;padding:0 13px 13px}input,select{min-width:0;width:100%;padding:10px 11px;border-radius:9px;background:#f3f6f2;border:1px solid #dde5df}input{padding-left:35px}
+#finder svg{position:absolute;top:10px;left:24px}
+#matches{position:absolute;background:var(--paper);top:41px;z-index:4;left:13px;right:13px;max-height:42vh;overflow:auto;padding:6px;border:1px solid var(--line);box-shadow:0 10px 23px #002e3426;border-radius:10px}
+#matches button{display:block;text-align:left;width:100%;padding:9px;border-radius:6px}small{color:#607474;font-size:12px}#matches small{display:block;margin-top:4px}
+#feature{border-top:1px solid var(--line);padding:17px}
+#kind{font-size:11px;color:#42736a;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+h1{font-size:23px;letter-spacing:-.04em;margin:6px 0}#coords{font:12px ui-monospace,monospace;color:#4a6767}#facts{font-size:13px;line-height:1.5;margin:11px 0;overflow-wrap:anywhere}
+#listing{display:inline-block;font-size:12px;font-weight:650;color:#08665f;margin:10px 0 0}#listing:hover{text-decoration:underline}.links{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.links a,.links button{display:block;border-radius:8px;padding:10px 12px;background:#ffe565;color:#332714;font-weight:650;font-size:13px}.links a:hover{background:#ffdb21}
+.links button{background:#075d56;color:white}.links button:hover{background:#104542}
+#routeBox{padding-top:11px;border-top:1px solid var(--line);margin-top:14px;display:flex;gap:10px;justify-content:space-between;align-items:center;color:#0c5863;font-weight:600;font-size:13px}
+#routeBox a{text-decoration:underline}#routeBox button{font-size:18px}
+nav{position:absolute;right:22px;top:22px;display:grid;gap:13px;justify-items:end}
+nav .card{padding:5px;display:grid;border-radius:13px}nav button{border-radius:8px;min-width:40px;height:37px;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:500}
+#north{font-size:12px;font-weight:780;gap:3px}#arrow{color:#ae3926;font-size:14px}
+#layers{padding:12px 14px;gap:11px}label{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px}label input{width:15px;margin:0;accent-color:var(--accent)}.dot{background:var(--c);width:10px;height:10px;border-radius:3px}
+#help{position:absolute;right:22px;bottom:33px;padding:11px 14px;display:flex;gap:14px;font-size:12px;align-items:center}
+#help button{color:var(--accent);font-weight:720}#scale{display:inline-block;border:solid var(--ink);border-width:0 1.5px 2px;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums}
+footer{position:absolute;bottom:0;right:0;background:#ffffffd9;padding:4px 9px;font-size:11px}footer a{text-decoration:underline}
+#status{background:#153837;display:grid;place-items:center;color:white;z-index:9;text-align:center;padding:24px;font-weight:650}
+#info{width:min(480px,95%);padding:23px;line-height:1.5;color:var(--ink)}#info::backdrop{background:#001c2488}#info button{float:right;font-size:23px}#info a{font-weight:bold;color:var(--accent)}
+#pinStatus{background:#123b40e6;color:white;padding:7px 14px;position:absolute;bottom:32px;left:22px;border-radius:9px;font-size:12px}
+@media(max-width:760px){aside{left:10px;top:10px;width:calc(100% - 76px)}nav{right:10px;top:10px}#layers{position:absolute;top:215px;right:0;background:#fffe;min-width:150px}#feature{padding:11px 14px}header{padding:10px 12px}header span,#pinStatus,#tips{display:none}#facts{margin:7px 0}h1{font-size:18px}.links a,.links button{padding:9px;font-size:12px}#help{right:10px}#layerButton{display:flex!important}#finder{gap:5px;padding:0 10px 9px}input,select{font-size:13px}#layers:not(.show){display:none}}
+@media(max-height:580px){aside{overflow:auto;max-height:86vh}#help{display:none}}
+#checks{border-top:1px solid var(--line);padding:11px 17px 14px}
+#checks button{font-size:12px;color:#005450;line-height:1.3;font-weight:650}
+#openCheck{display:flex;width:100%;justify-content:space-between;padding:5px 0}
+#checkHeader{display:flex;gap:6px;align-items:center}
+#checkHeader button{padding:7px 10px;background:#edf3f1;border-radius:7px}
+#checkHeader button:hover,#checkHeader button:focus-visible{background:#c9e4db}
+#checkCount{margin-right:auto;font-size:12px;font-weight:700;color:#005450}
+#checkNote{color:#465651;line-height:1.45;font-size:13px;margin:10px 0}
+#priorLabel{font-size:12px;display:flex;align-items:center;gap:6px}
+#priorLabel input{accent-color:#b13f21;margin:0}#priorLabel span{border-bottom:2px dashed #d75a33}
+#checkArea{font-size:12px;margin:9px 0;color:#455f5b;font-variant-numeric:tabular-nums}
+aside.card{max-height:calc(100vh - 88px);overflow-y:auto}
+</style></head>
+<body>
+<canvas id="map" aria-label="Three dimensional game model of Seoul"></canvas><div id="labels"></div>
+<aside class="card"><header><svg width="29" height="29" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#005450"/><path d="M7 22h13a4 4 0 0 0 0-8h-8a3 3 0 0 1 0-6h9" stroke="#fff" stroke-width="3" fill="none"/><circle cx="23" cy="8" r="3" fill="#fadb61"/></svg><b>Seoul Delivery</b><span>3D REVIEW</span></header>
+<div id="finder"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="#627974" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="6.2"/><path d="m13 13 5 5"/></svg><input type="search" id="search" autocomplete="off" placeholder="Find a place, street or game ID" aria-label="Search the game" disabled>
+<div id="matches" hidden></div><select id="areas" aria-label="District and shortcuts"><option value="">Explore 25 districts</option></select></div>
+<div id="feature"><div id="kind"></div><h1 id="title"></h1><div id="coords"></div><div id="facts"></div>
+<div class="links"><a id="compare" target="_blank" rel="noopener noreferrer">Kakao Map ↗</a><a id="carLink" target="_blank" rel="noopener noreferrer" hidden>Car ↗</a><button id="drive">To Yonsei</button></div>
+<a id="listing" hidden target="_blank" rel="noopener noreferrer">Search Kakao by name ↗</a>
+<div id="routeBox" hidden><span id="routeLength"></span><a id="directions" target="_blank" rel="noopener noreferrer">Compare route ↗</a><button id="clear" aria-label="Clear route">×</button></div></div>
+<section id="checks" aria-label="Street comparisons" hidden>
+<button id="openCheck">Review 127 street checks <span aria-hidden="true">→</span></button>
+<div id="checkBody" hidden>
+<div id="checkHeader"><b id="checkCount" aria-live="polite"></b>
+<button id="prevCheck" aria-label="Previous street">←</button>
+<button id="nextCheck" aria-label="Next street">→</button>
+<button id="endCheck" aria-label="End street review">×</button></div>
+<p id="checkNote"></p><div id="checkArea"></div>
+<label id="priorLabel"><input type="checkbox" id="prior" checked><span>Show original overlap</span></label>
+</div></section></aside>
+<nav><div class="card"><button id="north" title="Point north"><span id="arrow">▲</span>N</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="flat" title="Switch to overhead">2D</button><button id="layerButton" style="display:none" aria-label="Toggle layer menu">☰</button></div>
+<div class="card" id="layers"><label><input id="build" type="checkbox" checked>Buildings</label><label><input id="estimate" type="checkbox"><i class="dot" style="--c:#ce8654"></i>Estimated height</label><label><input id="road" type="checkbox" checked>Streets</label><label><input id="network" type="checkbox"><i class="dot" style="--c:#067e85"></i>Driving links</label><label><input id="places" type="checkbox" checked>Places</label></div></nav>
+<div id="pinStatus">Loading game tiles…</div>
+<div class="card" id="help"><span id="scale"></span><span id="tips">Drag to pan · Right-drag to orbit · Click to inspect</span><button id="about">Data &amp; limits</button></div>
+<footer>Game model · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · Seoul · MOLIT</footer>
+<dialog id="info"><button aria-label="Close" onclick="this.parentElement.close()">×</button><h1>Reading the city</h1><p id="totals"></p>
+<p>This view extrudes the game’s base footprints on a level plane. It omits terrain, façade details, some runtime building cuts and deck elevations. A line crossing another line does not prove a connected junction.</p>
+<p>Orange marks estimated building heights when enabled. Other heights have a game source tag or register match. Locations include game starts, frontage and access records. A place pin can be set back from the road.</p>
+<p>The only external comparison is Kakao Map. Its links send the search text, selected point or driving endpoints to Kakao when opened. This model contains no Kakao geometry. A successful drive does not verify a street.</p>
+<p>The street review shows 127 comparisons of game roads and footprints. Orange shading marks the earlier overlap. The area is calculated from in-game shapes. Kakao Map was checked visually. The orange dot marks the selected game point. The teal ring marks your road start. The Gwanghwamun gate uses its game mesh. The 29 outline repairs also apply in Unreal. Heights of the reviewed station and two market covers are estimates.</p>
+<a href="StreetResults.csv">127 reviewed pairs ↗</a> · <a href="StreetChecks.csv">Original candidates ↗</a> · <a href="KakaoChecks.csv">Kakao site checks ↗</a> · <a href="Coverage.csv">District inventory ↗</a> · <a href="PlaceChecks.csv">Place checks ↗</a> · <a href="Outlines.csv">Outlines ↗</a></dialog>
+<div id="status">Opening Seoul…</div>
+<script src="viewer.js"></script></body></html>

@@ -10,17 +10,19 @@ struct Crossing {
  bool controlled=false;
  bool hold()const{return phase!=Phase::Drive;}
  bool permit()const{return phase==Phase::Walk;}
- void step(double dt,bool pending,bool vacant,bool finished){
+ void step(double dt,bool pending,bool vacant,bool finished,bool allowEntry=true){
   elapsed+=dt;
   auto go=[&](Phase p){phase=p;elapsed=quiet=0.;};
   switch(phase){
    case Phase::Drive:
-    if(pending&&elapsed>2.4)go(Phase::Slow);
+    if(pending&&allowEntry&&elapsed>2.4)go(Phase::Slow);
     break;
    case Phase::Slow:
+    if(!allowEntry){go(Phase::Release);break;}
     if(elapsed>(controlled?2.85:1.28))go(Phase::Clear);
     break;
    case Phase::Clear:
+    if(!allowEntry){go(Phase::Release);break;}
     quiet=vacant?quiet+dt:0.;
     if(quiet>.68)go(Phase::Walk);
     break;
@@ -33,13 +35,13 @@ struct Crossing {
   }
  }
  // Project a trajectory against the complete crossing, including angled approaches.
- static double gap(double x,double y,double dx,double dy,double reach,double speed,bool walking){
+ static double gap(double x,double y,double dx,double dy,double reach,double speed,bool walking,double extra=0.){
   if(std::abs(dx)<.26)return 1e6;
   double d=-x/dx;
   if(d<0||d>65.||std::abs(y+dy*d)>reach+.77)return 1e6;
   // If a bumper already covers the stop line, finish clearing the crossing.
-  if(!walking&&d<std::max(3.89,speed*speed/13.6+1.05))return 1e6;
-  return std::max(0.,d-5.48);
+  if(!walking&&d<std::max(3.89+extra,speed*speed/13.6+1.05+extra))return 1e6;
+  return std::max(0.,d-5.48-extra);
  }
 };
 enum class Stage { Approach, Wait, Traverse, Depart, Rest };

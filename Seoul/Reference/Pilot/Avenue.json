@@ -1,0 +1,23 @@
+{
+  "input_tree_count": 229185,
+  "input_lane_segments": 474720,
+  "screened_pairs": 367642,
+  "conflict_pairs": 56053,
+  "trees_affected": 47554,
+  "trees_withheld": 2444,
+  "trees_visible": 226741,
+  "scale_reduced": 11148,
+  "methods": {
+    "rotate_or_reduce": 17118,
+    "Lift": 18356,
+    "Edge": 9460,
+    "Narrow": 176
+  },
+  "tiles_with_decisions": 561,
+  "minimum_horizontal_clearance_m": 0.047,
+  "limits": "4.1 m bus envelope for the near-ground lane sample. Includes the grilles. Does not certify canopies above the envelope, inferred woodland or isolated elevated decks.",
+  "basis": "Existing game tree meshes and lane cross sections. Crown orientation and pruning are calculated. Withheld trees retain their source entries for survey review.",
+  "sha256": "6928f203eb0c918920abc3b98429b22a2fbb8397704671067edf94701b95b726",
+  "lane_sample_sha256": "01c7ee8ad7b0e36c3c5eed50565b49c288761f091cddb6ebf6cd7077e8dd5ba0",
+  "tree_sample_sha256": "49db1c3173cd4b86bd5cdbc02dd9a346064007731498c86d32b9c33941916772"
+}

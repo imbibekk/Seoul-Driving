@@ -1,0 +1,219 @@
+{
+  "way": 525856592,
+  "tagged": 4,
+  "source_graph": "5f736b46b8e7ddccf63bb114417157a68c7f1c8164f2050c64de210e3d7b5adf",
+  "expanded_sha256": "0837d336426be209eb0a47ee766f05211639cb226d26941909ce75c481641f0c",
+  "graph": {
+    "edges": 719148,
+    "nodes": 373587,
+    "added_edges": 0,
+    "added_nodes": 0
+  },
+  "metres": 738.031,
+  "lanes_before": 2,
+  "lanes_after": 4,
+  "source_hashes": {
+    "tags": "fea362ea00861b1d18952036e648aaf3eb475ecca6c70060656397ad1eedb4c6",
+    "manifest": "3d09328be6a3f19565567b1270a02ef0514a7b526b677e77089f970de8a921e6"
+  },
+  "rows": [
+    {
+      "id": 126429,
+      "mesh": 71,
+      "leg": 1,
+      "ax": -3000.0,
+      "ay": 6328.75,
+      "bx": -2882.25,
+      "by": 6301.51,
+      "start": 0.0,
+      "end": -2.8917,
+      "count": 4
+    },
+    {
+      "id": 126430,
+      "mesh": 71,
+      "leg": 2,
+      "ax": -2882.25,
+      "ay": 6301.51,
+      "bx": -2830.3,
+      "by": 6293.06,
+      "start": -2.8917,
+      "end": -3.4556,
+      "count": 4
+    },
+    {
+      "id": 126431,
+      "mesh": 71,
+      "leg": 3,
+      "ax": -2830.3,
+      "ay": 6293.06,
+      "bx": -2771.23,
+      "by": 6290.17,
+      "start": -3.4556,
+      "end": -4.7971,
+      "count": 4
+    },
+    {
+      "id": 126432,
+      "mesh": 71,
+      "leg": 4,
+      "ax": -2771.23,
+      "ay": 6290.17,
+      "bx": -2715.85,
+      "by": 6292.54,
+      "start": -4.7971,
+      "end": -4.1972,
+      "count": 4
+    },
+    {
+      "id": 126433,
+      "mesh": 71,
+      "leg": 5,
+      "ax": -2715.85,
+      "ay": 6292.54,
+      "bx": -2667.33,
+      "by": 6298.35,
+      "start": -4.1972,
+      "end": -1.311,
+      "count": 4
+    },
+    {
+      "id": 126434,
+      "mesh": 71,
+      "leg": 6,
+      "ax": -2667.33,
+      "ay": 6298.35,
+      "bx": -2611.47,
+      "by": 6315.36,
+      "start": -1.311,
+      "end": -1.871,
+      "count": 4
+    },
+    {
+      "id": 126435,
+      "mesh": 71,
+      "leg": 7,
+      "ax": -2611.47,
+      "ay": 6315.36,
+      "bx": -2567.17,
+      "by": 6336.21,
+      "start": -1.871,
+      "end": -3.2,
+      "count": 4
+    },
+    {
+      "id": 126436,
+      "mesh": 71,
+      "leg": 8,
+      "ax": -2567.17,
+      "ay": 6336.21,
+      "bx": -2505.72,
+      "by": 6367.62,
+      "start": -3.2,
+      "end": -2.0453,
+      "count": 4
+    },
+    {
+      "id": 126437,
+      "mesh": 71,
+      "leg": 9,
+      "ax": -2505.72,
+      "ay": 6367.62,
+      "bx": -2410.0,
+      "by": 6439.66,
+      "start": -2.0453,
+      "end": -4.7165,
+      "count": 4
+    },
+    {
+      "id": 126438,
+      "mesh": 71,
+      "leg": 10,
+      "ax": -2410.0,
+      "ay": 6439.66,
+      "bx": -2362.79,
+      "by": 6465.79,
+      "start": -4.7165,
+      "end": -4.8656,
+      "count": 4
+    },
+    {
+      "id": 126439,
+      "mesh": 71,
+      "leg": 11,
+      "ax": -2362.79,
+      "ay": 6465.79,
+      "bx": -2316.45,
+      "by": 6487.03,
+      "start": -4.8656,
+      "end": -3.2,
+      "count": 4
+    },
+    {
+      "id": 126441,
+      "mesh": 166,
+      "leg": 1,
+      "ax": -2316.45,
+      "ay": 6487.03,
+      "bx": -2250.91,
+      "by": 6506.6,
+      "start": -6.4,
+      "end": 0.0,
+      "count": 2
+    }
+  ],
+  "observations": {
+    "OlyStart": [
+      "https://map.kakao.com/link/roadview/37.5173255,126.9439041",
+      85
+    ],
+    "OlyApproach": [
+      "https://map.kakao.com/link/roadview/37.5174513,126.9464543",
+      108
+    ],
+    "OlyPier": [
+      "https://map.kakao.com/link/roadview/37.5167327,126.9487212",
+      127
+    ],
+    "OlySlip": [
+      "https://map.kakao.com/link/roadview/37.5156098,126.9510900",
+      114
+    ],
+    "RailBefore": [
+      "https://map.kakao.com/link/roadview/37.5167955,126.9484945",
+      107
+    ],
+    "RailUnder": [
+      "https://map.kakao.com/link/roadview/37.5166608,126.9489138",
+      106
+    ],
+    "RailAfter": [
+      "https://map.kakao.com/link/roadview/37.5159511,126.9498999",
+      313
+    ]
+  },
+  "month": "2026-06",
+  "through_sections": 742,
+  "worst_median_clearance_m": 0.8598,
+  "median_lateral_residual_m": 0.726,
+  "p95_lateral_residual_m": 2.287,
+  "national": {
+    "1180131501": [
+      4,
+      "올림픽대로",
+      80
+    ],
+    "1190000105": [
+      2,
+      "올림픽대로",
+      80
+    ],
+    "1190000101": [
+      2,
+      "올림픽대로",
+      80
+    ]
+  },
+  "explanation": "The 4-lane ITS link continues past the game tile boundary. The downstream inventory calls the road 2 lanes before the actual fork. Forward NGII A2 traces and Kakao Roadview show four through lanes. End the four-lane section where the two driveable pairs divide.",
+  "limits": "Cross-sections used in fitting are not independent validation. The 3.2 m lane width and transition at the tile edge are game dimensions. Keep the opposing and incoming traffic separate."
+}

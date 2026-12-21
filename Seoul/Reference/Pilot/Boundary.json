@@ -1,0 +1,159 @@
+{
+ "base_graph": "b4d8abfc35121bca9526743291548b0fabad84c5de59cb48377df2e7b08acee2",
+ "source_sha256": "2810b21b286dfa533b080d09bd1559025b87768c17c73970e3c7c0c94c870329",
+ "node_sha256": "8fe610db09ad4746129a8be502bc3b6dcf1908e493bc30629967ad66160d567f",
+ "binary_sha256": "638cfc628d9d676d0a73d5c6eb25a939bf65c724ce219f234291e72d4561e201",
+ "new_nodes": 174,
+ "directed_edges": 301,
+ "ways": 46,
+ "departures": [
+  345719,
+  345729
+ ],
+ "boundary_sections": [
+  {
+   "edge": 700298,
+   "way": 429690110,
+   "street": "안양천로",
+   "metres": 24.8
+  },
+  {
+   "edge": 700299,
+   "way": 429690110,
+   "street": "안양천로",
+   "metres": 18.49
+  },
+  {
+   "edge": 700300,
+   "way": 1572088797,
+   "street": "안양천로",
+   "metres": 10.68
+  },
+  {
+   "edge": 700301,
+   "way": 429690112,
+   "street": "안양천로",
+   "metres": 45.34
+  },
+  {
+   "edge": 700440,
+   "way": 548685607,
+   "street": "금하로",
+   "metres": 9.53
+  },
+  {
+   "edge": 700441,
+   "way": 548685607,
+   "street": "금하로",
+   "metres": 9.53
+  },
+  {
+   "edge": 700442,
+   "way": 548685607,
+   "street": "금하로",
+   "metres": 9.53
+  },
+  {
+   "edge": 700443,
+   "way": 548685607,
+   "street": "금하로",
+   "metres": 9.53
+  },
+  {
+   "edge": 700444,
+   "way": 548685607,
+   "street": "금하로",
+   "metres": 9.53
+  },
+  {
+   "edge": 700445,
+   "way": 548685607,
+   "street": "금하로",
+   "metres": 9.53
+  },
+  {
+   "edge": 700446,
+   "way": 548685607,
+   "street": "금하로",
+   "metres": 5.16
+  },
+  {
+   "edge": 700447,
+   "way": 554872982,
+   "street": "금하로",
+   "metres": 9.69
+  },
+  {
+   "edge": 700448,
+   "way": 1572088794,
+   "street": "금하로",
+   "metres": 34.27
+  },
+  {
+   "edge": 700458,
+   "way": 1030953471,
+   "street": "금하로",
+   "metres": 9.28
+  },
+  {
+   "edge": 700459,
+   "way": 1433544828,
+   "street": "안양천로",
+   "metres": 12.12
+  },
+  {
+   "edge": 700485,
+   "way": 1030953472,
+   "street": "금하로",
+   "metres": 6.45
+  },
+  {
+   "edge": 700486,
+   "way": 1030953472,
+   "street": "금하로",
+   "metres": 9.43
+  },
+  {
+   "edge": 700487,
+   "way": 1030953472,
+   "street": "금하로",
+   "metres": 9.43
+  },
+  {
+   "edge": 700488,
+   "way": 1030953472,
+   "street": "금하로",
+   "metres": 9.43
+  },
+  {
+   "edge": 700489,
+   "way": 1030953472,
+   "street": "금하로",
+   "metres": 9.43
+  },
+  {
+   "edge": 700490,
+   "way": 1030953472,
+   "street": "금하로",
+   "metres": 9.43
+  },
+  {
+   "edge": 700491,
+   "way": 1030953472,
+   "street": "금하로",
+   "metres": 9.43
+  },
+  {
+   "edge": 700492,
+   "way": 1030953473,
+   "street": "금하로",
+   "metres": 33.79
+  },
+  {
+   "edge": 700494,
+   "way": 1433544828,
+   "street": "안양천로",
+   "metres": 10.48
+  }
+ ]
+}

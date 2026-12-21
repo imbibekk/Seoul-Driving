@@ -118,7 +118,22 @@ void localElevation(Builder& b,Block& block,Sign& s,int id){
  // Centre the interpretation on the selected frontage. Keep observed entrances intact.
  double gate=FMath::Clamp(L*.25,3.3,9.2);
  if(!block.mappedDoor){
-  int doors=gate>5.?4:2;
+  int doors=gate>7.28?6:gate>4.1?4:2;
+  int chassis=design.style==4?0x5c4a3d:(glazing?0x425259:0xaca99e);
+  double trim=glazing?.124:design.style==4?.32:.241;
+  // A layered reveal, threshold, mullions and safety bands. Do not add
+  // a second door at addresses with a separate surveyed entrance.
+  double threshold=FMath::Min(terrain(p+u*(gate*.51)),terrain(p-u*(gate*.51)))-z;
+  for(double side:{-1.,1.}){
+   double x=side*(gate+trim)*.5;
+   band(design.trim,x,.442,FMath::Min(-.16,threshold-.17),trim,.526,3.9-FMath::Min(0.,threshold));
+   band(chassis,x-side*trim*.375,.703,.08,.053,.051,3.485,MetalTint);
+   band(0x675d51,x,.443,-.18,trim+.021,.559,.39,MetalTint);
+  }
+  band(chassis,0,.484,3.45,gate,.328,.174,MetalTint);
+  band(0xcfc9b5,0,.54,-.21,gate+trim*2.,.77,.344);
+  band(0x857b70,0,.69,.134,gate+.16,.46,.016);
+  band(0x323837,0,.696,.15,FMath::Min(gate-.18,3.2),.441,.011,MetalTint);
   band(0x2c424b,0,.385,-.12,gate,.29,3.63,MetalTint);
   // Recessed glass panes with individually framed leaves and a lit header.
   for(int k=0;k<doors;k++){
@@ -127,12 +142,27 @@ void localElevation(Builder& b,Block& block,Sign& s,int id){
    b.face(AtriumPane,pos(a,z+.175),pos(d,z+.175),pos(d,z+2.69),pos(a,z+2.69));
    b.face(AtriumPane,pos(a,z+2.831),pos(d,z+2.831),pos(d,z+3.42),pos(a,z+3.42));
   }
-  band(0x95a4a3,0,.562,1.05,gate,.032,.092,MetalTint);
+  for(int k=0;k<doors;k++){
+   double x=gate*((k+.5)/doors-.5);
+   band(0xcaccc7,x,.565,1.105,gate/doors-.085,.024,.093,MetalTint);
+   band(design.accent,x,.569,1.229,gate/doors-.085,.026,.023,MetalTint);
+   band(0x89999e,x,.567,2.53,gate/doors-.085,.034,.039,MetalTint);
+   if(k==0||k==doors-1){
+    band(0xbdb6aa,x,.581,1.372,.288,.043,.401);
+    band(0x415964,x,.607,1.687,.254,.017,.069);
+    for(int n=0;n<4;n++)band(0x817764,x-.015,.607,1.43+n*.046,.218,.016,.022);
+   }
+  }
+  band(0x262f36,0,.627,2.738,.408,.117,.122,MetalTint);
+  band(0x617a88,0,.693,2.76,.147,.027,.068,MetalTint);
   band(0xb2b4ad,0,.566,.14,gate,.047,.157,MetalTint);
   for(int k=0;k<=doors;k++)band(0x9ca19e,gate*(double(k)/doors-.5),.559,.03,.085,.109,3.49,MetalTint);
-  for(int j:{-1,1})band(0xbbb3a4,.119*j,.644,.872,.05,.071,1.04,MetalTint);
+  for(double j:{-1.,1.}){
+   band(0xd1c2ae,.137*j,.661,.872,.044,.051,1.04,MetalTint);
+   for(double y:{.945,1.826})band(chassis,.137*j,.6,y,.065,.128,.051,MetalTint);
+  }
   band(0x949994,0,.536,2.74,gate,.172,.124,MetalTint);
-  band(0xb8aea0,0,.424,-.25,gate+.48,.91,.41);
+  band(0xb8aea0,0,.414,threshold-.325,gate+.48,.847,.421-threshold);
  }
  // Public-facing short names distinguish the building registry from current public signage.
  const TCHAR* displayName=id==11?TEXT("광진문화예술회관"):id==12?TEXT("서울문화재단 대학로센터"):
@@ -144,21 +174,27 @@ void localElevation(Builder& b,Block& block,Sign& s,int id){
    for(int j=0;j+1<int(UE_ARRAY_COUNT(symbols));j+=2)if(*c==symbols[j]){s.ids.Add(symbols[j+1]);break;}
   }
  }
- int n=s.ids.Num();double h=FMath::Min(1.29,FMath::Max(.78,L/(n+3)*.65));
+ int n=s.ids.Num();double h=FMath::Min(id==0||id==6||id==9?.69:1.29,FMath::Max(.78,L/(n+3)*.65));
  double w=FMath::Min(L*.77,h*(n+1.29)),top=FMath::Min(height-h-.71,4.07);
  double awning=FMath::Min(L*.9,FMath::Max(gate+1.64,w+1.82));
  double span=id==11||id==13?2.17:id==0||id==6||id==8?1.74:1.24;
  band(id==0?0x865e40:id==19?0x487668:design.trim,0,span*.51,top-.365,awning,span,.282,MetalTint);
  for(int j=0;j<9;j++)band(0xadaeaa,awning*(j*.125-.5),span*.5,top-.426,.052,span,.065,MetalTint);
+ for(int k=-2;k<=2;k++){
+  band(0x313f48,k*awning*.182,span*.794,top-.446,.308,.254,.044,MetalTint);
+  band(0xffedc6,k*awning*.182,span*.795,top-.461,.237,.184,.019,Light);
+ }
  if(id==10){
   band(0x553627,0,1.53,top-.12,w+.32,.243,h+.33,MetalTint);
   words(b,s,p+v*1.674,u,z+top+.05,w-.12,h,0xf5e9d7);
   b.color=FColor::White;return;
  }
- band(id==18?0xe5bb3d:design.accent,0,.55,top-.046,w+.12,.354,h+.27);
+ double fascia=span-.332;
+ for(double x:{-.421,.421})band(0x435153,x*w,fascia*.5,top+.22,.098,fascia,.083,MetalTint);
+ band(id==18?0xe5bb3d:design.accent,0,fascia,top-.112,w+.12,.354,h+.342);
  if(id==9||id==6){
   int tint[]={0xffc746,0xff8560,0x79cbbb,0xf6f2e6};
-  for(int j=0;j<n;j++){b.ink(tint[j%4]);letter(b,p+v*.752+u*(((n-1)*.5-j)*w/(n+1)),u,z+top+.105,w/(n+1),h,s.ids[j]);}
- }else words(b,s,p+v*.755,u,z+top+.09,w-.21,h,id==18?0x27363a:id==21?0xe8c680:0xfff7ea);
+  for(int j=0;j<n;j++){b.ink(tint[j%4]);letter(b,p+v*(fascia+.204)+u*(((n-1)*.5-j)*w/(n+1)),u,z+top+.105,w/(n+1),h,s.ids[j]);}
+ }else words(b,s,p+v*(fascia+.205),u,z+top+.09,w-.21,h,id==18?0x27363a:id==21?0xe8c680:0xfff7ea);
  b.color=FColor::White;
 }

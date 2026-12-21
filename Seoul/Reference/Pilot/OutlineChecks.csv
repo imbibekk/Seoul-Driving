@@ -1,0 +1,30 @@
+﻿district,tile,building,preview_status,issue,east,south
+Outside,-10_-1,12,repaired,Self-intersection[-9483.54865637066 -682.528102592389],-9469.443,-685.824
+Yangcheon-gu,-12_5,1437,repaired,Self-intersection[-11813.2199764154 5982.76012989315],-11795.351,5984.9
+Yangcheon-gu,-12_6,965,repaired,Too few points in geometry component[-11460.48 6365.38],-11457.998,6373.83
+Guro-gu,-14_7,44,repaired,Self-intersection[-13050.7382023593 7972.28823885962],-13028.18,7998.855
+Seodaemun-gu,-5_-1,575,repaired,Self-intersection[-4523.62969404459 -896.76960288236],-4516.346,-897.705
+Geumcheon-gu,-7_12,1942,repaired,Ring Self-intersection[-6100.07 12422.86],-6101.818,12419.54
+Geumcheon-gu,-7_12,2363,repaired,Ring Self-intersection[-6282.99 12876.79],-6308.625,12878.88
+Geumcheon-gu,-8_10,1673,repaired,Ring Self-intersection[-7667.35 10747.72],-7660.859,10751.505
+Geumcheon-gu,-8_11,190,repaired,Ring Self-intersection[-7370.45 11314.14],-7356.376,11318.4
+Geumcheon-gu,-8_11,1123,repaired,Ring Self-intersection[-7406.83 11644.23],-7390.976,11625.705
+Jongno-gu,0_-1,1936,repaired,Self-intersection[361.45 -440.95],363.933,-445.505
+Gangnam-gu,10_11,404,repaired,Too few points in geometry component[10837.65 11180.65],10836.477,11179.49
+Gwangjin-gu,10_2,407,repaired,Self-intersection[10467.8176804995 2182.90790990062],10459.81,2185.485
+Gangdong-gu,13_4,121,repaired,Self-intersection[13240.1031632963 4150.51999097061],13245.403,4159.93
+Seocho-gu,3_7,1166,repaired,Self-intersection[3772.43065690737 7831.20289977681],3782.479,7835.581
+Seongdong-gu,4_0,692,repaired,Ring Self-intersection[4234.97 851.91],4232.047,848.82
+Seongdong-gu,4_1,1807,repaired,Ring Self-intersection[4234.97 1374.92],4239.144,1374.045
+Gwangjin-gu,7_3,1236,repaired,Too few points in geometry component[7881.05 3837.14],7875.851,3833.23
+Gwangjin-gu,7_3,1376,repaired,Too few points in geometry component[7716.7 3775.87],7719.161,3779.69
+Gwangjin-gu,7_3,1895,repaired,Too few points in geometry component[7993.11 3233.91],7989.473,3229.945
+Gwangjin-gu,7_3,2296,repaired,Too few points in geometry component[7727.6 3529.13],7729.727,3531.655
+Gwangjin-gu,8_3,1194,repaired,Too few points in geometry component[8180.79 3170.22],8178.917,3162.59
+Gwangjin-gu,8_3,1209,repaired,Too few points in geometry component[8187.26 3203.47],8188.401,3208.365
+Gwangjin-gu,8_4,964,repaired,Too few points in geometry component[8476.46 4741.19],8482.31,4740.2
+Gwangjin-gu,8_4,1387,repaired,Too few points in geometry component[8912.12 4647.88],8908.653,4651.6
+Gwangjin-gu,8_4,1768,repaired,Too few points in geometry component[8848.15 4056.34],8863.596,4065.045
+Gwangjin-gu,8_4,1779,repaired,Too few points in geometry component[8946.45 4084.5],8939.677,4082.715
+Gwangjin-gu,9_1,1674,repaired,Self-intersection[9427.24739475973 1912.74490713065],9428.532,1923.72
+Gwangjin-gu,9_4,376,repaired,Too few points in geometry component[9063.12 4234.63],9071.013,4236.585

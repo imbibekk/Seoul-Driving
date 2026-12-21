@@ -1,0 +1,23 @@
+{
+  "bar_sha256": "f333647a70da79bae404c3c2233a15ba845cfbc7d283eef42e3929d58917c45f",
+  "lane_ends_sha256": "2c277be4dcd91957be5701095d492854000fb62998600b566a2c88a8e2c86bad",
+  "edges": 125679,
+  "its_edges": 60183,
+  "planning_edges": 91882,
+  "matched_both": 51345,
+  "signal_endpoints": 17311,
+  "marked_approaches": 2351,
+  "capped_edges": 1431,
+  "estimated_approaches": 1199,
+  "osm_max_over_metre": 692,
+  "osm_offset_over_45cm": 1074,
+  "max_shape_gap_m": 14.097,
+  "unique_osm_ways": 17395,
+  "directed_km": 3567.1,
+  "its_km": 2087.66,
+  "planning_km": 2736.66,
+  "both_km": 1807.95,
+  "planning_source": "Seoul OA-21134, UQ151, 2026-09 \u00b7 planning corridors only",
+  "planning_sha256": "f308443e39a2d632154fccf5e9e17549e407bb7bb5c016a845ccde9bf4929a59",
+  "sha256": "bbe0c55e5efb814ed34cdcd449a6930fb87cf020075346b915865c874c127696"
+}

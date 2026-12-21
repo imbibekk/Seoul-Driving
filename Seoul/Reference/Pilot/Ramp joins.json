@@ -1,0 +1,168 @@
+{
+  "sites": [
+    {
+      "scene": 13,
+      "tile": "-10_0",
+      "map_node": 13727481015,
+      "node": 63,
+      "junction": [
+        37.5731227,
+        126.8639405
+      ],
+      "roads": [
+        {
+          "way": 1499020152,
+          "mesh": 87,
+          "lanes": 3,
+          "width_m": 9.6,
+          "national_id": "1130090101",
+          "national_road": "화곡로",
+          "revision": "20250512",
+          "samples": 55,
+          "national_aligned_10m": 32,
+          "ngii_aligned_6m": 0
+        },
+        {
+          "way": 204144676,
+          "mesh": 1,
+          "lanes": 2,
+          "width_m": 6.4,
+          "national_id": "1130067100",
+          "national_road": "강변북로",
+          "revision": "20230519",
+          "samples": 52,
+          "national_aligned_10m": 38,
+          "ngii_aligned_6m": 0
+        }
+      ],
+      "main_open_m": 75.632,
+      "main_station_m": [
+        62.1429,
+        137.7745
+      ],
+      "ramp_hidden_m": [
+        [
+          0.0,
+          84.7756
+        ],
+        [
+          0.0,
+          9.8515
+        ]
+      ],
+      "adjusted_vertices": 20,
+      "largest_height_change_m": 1.019,
+      "max_center_gap_m": 0.1381
+    },
+    {
+      "scene": 16,
+      "tile": "2_5",
+      "map_node": 1666195509,
+      "node": 212389,
+      "junction": [
+        37.5279399,
+        127.0074153
+      ],
+      "roads": [
+        {
+          "way": 524280031,
+          "mesh": 46,
+          "lanes": 4,
+          "width_m": 12.8,
+          "national_id": "1020001003",
+          "national_road": "강변북로",
+          "revision": "20250512",
+          "samples": 57,
+          "national_aligned_10m": 57,
+          "ngii_aligned_6m": 0
+        },
+        {
+          "way": 183272727,
+          "mesh": 13,
+          "lanes": 1,
+          "width_m": 3.2,
+          "national_id": "1020032000",
+          "national_road": "강변북로",
+          "revision": "20250512",
+          "samples": 57,
+          "national_aligned_10m": 57,
+          "ngii_aligned_6m": 0
+        }
+      ],
+      "main_open_m": 51.236,
+      "main_station_m": [
+        76.649,
+        127.885
+      ],
+      "ramp_hidden_m": [
+        [
+          0.0,
+          128.0353
+        ],
+        [
+          0.0,
+          76.899
+        ]
+      ],
+      "adjusted_vertices": 18,
+      "largest_height_change_m": 0.098,
+      "max_center_gap_m": 0.001
+    },
+    {
+      "scene": 15,
+      "tile": "5_-3",
+      "map_node": 2147578808,
+      "node": 259550,
+      "junction": [
+        37.5958601,
+        127.0404634
+      ],
+      "roads": [
+        {
+          "way": 399174158,
+          "mesh": 100,
+          "lanes": 2,
+          "width_m": 6.4,
+          "national_id": "1070075301",
+          "national_road": "내부순환도로",
+          "revision": "20250512",
+          "samples": 57,
+          "national_aligned_10m": 57,
+          "ngii_aligned_6m": 25
+        },
+        {
+          "way": 183272585,
+          "mesh": 12,
+          "lanes": 1,
+          "width_m": 3.2,
+          "national_id": "1070035500",
+          "national_road": "내부순환도로",
+          "revision": "20250512",
+          "samples": 57,
+          "national_aligned_10m": 57,
+          "ngii_aligned_6m": 57
+        }
+      ],
+      "main_open_m": 37.723,
+      "main_station_m": [
+        529.0574,
+        566.7809
+      ],
+      "ramp_hidden_m": [
+        [
+          414.2402,
+          463.8192
+        ],
+        [
+          451.583,
+          463.8192
+        ]
+      ],
+      "adjusted_vertices": 9,
+      "largest_height_change_m": 1.043,
+      "max_center_gap_m": 0.0031
+    }
+  ],
+  "source_sha256": "e636aa6a57871ffbe6eae33ff7d4edaf8a52d4b16391217333ec0d39b344e1d7",
+  "note": "Deck and parapet dimensions are modelled. The existing ramp and highway share a verified node. Heights meet at the join and blend back to the original ramp profile. Lane survey figures measure local plan-view proximity only."
+}

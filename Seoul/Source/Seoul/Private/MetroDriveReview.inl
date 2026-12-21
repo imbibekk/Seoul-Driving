@@ -63,7 +63,7 @@
     pace=FMath::Min(pace,8.7);
     for(auto cue:gps.cues)if(cue.s>gpsS-7.&&cue.s<gpsS+13.)pace=FMath::Min(pace,4.8);
     for(auto red:gps.stops)if(red.s>gpsS&&red.s<gpsS+40.){
-     if(SeoulRoads::lamp(signalClock,red.group,red.phase)!=SeoulRoads::Lamp::Green)
+     if(observedLight(red.group,red.phase)!=SeoulRoads::Lamp::Green)
       pace=FMath::Min(pace,SeoulRoads::safeVelocity(red.s-gpsS,5.2,3.2));
      break;
     }

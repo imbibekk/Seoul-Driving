@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Seoul Rider • Dispatch album</title>
+<style>
+:root{color-scheme:dark;--ink:#f8f3e6;--note:#b1b7b3;--line:#3d423e;--mark:#ffae68}
+*{box-sizing:border-box}body{background:#131614;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;margin:auto;max-width:1620px;padding:1.6vw 3.6vw}
+button,select{cursor:pointer;background:#202420;border:1px solid var(--line);color:inherit;font:inherit;border-radius:6px}
+button:hover,select:hover{border-color:var(--mark)}:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
+.map{background:#1c211f;display:block;width:100%;border-radius:5px;margin-bottom:8px}.legend{font-size:12px;display:flex;justify-content:space-between;color:var(--note);margin-bottom:15px}.legend b{color:#7de4cb}.legend strong{color:var(--mark)}header,footer,nav,.pair,.heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.logo{font-weight:850;font-size:25px;letter-spacing:-1.15px}.logo b{color:var(--mark);font-style:italic;margin-right:9px;font-size:21px}
+small,dt,.cap{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--note)}
+.heading{margin:26px 0 18px;align-items:end}.cap,em{color:var(--mark);font-style:normal}
+h1,h2,p,dl,dd{margin:0}h1{font-size:clamp(26px,3vw,48px);letter-spacing:-1.25px;line-height:1.23;margin-top:6px}
+h2{font-size:24px;letter-spacing:-.6px}select{padding:10px;font-size:16px;max-width:100%;width:315px}button{padding:10px 15px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:32px}
+#shot,.thumb img{width:100%;aspect-ratio:16/9;background:#20221f;display:block;border-radius:5px}
+nav{align-items:stretch;margin-top:12px;gap:10px}.thumb{flex:1;padding:4px;border:1px solid transparent;background:none;color:var(--note);font-size:14px}
+.thumb span{display:block;padding:5px 0}.thumb[aria-current=true]{border-color:var(--mark);color:var(--ink);background:#2c2821}
+aside{border-top:3px solid var(--mark);padding-top:14px}aside h2{margin:5px 0 15px}
+dl div{padding:11px 0;border-top:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between}
+dd{font-size:20px;font-variant-numeric:tabular-nums}p{color:var(--note);font-size:14px;margin:10px 0 18px}
+a{color:inherit;text-underline-offset:4px}footer{border-top:1px solid var(--line);padding:16px 0;margin-top:24px;color:var(--note);font-size:13px;flex-wrap:wrap}
+#sound{margin-bottom:15px;color:var(--mark);width:100%}.pair button{flex:1}#road{margin-top:12px;width:100%}
+@media(max-width:950px){main{grid-template-columns:1fr;gap:20px}.heading{align-items:start;flex-direction:column;margin-top:18px}body{padding:18px}header small{font-size:10px;max-width:130px;text-align:right}.logo{font-size:21px}.logo b{font-size:17px}.thumb{font-size:11px;padding:2px}nav{gap:3px}select{width:100%}}
+</style>
+<header><div class="logo"><b lang="ko">서울 배달</b> Seoul Rider</div><small>In-game captures &nbsp; / &nbsp; Unreal Engine 5.7</small></header>
+<div class="heading"><div><div id="line" class="cap"></div><h1 id="title"></h1></div><select aria-label="Select a route" id="routes"></select></div>
+<main><section><a id="full" title="Open full resolution"><img id="shot" alt=""></a><nav aria-label="Choose a frame" id="views"></nav></section>
+<aside><small>Delivery record</small><h2 id="name" lang="ko"></h2>
+<svg class="map" id="map" aria-label="North-up scooter route from pickup to parking" role="img"></svg><div class="legend"><b>● Pickup</b><strong>■ Park</strong><span>North ↑</span></div>
+<dl><div><dt>Ride</dt><dd id="length"></dd></div><div><dt>Game time</dt><dd id="elapsed"></dd></div><div><dt>Score</dt><dd id="stars"></dd></div></dl>
+<p id="notes"></p><button id="sound">Play 2s of game audio</button><div class="pair"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+<button id="road">View Red Road on foot ↗</button></aside></main>
+<footer><span>Automated rides · 25 districts · <a href="Summary.json">Verification data</a></span>
+<span>Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="../Seoul/CREDITS.md">Credits</a></span></footer>
+<script>
+const maps=__MAPS__,jobs=__JOBS__, $=x=>document.getElementById(x), num=x=>String(x).padStart(2,'0')
+const labels={Intro:'Pickup',Road:'Ride',Street:'Arrival',Stairs:'Stairs',Counter:'Delivery'}
+let index=0, sound=new Audio()
+jobs.forEach((r,i)=>$('routes').add(new Option(num(r.id+1)+'   '+r.district+'  ·  '+r.shop,i)))
+function go(i,view='Road'){
+ index=(i+jobs.length)%jobs.length
+ let r=jobs[index],club=r.id===25
+ $('routes').value=index
+ const road=maps[r.id],map=$('map'),unit=road.view[2]/280
+ map.setAttribute('viewBox',road.view.join(' '))
+ const origin=road.points[0],end=road.points[road.points.length-1],path=road.points.join(' ')
+ let detail=road.roads.map(([x,y,a,b,w])=>'<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="#444d48" stroke-width="'+Math.max(1.2*unit,.77*w)+'"/>').join('')
+ map.innerHTML=detail+'<polyline points="'+path+'" fill="none" stroke="#7de4cb" stroke-width="'+3.1*unit+'" stroke-linejoin="round"/>'+
+ '<circle cx="'+origin[0]+'" cy="'+origin[1]+'" r="'+5.6*unit+'" fill="#7de4cb" stroke="#131614" stroke-width="'+1.8*unit+'"/>'+
+ '<rect x="'+(end[0]-5.4*unit)+'" y="'+(end[1]-5.4*unit)+'" width="'+10.8*unit+'" height="'+10.8*unit+'" fill="#ffae68" stroke="#131614" stroke-width="'+1.8*unit+'"/>'
+ $('title').textContent=r.district
+ $('line').textContent='JOB '+num(r.id+1)+'    /    '+(club?'Soundcheck':['Coffee beans','Morning bread','Seasonal menus'][r.id%3])
+ $('name').textContent=r.shop
+ $('length').textContent=Math.round(r.metres)+' m'
+ $('elapsed').textContent=r.seconds.toFixed(1)+' s'
+ $('stars').textContent='★'.repeat(r.stars)+'☆'.repeat(3-r.stars)
+ $('notes').textContent=club?'32 Jandari-ro, B1. The address and basement level follow venue and city records. The stairs, sound desk and stage are an original layout.':'The modeled doorway sits '+r.offset.toFixed(1)+' m from the shop’s recorded point. Its frontage and interior are inferred. The handoff is fictional.'
+ let nav=$('views');nav.replaceChildren()
+ function file(v){return 'Run_'+num(r.id)+'_'+v+'.png'}
+ function see(v){
+  sound.pause()
+  $('shot').src=$('full').href=file(v)
+  $('shot').alt=r.district+' · '+r.shop+' · '+labels[v]
+  for(let el of nav.children)el.setAttribute('aria-current',String(el.dataset.view===v))
+  let available=club&&['Road','Stairs','Counter'].includes(v)
+  $('sound').hidden=!available
+  if(available)$('sound').onclick=()=>{sound.src=v+'.wav';sound.play()}
+ }
+ for(let v of r.views){
+  let el=document.createElement('button'),img=new Image(),text=document.createElement('span')
+  el.className='thumb';el.dataset.view=v;el.onclick=()=>see(v)
+  img.src=file(v);img.alt='';text.textContent=labels[v];el.append(img,text);nav.append(el)
+ }
+ see(view)
+}
+$('routes').onchange=e=>go(+e.target.value)
+$('prev').onclick=()=>go(index-1)
+$('next').onclick=()=>go(index+1)
+$('road').onclick=()=>location.href='RedRoad.png'
+go(0)
+</script></html>

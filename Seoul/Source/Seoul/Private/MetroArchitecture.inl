@@ -1,7 +1,7 @@
 #include "MetroBalconies.inl"
 // Street-scale fittings. Coordinates in metres, +v points out of the wall.
  void fittings(Builder& b,const Block& block,P eye){
-  if(block.districtModel>=0||block.special||!block.ends.Num()||block.usage==4||block.usage==5)return;
+  if(block.place!=SeoulPlaces::Generic||block.overStreet||block.underGarage||block.onRailDeck||block.districtModel>=0||block.special||!block.ends.Num()||block.usage==4||block.usage==5)return;
   int n=block.ends[0],seed=block.variant;
   double signedArea=0;
   for(int i=0,j=n-1;i<n;j=i++)signedArea+=cross(block.poly[j],block.poly[i]);
@@ -14,8 +14,9 @@
    if(dist>151.*151.)continue;
    if(block.coffee&&block.coffee->edge==i)continue;
    if(block.painted(i)&&block.top-block.datum>21&&w<=21.4)continue;
+   if(block.coveredAccess&&SeoulRoads::Venezia::frontage({mid.X,mid.Y},{u.X,u.Y},w))continue;
    gallery(b,block,a,d,eye);mouldings(b,block,a,d,eye);b.color=FColor::White;
-   double z=terrain(mid),h=block.top-z;
+   double z=publicLevel(mid),h=block.top-z;
    if(h<2.65)continue;
    auto part=[&](uint32 c,double x,double y,double bottom,double width,double depth,double tall,int mat=Heritage){
     b.ink(c);b.beam(mat,mid+u*x+v*y,u,z+bottom,width,depth,tall);

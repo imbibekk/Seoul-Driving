@@ -1,12 +1,20 @@
 // Use measured locations only outside the drivable strip. Screen conflicts after lane corrections.
 bool pulseClear(const Tile& t,P p,double margin)const{
  if(const auto* ids=t.boundsIndex.Find(t.bin(p)))for(int i:*ids)if(t.blocks[i].hit(p,.38))return false;
- for(auto& seg:t.roads){
-  if(seg.foot||seg.bridge)continue;
+ for(const auto* footprint:{&t.roads,&t.entryFootprints})for(const auto& seg:*footprint){
+  if(seg.foot)continue;
   if(p.X<FMath::Min(seg.a.X,seg.b.X)-seg.w-margin||p.X>FMath::Max(seg.a.X,seg.b.X)+seg.w+margin||
      p.Y<FMath::Min(seg.a.Y,seg.b.Y)-seg.w-margin||p.Y>FMath::Max(seg.a.Y,seg.b.Y)+seg.w+margin)continue;
   P delta=seg.b-seg.a;
-  if((p-seg.a-delta*project(p,seg.a,delta)).SizeSquared()<FMath::Square(seg.w+margin))return false;
+  double u=project(p,seg.a,delta);
+  if((p-seg.a-delta*u).SizeSquared()>=FMath::Square(seg.w+margin))continue;
+  // A bridge tag also covers its landing. Street furniture underneath
+  // a clear span is valid, street furniture on an approach lane is not.
+  if(seg.bridge){
+   double ground=terrain(p);
+   if(deckProfile(ground,seg.a,seg.b,seg.za,seg.zb,u,p)-ground>3.1)continue;
+  }
+  return false;
  }
  return true;
 }

@@ -1,0 +1,99 @@
+{
+ "prior": "9315d7b302945a3dcc60a75de2212568d48f45b16b524aaffc0be4e3c1aad20c",
+ "profile": "d352532d804014f14020a1f7dc176d142790e98df744d6297acb1952aa2cd698",
+ "excluded": [
+  {
+   "edge": 86538,
+   "reason": "pole_or_landmark",
+   "xy": [
+    -1298.68,
+    -779.15
+   ],
+   "nodes": [
+    41665
+   ],
+   "road": "인왕산로"
+  },
+  {
+   "edge": 106721,
+   "reason": "pole_or_landmark",
+   "xy": [
+    -1547.98,
+    8545.14
+   ],
+   "nodes": [
+    51918,
+    51919
+   ],
+   "road": "서달로"
+  },
+  {
+   "edge": 216657,
+   "reason": "pole_or_landmark",
+   "xy": [
+    -5121.01,
+    11216.56
+   ],
+   "nodes": [
+    106074
+   ],
+   "road": "난우길"
+  },
+  {
+   "edge": 287789,
+   "reason": "pole_or_landmark",
+   "xy": [
+    452.19,
+    -3133.26
+   ],
+   "nodes": [
+    143138
+   ],
+   "road": "북악산로"
+  },
+  {
+   "edge": 287795,
+   "reason": "pole_or_landmark",
+   "xy": [
+    495.62,
+    -3201.66
+   ],
+   "nodes": [
+    143141,
+    143142
+   ],
+   "road": "북악산로"
+  },
+  {
+   "edge": 590317,
+   "reason": "pole_or_landmark",
+   "xy": [
+    7560.68,
+    -10517.29
+   ],
+   "nodes": [
+    293490,
+    293491
+   ],
+   "road": "수락산로"
+  },
+  {
+   "edge": 682508,
+   "reason": "pole_or_landmark",
+   "xy": [
+    9676.28,
+    8205.98
+   ],
+   "nodes": [
+    340394
+   ],
+   "road": "탄천동로"
+  }
+ ],
+ "trials": [
+  {
+   "overlay": "df6c4b1e6d989a1111b474a1aed1347d086d2198e21c8c5e7d493fd1ff93ffa7",
+   "new_obstacles": 7
+  }
+ ]
+}

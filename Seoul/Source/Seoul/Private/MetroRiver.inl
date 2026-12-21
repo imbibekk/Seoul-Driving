@@ -2,7 +2,7 @@
 Han::Helm helm;
 bool onBoat=false,riverBoard=false,cruise=false,hanReview=false,hanFilm=false;
 int reachIndex=5,courseWay=1,boatView=0,activeReach=5,activeWay=1;
-double riverKm=0.,motorTone=0.,wash=0.,crank=0.;
+double riverStart=-1.,riverKm=0.,motorTone=0.,wash=0.,crank=0.;
 TArray<P> trail;
 double courseYaw(double d,int way,double span=11.)const{
  P forward=(atHan(d+span)-atHan(d-span))*way;
@@ -46,7 +46,7 @@ void boatTick(double dt,double throttle,double steer){
    helm.yaw+=Han::turn(helm.yaw,a)*(1.-exp(-h*5.2));
    delta=atHan(next)-here();
   }
-  if(!helm.move(car.x,car.y,delta.X,delta.Y,[this](double x,double y){return channelGap(P(x,y))>0;})){cruise=false;break;}
+  if(!helm.move(car.x,car.y,delta.X,delta.Y,[this](double x,double y){return channelGap(P(x,y))>0&&!railwayHit(P(x,y),3.83,Han::surface(x),true);})){cruise=false;break;}
   if(cruise){
    riverKm=next;
    if(left<.02){cruise=false;helm.v=0.;}
@@ -84,12 +84,15 @@ void boatCamera(double dt){
  }
  owner->Eye->SetWorldLocationAndRotation(eye*100.,(look-eye).Rotation());owner->Eye->SetFieldOfView(fov);
 }
-bool castOff(){
- if(reachIndex==0)courseWay=1;if(reachIndex==14)courseWay=-1;
- P p=atHan(marks[reachIndex]);if(!channelGap(p)||!available.Contains(cell(p)))return false;
+bool castOff(double startAt=-1.){
+ if(startAt<0.){
+  if(reachIndex==0)courseWay=1;if(reachIndex==14)courseWay=-1;
+ }
+ double along=startAt>=0.?startAt:marks[reachIndex];
+ P p=atHan(along);if(!channelGap(p)||!available.Contains(cell(p)))return false;
  aerial=false;
  if(!jump(p,-1)&&!jump(stops[12].point,12))return false;
- activeReach=reachIndex;activeWay=courseWay;riverKm=marks[activeReach];helm={};helm.yaw=courseYaw(riverKm,activeWay);
+ activeReach=reachIndex;activeWay=courseWay;riverStart=startAt;riverKm=along;helm={};helm.yaw=courseYaw(riverKm,activeWay);
  modelLaunch();launchBody->SetVisibility(true);trail.Reset();cruise=false;boatView=0;
  car.x=p.X;car.y=p.Y;onBoat=true;riverBoard=false;hide=false;stream(p,true);boatTick(0.,0.,0.);boatCamera(0.);return true;
 }
@@ -112,7 +115,7 @@ void riverInput(APlayerController* pc,double dt){
  }
  if(hit(EKeys::Escape)||hit(EKeys::E)){dock();return;}
  if(hit(EKeys::O)){riverBoard=true;return;}
- if(hit(EKeys::R)){reachIndex=activeReach;courseWay=activeWay;castOff();return;}
+ if(hit(EKeys::R)){reachIndex=activeReach;courseWay=activeWay;castOff(riverStart);return;}
  if(hit(EKeys::V))boatView=(boatView+1)%5;
  if(hit(EKeys::B))hide=!hide;
  if(hit(EKeys::J))illuminate((mood+1)%3);

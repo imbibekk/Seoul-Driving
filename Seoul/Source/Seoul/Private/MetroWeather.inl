@@ -82,6 +82,12 @@ void setHour(int index){
  }
  for(TActorIterator<AExponentialHeightFog> it(owner->GetWorld());it;++it){
   auto* fog=it->FindComponentByClass<UExponentialHeightFogComponent>();if(!fog)continue;
+  fog->SetVolumetricFog(!baselineLight);
+  fog->SetVolumetricFogDistance(64000.);
+  fog->SetVolumetricFogStartDistance(180.);
+  fog->SetVolumetricFogNearFadeInDistance(1150.);
+  fog->SetVolumetricFogScatteringDistribution(float(.41-.24*cloudiness));
+  fog->SetVolumetricFogExtinctionScale(float(.23+.17*cloudiness+.28*precip));
   fog->SetFogDensity(.0115f+cloudiness*.008+precip*(r.flurries()?.085:.060));
   FLinearColor fogTone=r.flurries()?FLinearColor(.38,.437,.502):FLinearColor(.172,.242,.331);
   fogTone=FMath::Lerp(fogTone,FLinearColor(.57f,.29f,.129f),float(copper));

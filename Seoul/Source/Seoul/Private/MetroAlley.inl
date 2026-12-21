@@ -1,5 +1,6 @@
 // Side-street dressing streamed with the tiles. Distances and heights in metres.
 bool plainAlleys=false;
+ #include "MetroUtilityCheck.inl"
 int localPoles=0,localSpans=0,localDrops=0,localLamps=0;
 bool readAlleys(Tile& tile,FIntPoint key){
  if(plainAlleys)return true;
@@ -11,7 +12,7 @@ bool readAlleys(Tile& tile,FIntPoint key){
   return h.h>=10.&&h.h<12.5&&FMath::Abs(h.n.SizeSquared()-1.)<.001;
  };
  for(int i=0;i<count;++i){
-  auto& a=tile.alley.AddDefaulted_GetRef();
+  AlleyPole a{};
   if(!head(a)||cell(a.at)!=key)return false;
   a.seed=f.i();a.runs=f.i();a.taps=f.i();
   if(a.runs<0||a.runs>2||a.taps<0||a.taps>3||a.seed<0||a.seed>9972)return false;
@@ -21,8 +22,14 @@ bool readAlleys(Tile& tile,FIntPoint key){
    if(h<4.8||h>7.|| (xy-a.at).Size()>21.)return false;
    a.wall[j]=pos(xy,terrain(xy)+h);
   }
+  const int skip=utilityLookup(a.at);
+  if((skip>=0&&a.seed==SeoulUtility::excluded[skip].seed)||cornerSeed(a.at)==a.seed)continue;
+  int kept=0;
+  for(int j=0;j<a.runs;j++)if(utilityLookup(a.ends[j].at)<0&&cornerSeed(a.ends[j].at)<0)a.ends[kept++]=a.ends[j];
+  a.runs=kept;
   if(a.seed%3)tile.alleyLight.Add(pos(a.at-a.n*1.34,terrain(a.at)+5.54));
-  tile.alleyIndex.FindOrAdd(tile.bin(a.at)).Add(i);
+  tile.alleyIndex.FindOrAdd(tile.bin(a.at)).Add(tile.alley.Num());
+  tile.alley.Add(MoveTemp(a));
  }
  return f.n==f.b.Num();
 }

@@ -1,0 +1,176 @@
+{
+  "routes": {
+    "segments": 809433,
+    "routes": 137798,
+    "sha256": "306a193e22c8dd07f34fc67dba9e56421b60964028633c04969f7868325ea79d",
+    "min_clearance_after_sidestep_m": {
+      "road": 0.32,
+      "safety": 0.32,
+      "building": 0.38,
+      "tree": 0.48,
+      "barrier": 0.32,
+      "parked": 0.35,
+      "access": 0.66
+    },
+    "median_links": [
+      {
+        "route": 1003,
+        "district": "Gangnam-gu",
+        "osm": [
+          471821885
+        ]
+      },
+      {
+        "route": 1138,
+        "district": "Gangseo-gu",
+        "osm": [
+          475040852
+        ]
+      },
+      {
+        "route": 1139,
+        "district": "Gangseo-gu",
+        "osm": [
+          475040853
+        ]
+      },
+      {
+        "route": 3082,
+        "district": "Seongbuk-gu",
+        "osm": [
+          810358843
+        ]
+      },
+      {
+        "route": 9811,
+        "district": "Songpa-gu",
+        "osm": [
+          1312611834
+        ]
+      },
+      {
+        "route": 25480,
+        "district": "Yangcheon-gu",
+        "osm": [
+          255865834
+        ]
+      },
+      {
+        "route": 28512,
+        "district": "Yangcheon-gu",
+        "osm": [
+          475040837
+        ]
+      },
+      {
+        "route": 28513,
+        "district": "Yangcheon-gu",
+        "osm": [
+          475040839
+        ]
+      },
+      {
+        "route": 28514,
+        "district": "Yangcheon-gu",
+        "osm": [
+          475040843
+        ]
+      },
+      {
+        "route": 29636,
+        "district": "Jung-gu",
+        "osm": [
+          599946995
+        ]
+      },
+      {
+        "route": 29811,
+        "district": "Seocho-gu",
+        "osm": [
+          615943402
+        ]
+      },
+      {
+        "route": 32308,
+        "district": "Yangcheon-gu",
+        "osm": [
+          854929406
+        ]
+      },
+      {
+        "route": 39905,
+        "district": "Seodaemun-gu",
+        "osm": [
+          1436173302,
+          1436173308
+        ]
+      },
+      {
+        "route": 39908,
+        "district": "Seodaemun-gu",
+        "osm": [
+          1436173310
+        ]
+      },
+      {
+        "route": 42303,
+        "district": "Mapo-gu",
+        "osm": [
+          1499801559
+        ]
+      }
+    ],
+    "unverified_median_entries": 0,
+    "endpoints": {
+      "endpoints": 30,
+      "records": 44,
+      "missing": 0,
+      "sha256": "014cd417276262eb966da8c47b0251c4f1cc7d5a2d92e525a3a3f614dc8dc9b7"
+    },
+    "old_dividers": {
+      "reviewed": 2807,
+      "unique_sections": 109579,
+      "all_sections_clear": 2786,
+      "mapped_in_any_section": 21,
+      "mapped_at_marker": 5,
+      "mapped_routes": [
+        1003,
+        1138,
+        1139,
+        3082,
+        9811,
+        25480,
+        28512,
+        28514,
+        29636,
+        29811,
+        32308,
+        39905,
+        39908,
+        42303
+      ],
+      "unchecked": 0,
+      "sha256": "bc5b1d925e94311371c48f499c19f22183efb35826c2e5d7c2dd602641b50491"
+    },
+    "candidates_in_districts": 2619,
+    "candidates_edge": 188
+  },
+  "crossing": {
+    "approaches": 25416,
+    "traversals": 25416,
+    "blocked": 0,
+    "sha256": "1d30aa23c1b9722e368fac3619c20e20a00e5eb415fa84bbf0773dda19898b41"
+  },
+  "gameplay": {
+    "districts": 25,
+    "samples": 83400,
+    "distance_m": 4099.39,
+    "position_log_points": 4170,
+    "independently_matched": 4170,
+    "route_ids": 154,
+    "traffic_intrusions": 0,
+    "min_traffic_clearance_m": 0.3428,
+    "max_offset_m": 0.5109,
+    "movement_sha256": "9c0ea32f0ae2dcbde096b00724f0c642f78dd3b20b1ddee15f105ac40713c3be"
+  }
+}

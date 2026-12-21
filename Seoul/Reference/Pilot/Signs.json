@@ -1,0 +1,37 @@
+{
+  "source": "Seoul OA-15540 safety sign register · facility coordinates",
+  "url": "https://data.seoul.go.kr/dataList/OA-15540/S/1/datasetView.do",
+  "source_sha256": "6ec80bcb9337ccb0fb54ae55815ac044c9c474fbea8025dc792cfce7bf377b44",
+  "sha256": "a65e7905b8bf411b178df3a181f7815d532cfb2b61a2f4c1443aa6b9dd7b0022",
+  "inventory": 218025,
+  "point_selection": {
+    "rows": 218025,
+    "displayed": 209819,
+    "other": 8206,
+    "ambiguous_ids": 10
+  },
+  "retained": 21214,
+  "excluded": {
+    "unrelated": 188589,
+    "ambiguous": 1,
+    "missing_point": 5
+  },
+  "classifications": {
+    "214": 6267,
+    "311": 2521,
+    "213": 5974,
+    "211": 2338,
+    "212": 880,
+    "307": 226,
+    "308": 943,
+    "306": 227,
+    "309": 929,
+    "305": 64,
+    "216": 725,
+    "309-2": 31,
+    "310": 89
+  },
+  "missing_direction": 2590,
+  "axial_or_default": 8762,
+  "scope": "Displayed records with a control index and a KGD2002 Easting/Northing. A nearby sign does not uniquely identify the affected road, traffic direction or lanes."
+}

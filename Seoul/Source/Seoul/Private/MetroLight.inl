@@ -2,6 +2,10 @@
 // kilometres stream in, with independently moving beams for the closest cars.
  int mood=1;
  bool lightReview=false;
+ static FLinearColor streetTint(uint8 kind){
+  static const FLinearColor tints[]={FLinearColor(1.,.744,.478),FLinearColor(1.,.55,.32),FLinearColor(.61,.85,1.),FLinearColor(1.,.825,.635),FLinearColor(.86,.925,1.)};
+  return tints[kind<UE_ARRAY_COUNT(tints)?kind:0];
+ }
  struct SourceLamp {V p;P axis;float power;uint8 kind;};
  TArray<USpotLightComponent*> beams;
  TArray<UMaterialInstanceDynamic*> dimmers;
@@ -15,7 +19,7 @@
   item->SetScalarParameterValue(TEXT("Wet"),float(damp()));
  }
  bool lighting(){
-  for(auto m:{Road,Light,VillaSkin,BusinessSkin,TowerGlass,Floodlit,KyoboRibbon,AtriumFinish,CornerType,PalaceStone,Wake,Boulevard,Wayfinding,SeoulFront,CivicStone,CoffeeRoom}){
+  for(auto m:{Road,Light,VillaSkin,BusinessSkin,TowerGlass,Floodlit,KyoboRibbon,AtriumFinish,CornerType,PalaceStone,Wake,Boulevard,FieldPaint,Wayfinding,SeoulFront,CivicStone,CoffeeRoom}){
    auto* inst=UMaterialInstanceDynamic::Create(owner->Palette[m],owner);
    if(!inst)return false;
    dimmers.Add(inst);owner->Palette[m]=inst;
@@ -75,6 +79,13 @@
   P h=here();
   if((h-litCentre).SizeSquared()>16){
    pools.Reset();litCentre=h;
+   for(const auto& platform:localStops){
+    if(!platform.roof||(platform.centre-h).SizeSquared()>48.*48.)continue;
+    for(double along:{-.93,.93}){
+     P bulb=platform.centre+platform.normal*.97+platform.axis*along;
+     pools.Add({pos(bulb,platform.level+2.57),platform.normal,39.f,4});
+    }
+   }
    if(year25&&demand.festival){
     for(auto& tree:plazaTrees){
      P offset=tree.p-h;
@@ -145,9 +156,8 @@
   for(auto& point:pools){
    if(i>=beams.Num())break;
    float factor=1.-FMath::SmoothStep(point.kind?28.:58.,point.kind?54.:110.,(point.p-pos(h,lastZ)).Size());
-   FLinearColor tints[]={FLinearColor(1.,.744,.478),FLinearColor(1.,.55,.32),FLinearColor(.61,.85,1.),FLinearColor(1.,.825,.635)};
-   cast(point.p-V(0,0,.17),FRotator(point.kind?-46.:-90.,FMath::RadiansToDegrees(atan2(point.axis.Y,point.axis.X)),0),
-    tints[point.kind],point.power*factor,point.kind?8.7:21.,point.kind?65.:64.,point.kind?37.:24.);
+   cast(point.p-V(0,0,.17),FRotator(point.kind==4?-83.:point.kind?-46.:-90.,FMath::RadiansToDegrees(atan2(point.axis.Y,point.axis.X)),0),
+    streetTint(point.kind),point.power*factor,point.kind?8.7:21.,point.kind?65.:64.,point.kind?37.:24.);
   }
   for(;i<beams.Num();i++)beams[i]->SetVisibility(false);
   emitters();

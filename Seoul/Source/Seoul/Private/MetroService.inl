@@ -83,7 +83,7 @@ void coffeeUpdate(double dt){
  double hand=ease(brewAge,3.19,3.61)-ease(brewAge,3.8,4.27);
  double x=.013-.95*making+.022*sin(animationTime*1.49);
  double y=5.56-.217*hand;
- baristaReach=hand+.51*making;
+ baristaReach=runPhase==RunPhase::Exchange?.94*FMath::SmoothStep(.15,.86,legTime)*(1.-FMath::SmoothStep(1.15,1.74,legTime)):hand+.51*making;
  P xy=site->local(here());
  double look=FMath::Clamp(atan2(x-xy.X,FMath::Max(.1,y-xy.Y)),-.5,.5);
  baristaYaw=(1.-making)*look+.19*making;

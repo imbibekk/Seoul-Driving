@@ -1,0 +1,802 @@
+{
+  "source_graph": "a24b06d6cab1becdf90fb22774e02ead148996c66e10893a6228ce1e72d8d304",
+  "expanded_sha256": "f3c8ad9f4785019fc7fb7bf85fa8e6d0f8623731dc1acf5fd9a943802e9ae0f5",
+  "national_sha256": "e636aa6a57871ffbe6eae33ff7d4edaf8a52d4b16391217333ec0d39b344e1d7",
+  "inventory_sha256": "b6dc7f69033913dd1fe60471c9532d8b96009bbe471d5027a3e62ece129d8f68",
+  "covered_routes": [
+    {
+      "name": "east",
+      "covered_m": 7323.43,
+      "parts": [
+        862460944,
+        931083420
+      ]
+    },
+    {
+      "name": "west",
+      "covered_m": 7300.515,
+      "parts": [
+        931083419,
+        862460945
+      ]
+    },
+    {
+      "name": "olympic_to_sinwol",
+      "covered_m": 6884.384,
+      "parts": [
+        862460947,
+        862460945
+      ]
+    },
+    {
+      "name": "sinwol_to_olympic",
+      "covered_m": 6728.381,
+      "parts": [
+        862460944,
+        862460946
+      ]
+    }
+  ],
+  "official": {
+    "1140282001": {
+      "metres": 853.95,
+      "lanes": 2,
+      "limit": 80,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1140282007": {
+      "metres": 854.79,
+      "lanes": 2,
+      "limit": 80,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1140282006": {
+      "metres": 855.34,
+      "lanes": 2,
+      "limit": 80,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1140282005": {
+      "metres": 855.28,
+      "lanes": 2,
+      "limit": 80,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1140282004": {
+      "metres": 837.7,
+      "lanes": 2,
+      "limit": 80,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1140282003": {
+      "metres": 843.77,
+      "lanes": 2,
+      "limit": 80,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1140282002": {
+      "metres": 872.63,
+      "lanes": 2,
+      "limit": 80,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1140282101": {
+      "metres": 855.75,
+      "lanes": 2,
+      "limit": 80,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1140282102": {
+      "metres": 855.97,
+      "lanes": 2,
+      "limit": 80,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1140282103": {
+      "metres": 855.48,
+      "lanes": 2,
+      "limit": 80,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1140282104": {
+      "metres": 855.42,
+      "lanes": 2,
+      "limit": 80,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1140282105": {
+      "metres": 855.41,
+      "lanes": 2,
+      "limit": 80,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1140282106": {
+      "metres": 855.4,
+      "lanes": 2,
+      "limit": 80,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1140282107": {
+      "metres": 855.46,
+      "lanes": 2,
+      "limit": 80,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1180132601": {
+      "metres": 631.96,
+      "lanes": 2,
+      "limit": 80,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1180132602": {
+      "metres": 728.79,
+      "lanes": 2,
+      "limit": 80,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1180132701": {
+      "metres": 656.91,
+      "lanes": 2,
+      "limit": 80,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1180132702": {
+      "metres": 656.24,
+      "lanes": 2,
+      "limit": 80,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1180132401": {
+      "metres": 820.08,
+      "lanes": 1,
+      "limit": 60,
+      "structure": "002",
+      "date": "20250512"
+    },
+    "1180132501": {
+      "metres": 895.54,
+      "lanes": 1,
+      "limit": 60,
+      "structure": "002",
+      "date": "20250512"
+    }
+  },
+  "registered": [
+    {
+      "name": "신월여의지하도로(여의도방향)",
+      "kind": "도로터널",
+      "direction": "상행",
+      "portals": [
+        [
+          -4909.03,
+          5553.2
+        ],
+        [
+          -12202.0,
+          5315.31
+        ]
+      ],
+      "length_m": 7111.0,
+      "total_width_m": 6.5,
+      "sidewalk_m": 0.0,
+      "listed_height_m": 7.2,
+      "lanes": 2,
+      "data_as_of": "2025-12-31"
+    },
+    {
+      "name": "신월여의지하도로(인천방향)",
+      "kind": "도로터널",
+      "direction": "하행",
+      "portals": [
+        [
+          -12143.59,
+          5318.31
+        ],
+        [
+          -4901.8,
+          5569.34
+        ]
+      ],
+      "length_m": 7085.0,
+      "total_width_m": 6.5,
+      "sidewalk_m": 0.0,
+      "listed_height_m": 7.2,
+      "lanes": 2,
+      "data_as_of": "2025-12-31"
+    }
+  ],
+  "approach_nodes": [
+    {
+      "incoming": 40701,
+      "source_ways": [
+        931083421,
+        862460944,
+        1450944243,
+        931083420,
+        1413206563
+      ],
+      "outgoing": 688434,
+      "joins": [
+        2353088444,
+        8035268431,
+        8035268478,
+        8035272786,
+        12987266805,
+        8035272701
+      ]
+    },
+    {
+      "incoming": 40701,
+      "source_ways": [
+        931083421,
+        862460944,
+        1450944243,
+        862460946,
+        931082549
+      ],
+      "outgoing": 224035,
+      "joins": [
+        2353088444,
+        8035268431,
+        8035268478,
+        8035272786,
+        8035272789,
+        8035272792
+      ]
+    },
+    {
+      "incoming": 192046,
+      "source_ways": [
+        1413206564,
+        931082548,
+        931083419,
+        1450944244,
+        862460945,
+        931083422
+      ],
+      "outgoing": 41740,
+      "joins": [
+        8035272704,
+        12987266807,
+        8035272707,
+        8035272720,
+        8035272730,
+        8658765600,
+        9030497542
+      ]
+    },
+    {
+      "incoming": 224016,
+      "source_ways": [
+        931082550,
+        862460947,
+        1450944244,
+        862460945,
+        931083422
+      ],
+      "outgoing": 41740,
+      "joins": [
+        8035272793,
+        8035272795,
+        8035272720,
+        8035272730,
+        8658765600,
+        9030497542
+      ]
+    }
+  ],
+  "crossing": {
+    "east": -5629.24,
+    "south": 5540.978,
+    "modelled_separation_m": 10.265,
+    "minimum_across_width_m": 9.483
+  },
+  "segments": [
+    {
+      "way": 931083421,
+      "length_m": 174.435,
+      "start_m": -28.369,
+      "end_m": -35.401,
+      "limit_kmh": 60,
+      "lanes": 2,
+      "width_m": 6.5,
+      "grade_max": 0.05053,
+      "stations": 47,
+      "level": "approach",
+      "surveyed_2d_6m": 17,
+      "samples": 46
+    },
+    {
+      "way": 931083422,
+      "length_m": 186.6,
+      "start_m": -35.446,
+      "end_m": -28.154,
+      "limit_kmh": 50,
+      "lanes": 2,
+      "width_m": 6.4,
+      "grade_max": 0.04195,
+      "stations": 49,
+      "level": "approach",
+      "surveyed_2d_6m": 48,
+      "samples": 48
+    },
+    {
+      "way": 1413206563,
+      "length_m": 98.523,
+      "start_m": -35.411,
+      "end_m": -29.673,
+      "limit_kmh": 60,
+      "lanes": 2,
+      "width_m": 6.4,
+      "grade_max": 0.05824,
+      "stations": 27,
+      "level": "approach",
+      "surveyed_2d_6m": 2,
+      "samples": 26
+    },
+    {
+      "way": 1413206564,
+      "length_m": 109.501,
+      "start_m": -30.419,
+      "end_m": -30.757,
+      "limit_kmh": 50,
+      "lanes": 2,
+      "width_m": 6.5,
+      "grade_max": 0.01336,
+      "stations": 29,
+      "level": "approach",
+      "surveyed_2d_6m": 28,
+      "samples": 28
+    },
+    {
+      "way": 931082548,
+      "length_m": 153.266,
+      "start_m": -30.757,
+      "end_m": -35.857,
+      "limit_kmh": 60,
+      "lanes": 2,
+      "width_m": 6.5,
+      "grade_max": 0.03535,
+      "stations": 40,
+      "level": "approach",
+      "surveyed_2d_6m": 2,
+      "samples": 39
+    },
+    {
+      "way": 931082549,
+      "length_m": 297.483,
+      "start_m": -34.936,
+      "end_m": -33.267,
+      "limit_kmh": 50,
+      "lanes": 1,
+      "width_m": 3.2,
+      "grade_max": 0.02445,
+      "stations": 77,
+      "level": "approach",
+      "surveyed_2d_6m": 47,
+      "samples": 76
+    },
+    {
+      "way": 931082550,
+      "length_m": 235.209,
+      "start_m": -33.88,
+      "end_m": -35.955,
+      "limit_kmh": 50,
+      "lanes": 1,
+      "width_m": 3.25,
+      "grade_max": 0.0378,
+      "stations": 61,
+      "level": "approach",
+      "surveyed_2d_6m": 37,
+      "samples": 60
+    },
+    {
+      "way": 862460944,
+      "length_m": 5961.81,
+      "start_m": -35.401,
+      "end_m": -65.0,
+      "limit_kmh": 80,
+      "lanes": 2,
+      "width_m": 6.5,
+      "grade_max": 0.03999,
+      "stations": 1038,
+      "level": "tunnel",
+      "group": "east",
+      "min_cover_m": 5.04,
+      "max_depth_m": 61.066,
+      "offset_p95_m": 0.291,
+      "offset_max_m": 5.594
+    },
+    {
+      "way": 862460945,
+      "length_m": 5977.727,
+      "start_m": -65.0,
+      "end_m": -35.446,
+      "limit_kmh": 80,
+      "lanes": 2,
+      "width_m": 6.5,
+      "grade_max": 0.03999,
+      "stations": 1041,
+      "level": "tunnel",
+      "group": "west",
+      "min_cover_m": 5.04,
+      "max_depth_m": 60.216,
+      "offset_p95_m": 0.668,
+      "offset_max_m": 5.015
+    },
+    {
+      "way": 931083420,
+      "length_m": 1361.62,
+      "start_m": -65.0,
+      "end_m": -35.411,
+      "limit_kmh": 60,
+      "lanes": 2,
+      "width_m": 6.5,
+      "grade_max": 0.03605,
+      "stations": 238,
+      "level": "tunnel",
+      "group": "yeouiOut",
+      "min_cover_m": 5.04,
+      "max_depth_m": 34.942,
+      "offset_p95_m": 0.708,
+      "offset_max_m": 1.914
+    },
+    {
+      "way": 931083419,
+      "length_m": 1322.788,
+      "start_m": -35.857,
+      "end_m": -65.0,
+      "limit_kmh": 60,
+      "lanes": 2,
+      "width_m": 6.5,
+      "grade_max": 0.03609,
+      "stations": 231,
+      "level": "tunnel",
+      "group": "yeouiIn",
+      "min_cover_m": 5.04,
+      "max_depth_m": 35.244,
+      "offset_p95_m": 2.849,
+      "offset_max_m": 11.937
+    },
+    {
+      "way": 862460946,
+      "length_m": 766.571,
+      "start_m": -65.0,
+      "end_m": -34.936,
+      "limit_kmh": 50,
+      "lanes": 1,
+      "width_m": 3.25,
+      "grade_max": 0.04622,
+      "stations": 135,
+      "level": "tunnel",
+      "group": "olympicOut",
+      "min_cover_m": 6.022,
+      "max_depth_m": 34.953,
+      "offset_p95_m": 2.169,
+      "offset_max_m": 2.913
+    },
+    {
+      "way": 862460947,
+      "length_m": 906.657,
+      "start_m": -35.955,
+      "end_m": -65.0,
+      "limit_kmh": 50,
+      "lanes": 1,
+      "width_m": 3.25,
+      "grade_max": 0.03858,
+      "stations": 159,
+      "level": "tunnel",
+      "group": "olympicIn",
+      "min_cover_m": 5.435,
+      "max_depth_m": 35.255,
+      "offset_p95_m": 1.133,
+      "offset_max_m": 10.957
+    }
+  ],
+  "mesh_spans": [
+    [
+      -13,
+      5,
+      215,
+      1,
+      5,
+      -12234.73046875,
+      5343.81982421875,
+      -12064.9599609375,
+      5304.669921875,
+      931083421
+    ],
+    [
+      -13,
+      5,
+      216,
+      1,
+      3,
+      -12070.8798828125,
+      5278.22998046875,
+      -12253.8095703125,
+      5314.22021484375,
+      931083422
+    ],
+    [
+      -6,
+      5,
+      235,
+      1,
+      2,
+      -5084.47021484375,
+      5732.169921875,
+      -5006.2099609375,
+      5672.31982421875,
+      1413206563
+    ],
+    [
+      -5,
+      5,
+      211,
+      1,
+      2,
+      -4894.3701171875,
+      5542.18994140625,
+      -4973.58984375,
+      5617.41015625,
+      1413206564
+    ],
+    [
+      -5,
+      5,
+      139,
+      1,
+      1,
+      -4973.58984375,
+      5617.41015625,
+      -5000.0,
+      5638.10009765625,
+      931082548
+    ],
+    [
+      -6,
+      5,
+      170,
+      1,
+      1,
+      -5000.0,
+      5638.10009765625,
+      -5094.240234375,
+      5711.93017578125,
+      931082548
+    ],
+    [
+      -6,
+      5,
+      171,
+      1,
+      3,
+      -5629.5,
+      5699.31005859375,
+      -5474.72998046875,
+      5952.7998046875,
+      931082549
+    ],
+    [
+      -6,
+      5,
+      172,
+      1,
+      3,
+      -5426.93017578125,
+      5926.6298828125,
+      -5534.0498046875,
+      5717.81982421875,
+      931082550
+    ]
+  ],
+  "graph": {
+    "nodes": 369318,
+    "edges": 714693,
+    "added_nodes": 3005,
+    "added_edges": 3009,
+    "inclusive_edge_ranges": {
+      "931083421": [
+        [
+          714693,
+          714693
+        ],
+        [
+          714696,
+          714740
+        ]
+      ],
+      "1413206564": [
+        [
+          714694,
+          714694
+        ],
+        [
+          716149,
+          716175
+        ]
+      ],
+      "931082548": [
+        [
+          716176,
+          716214
+        ]
+      ],
+      "931082550": [
+        [
+          714695,
+          714695
+        ],
+        [
+          717485,
+          717543
+        ]
+      ],
+      "862460944": [
+        [
+          714741,
+          715777
+        ]
+      ],
+      "862460945": [
+        [
+          716445,
+          717484
+        ]
+      ],
+      "931083420": [
+        [
+          715778,
+          715778
+        ],
+        [
+          715780,
+          716015
+        ]
+      ],
+      "931083419": [
+        [
+          716215,
+          716444
+        ]
+      ],
+      "862460946": [
+        [
+          715779,
+          715779
+        ],
+        [
+          716016,
+          716148
+        ]
+      ],
+      "862460947": [
+        [
+          717544,
+          717701
+        ]
+      ]
+    },
+    "changes": [
+      [
+        686855,
+        343888,
+        343889,
+        931083422,
+        -30.40127944946289,
+        -35.446170806884766,
+        50
+      ],
+      [
+        686856,
+        343889,
+        343890,
+        931083422,
+        -30.35163116455078,
+        -34.35601806640625,
+        50
+      ],
+      [
+        686857,
+        343890,
+        19463,
+        931083422,
+        -28.69072914123535,
+        -28.69072914123535,
+        50
+      ],
+      [
+        688439,
+        345406,
+        345407,
+        1413206563,
+        -30.273115158081055,
+        -35.41102981567383,
+        60
+      ],
+      [
+        688440,
+        345407,
+        345402,
+        1413206563,
+        -30.233442306518555,
+        -35.143009185791016,
+        60
+      ],
+      [
+        688436,
+        345403,
+        345404,
+        931082549,
+        -28.797931671142578,
+        -34.935630798339844,
+        50
+      ],
+      [
+        688437,
+        345404,
+        345405,
+        931082549,
+        -29.286775588989258,
+        -33.166900634765625,
+        50
+      ],
+      [
+        688438,
+        345405,
+        109901,
+        931082549,
+        -31.92690086364746,
+        -31.92690086364746,
+        50
+      ]
+    ],
+    "fork": 370400,
+    "merge": 371066
+  },
+  "terrain_cut_m2": 8383.81,
+  "chambers": {
+    "olympicOut": {
+      "pair": "yeouiOut",
+      "reverse": false,
+      "split": 11,
+      "chamber_m": 63.19
+    },
+    "olympicIn": {
+      "pair": "yeouiIn",
+      "reverse": true,
+      "split": 31,
+      "chamber_m": 178.27
+    }
+  },
+  "sources": [
+    "https://news.seoul.go.kr/safe/archives/506675",
+    "https://www.sisul.or.kr/open_content/skydome/bbs/bbsMsgDetail.do?bcd=faq&msg_seq=528",
+    "https://www.data.go.kr/data/15081955/fileData.do",
+    "https://www.its.go.kr/nodelink/nodelinkRef",
+    "https://www.openstreetmap.org/copyright",
+    "https://map.kakao.com/link/roadview/37.5262278,126.8396521",
+    "https://map.kakao.com/link/roadview/37.5230658,126.9198303",
+    "https://map.kakao.com/link/roadview/37.5251588,126.9059345"
+  ],
+  "limits": "Mapped ramp openings, source node IDs and directional ITS links. Profiles, tapers, shoulder widths, materials, lighting and fittings are estimates. The posted limits on individual ramps can differ from national link metadata. The game uses conservative limits on the approaches. Kakao Roadview is a visual cross-check. Sign placement and messages are illustrative. The annual inventory and the civil route use different endpoints. The 6 m NGII test describes plan proximity on approaches only."
+}

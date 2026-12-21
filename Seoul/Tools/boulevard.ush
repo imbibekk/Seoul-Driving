@@ -43,7 +43,17 @@ float mask=1.-smoothstep(1.86,2.06,interrupted);
 float paint=(1.-smoothstep(.075-lineAA,.075+lineAA,gap))*mask*step(.65,edge);
 paint*=1.-twoWay*(1.-step(.22,abs(boundary)));
 float yellow=centre;
-float shoulder=Flags.r*(1.-Flags.g)*max(twoWay,step(.0,b));
+// Surveyed paint suppresses only the synthetic boundary at the same cross section.
+// Seven interior boundaries and an instruction bit fit in B. G retains the deck flag.
+float deck=step(.5,Flags.g);
+float covered=round(Flags.b*255.);
+float edgeFlags=round(Flags.g*255./32.);
+float insideBit=clamp(round(lane)-1.,0.,6.);
+float occupied=fmod(floor(covered/exp2(insideBit)),2.);
+paint*=1.-occupied;
+yellow*=1.-occupied;
+outside*=1.-(1.-deck)*fmod(floor(edgeFlags/(b<0.?1.:2.)),2.);
+float shoulder=Flags.r*(1.-deck)*max(twoWay,step(.0,b));
 yellow=max(yellow,outside*shoulder);
 paint=max(paint,outside*(1.-shoulder));
 // One instruction per longitudinal slot. Opposite lanes read in opposite directions.
@@ -63,6 +73,7 @@ float2 sheetScale=float2(.25,.125);
 float2 address=sheetScale*(glyph+clamp(markUV,.006,.994));
 float2 stencil=Texture2DSampleGrad(Marks,MarksSampler,address,ddx(markUV)*sheetScale,ddy(markUV)*sheetScale).rg;
 float valid=(isArrow>.5?step(23.99,span):step(41.99,span))*step(2.54,width)*step(.5,Flags.r);
+valid*=1.-step(127.5,covered);
 valid*=step(.0,min(min(markUV.x,markUV.y),1.-max(markUV.x,markUV.y)));
 paint=max(paint,stencil.r*valid);
 float ring=stencil.g*valid*hasSpeed;
@@ -74,7 +85,7 @@ colour=lerp(colour,float3(.81,.087,.045),coat*ring);
 // Staggered repairs with cast-iron inspection lids. No surface collision.
 float2 boxUV=float2(b-.86,57.*(frac((chain+14.)/57.)-.5));
 float boxEdge=min(.638-abs(boxUV.x),1.047-abs(boxUV.y));
-float repairMask=bounded*step(6.,w)*(1.-Flags.g)*(1.-smoothstep(18.,55.,distanceM))*(1.-step(.001,paint+yellow+ring));
+float repairMask=bounded*step(6.,w)*(1.-deck)*(1.-smoothstep(18.,55.,distanceM))*(1.-step(.001,paint+yellow+ring));
 colour=lerp(colour,float3(.037,.042,.048)+rock*.27,.77*repairMask*smoothstep(-.01,.008,boxEdge));
 colour*=1.-repairMask*.55*(1.-smoothstep(.004,.023,abs(boxEdge)));
 float2 ironUV=boxUV/.77+.5;

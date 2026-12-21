@@ -14,7 +14,8 @@ int channelGap(P p)const{
 double riverFloor(P p,double z)const{
  int x=FMath::RoundToInt((p.X+16000.)*.1),y=FMath::RoundToInt((p.Y+5000.)*.1);
  if(x<0||x>3400||y<0||y>1400||!shelf.Num())return z;
- return FMath::Lerp(z,Han::surface(p.X),shelf[x+3401*y]/255.);
+ double lowered=FMath::Lerp(z,Han::surface(p.X),shelf[x+3401*y]/255.);
+ return levels.bankAboveBore({p.X,p.Y},z,lowered);
 }
 struct HanPier{P at,axis;double z,width;};
 TMap<FIntPoint,TArray<HanPier>> farPiers;

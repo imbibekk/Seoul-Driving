@@ -1,0 +1,135 @@
+{
+  "name": "노들로 → 올림픽대로",
+  "source_graph": "1fc033eeb915b3afc1b0572cacaa47344489679ca316301b61e41aa28a548f30",
+  "expanded_sha256": "e4a30c311a298227b7a747d6e74d53364e27bbda0fff883f4d07febbc33d4a3f",
+  "national_sha256": "e636aa6a57871ffbe6eae33ff7d4edaf8a52d4b16391217333ec0d39b344e1d7",
+  "graph": {
+    "nodes": 373507,
+    "edges": 719056,
+    "added_nodes": 12,
+    "added_edges": 14
+  },
+  "source_nodes": 373507,
+  "source_arcs": 719056,
+  "new_nodes": 12,
+  "new_links": 14,
+  "new_length_m": 364.091,
+  "checked_restrictions": [
+    282907472,
+    282907473,
+    359930758,
+    359930763,
+    525856592
+  ],
+  "tags_sha256": "fea362ea00861b1d18952036e648aaf3eb475ecca6c70060656397ad1eedb4c6",
+  "ties": {
+    "13698704131": 61780,
+    "2868515958": 61777,
+    "798556062": 62023
+  },
+  "merge_node": 373508,
+  "sections": [
+    {
+      "metres": 80.02,
+      "samples": 81,
+      "within_2m": 81,
+      "max_a2_offset_m": 1.932,
+      "nearby_its": {
+        "1190043500": 6,
+        "1190043600": 16
+      },
+      "way": 359930763,
+      "mesh": 33,
+      "first_segment": 6,
+      "osm_nodes": [
+        13698704131,
+        3645492212,
+        3645492209
+      ]
+    },
+    {
+      "metres": 105.959,
+      "samples": 106,
+      "within_2m": 105,
+      "max_a2_offset_m": 2.061,
+      "nearby_its": {
+        "1190007402": 1,
+        "1190043600": 56,
+        "1190045500": 13
+      },
+      "way": 282907473,
+      "mesh": 16,
+      "first_segment": 1,
+      "osm_nodes": [
+        2868515958,
+        3645492162,
+        2868515959,
+        3645492173,
+        2868515960,
+        3645492185,
+        2868515961,
+        3645492199,
+        3645492209
+      ]
+    },
+    {
+      "metres": 178.112,
+      "samples": 179,
+      "within_2m": 111,
+      "max_a2_offset_m": 4.928,
+      "nearby_its": {
+        "1190000101": 9
+      },
+      "way": 359930758,
+      "mesh": 32,
+      "first_segment": 1,
+      "osm_nodes": [
+        3645492209,
+        3645492200,
+        3645492195,
+        3645492187,
+        798556062
+      ]
+    }
+  ],
+  "link_ids": [
+    [
+      719057,
+      719058
+    ],
+    [
+      719056,
+      719060,
+      719061,
+      719062,
+      719063,
+      719064,
+      719065,
+      719066
+    ],
+    [
+      719059,
+      719067,
+      719068,
+      719069
+    ]
+  ],
+  "method": "Check shared OSM node IDs, one-way and grade tags, road tile vertices and NGII A2 in the driving direction within five metres and 20 degrees. All arms must agree. Retain both existing alternatives.",
+  "limits": "One lane at a modeled 3.2 m and 40 km/h through the slip. The ITS links are sparse around the split. An A2 sample can see the next lane. Terrain is interpolated. Live trips can change banks with traffic.",
+  "sources": [
+    "https://map.kakao.com/link/by/car/Start,37.5160642,126.8630211/Approach,37.5285318,127.0309746",
+    "https://map.kakao.com/link/by/car/Start,37.5160642,126.8630211/Approach,37.5453328,127.0537885",
+    "https://map.kakao.com/link/by/car/Start,37.5160642,126.8630211/Approach,37.5241049,127.1280193",
+    "https://map.kakao.com/link/roadview/37.5149181,126.9345534",
+    "https://map.kakao.com/link/roadview/37.5157086,126.9401412",
+    "https://map.kakao.com/link/roadview/37.5159511,126.9414559",
+    "https://map.kakao.com/link/roadview/37.5173705,126.9448109",
+    "https://map.kakao.com/link/roadview/37.5173705,126.9454682",
+    "https://map.kakao.com/link/roadview/37.5170920,126.9454456",
+    "https://map.kakao.com/link/roadview/37.5173255,126.9464543",
+    "https://map.kakao.com/link/roadview/37.5170022,126.9480524",
+    "https://www.its.go.kr/nodelink/nodelinkRef",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.data.go.kr/data/15059912/fileData.do"
+  ]
+}

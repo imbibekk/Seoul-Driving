@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seoul Delivery · Street records</title>
+<style>
+:root{color-scheme:dark;--bg:#0c151b;--ink:#f3f6f2;--sub:#a8bbc1;--line:#2c414a;--sea:#7ae8ce;--amber:#ffcc78;--panel:#12222c}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif}
+main{max-width:1480px;padding:0 clamp(16px,4vw,66px) 36px;margin:auto}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-weight:610;line-height:1.1;letter-spacing:-.038em}
+h1{text-wrap:balance;font-size:clamp(39px,5vw,72px);margin:12px 0 16px}
+h2{font-size:clamp(28px,3.2vw,44px);margin:10px 0}
+h3{font-size:clamp(22px,2vw,31px);overflow-wrap:anywhere}
+small,.tag{font-size:12px;font-weight:680;letter-spacing:.1em;text-transform:uppercase;color:var(--sea)}
+header,.row,nav,footer,.spread{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header,footer{padding:20px 0;border-bottom:1px solid var(--line)}
+footer{border:0;border-top:1px solid var(--line);padding-top:24px;font-size:13px;margin-top:46px}
+header b{font-size:17px;letter-spacing:-.04em}header b:before{content:"";display:inline-block;width:12px;height:12px;background:var(--sea);transform:rotate(45deg);margin-right:14px}
+nav{gap:clamp(12px,2vw,29px);font-size:14px}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:4px}nav a{color:var(--sub);text-decoration:none}a:hover{color:white}
+p,footer,figcaption{color:var(--sub)}p{max-width:72ch}
+button,input,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);padding:9px 13px;border-radius:6px;max-width:100%;min-width:0}
+button,select{cursor:pointer}button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);color:#0b2725;border-color:var(--sea);font-weight:650}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(290px, .77fr) 1.48fr;gap:clamp(20px,4vw,62px);padding:38px 0 24px;align-items:center}
+.hero img{width:100%;display:block;border-radius:9px}
+.hero .links{margin-top:23px;display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;align-items:baseline}
+.links strong{font-size:14px}.links span{color:var(--sub);font-size:14px}
+em{color:var(--amber);font-style:normal}
+kbd{font:600 .87em system-ui;color:var(--ink);background:#21323d;border-radius:4px;border:1px solid #435663;padding:2px 6px;white-space:nowrap}
+.deck{border-bottom:1px solid var(--line);border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.deck span{font-size:13px;color:var(--sub);display:block}.deck b{font-size:clamp(22px,2.2vw,34px);letter-spacing:-.025em;line-height:1.25}
+section{padding-top:45px}section>p{margin-bottom:23px}
+.filters{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px;margin:20px 0 12px}
+.filters label{display:grid;min-width:0;gap:5px;color:var(--sub);font-size:13px}
+.filters input,.filters select{font-size:15px;color:var(--ink)}
+.viewer{display:grid;grid-template-columns:1.5fr minmax(360px,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+#map{width:100%;height:100%;display:block;position:absolute;inset:0;cursor:crosshair}
+.frame{position:relative;min-height:465px;background:#0b1a28}
+.frame span{position:absolute;left:15px;bottom:12px;background:#0c151bea;color:var(--ink);font-variant-numeric:tabular-nums;font-size:13px;padding:7px 11px;border-radius:4px;pointer-events:none}
+.detail{padding:clamp(16px,2.1vw,31px);min-width:0}
+.detail h3{margin:10px 0;font-size:clamp(24px,2.4vw,36px);letter-spacing:-.02em}
+.detail p{font-size:14px;margin-top:5px}
+.rule{border-top:1px solid var(--line);margin:17px 0}
+#locs,#road{width:100%;font-size:14px;padding:7px 10px}
+#locs{margin-top:15px}#road{margin:8px 0 10px}
+#speed{color:var(--amber);font-size:23px;letter-spacing:-.035em}
+#time{color:var(--ink);font-variant-numeric:tabular-nums}
+#bars{display:flex;align-items:end;gap:3px;height:84px;width:100%;margin:8px 0 3px}
+#bars button{height:100%;flex:1;min-width:0;padding:0;border:0;border-radius:0;background:linear-gradient(to top,var(--col,#51878b) var(--percent),#1c323e var(--percent))}
+#bars button[aria-pressed=true],#bars button:hover{--col:var(--amber)}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}.hint{margin-top:12px;font-size:13px;max-width:105ch}
+.tableWrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;font-variant-numeric:tabular-nums;min-width:840px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px}
+th{color:var(--sub);font-weight:520;line-height:1.3;font-size:13px}
+th:first-child,td:first-child{text-align:left;padding-left:0;position:sticky;left:0;background:var(--bg)}
+td button{padding:2px 0;color:var(--sea);background:none;border:none;text-align:left;font-size:14px}
+td button:hover{text-decoration:underline}
+tbody tr:hover{background:var(--panel)}
+tfoot{font-weight:700;color:var(--amber)}
+.gallery{display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px}
+.gallery aside{display:flex;flex-direction:column;gap:5px}.gallery button{text-align:left;padding:8px 13px}
+figure img{display:block;width:100%;border-radius:7px}
+figcaption{padding-top:16px;font-size:14px}figcaption strong{display:block;font-size:19px;color:var(--ink);margin-bottom:5px}
+#tour .viewer{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(306px,1fr);gap:24px;align-items:center;border:0;background:none;overflow:visible}
+#tour .detail{border:1px solid var(--line);border-radius:8px}
+#tour .viewer[hidden],#tour [hidden]{display:none}
+#tour .detail select{margin:0 0 19px;width:100%}
+#tour .controls{display:flex;justify-content:space-between;gap:8px;margin-top:17px}
+#tour .controls button{font-size:14px}
+#tourTrack{height:3px;background:var(--line);margin:14px 0}
+#tourTrack b{display:block;background:var(--sea);height:100%}
+#tour .proof{color:var(--sub);font-size:14px}
+#tour .report{color:var(--amber);font-size:14px;margin:10px 0 0}
+#tour .districtName{font-size:clamp(23px,2.2vw,35px);letter-spacing:-.04em;margin-bottom:7px}
+#tour h3{overflow-wrap:anywhere}
+#tourCaption{padding-top:9px}
+#captures{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px;align-items:center}
+#captures button{font-size:13px;padding:8px 13px}
+#captures span{font-size:13px;color:var(--sub);margin-left:5px}
+@media(max-width:930px){
+ #tour .viewer{grid-template-columns:1fr;gap:14px}
+ .hero,.viewer{grid-template-columns:1fr}.hero{padding-top:26px}.hero p{max-width:72ch}
+ .frame{min-height:0;aspect-ratio:1.48}.gallery{grid-template-columns:1fr;gap:13px}
+ .gallery aside{flex-direction:row;flex-wrap:wrap}.gallery button{font-size:13px}
+ .detail{padding:22px}.hero .links{margin-top:13px}
+}
+@media(max-width:600px){
+ .deck{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filters label:first-child{grid-column:span 2}
+ .hero .links span,.hero .links strong{font-size:13px}.hero .links{gap:5px 11px}
+ .gallery aside{overflow-x:auto;flex-wrap:nowrap;padding:3px}.gallery button{flex:none}
+ .frame{aspect-ratio:1.1}.detail{padding:17px}.gallery img{border-radius:4px}
+ section{padding-top:35px}header{padding:14px 0}nav{gap:15px}
+}
+.gameOnly{display:none}
+.native .gameOnly{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:15px}
+.native .browserOnly{display:none}
+.native .gameOnly button{font-size:14px;line-height:1.4}
+.native .modeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:356px}
+.modeGrid button{padding:8px 10px}
+.gameOnly .primary{background:var(--sea);border-color:var(--sea);color:#0a2424;font-weight:700}
+.gameOnly span{font-size:13px;color:var(--sub);flex-basis:100%}
+.gameOnly a{padding:7px 4px;font-weight:590;font-size:14px}
+.native .hero .links{display:none}
+.native .hero p{margin-top:10px}
+.native #tour .controls{gap:6px}
+</style>
+</head>
+<body><main>
+<header><b>Seoul Delivery <span lang="ko">서울 배달</span></b><nav><a href="Connections.html">Yonsei drive</a><a href="Footways.html">Sidewalks</a><a href="#street">Junctions</a><a href="Buses.html">Bus finder</a><a href="Transport.html">Metro &amp; places</a><a href="#tour">Street tour</a><a href="#districts">Districts</a><a href="#scenes">Game views</a></nav></header>
+<div class="hero">
+<div><small>Mac · Unreal Engine 5.7</small><h1>Seoul by the hour</h1>
+<p class="browserOnly">Start at <span lang="ko">광화문</span> at eight in the morning, or look up a different street below. Open a launcher in the <b>Seoul-Field</b> folder in Finder.</p>
+<div class="gameOnly">
+<p>Start the morning drive at 광화문 or try recent traffic light reports at 이화사거리. Choose a different junction on the map below.</p>
+<button class="primary" id="driveNow">Drive at 광화문</button><button id="liveNow">Live at 이화사거리</button>
+<span>Live mode requests signals and addresses for your in-game location. It may also request area and subway data.</span>
+</div>
+<div class="gameOnly modeGrid">
+<button id="takeTour">District tour</button><button id="takeFerry">Hangang Bus</button>
+<button id="takeCommute">Bus commute</button><button id="takeRider">Scooter delivery</button>
+</div>
+<div class="gameOnly"><a href="Buses.html">Choose a bus stop →</a><a href="Transport.html">Plan a metro trip →</a></div>
+<div class="links">
+<strong>Play.command</strong><span>Drive offline at Gwanghwamun</span>
+<strong>Live.command</strong><span>Try signals at Ihwa Junction</span>
+<strong>Districts.command</strong><span>Visit one junction per district</span>
+<strong>Junctions.command</strong><span>Pick a road and a replay hour</span>
+<strong>Metro.command</strong><span>Plan a trip on Lines 1–9</span>
+<strong>Buses.command</strong><span>Try route 273 or <a href="Buses.html">find your stop</a></span>
+<strong>Ferry.command</strong><span>Ride the Han River winter timetable</span>
+</div></div>
+<img src="15.png" alt="In-game view along Sajik-ro at Gwanghwamun" width="1440" height="810" style="height:auto">
+</div>
+<div class="deck">
+<div><b>25</b><span>Seoul districts</span></div>
+<div><b>1,698</b><span>Mapped junctions</span></div>
+<div><b>11,009</b><span>Street bus stops</span></div>
+<div><b>39,080,541</b><span>Hourly speed readings</span></div>
+</div>
+<section id="street"><small>01 &nbsp; Street records</small><h2>Find your starting point</h2>
+<p>Choose a pin, district or junction name. In free roam, press <kbd>Shift</kbd> + <kbd>M</kbd>, then <kbd>J</kbd>. Type the ID shown here and press <kbd>Enter</kbd> to drive. In the car, <kbd>F6</kbd> shows the data used at your position.</p>
+<div class="filters">
+<label>Search for a site <input id="query" type="search" placeholder="광화문, Gangnam or 1813" autocomplete="off"></label>
+<label>District<select id="district"><option value="-1">All 25 districts</option></select></label>
+<label>Available records<select id="filter"><option value="">All junctions</option><option value="w">Linked walk signals</option><option value="a">Matched vehicle lights</option><option value="r">Recorded speeds</option><option value="t">District tour</option></select></label>
+</div>
+<div class="viewer">
+<div class="frame"><canvas id="map" aria-label="Map of available junctions. Use the adjacent menu for keyboard selection."></canvas><span id="count"></span></div>
+<article class="detail"><div id="empty" hidden><h3>No matching junction</h3><p>Try another spelling or clear your search.</p><br><button id="reset">Reset filters</button></div>
+<div id="panel">
+<div class="row"><small id="town"></small><b id="site"></b></div>
+<h3 id="name" lang="ko"></h3><p id="match"></p>
+<select id="locs" aria-label="Choose a junction"></select>
+<div class="rule"></div>
+<small>TOPIS &nbsp; / &nbsp; 8 May 2025 · KST</small>
+<div id="record"><select id="road" aria-label="Road and directional link"></select>
+<div class="row"><strong id="speed"></strong><span id="time"></span></div>
+<div id="bars" role="group" aria-label="Select an hour"></div>
+<div class="ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+<p id="tested" hidden style="font-size:13px;margin:12px 0 0"></p>
+<button id="preferDirect" hidden style="font-size:13px;margin-top:9px">Use a matched approach</button>
+</div>
+<p hidden id="absent">This junction has no matching TOPIS approach. The game falls back to local traffic.</p>
+<div class="rule"></div>
+<div class="gameOnly">
+<button class="primary" id="driveSite">Drive here</button><button id="liveSite">Start with live data</button>
+<span id="departure"></span></div>
+<p>In the game, <kbd>R</kbd> switches roads and <kbd>[</kbd> <kbd>]</kbd> change the hour. The replay covers all of 2025.</p>
+</div></article>
+</div>
+<p class="hint">The amber pin marks your selection. An empty bar means an observation is missing. Counts show compatible signal geometry. Signal availability changes over time. Pedestrians and vehicles are simulated. Matching observations can change their behavior.</p>
+</section>
+<section id="tour"><small>02 &nbsp; District tour</small><h2>25 street corners</h2>
+<p>Each stop has a mapped vehicle signal, a linked crossing and a recorded speed profile. Open <b>Districts.command</b> and use the arrows, or press <kbd>T</kbd> on the junction map. <a href="Tour.csv" download>Download the visit list</a><span id="secondFile" hidden> or <a href="Tour2.csv" download>the second visit</a></span>.</p>
+<div class="viewer">
+<figure><a id="tourFull" target="_blank" rel="noopener"><img id="tourShot" width="1440" height="810" style="height:auto" alt=""></a>
+<div id="captures" hidden>
+<button id="updatedShot" aria-pressed="false" hidden>Updated street</button><button id="earlier" aria-pressed="true">First visit</button><button id="later" aria-pressed="false">Second visit</button><span id="change"></span></div>
+<figcaption id="tourCaption" class="proof"></figcaption></figure>
+<article class="detail">
+<div class="row"><small id="tourIndex"></small><b id="tourId"></b></div><div id="tourTrack"><b></b></div>
+<select id="tourSelect" aria-label="Choose a district visit"></select>
+<h3 id="tourName" class="districtName" lang="ko"></h3><p id="tourData"></p>
+<div class="rule"></div><small id="tourTime"></small>
+<p id="tourLive" class="report"></p><p id="tourNote" class="proof"></p>
+<div class="gameOnly"><button class="primary" id="playTour">Drive here</button><button id="liveTour">Start with live data</button></div>
+<div class="controls"><button id="tourPrev">Previous</button><button id="tourLocate">Show on map</button><button id="tourNext">Next</button></div>
+</article></div></section>
+<section id="districts"><small>03 &nbsp; Coverage</small><h2>All 25 districts</h2>
+<p>Select a district to browse its junctions. The table counts matched records. <a href="Districts.csv" download>Download CSV</a>. A road can contain several segments, and one station can serve more than one line.</p>
+<div class="tableWrap"><table>
+<thead><tr><th>District</th><th>Junctions</th><th>Vehicle<br>sites</th><th>Walk<br>links</th><th>Speed<br>segments</th><th>Bus<br>traces</th><th>Matched<br>3D rides</th><th>Metro<br>platforms</th><th>Street<br>text</th><th>Sign<br>panels</th></tr></thead>
+<tbody></tbody><tfoot></tfoot>
+</table></div></section>
+<div id="reports" hidden><p class="hint">For the measured positions in the game, download the results for <a href="Driving.csv" download>junction starts</a>, <a href="Approaches.csv" download>approach roads</a>, <a href="Stops.csv" download>street stops</a>, or <a href="Travel.csv" download>stations and city areas</a>. Distances measure in-game placement relative to each reference point.</p></div>
+<section id="scenes"><small>04 &nbsp; Captures</small><h2>Views from the game</h2>
+<p>These screenshots come from the packaged Mac game. Readings belong to the capture session. The map combines distinct releases and estimated geometry.</p>
+<div class="gallery"><aside id="views" aria-label="Choose a screenshot"></aside><figure><a id="full" target="_blank" rel="noopener"><img id="shot" width="1440" height="810" style="height:auto" alt=""></a><figcaption><strong id="caption"></strong><span id="desc"></span></figcaption></figure></div></section>
+<footer><p>Geography © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Data from Seoul, Seoul Metro, T-Data, C-ITS and TOPIS. For gameplay only.</p><div class="row"><a href="../Seoul/Field.md">Methods</a><a href="../Seoul/CREDITS.md">Credits</a><a href="#street">Back to map ↑</a></div></footer>
+</main>
+<script>
+'use strict';
+const {sites,towns,shots,hasReports}=__FIELD_DATA__;
+const el=id=>document.getElementById(id);
+const format=n=>n.toLocaleString('en-US');
+const ui=Object.fromEntries(Array.from(document.querySelectorAll('[id]'),e=>[e.id,e]));
+ui.reports.hidden=!hasReports;
+if(sites.some(s=>s.x))ui.filter.add(new Option('Matched driving starts','x'));
+const names={1813:'gwanghwamun sajik-ro',151:'ihwa ewha',3633:'hongik hongdae',2978:'gangnam station',1863:'jongno 3-ga jongno3ga',20386:'mangwon',3763:'yeongdeungpo station'};
+const normal=t=>String(t).normalize('NFC').toLowerCase().replace(/[- ·()]/g,'');
+for(const s of sites)s.tag=normal([s.id,s.n,towns[s.g].n,names[s.id]||'',...s.r.map(r=>r[1])].join(' '));
+let choices=[],current=sites.find(s=>s.id===1813),hour=8,road=0,view;
+const base=new Image();base.onload=draw;base.src='map.png';
+towns.forEach((t,i)=>ui.district.add(new Option(t.n,i)));
+function draw(){
+ const canvas=ui.map,w=canvas.clientWidth,h=canvas.clientHeight;
+ if(!w||!h)return;
+ const dpi=Math.min(2,window.devicePixelRatio||1);
+ canvas.width=w*dpi;canvas.height=h*dpi;
+ const ctx=canvas.getContext('2d');
+ ctx.scale(dpi,dpi);
+ let zoom=1,cx=0,cy=1000;
+ if(choices.length&&choices.length<400){
+   const xs=choices.map(s=>s.x),ys=choices.map(s=>s.y);
+   const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+   cx=(x0+x1)/2;cy=(y0+y1)/2;
+   zoom=Math.min(5,38000/Math.max(1,x1-x0+4200),29500/Math.max(1,y1-y0+4000));
+ }
+ const scale=Math.min(w/39700,h/30700)*zoom;
+ const X=x=>(x-cx)*scale+w/2, Y=y=>(y-cy)*scale+h/2;
+ view={X,Y};
+ if(base.complete&&base.naturalWidth)ctx.drawImage(base,X(-20000),Y(-19000),40000*scale,40000*scale);
+ ctx.fillStyle='rgba(5,16,26,.26)';ctx.fillRect(0,0,w,h);
+ for(const i of choices){
+   const r=choices.length>600?Math.max(.94,w/480):2.6;
+   ctx.fillStyle=i.a?'#78dec9c0':'#a0b5bec7';
+   ctx.beginPath();ctx.arc(X(i.x),Y(i.y),r,0,Math.PI*2);ctx.fill();
+ }
+ if(!current)return;
+ const x=X(current.x),y=Y(current.y);
+ ctx.lineWidth=3;ctx.fillStyle='#ffcc78';ctx.strokeStyle='#101c24';
+ ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fill();ctx.stroke();
+ ctx.font='600 14px system-ui';
+ const tag=current.n+'  '+current.id,t=ctx.measureText(tag).width+20;
+ const l=Math.max(4,Math.min(w-4-t,x-t/2)),top=y>64?y-49:y+16;
+ ctx.fillStyle='#081419f5';ctx.fillRect(l,top,t,30);ctx.fillStyle='#fff3dd';
+ ctx.fillText(tag,l+10,top+20);
+}
+ui.map.addEventListener('click',event=>{
+ if(!choices.length||!view)return;
+ const {X,Y}=view;
+ let best=null,cost=23*23;
+ for(const s of choices){
+  const k=(X(s.x)-event.offsetX)**2+(Y(s.y)-event.offsetY)**2;
+  if(k<cost){best=s;cost=k;}
+ }
+ if(best)pick(best);
+});
+function chart(){
+ ui.departure.textContent='8 May 2025 · '+String(hour).padStart(2,'0')+':00 KST. The car starts on a clear lane near the selected approach.';
+ ui.record.hidden=!current.r.length;ui.absent.hidden=!!current.r.length;
+ if(!current.r.length)return;
+ const a=current.r[road][2],max=Math.max(...a,500),check=current.r[road][3];
+ ui.tested.hidden=!check;
+ ui.preferDirect.hidden=!current.x||!check||!!check[0];
+ if(check){
+  const [match,name,code,dist]=check;
+  ui.tested.style.color=match?'var(--sea)':'var(--amber)';
+  ui.tested.textContent=match?'Test drive started on this link, '+dist.toFixed(1)+' m from the junction.':'The test drive started nearby, '+(code?'on '+name+' · '+code+'.':'on a road without a speed reading.');
+ }
+ ui.speed.textContent=a[hour]?(a[hour]/100).toFixed(2)+' km/h':'No reading';
+ ui.time.textContent=String(hour).padStart(2,'0')+':00 KST';
+ ui.bars.replaceChildren();
+ a.forEach((v,k)=>{
+  const b=document.createElement('button');
+  b.style.setProperty('--percent',(v/max*100)+'%');
+  b.setAttribute('aria-pressed',k===hour);
+  b.title=String(k).padStart(2,'0')+':00  '+(v?(v/100).toFixed(2)+' km/h':'No reading');
+  b.setAttribute('aria-label',b.title);
+  b.onclick=()=>{hour=k;chart();ui.bars.children[hour].focus({preventScroll:true});};
+  ui.bars.append(b);
+ });
+}
+function pick(s){
+ current=s;road=0;ui.panel.hidden=!s;ui.empty.hidden=!!s;draw();
+ if(!s)return;
+ ui.locs.value=s.id;
+ ui.town.textContent=towns[s.g].n;
+ ui.site.textContent='ID  '+s.id;
+ ui.name.textContent=s.n;
+ ui.match.textContent=(s.a===1?'1 matched through axis':s.a?s.a+' matched through axes':'Local vehicle cycle')+'  ·  '+(s.w?s.w+' linked crosswalk'+(s.w===1?'':'s'):'Local walkers');
+ ui.road.replaceChildren(...s.r.map(([key,name],i)=>new Option(name+'   /   '+key,i)));
+ chart();
+}
+function filter(){
+ const q=normal(ui.query.value),g=+ui.district.value,key=ui.filter.value;
+ choices=sites.filter(s=>(g<0||s.g===g)&&(!key||(key==='r'?s.r.length:s[key]))&&(!q||s.tag.includes(q)));
+ ui.count.textContent=format(choices.length)+(choices.length===1?' site':' sites');
+ ui.locs.replaceChildren(...choices.map(s=>new Option(s.n+'  ·  '+s.id,s.id)));
+ pick(choices.find(s=>String(s.id)===q||normal(s.n)===q)||(choices.includes(current)?current:choices[0]));
+}
+function district(i){
+ ui.district.value=i;ui.filter.value='';ui.query.value='';filter();
+}
+ui.query.oninput=ui.district.onchange=ui.filter.onchange=filter;
+ui.locs.onchange=()=>pick(choices.find(s=>s.id===+ui.locs.value));
+ui.road.onchange=()=>{road=+ui.road.value;chart();};
+ui.preferDirect.onclick=()=>{
+ const value=current.r.findIndex(row=>row[3]?.[0]);
+ if(value>=0){road=value;ui.road.value=String(road);chart();}
+};
+ui.reset.onclick=()=>district(-1);
+new ResizeObserver(draw).observe(ui.map);
+filter();
+const totals=Array(9).fill(0);
+function row(body,numbers){
+ const tr=document.querySelector(body).insertRow();
+ const title=tr.insertCell();
+ numbers.forEach(v=>tr.insertCell().textContent=format(v));return title;
+}
+towns.forEach((t,i)=>{
+ const button=document.createElement('button');button.textContent=t.n;
+ button.onclick=()=>{district(i);ui.street.scrollIntoView();ui.locs.focus({preventScroll:true});};
+ t.v.forEach((v,k)=>totals[k]+=v);
+ row('tbody',t.v).append(button);
+});
+row('tfoot',totals).textContent='Seoul';
+function selectShot(i){
+ const [id,label,title,desc]=shots[i];
+ ui.full.href=ui.shot.src=String(id).padStart(2,'0')+'.png';
+ ui.shot.alt=label+' — '+title;ui.caption.textContent=title;ui.desc.textContent=desc;
+ Array.from(ui.views.children,(btn,k)=>btn.setAttribute('aria-pressed',k===i));
+}
+shots.forEach(([id,label],i)=>{
+ const button=document.createElement('button');button.textContent=label;
+ button.onclick=()=>selectShot(i);ui.views.append(button);
+});
+selectShot(0);
+const refreshed=towns.every(t=>t.revised);
+let tourIndex=12,visit=refreshed?'updatedShot':'earlier';
+ui.updatedShot.hidden=!refreshed;
+ui.later.hidden=ui.secondFile.hidden=!towns.every(t=>t.second?.length);
+ui.earlier.hidden=!towns.every(t=>t.sample?.length);
+ui.captures.hidden=ui.later.hidden&&(ui.earlier.hidden||!refreshed);
+for(const key of ['updatedShot','earlier','later'])ui[key].onclick=()=>{visit=key;tourVisit(tourIndex);};
+towns.forEach((t,i)=>ui.tourSelect.add(new Option(t.n,i)));
+function tourVisit(i){
+ tourIndex=(i+towns.length)%towns.length;
+ const t=towns[tourIndex],site=sites.find(s=>s.id===t.site),n=String(tourIndex+1).padStart(2,'0');
+ ui.tourIndex.textContent=n+'   /   25';
+ ui.tourTrack.firstChild.style.width=(tourIndex+1)*4+'%';
+ ui.tourSelect.value=tourIndex;ui.tourId.textContent='ID  '+site.id;
+ ui.tourName.textContent=site.n;
+ ui.tourData.textContent=site.w+' linked crossing'+(site.w===1?'':'s')+' · '+site.r.length+' directional speed profile'+(site.r.length===1?'':'s');
+ const laterVisit=visit==='later',revised=visit==='updatedShot'
+ const selected=laterVisit&&t.second?t.second:t.sample;
+ const [stamp,link,packet,axes,walk,address]=selected;
+ for(const key of ['updatedShot','earlier','later'])ui[key].setAttribute('aria-pressed',String(visit===key));
+ if(t.second){
+  const minutes=s=>s.slice(11,16);
+  ui.earlier.textContent='First · '+minutes(t.sample[0]);
+  ui.later.textContent='Second · '+minutes(t.second[0]);
+  const diff=t.sample[3]!==t.second[3]||t.sample[4]!==t.second[4];
+  ui.change.textContent=diff?'Signal coverage changed':'Same number of matched signals';
+ }
+ ui.change.hidden=revised;
+ if(revised){
+  ui.tourShot.src=ui.tourFull.href='Current_'+n+'.png';
+  ui.tourShot.alt=t.n+' · '+site.n+' after the pedestrian routing update';
+  ui.tourCaption.textContent='Updated game at 08:00 KST on 8 May 2025. The two older views preserve the signal observations from those visits.';
+  ui.tourTime.textContent='Updated street · Offline replay';
+  ui.tourLive.textContent='The game controls signals and pedestrian movement in this view.';
+  ui.tourNote.textContent='Select Sidewalks to compare the walking network at a flagged divider in this district.';
+  return;
+ }
+ ui.tourShot.src=ui.tourFull.href=selected.length?(laterVisit?'Revisit_':'District_')+n+'.png':'13.png';
+ ui.tourShot.alt=t.sample.length?t.n+' · '+site.n+' in the Mac game':'Example of the junction selection map';
+ ui.tourCaption.textContent=t.sample.length?(refreshed?'Earlier build · ':'')+'In-game replay on 8 May 2025 at 08:00 KST. The signal check used a separate clock.':'Sample map view. Open the game to visit this junction.';
+ ui.tourTime.textContent=stamp?'Captured '+stamp+' KST':'Offline visit';
+ const signals=[axes?axes+' vehicle '+(axes===1?'axis':'axes'):'',walk?walk+' crossing'+(walk===1?'':'s'):''].filter(Boolean);
+ ui.tourLive.textContent=signals.length?'T-Data matched '+signals.join(' and ')+'.':packet?'No usable indication for the mapped lanes or crossings.':stamp?'No fresh signal received during this visit.':'Signal availability depends on the live session.';
+ if(stamp&&(!axes||!walk))ui.tourLive.textContent+=' '+(!axes&&!walk?'Both used local timing.':!axes?'Vehicle lights used local timing.':'Walkers used local timing.');
+ ui.tourNote.textContent=(address?'VWorld returned an address. ':'')+(stamp?'Availability may change on your next drive.':'');
+}
+ui.tourPrev.onclick=()=>tourVisit(tourIndex-1);
+ui.tourNext.onclick=()=>tourVisit(tourIndex+1);
+ui.tourSelect.onchange=()=>tourVisit(+ui.tourSelect.value);
+ui.tourLocate.onclick=()=>{
+ district(tourIndex);pick(choices.find(s=>s.id===towns[tourIndex].site));
+ ui.street.scrollIntoView();ui.locs.focus({preventScroll:true});
+};
+tourVisit(tourIndex);
+const bridge=window.webkit?.messageHandlers?.seoul;
+if(bridge){
+ const send=(...args)=>bridge.postMessage(args.map(String));
+ function launch(s,live,k,h){
+  if(!s)return;
+  send(live?'live':'play',s.id,3048+h,...(s.r[k]?[s.r[k][0]]:[]));
+ }
+ document.documentElement.classList.add('native');
+ ui.driveNow.onclick=()=>send('play',1813,3056,1000012100);
+ ui.liveNow.onclick=()=>send('live',151,3056);
+ ui.driveSite.onclick=()=>launch(current,false,road,hour);
+ ui.liveSite.onclick=()=>launch(current,true,road,hour);
+ const selectedTour=()=>sites.find(s=>s.id===towns[tourIndex].site);
+ ui.playTour.onclick=()=>launch(selectedTour(),false,0,8);
+ ui.liveTour.onclick=()=>launch(selectedTour(),true,0,8);
+ ui.takeTour.onclick=()=>send('districts');
+ ui.takeFerry.onclick=()=>send('ferry');
+ ui.takeCommute.onclick=()=>send('commute');
+ ui.takeRider.onclick=()=>send('rider');
+}
+</script>
+</body></html>

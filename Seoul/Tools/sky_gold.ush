@@ -1,0 +1,41 @@
+// Pos is a metric facade grid on generic towers, one explicit glass cell per UV on 63.
+float gold=step(BaseTint.b,BaseTint.r);
+float2 cell=lerp(Pos*float2(.49,123./555.),Pos,gold);
+float2 bay=frac(cell),margin=min(bay,1.-bay);
+float seed=frac(dot(floor(cell),float2(.8717,.2383)));
+float seed2=frac(dot(floor(cell),float2(.2483,.3741)));
+float2 aa=clamp(fwidth(cell),.0004,.43);
+float sash=smoothstep(.013,.025+aa.x*.42,margin.x)*smoothstep(.014,.029+aa.y*.42,margin.y);
+sash=lerp(sash,.86,saturate(max(aa.x,aa.y)*2.2));
+float3 N=normalize(Facing+float3((seed-.5)*.007,(seed2-.5)*.008,(frac(seed*49.)-.5)*.009));
+float3 ray=reflect(-Sight,N);
+float fres=pow(1.-saturate(abs(dot(N,Sight))),3.);
+float3 q=WorldPos*.01;
+float2 u=normalize(ray.xy+.0001);
+float tanAlt=ray.z/max(.001,length(ray.xy));
+float skyT=smoothstep(-.09,.62,ray.z);
+float3 sky=lerp(float3(.46,.54,.63),float3(.137,.303,.531),skyT);
+float2 clouds=ray.xy/(.37+abs(ray.z));
+sky+=smoothstep(.27,1.36,sin(clouds.x*9.+sin(clouds.y*11.))+.45*sin(14.*clouds.y))*.29;
+float3 reflected=sky*(1.-Dusk*.917);
+float coverage=0.,run=0.;
+[loop]for(int k=0;k<19;k++){
+ float d=21.+k*(4.8+3.9*k);
+ float2 uv=(q.xy+u*d+float2(20000.,19000.))/40000.;
+ float v=Texture2DSampleLevel(Heights,HeightsSampler,uv,0.).r;
+ float h=v*v*720.-40.;
+ float mask=smoothstep(-2.,2.,h-q.z-tanAlt*d)*step(.073,v);
+ if(mask>coverage){run=d;coverage=mask;}
+ if(coverage>.99)break;
+}
+float3 proj=q+float3(u,tanAlt)*run;
+float2 opposite=float2(dot(proj.xy,float2(.672,.741)),proj.z)*float2(.34,.31);
+float bulb=step(.79,frac(dot(floor(opposite),float2(.238,.874))))*step(.33,frac(opposite.y));
+float3 building=float3(.102,.139,.171)*(1.-.85*Dusk)+bulb*Dusk*float3(.312,.224,.125);
+reflected=lerp(reflected,building,coverage);
+float sunglint=pow(saturate(dot(ray,SunDir)),245.)*SunGain;
+float3 tint=lerp(float3(.66,.839,.989),float3(1.,.665,.23),gold);
+float3 mirror=reflected*tint*(.79+.17*seed+.23*fres);
+float3 flash=ShowTint*pow(saturate(dot(ray,normalize(ShowPos-q+.0001))),37.);
+float3 color=mirror+(sunglint*float3(3.9,2.49,.96)+flash)*.82;
+return lerp(float3(.034,.031,.026),color,sash);

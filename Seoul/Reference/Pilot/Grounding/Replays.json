@@ -1,0 +1,40 @@
+{
+  "version": "696d5a25e1cdd0c371ef388f27f299efa7a4b8ff0e96cd329026d2aeadf43913",
+  "origins": 26,
+  "destinations": 11,
+  "districts": 25,
+  "arrived": 286,
+  "previous": {
+    "arrived": 280,
+    "blocked": 6
+  },
+  "longest_m": 34579.786,
+  "max_approach_to_pin_m": 13.738,
+  "max_to_endpoint_m": 1.218,
+  "totals": {
+    "driven_m": 3825121.21,
+    "planned_m": 3826717.85,
+    "signals": 3247,
+    "yields": 13204,
+    "bars": 17161,
+    "static_guard": 0,
+    "vehicle_guard": 0,
+    "walker_guard": 0,
+    "red": 0
+  },
+  "source": "27337078daac2080d755cfa70f88df8e81eb2f330aa2319ceaa08c97123003aa",
+  "logs": {
+    "n30drive-7866.log": "390064b63cd66a2f0fc2009b28f3672a66f9b3a2f059438f33d8f74f0773151e",
+    "n30drive-12623.log": "44c22ed15049588bf97894b283ee21b546cdb4a9bd7e3ec08f2b2b6e8379b6e6",
+    "n30drive-22653.log": "a6e394851458fef7b44947c2eb8049b751b88e648fef6b73bcecb392e2fba05d",
+    "n30drive-8352.log": "a5c7e08fb5a1beb50393e639bf8909e24583f8918988116d2969898447a489f1",
+    "n30drive-3214.log": "0dee578646c17a5ff6a0d65e7c3bb7268b1932650f492f89cb5f1e437fd89b50",
+    "n30drive-2019.log": "6743d545801bfdec38a51e1f0d48185a873607dc52969176a651644ea9a47561",
+    "n30drive-17236.log": "742d57094487c68f97309b2a07f6e43b2cc0bd5ce1f5c10304e9b432e9a43980",
+    "n30drive-2230.log": "7a2d8944785f6e53e182725354f49408d3a0dc2fbd14ce2a4527f0a947743c2b",
+    "n30drive-7718.log": "c3942fd6055fff1e023944f983167c3f3e4b284001818237fbaf7b9566295964",
+    "n30drive-2305.log": "88123f07b1300cc4184436b602c4c34f6e0bd5de3a752e8c280e78fc16446d8b",
+    "n30drive-1.log": "d859d3306a7d13924e1838e7539fb06a8aca35663105c91c7f6e8eccbb94d2be"
+  },
+  "note": "Traffic is simulated. Distances include repeated shared segments. The destination is the planned car approach, not the building centre."
+}

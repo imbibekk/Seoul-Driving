@@ -125,6 +125,11 @@ float3 cool=lerp(float3(.636,.822,1.),float3(1.,.911,.777),floorKey);
 float3 bulb=flat||brick?warm:lerp(cool,warm,step(.81,heat));
 float occ=lobby?(.34+.65*step(.32,windowKey)):glassTower||stone||publicHall?
  step(.47,floorKey*.43+groupKey*.24+suite*.33)*step(.115,windowKey):step(.64,suite);
+// Monthly station and pedestrian samples drive district pressure. Room schedules stay stable per bay.
+float occupiedOffice=step(.25,UseTime)*step(UseTime,.82);
+float occupiedHome=max(step(.715,UseTime),1.-step(.285,UseTime));
+float activity=flat||brick||apt?occupiedHome:occupiedOffice;
+occ*=step(frac(windowKey*8.74+floorKey),saturate(.24+activity*.57+.21*Demand));
 float power=lerp(.036,.006,Dusk)+occ*lerp(.073,.74,Dusk)*(.26+.87*heat);
 float3 room=float3(.019,.025,.029)+bulb*power;
 if(farPlane>=depth-.001){
@@ -179,7 +184,9 @@ if(!lobby&&flat&&perm>.21){
  room=lerp(room,bulb*(.17+.43*power)*(.62+.38*slat),.89);
 }
 // The silhouette field uses 40 km in the same projected coordinate system as the in-game atlas.
-float3 ray=reflect(-V,float3(norm,0.));
+float micro=frac(windowKey*16.51+floor(uv.x*panes)*.764);
+float bow=(micro-.5)*.009+.0023*(uv.x-.5);
+float3 ray=reflect(-V,normalize(float3(norm+u*bow,(suite-.5)*.006)));
 ray.z+=.007*(frac(heat*13.)-.5);
 float2 horizontal=ray.xy/max(length(ray.xy),.035);
 float incline=ray.z/max(length(ray.xy),.035);
@@ -214,6 +221,9 @@ if(closeUp>.009&&ray.z<.94){
  reflectedBlock+=Dusk*step(.83,frac(dot(floor(buildingUV),float2(.429,.633))))*(1.-saturate(obstruction))*float3(.16,.11,.063);
  reflection=lerp(sky,reflectedBlock,occlusion*closeUp);
 }
+float hot=pow(saturate(dot(ray,SunDir)),238.)*SunGain;
+reflection+=hot*float3(2.44,1.94,1.32);
+reflection+=ShowTint*pow(saturate(dot(ray,normalize(ShowPos-posM+.0001))),46.);
 float fresnel=pow(saturate(1.-facing),3.25);
 float reflectance=clamp((glassTower?.56:stone?.396:lobby?.18:.25)+.44*fresnel,.12,.92);
 float3 glaze=lerp(float3(.753,.921,.956),float3(.997,.927,.886),hue);

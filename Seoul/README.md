@@ -1,4 +1,24 @@
-# Light and weather · Unreal Engine 5.7
+# Seoul Delivery · Streets and transit
+
+[Drive the rebuilt route to Yonsei](Connections.md). Use [Yonsei.command](../Yonsei.command) or [Return.command](../Return.command) in the Mac release, or [compare the GPS paths](../Field/Connections.html). In free drive press **F7** for 연세대 정문 and **Shift + F7** for 광화문.
+
+[Compare the sidewalks before and after](../Street/index.html) or open [Sajik.command](../Sajik.command) in the Mac release to start at the reported spot on 사직로. [Search the 2,807 potential conflicts](../Street/Locations.html) or [review how the walking data was rebuilt and checked](Footways.md).
+
+[Open the Mac guide](../Field/index.html) or use **Seoul Routes.app** in the release folder. The [bus finder](../Field/Buses.html) covers all 11,009 street stops and the [metro planner](../Field/Transport.html) connects 326 playable platforms. The desktop launcher can send the selected road, bus stop, area or journey directly to the game.
+
+[Drive a recorded hour or explore public transport](Field.md). Use **Field.command** for Gwanghwamun or **Live.command** for optional signal and address observations. Press **Shift + M** to open the browser, **J** for junctions, **B** for street buses, **H** for the winter ferry schedule and **Tab** for city areas. **F6** toggles the source panel.
+
+# Seoul Rider · Unreal Engine 5.7
+
+[Morning buses and the stop atlas](Commute.md) cover all 25 districts. Open Commute.command to start at 홍대입구역. From the map use Shift + U for a busy stop in the selected district.
+
+[Play a scooter shift](Rider.md) with one café job per district and a Hongdae B1 music venue. Double-click Rider.command for a delivery or RedRoad.command for a walk. From the map press Z for the selected district or Shift+Z for Hongdae.
+
+## Seoul Skyline
+
+[Play and verify the Skyline edition](Skyline.md). Double-click Skyline.command to follow the route across Wonhyo Bridge. The new rendering and audio systems run throughout Seoul. Rebuild materials with Tools/sky_material.py to include the new landmark and event graphs.
+
+## Light and weather
 
 [Play, reproduce and audit the lighting changes](Lighting.md). Rebuild using BuildMac.command. Run VerifyLightStudy.command to compare 26 locations in four archived weather conditions. The material graphs and all 762 transport fields are included.
 
@@ -567,7 +587,7 @@ Press **G**, type **02137** and press **Enter**. At Cheonggye Plaza, wait for th
 
 For two stops, search **09194** and board the **104**. Stay on through Muryangsa Entrance or press **Y** on the way to request that stop. The ride ends automatically at the last connected stop. **G** lets you start another trip. Use **U** for a nearby departure, or **Tab**, the arrow keys and **U** for one in a selected district. **R** returns to the district if traffic stalls.
 
-The game uses the 2 November 2026 [Seoul bus route workbook](https://data.seoul.go.kr/dataList/OA-1095/F/1/datasetView.do) for line numbers, stop order, names and coordinates. It includes 4,340 playable stop pairs on 123 three-digit lines, covering 2,561 distinct stop IDs across all 25 districts. There are gaps. The game ends a ride where the path to the next stop could not be connected. It simulates one nearby service at a time. Traffic, timetables, door positions and the paths between stops are approximations. A stop display may shorten a Korean name.
+The game uses the 2 November 2026 [Seoul bus route workbook](https://data.seoul.go.kr/dataList/OA-1095/F/1/datasetView.do) for line numbers, stop order, names and coordinates. The field build offers 4,293 playable stop pairs on 123 three-digit lines, covering 2,556 distinct stop IDs across all 25 districts. It excludes 47 of the original geometry segments that start or finish at virtual timing points. There are gaps. The game ends a ride where the path to the next stop could not be connected. It simulates one nearby service at a time. Traffic, timetables, door positions and the paths between stops are approximations. A stop display may shorten a Korean name.
 
 In the finder use the number row for the three-digit line or five-digit departure ID, including leading zeroes. Up and Down select departures, Left and Right change pages, Backspace edits the search, and G closes it. The right column counts the stops reachable without a gap. For the Korean names in full, see Content/Metro/services.txt. The separate Hongdae level retains its own local bus behaviour.
 

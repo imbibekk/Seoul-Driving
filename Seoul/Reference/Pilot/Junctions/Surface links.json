@@ -1,0 +1,988 @@
+{
+  "graph": {
+    "nodes": 373519,
+    "edges": 719070,
+    "added_nodes": 68,
+    "added_edges": 78,
+    "source_metres": 1048.184,
+    "unique_metres": 1045.388,
+    "checked_samples": 1055,
+    "added_ways": 13,
+    "mesh_parts": 20,
+    "includes_nodeul_surface": true
+  },
+  "source_graph": "e4a30c311a298227b7a747d6e74d53364e27bbda0fff883f4d07febbc33d4a3f",
+  "expanded_sha256": "5f736b46b8e7ddccf63bb114417157a68c7f1c8164f2050c64de210e3d7b5adf",
+  "turns": [
+    {
+      "route": [
+        352270,
+        86099096,
+        711960
+      ],
+      "label": "선사로 → 올림픽대로",
+      "date": "2026-06",
+      "notes": "Single entrance between trees and guardrails on Seonsa-ro. The motorway is below the approach at the far end.",
+      "trip": "https://map.kakao.com/link/by/car/Start,37.5551940,127.1253299/Exit,37.5578192,127.1261318",
+      "observed_km": 0.2,
+      "views": [
+        [
+          "https://map.kakao.com/link/roadview/37.5559704,127.1256098",
+          6
+        ],
+        [
+          "https://map.kakao.com/link/roadview/37.5565239,127.1256775",
+          5
+        ],
+        [
+          "https://map.kakao.com/link/roadview/37.5569747,127.1257273",
+          5
+        ]
+      ],
+      "links": [
+        352270,
+        719076,
+        719080,
+        711960
+      ],
+      "source_metres": 143.941,
+      "metres": 143.941
+    },
+    {
+      "route": [
+        692112,
+        522946377,
+        539824
+      ],
+      "label": "양재역 → 강남대로",
+      "date": "2026-06",
+      "notes": "One bollard-separated turn. The 30 sign faces traffic leaving the school zone and says 해제. Only the entry retains the lower limit.",
+      "trip": "https://map.kakao.com/link/by/car/Start,37.4842081,127.0325558/Exit,37.4835371,127.0348685",
+      "observed_km": 0.2,
+      "views": [
+        [
+          "https://map.kakao.com/link/roadview/37.4843478,127.0335113",
+          89
+        ],
+        [
+          "https://map.kakao.com/link/roadview/37.4843092,127.0339134",
+          108
+        ]
+      ],
+      "links": [
+        692112,
+        719078,
+        719100,
+        719101,
+        719102,
+        719103,
+        719104,
+        719105,
+        719106,
+        719107,
+        719108,
+        719109,
+        539824
+      ],
+      "source_metres": 83.57,
+      "metres": 83.57
+    },
+    {
+      "route": [
+        291821,
+        783692390,
+        714021
+      ],
+      "label": "퇴계로 → 삼일대로",
+      "date": "2026-06",
+      "notes": "One surface lane beside the descending underpass, green guidance and a separate pink uphill branch to the right.",
+      "trip": "https://map.kakao.com/link/by/car/Start,37.5609325,126.9867942/Exit,37.5602159,126.9895186",
+      "observed_km": 0.3,
+      "views": [
+        [
+          "https://map.kakao.com/link/roadview/37.5609925,126.9875181",
+          81
+        ],
+        [
+          "https://map.kakao.com/link/roadview/37.5610014,126.9879942",
+          81
+        ],
+        [
+          "https://map.kakao.com/link/roadview/37.5610077,126.9889247",
+          142
+        ],
+        [
+          "https://map.kakao.com/link/roadview/37.5607262,126.9891029",
+          169
+        ]
+      ],
+      "links": [
+        291821,
+        719074,
+        719111,
+        719112,
+        719113,
+        719114,
+        719115,
+        719116,
+        719117,
+        719118,
+        719119,
+        719120,
+        719121,
+        719122,
+        719123,
+        719124,
+        714021
+      ],
+      "source_metres": 136.201,
+      "metres": 133.405
+    },
+    {
+      "route": [
+        255720,
+        912409984,
+        230561
+      ],
+      "label": "조원중앙로 → 신사로",
+      "date": "2026-08",
+      "notes": "One tree-lined lane. A visible yellow hump has no corresponding active Seoul or C4 feature within 14 m. Leave its height unresolved.",
+      "trip": "https://map.kakao.com/link/by/car/Start,37.4842921,126.9082219/Exit,37.4855893,126.9103748",
+      "observed_km": 0.2,
+      "views": [
+        [
+          "https://map.kakao.com/link/roadview/37.4848759,126.9088569",
+          53
+        ],
+        [
+          "https://map.kakao.com/link/roadview/37.4850792,126.9091829",
+          51
+        ]
+      ],
+      "links": [
+        255720,
+        719073,
+        719125,
+        719126,
+        719127,
+        719128,
+        230561
+      ],
+      "source_metres": 85.12,
+      "metres": 85.12
+    },
+    {
+      "route": [
+        31831,
+        917668889,
+        696672
+      ],
+      "label": "서해안로 회차",
+      "date": "2026-07/08",
+      "notes": "Single return around the end of a planted island below the curving structure.",
+      "trip": "https://map.kakao.com/link/by/car/Start,37.4951103,126.8503289/Exit,37.4952361,126.8504196",
+      "observed_km": 0.1,
+      "views": [
+        [
+          "https://map.kakao.com/link/roadview/37.4951573,126.8506422",
+          27
+        ],
+        [
+          "https://map.kakao.com/link/roadview/37.4952510,126.8506527",
+          340
+        ],
+        [
+          "https://map.kakao.com/link/roadview/37.4953106,126.8505921",
+          292
+        ]
+      ],
+      "links": [
+        31831,
+        719070,
+        719129,
+        719130,
+        719131,
+        719132,
+        719133,
+        696672
+      ],
+      "source_metres": 25.378,
+      "metres": 25.378
+    },
+    {
+      "route": [
+        300877,
+        1212097839,
+        302325
+      ],
+      "label": "서빙고로 회차",
+      "date": "2024-08 · 2026-06",
+      "notes": "Single return with a yield and U-turn sign. The close imagery at the opening is older. Kakao still routes over the turn.",
+      "trip": "https://map.kakao.com/link/by/car/Start,37.5202892,126.9880501/Exit,37.5200528,126.9879005",
+      "observed_km": 0.2,
+      "views": [
+        [
+          "https://map.kakao.com/link/roadview/37.5202433,126.9871058",
+          245
+        ],
+        [
+          "https://map.kakao.com/link/roadview/37.5201503,126.9868747",
+          220
+        ],
+        [
+          "https://map.kakao.com/link/roadview/37.5200229,126.9869075",
+          105
+        ]
+      ],
+      "links": [
+        300877,
+        719075,
+        719135,
+        719136,
+        719137,
+        719138,
+        302325
+      ],
+      "source_metres": 53.603,
+      "metres": 53.603
+    },
+    {
+      "route": [
+        693130,
+        275631097,
+        522341591,
+        693129
+      ],
+      "label": "광평로 → 양재대로",
+      "date": "2026-09",
+      "notes": "One-lane turn inside a planted splitter. Merge from the right to the two-lane parallel road.",
+      "trip": "https://map.kakao.com/link/by/car/Start,37.4848060,127.0761698/Exit,37.4879645,127.0795671",
+      "observed_km": 0.5,
+      "views": [
+        [
+          "https://map.kakao.com/link/roadview/37.4851870,127.0760426",
+          346
+        ],
+        [
+          "https://map.kakao.com/link/roadview/37.4857657,127.0758872",
+          2
+        ],
+        [
+          "https://map.kakao.com/link/roadview/37.4864669,127.0764298",
+          56
+        ],
+        [
+          "https://map.kakao.com/link/roadview/37.4870283,127.0774970",
+          56
+        ]
+      ],
+      "links": [
+        693130,
+        719079,
+        719081,
+        719082,
+        719083,
+        719084,
+        719085,
+        719086,
+        719087,
+        719088,
+        719089,
+        719090,
+        719091,
+        719092,
+        719093,
+        719094,
+        719095,
+        719098,
+        719099,
+        693129
+      ],
+      "source_metres": 416.484,
+      "metres": 416.484
+    },
+    {
+      "route": [
+        652995,
+        981882988,
+        522341591,
+        693129
+      ],
+      "label": "양재대로 합류",
+      "date": "2026-09",
+      "notes": "Two lanes approach a merging arrow and continue along a retaining wall.",
+      "trip": "https://map.kakao.com/link/by/car/Start,37.4856014,127.0749978/Exit,37.4879645,127.0795671",
+      "observed_km": 0.5,
+      "views": [
+        [
+          "https://map.kakao.com/link/roadview/37.4862466,127.0759485",
+          62
+        ],
+        [
+          "https://map.kakao.com/link/roadview/37.4864669,127.0764298",
+          56
+        ],
+        [
+          "https://map.kakao.com/link/roadview/37.4870283,127.0774970",
+          56
+        ]
+      ],
+      "links": [
+        652995,
+        719077,
+        719134,
+        719095,
+        719098,
+        719099,
+        693129
+      ],
+      "source_metres": 324.22,
+      "metres": 324.22
+    },
+    {
+      "route": [
+        104035,
+        470199122,
+        538351843,
+        687722
+      ],
+      "label": "한강대교 남단 → 노들로",
+      "date": "2026-06",
+      "notes": "Right under the bridge. The branch is one lane with a 50 sign and pedestrian prohibition.",
+      "trip": "https://map.kakao.com/link/by/car/Start,37.5145660,126.9565446/Exit,37.5142240,126.9550586",
+      "observed_km": 0.2,
+      "views": [
+        [
+          "https://map.kakao.com/link/roadview/37.5139142,126.9560428",
+          237
+        ],
+        [
+          "https://map.kakao.com/link/roadview/37.5138715,126.9559209",
+          267
+        ]
+      ],
+      "links": [
+        104035,
+        719071,
+        719096,
+        719097,
+        719110,
+        687722
+      ],
+      "source_metres": 23.82,
+      "metres": 23.82
+    },
+    {
+      "route": [
+        115495,
+        1496980959,
+        1496980960,
+        694161
+      ],
+      "label": "성산로 → 청송길 방면",
+      "date": "2026-06",
+      "notes": "Short turn around the island at the blue building. Preserve both existing roundabout approaches.",
+      "trip": "https://map.kakao.com/link/by/car/Start,37.5673233,126.9472327/Exit,37.5659767,126.9462934",
+      "observed_km": 0.2,
+      "views": [
+        [
+          "https://map.kakao.com/link/roadview/37.5667290,126.9466391",
+          230
+        ],
+        [
+          "https://map.kakao.com/link/roadview/37.5666592,126.9465830",
+          196
+        ]
+      ],
+      "links": [
+        115495,
+        719072,
+        719139,
+        719140,
+        719141,
+        719142,
+        719143,
+        719144,
+        719145,
+        719146,
+        719147,
+        694161
+      ],
+      "source_metres": 18.682,
+      "metres": 18.682
+    }
+  ],
+  "tiles": [
+    {
+      "tx": -12,
+      "ty": 8,
+      "mesh": 232,
+      "points": 7,
+      "prior": 1,
+      "original": 3.2,
+      "was": 40,
+      "distance": 25.3775,
+      "x": -11149.15,
+      "y": 8778.36,
+      "X": -11156.48,
+      "Y": 8759.28,
+      "lanes": 1,
+      "width": 3.2,
+      "limit": 0,
+      "way": 917668889
+    },
+    {
+      "tx": -7,
+      "ty": 9,
+      "mesh": 201,
+      "points": 3,
+      "prior": 2,
+      "original": 6.4,
+      "was": 50,
+      "distance": 21.2675,
+      "x": -6016.95,
+      "y": 9924.85,
+      "X": -6000.0,
+      "Y": 9912.01,
+      "lanes": 1,
+      "width": 3.2,
+      "limit": 0,
+      "way": 912409984
+    },
+    {
+      "tx": -6,
+      "ty": 9,
+      "mesh": 206,
+      "points": 5,
+      "prior": 1,
+      "original": 2.24,
+      "was": 0,
+      "distance": 63.8568,
+      "x": -6000.0,
+      "y": 9912.01,
+      "X": -5953.71,
+      "Y": 9868.4,
+      "lanes": 1,
+      "width": 3.2,
+      "limit": 0,
+      "way": 912409984
+    },
+    {
+      "tx": -3,
+      "ty": 0,
+      "mesh": 156,
+      "points": 9,
+      "prior": 1,
+      "original": 3.2,
+      "was": 30,
+      "distance": 15.5275,
+      "x": -2671.44,
+      "y": 807.25,
+      "X": -2683.11,
+      "Y": 815.7,
+      "lanes": 1,
+      "width": 3.2,
+      "limit": 30,
+      "way": 1496980959
+    },
+    {
+      "tx": -3,
+      "ty": 0,
+      "mesh": 157,
+      "points": 3,
+      "prior": 1,
+      "original": 2.24,
+      "was": 0,
+      "distance": 3.1453,
+      "x": -2683.11,
+      "y": 815.7,
+      "X": -2683.99,
+      "Y": 818.71,
+      "lanes": 1,
+      "width": 3.2,
+      "limit": 0,
+      "way": 1496980960
+    },
+    {
+      "tx": -3,
+      "ty": 6,
+      "mesh": 32,
+      "points": 5,
+      "prior": 1,
+      "original": 2.24,
+      "was": 0,
+      "distance": 178.1105,
+      "x": -2742.02,
+      "y": 6304.73,
+      "X": -2567.17,
+      "Y": 6336.21,
+      "lanes": 1,
+      "width": 3.2,
+      "limit": 40,
+      "way": 359930758
+    },
+    {
+      "tx": -2,
+      "ty": 6,
+      "mesh": 35,
+      "points": 3,
+      "prior": 1,
+      "original": 2.24,
+      "was": 0,
+      "distance": 11.1399,
+      "x": -1844.36,
+      "y": 6685.7,
+      "X": -1853.87,
+      "Y": 6691.48,
+      "lanes": 1,
+      "width": 3.2,
+      "limit": 50,
+      "way": 470199122
+    },
+    {
+      "tx": -2,
+      "ty": 6,
+      "mesh": 52,
+      "points": 3,
+      "prior": 1,
+      "original": 2.24,
+      "was": 0,
+      "distance": 12.6814,
+      "x": -1853.87,
+      "y": 6691.48,
+      "X": -1866.11,
+      "Y": 6693.15,
+      "lanes": 1,
+      "width": 3.2,
+      "limit": 50,
+      "way": 538351843
+    },
+    {
+      "tx": 0,
+      "ty": 1,
+      "mesh": 281,
+      "points": 5,
+      "prior": 2,
+      "original": 6.4,
+      "was": 50,
+      "distance": 56.7051,
+      "x": 943.72,
+      "y": 1447.08,
+      "X": 1000.0,
+      "Y": 1441.11,
+      "lanes": 1,
+      "width": 3.2,
+      "limit": 50,
+      "way": 783692390
+    },
+    {
+      "tx": 0,
+      "ty": 5,
+      "mesh": 183,
+      "points": 4,
+      "prior": 3,
+      "original": 9.6,
+      "was": 50,
+      "distance": 33.5033,
+      "x": 895.03,
+      "y": 5982.64,
+      "X": 867.77,
+      "Y": 6000.0,
+      "lanes": 1,
+      "width": 3.2,
+      "limit": 0,
+      "way": 1212097839
+    },
+    {
+      "tx": 0,
+      "ty": 6,
+      "mesh": 117,
+      "points": 4,
+      "prior": 1,
+      "original": 2.24,
+      "was": 0,
+      "distance": 20.0868,
+      "x": 867.77,
+      "y": 6000.0,
+      "X": 881.91,
+      "Y": 6010.71,
+      "lanes": 1,
+      "width": 3.2,
+      "limit": 0,
+      "way": 1212097839
+    },
+    {
+      "tx": 1,
+      "ty": 1,
+      "mesh": 390,
+      "points": 13,
+      "prior": 2,
+      "original": 6.4,
+      "was": 50,
+      "distance": 79.4958,
+      "x": 1000.0,
+      "y": 1441.11,
+      "X": 1064.63,
+      "Y": 1466.42,
+      "lanes": 1,
+      "width": 3.2,
+      "limit": 50,
+      "way": 783692390
+    },
+    {
+      "tx": 4,
+      "ty": 9,
+      "mesh": 145,
+      "points": 4,
+      "prior": 3,
+      "original": 9.6,
+      "was": 50,
+      "distance": 19.9415,
+      "x": 4980.07,
+      "y": 9980.21,
+      "X": 5000.0,
+      "Y": 9980.23,
+      "lanes": 1,
+      "width": 3.2,
+      "limit": 30,
+      "way": 522946377
+    },
+    {
+      "tx": 5,
+      "ty": 9,
+      "mesh": 142,
+      "points": 10,
+      "prior": 1,
+      "original": 2.24,
+      "was": 0,
+      "distance": 51.2686,
+      "x": 5000.0,
+      "y": 9980.23,
+      "X": 5046.04,
+      "Y": 10000.0,
+      "lanes": 1,
+      "width": 3.2,
+      "limit": 0,
+      "way": 522946377
+    },
+    {
+      "tx": 5,
+      "ty": 10,
+      "mesh": 182,
+      "points": 2,
+      "prior": 1,
+      "original": 2.24,
+      "was": 0,
+      "distance": 12.3546,
+      "x": 5046.04,
+      "y": 10000.0,
+      "X": 5055.36,
+      "Y": 10008.11,
+      "lanes": 1,
+      "width": 3.2,
+      "limit": 0,
+      "way": 522946377
+    },
+    {
+      "tx": 8,
+      "ty": 9,
+      "mesh": 18,
+      "points": 16,
+      "prior": 4,
+      "original": 12.8,
+      "was": 40,
+      "distance": 153.6454,
+      "x": 8740.97,
+      "y": 9897.09,
+      "X": 8757.22,
+      "Y": 9754.37,
+      "lanes": 1,
+      "width": 3.2,
+      "limit": 40,
+      "way": 275631097
+    },
+    {
+      "tx": 8,
+      "ty": 9,
+      "mesh": 84,
+      "points": 4,
+      "prior": 1,
+      "original": 2.24,
+      "was": 0,
+      "distance": 262.8345,
+      "x": 8757.22,
+      "y": 9754.37,
+      "X": 8975.7,
+      "Y": 9608.73,
+      "lanes": 2,
+      "width": 6.4,
+      "limit": 0,
+      "way": 522341591
+    },
+    {
+      "tx": 8,
+      "ty": 9,
+      "mesh": 125,
+      "points": 3,
+      "prior": 2,
+      "original": 6.4,
+      "was": 40,
+      "distance": 61.3849,
+      "x": 8705.93,
+      "y": 9787.55,
+      "X": 8757.22,
+      "Y": 9754.37,
+      "lanes": 2,
+      "width": 6.4,
+      "limit": 40,
+      "way": 981882988
+    },
+    {
+      "tx": 13,
+      "ty": 1,
+      "mesh": 3,
+      "points": 3,
+      "prior": 1,
+      "original": 3.2,
+      "was": 30,
+      "distance": 126.7778,
+      "x": 13112.34,
+      "y": 2000.0,
+      "X": 13123.87,
+      "Y": 1873.75,
+      "lanes": 1,
+      "width": 3.2,
+      "limit": 30,
+      "way": 86099096
+    },
+    {
+      "tx": 13,
+      "ty": 2,
+      "mesh": 5,
+      "points": 2,
+      "prior": 1,
+      "original": 3.2,
+      "was": 30,
+      "distance": 17.1584,
+      "x": 13110.6,
+      "y": 2017.07,
+      "X": 13112.34,
+      "Y": 2000.0,
+      "lanes": 1,
+      "width": 3.2,
+      "limit": 30,
+      "way": 86099096
+    }
+  ],
+  "alignment": {
+    "way": 783692390,
+    "original": {
+      "metres": 136.201,
+      "samples": 272,
+      "maximum_m": 3.7362,
+      "median_m": 2.2833,
+      "within_05m": 4
+    },
+    "lane": {
+      "metres": 133.405,
+      "samples": 266,
+      "maximum_m": 2.486,
+      "median_m": 0.0,
+      "within_05m": 202
+    },
+    "changed": 13,
+    "largest_change_m": 3.7478,
+    "tile_hashes": "3d09328be6a3f19565567b1270a02ef0514a7b526b677e77089f970de8a921e6",
+    "basis": "Nearest same-direction NGII A2 crossing each interior vertex normal. Where two lanes converge, retain the existing merge. Keep the mapped entrance and exit. The finding is local to the Toegye-ro surface turn."
+  },
+  "surface_profiles": [
+    {
+      "link": 719094,
+      "way": 275631097,
+      "intervals": 10,
+      "metres": 23.596,
+      "residual_before_m": 0.3846,
+      "levels": [
+        3.27253,
+        3.18357,
+        3.08924,
+        2.98954,
+        2.88447,
+        2.80943,
+        2.87811,
+        2.94306,
+        3.00427,
+        3.06173,
+        3.11546
+      ]
+    },
+    {
+      "link": 719095,
+      "way": 522341591,
+      "intervals": 59,
+      "metres": 147.455,
+      "residual_before_m": 3.0043,
+      "levels": [
+        3.11546,
+        3.37779,
+        3.63606,
+        3.89027,
+        4.14541,
+        4.3879,
+        4.61594,
+        4.82955,
+        5.0287,
+        5.21341,
+        5.38368,
+        5.53951,
+        5.68088,
+        5.80782,
+        5.92031,
+        6.01835,
+        6.10195,
+        6.17111,
+        6.22582,
+        6.26608,
+        6.29191,
+        6.40214,
+        6.61402,
+        6.80666,
+        6.98005,
+        7.13418,
+        7.26906,
+        7.3847,
+        7.48108,
+        7.55821,
+        7.61608,
+        7.65471,
+        7.67409,
+        7.67421,
+        7.65509,
+        7.61671,
+        7.55908,
+        7.4822,
+        7.38607,
+        7.27069,
+        7.25277,
+        7.28026,
+        7.29578,
+        7.29934,
+        7.29093,
+        7.26191,
+        7.21429,
+        7.16077,
+        7.10135,
+        7.03603,
+        6.96481,
+        6.88769,
+        6.80467,
+        6.71575,
+        6.62092,
+        6.5202,
+        6.41358,
+        6.30106,
+        6.18264,
+        6.05831
+      ]
+    },
+    {
+      "link": 719098,
+      "way": 522341591,
+      "intervals": 29,
+      "metres": 70.691,
+      "residual_before_m": 0.7433,
+      "levels": [
+        6.05831,
+        5.96696,
+        5.87025,
+        5.76819,
+        5.66077,
+        5.548,
+        5.42988,
+        5.3064,
+        5.17757,
+        5.04339,
+        4.89745,
+        4.74156,
+        4.58332,
+        4.42276,
+        4.25985,
+        4.09461,
+        3.92703,
+        3.75711,
+        3.58486,
+        3.53274,
+        3.52883,
+        3.51997,
+        3.50615,
+        3.48738,
+        3.46366,
+        3.43499,
+        3.40137,
+        3.36279,
+        3.31926,
+        3.27078
+      ]
+    },
+    {
+      "link": 719099,
+      "way": 522341591,
+      "intervals": 18,
+      "metres": 44.692,
+      "residual_before_m": 0.4304,
+      "levels": [
+        3.27078,
+        3.14819,
+        3.01989,
+        2.88589,
+        2.74618,
+        2.57216,
+        2.31413,
+        2.05596,
+        1.79764,
+        1.53916,
+        1.28054,
+        1.02177,
+        0.76284,
+        0.50376,
+        0.24454,
+        -0.01484,
+        -0.27436,
+        -0.53404,
+        -0.79387
+      ]
+    },
+    {
+      "link": 719134,
+      "way": 981882988,
+      "intervals": 14,
+      "metres": 34.16,
+      "residual_before_m": 0.5961,
+      "levels": [
+        1.41425,
+        1.49857,
+        1.57792,
+        1.65228,
+        1.72166,
+        1.78605,
+        1.84546,
+        1.89988,
+        1.94932,
+        1.99378,
+        2.03325,
+        2.16747,
+        2.48694,
+        2.80294,
+        3.11546
+      ]
+    }
+  ],
+  "held": [
+    "Baekbeom-ro 99-gil. Adjacent U-turn and a barrier in the street image. The route does not establish this longer loop.",
+    "Yangjae-daero at the sound barrier. The first endpoint has no incoming link and two intermediate junctions need review.",
+    "Sowol-ro. An incomplete turn relation on the adjoining way and steep terrain need rechecking. Kakao used a different turn."
+  ],
+  "method": "Only rejoin matching mapped nodes with public access, street surfaces and a consistent direction survey. Measure the trace at one-metre intervals. Retain all current grade-separated and turn restrictions. Check short Kakao directions and Roadview separately.",
+  "limits": "Kakao distances are rounded and the route endpoints can snap to a different part of the street. They do not certify a turning radius. Width, terrain, guidance and controller speeds are modeled. The two Gwangpyeong cases share the same final section. The mesh list includes the shared Nodeul entrance.",
+  "directions_utc": "2026-12-20"
+}

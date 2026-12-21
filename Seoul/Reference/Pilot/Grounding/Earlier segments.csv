@@ -1,0 +1,3 @@
+﻿district,building_id,tag,name,road,edge,way,overlap_m,way_on_route,status,kakao,check,surface_review
+Gwanak-gu,b:-4_10:359,g35696-8,,남부순환로,147770,560431905,3.02,1,needs review,"https://map.kakao.com/link/map/Check%20street,37.4826417,126.9407370",,
+Jung-gu,b:1_2:135,g9653-2,,삼일대로,691825,135131180,4.29,0,needs review,"https://map.kakao.com/link/map/Check%20street,37.5557618,126.9930511",,

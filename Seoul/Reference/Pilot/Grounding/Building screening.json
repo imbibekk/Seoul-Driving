@@ -1,0 +1,69 @@
+{
+  "checks": {
+    "outlines": 466738,
+    "checked_replacements": 6,
+    "tiles": 310,
+    "exact_pairs": 2,
+    "edges": 26048,
+    "traces": 286,
+    "raw_prior": 27756,
+    "surface_wall_radius_m": 0.95,
+    "toll_routes": 9,
+    "toll_lowest_reserve_m": 2.122,
+    "toll_booth_gap_m": 0.8139,
+    "toll_conflicts": 0,
+    "body_height_m": 2.512,
+    "body_length_m": 4.73,
+    "body_width_m": 2.15,
+    "envelope_candidates": 145,
+    "envelope_segments": 804,
+    "envelope_contacts": 0,
+    "closest_surface_model_m": 0.03595,
+    "near_walls": 0,
+    "old_roof_intersections": 1,
+    "old_roof_intersection_m": 4.31
+  },
+  "kinds": {
+    "surface": {
+      "places": 0,
+      "route_pairs": 0,
+      "longest_m": 0,
+      "over_1m": 0
+    },
+    "bridge": {
+      "places": 1,
+      "route_pairs": 5,
+      "longest_m": 7.23,
+      "over_1m": 1
+    },
+    "tunnel": {
+      "places": 99,
+      "route_pairs": 679,
+      "longest_m": 62.94,
+      "over_1m": 97
+    },
+    "graded": {
+      "places": 2,
+      "route_pairs": 11,
+      "longest_m": 14.95,
+      "over_1m": 1
+    },
+    "open": {
+      "places": 10,
+      "route_pairs": 119,
+      "longest_m": 211.32,
+      "over_1m": 10
+    },
+    "overhead": {
+      "places": 1,
+      "route_pairs": 5,
+      "longest_m": 18.09,
+      "over_1m": 1
+    }
+  },
+  "graph_sha256": "85ce23e6760f8767fa8e239fc9c34af05b83093464513fbf18d45823960d8572",
+  "shelters": "771e5cc6a1d4cf7170e06acb6bd794b900899c28a9659176bd11e01551176e69",
+  "city": "96a1ffa826104fe3adb2f128bc4980843e76f0d0f90b9db4a29f59681ef41387",
+  "traces": "487d985c3622946f4652a0d34474ea4d891a98cf28e7f69216681387195a9e24",
+  "comment": "The XY driving trace is compared to planar game outlines. Open or elevated sites and other levels remain separate. A separate 0.95 m check tests surface centre paths against solid wall outlines. The body test sweeps the maximum chassis half-extents along each ground-level path and encloses rotations at trace vertices. Only outlines within the bounding radius are candidates. This is a conservative simulation check. The Namsan canopy is checked separately against the modelled booth islands and lowest fitting. Dynamic steering drift, other overhead structures and street objects are outside this test."
+}

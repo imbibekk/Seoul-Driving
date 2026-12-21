@@ -1,0 +1,293 @@
+{
+ "osm": "21a7e527aeca7ceccc4f5da287d2cb5393255d9784e7b63cf41604415ecf2604",
+ "graph": "c56bea2fa7950b3e729c14ef7217a04e2fe092eac3585a11b23c1319d8454ae9",
+ "atlas": "5eab79e955addb7e3d7691f9a066d983cbb1f6403313b181aa374c3a169009c9",
+ "source": {
+  "1185464660": {
+   "fields": {
+    "highway": "service",
+    "covered": "yes",
+    "layer": "-1",
+    "oneway": "yes"
+   },
+   "nodes": [
+    13345282179,
+    8508526533,
+    7308432144
+   ]
+  },
+  "782610161": {
+   "fields": {
+    "highway": "service",
+    "covered": "yes",
+    "layer": "-1",
+    "oneway": "yes"
+   },
+   "nodes": [
+    7308432144,
+    8357189278,
+    7308432143,
+    7308432142,
+    7308432141,
+    7308432140,
+    7308432139,
+    8357189283,
+    7308432138
+   ]
+  },
+  "909257146": {
+   "fields": {
+    "highway": "service",
+    "layer": "1",
+    "bridge": "yes",
+    "service": "parking_aisle"
+   }
+  },
+  "909257147": {
+   "fields": {
+    "highway": "service",
+    "layer": "1",
+    "bridge": "yes",
+    "service": "parking_aisle"
+   }
+  },
+  "1185563281": {
+   "fields": {
+    "layer": "-2",
+    "building": "commercial",
+    "name": "베네치아 메가몰",
+    "addr:street": "청계천로",
+    "addr:housenumber": "400"
+   }
+  },
+  "482966487": {
+   "fields": {
+    "building": "apartments",
+    "name": "롯데캐슬베네치아아파트 101동",
+    "addr:street": "청계천로",
+    "addr:housenumber": "400"
+   }
+  },
+  "482966859": {
+   "fields": {
+    "building": "apartments",
+    "name": "롯데캐슬베네치아아파트 103동",
+    "addr:street": "청계천로",
+    "addr:housenumber": "400"
+   }
+  },
+  "482966861": {
+   "fields": {
+    "building": "apartments",
+    "name": "롯데캐슬베네치아아파트 105동",
+    "addr:street": "청계천로",
+    "addr:housenumber": "400"
+   }
+  }
+ },
+ "ways": [
+  1185464660,
+  782610161
+ ],
+ "edges": [
+  495686,
+  495688,
+  495113,
+  495114,
+  495115,
+  456913,
+  456914,
+  456915,
+  456916,
+  456917,
+  456918
+ ],
+ "bridges": [
+  909257146,
+  909257147
+ ],
+ "points": [
+  [
+   4090.052,
+   361.245
+  ],
+  [
+   4074.965,
+   360.666
+  ],
+  [
+   4071.798,
+   360.543
+  ],
+  [
+   4048.109,
+   361.935
+  ],
+  [
+   4019.505,
+   363.616
+  ],
+  [
+   4000.0,
+   364.638
+  ],
+  [
+   3969.806,
+   366.221
+  ],
+  [
+   3909.458,
+   367.879
+  ],
+  [
+   3841.31,
+   370.484
+  ],
+  [
+   3804.139,
+   373.79
+  ],
+  [
+   3786.988,
+   379.534
+  ],
+  [
+   3766.316,
+   386.447
+  ]
+ ],
+ "buildings": [
+  {
+   "key": [
+    3,
+    0,
+    95
+   ],
+   "way": 1185563281,
+   "name": "베네치아 메가몰",
+   "type": "commercial",
+   "vertices": 32,
+   "bounds": [
+    3753.0,
+    281.78,
+    4080.19,
+    403.72
+   ],
+   "intersections_m": [
+    [
+     10.4,
+     177.683
+    ],
+    [
+     267.948,
+     306.785
+    ]
+   ]
+  },
+  {
+   "key": [
+    3,
+    0,
+    12
+   ],
+   "way": 482966487,
+   "name": "롯데캐슬베네치아아파트 101동",
+   "type": "apartments",
+   "vertices": 25,
+   "bounds": [
+    3762.34,
+    323.18,
+    3819.72,
+    385.67
+   ],
+   "intersections_m": [
+    [
+     274.753,
+     299.903
+    ]
+   ]
+  },
+  {
+   "key": [
+    3,
+    0,
+    14
+   ],
+   "way": 482966859,
+   "name": "롯데캐슬베네치아아파트 103동",
+   "type": "apartments",
+   "vertices": 25,
+   "bounds": [
+    3902.4,
+    326.07,
+    3958.92,
+    380.81
+   ],
+   "intersections_m": [
+    [
+     144.938,
+     170.065
+    ]
+   ]
+  },
+  {
+   "key": [
+    4,
+    0,
+    3
+   ],
+   "way": 482966861,
+   "name": "롯데캐슬베네치아아파트 105동",
+   "type": "apartments",
+   "vertices": 25,
+   "bounds": [
+    4014.56,
+    316.58,
+    4071.08,
+    371.33
+   ],
+   "intersections_m": [
+    [
+     32.408,
+     60.567
+    ]
+   ]
+  }
+ ],
+ "length_m": 326.189,
+ "min_width_m": 3.84,
+ "max_width_m": 3.84,
+ "public_route_edges": [],
+ "covered_highway_ways": 368,
+ "other_covered_ways_on_drives": [
+  238535896,
+  379747415,
+  382009814,
+  468219628,
+  519907023,
+  633149411,
+  645881639,
+  712243710,
+  712243712,
+  712243717,
+  712243719,
+  712245634,
+  715692652,
+  801008454,
+  855898990,
+  914196456,
+  982150248,
+  982150250,
+  982150251,
+  1130868966,
+  1208256717,
+  1441898598
+ ],
+ "evidence": [
+  "https://www.openstreetmap.org/way/1185464660",
+  "https://www.openstreetmap.org/way/782610161",
+  "https://store.emart.com/branch/view.do?culture=f&id=1089",
+  "https://seoulalways.com/parking/emart"
+ ],
+ "note": "The mapped covered service road passes under the mall and three towers. The operator and local directions confirm parking at this site. The road width, ceiling, lining and ramps are game estimates. No floor clearance, opening hours or public right of passage are inferred. No route is added."
+}

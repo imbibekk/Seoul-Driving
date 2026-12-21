@@ -1,0 +1,332 @@
+{
+  "source_graph": "f3c8ad9f4785019fc7fb7bf85fa8e6d0f8623731dc1acf5fd9a943802e9ae0f5",
+  "expanded_sha256": "85ce23e6760f8767fa8e239fc9c34af05b83093464513fbf18d45823960d8572",
+  "inventory_sha256": "b6dc7f69033913dd1fe60471c9532d8b96009bbe471d5027a3e62ece129d8f68",
+  "national_sha256": "e636aa6a57871ffbe6eae33ff7d4edaf8a52d4b16391217333ec0d39b344e1d7",
+  "name": "서리풀터널",
+  "graph": {
+    "nodes": 372323,
+    "edges": 717702,
+    "added_nodes": 112,
+    "added_edges": 226,
+    "revised": [
+      402381,
+      402383,
+      429869,
+      430697
+    ],
+    "portals": [
+      200460,
+      214861
+    ],
+    "way": 178441451
+  },
+  "isu": {
+    "parent": 180126089,
+    "way": 1589503948,
+    "refs": [
+      4984575380,
+      13911396773,
+      6480188918,
+      1685616423,
+      8485205793,
+      6710377059,
+      436849893
+    ],
+    "length_m": 92.502,
+    "edges": [
+      304636,
+      304640,
+      304642,
+      304645,
+      304647,
+      304649,
+      304639,
+      304641,
+      304644,
+      304646,
+      304648,
+      304650
+    ],
+    "directions": [
+      {
+        "links": [
+          "1190009100",
+          "1190009103"
+        ],
+        "samples_per_lane": 61,
+        "max_a2_m": [
+          2.072,
+          1.443,
+          1.081,
+          0.876
+        ],
+        "max_centreline_gap_m": 5.221
+      },
+      {
+        "links": [
+          "1190009002",
+          "1190009003"
+        ],
+        "samples_per_lane": 61,
+        "max_a2_m": [
+          1.36,
+          2.535,
+          1.446,
+          1.125
+        ],
+        "max_centreline_gap_m": 6.486
+      }
+    ],
+    "review": "https://map.kakao.com/link/roadview/37.4851121,126.9813637"
+  },
+  "official": [
+    {
+      "links": [
+        "1210157202",
+        "1210157400",
+        "1210157600"
+      ],
+      "lanes": 3,
+      "kmh": 50,
+      "date": "20250512",
+      "samples": 201,
+      "max_offset_m": 3.841
+    },
+    {
+      "links": [
+        "1210157500",
+        "1210157300",
+        "1210157100"
+      ],
+      "lanes": 3,
+      "kmh": 50,
+      "date": "20250512",
+      "samples": 201,
+      "max_offset_m": 4.648
+    }
+  ],
+  "inventory": {
+    "name": "서리풀터널",
+    "kind": "도로터널",
+    "direction": "양방향",
+    "portals": [
+      [
+        1857.12,
+        9462.42
+      ],
+      [
+        2226.27,
+        9327.06
+      ]
+    ],
+    "length_m": 400.0,
+    "total_width_m": 25.0,
+    "sidewalk_m": 0.0,
+    "listed_height_m": 0.0,
+    "lanes": 9,
+    "data_as_of": "2025-12-31"
+  },
+  "sections": [
+    {
+      "way": 523141749,
+      "length_m": 160.288,
+      "start_z": -17.4679,
+      "end_z": -10.34,
+      "max_grade": 0.05062,
+      "min_surface_above_m": -0.0316,
+      "a2": [
+        {
+          "offset_m": 1.6,
+          "total": 47,
+          "within6": 47
+        },
+        {
+          "offset_m": 4.8,
+          "total": 47,
+          "within6": 47
+        },
+        {
+          "offset_m": 8.0,
+          "total": 47,
+          "within6": 47
+        },
+        {
+          "offset_m": -1.6,
+          "total": 47,
+          "within6": 47
+        },
+        {
+          "offset_m": -4.8,
+          "total": 47,
+          "within6": 47
+        },
+        {
+          "offset_m": -8.0,
+          "total": 47,
+          "within6": 47
+        }
+      ]
+    },
+    {
+      "way": 178441451,
+      "length_m": 400.342,
+      "start_z": -10.34,
+      "end_z": -1.36,
+      "max_grade": 0.02937,
+      "min_surface_above_m": 8.2604,
+      "a2": [
+        {
+          "offset_m": 1.6,
+          "total": 114,
+          "within6": 5
+        },
+        {
+          "offset_m": 4.8,
+          "total": 114,
+          "within6": 5
+        },
+        {
+          "offset_m": 8.0,
+          "total": 114,
+          "within6": 5
+        },
+        {
+          "offset_m": -1.6,
+          "total": 114,
+          "within6": 4
+        },
+        {
+          "offset_m": -4.8,
+          "total": 114,
+          "within6": 5
+        },
+        {
+          "offset_m": -8.0,
+          "total": 114,
+          "within6": 5
+        }
+      ]
+    },
+    {
+      "way": 684691948,
+      "length_m": 204.733,
+      "start_z": -1.36,
+      "end_z": -5.5119,
+      "max_grade": 0.03094,
+      "min_surface_above_m": -0.5998,
+      "a2": [
+        {
+          "offset_m": 1.6,
+          "total": 59,
+          "within6": 59
+        },
+        {
+          "offset_m": 4.8,
+          "total": 59,
+          "within6": 59
+        },
+        {
+          "offset_m": 8.0,
+          "total": 59,
+          "within6": 59
+        },
+        {
+          "offset_m": -1.6,
+          "total": 59,
+          "within6": 59
+        },
+        {
+          "offset_m": -4.8,
+          "total": 59,
+          "within6": 59
+        },
+        {
+          "offset_m": -8.0,
+          "total": 59,
+          "within6": 59
+        }
+      ]
+    }
+  ],
+  "shared_path_width_m": 2.4,
+  "overhead": [
+    {
+      "tile": "1_9",
+      "road": 135,
+      "walk": false,
+      "at_m": 107.21,
+      "gap_m": 16.81
+    },
+    {
+      "tile": "1_9",
+      "road": 139,
+      "walk": false,
+      "at_m": 71.94,
+      "gap_m": 14.47
+    },
+    {
+      "tile": "1_9",
+      "road": 152,
+      "walk": false,
+      "at_m": 159.5,
+      "gap_m": 18.85
+    },
+    {
+      "tile": "2_9",
+      "road": 14,
+      "walk": true,
+      "at_m": 258.87,
+      "gap_m": 25.89
+    },
+    {
+      "tile": "2_9",
+      "road": 27,
+      "walk": true,
+      "at_m": 207.21,
+      "gap_m": 21.92
+    }
+  ],
+  "retired": [
+    [
+      1,
+      9,
+      130,
+      5,
+      5,
+      1695.199951171875,
+      9521.2900390625,
+      1844.8499755859375,
+      9463.8701171875,
+      523141749
+    ],
+    [
+      2,
+      9,
+      109,
+      1,
+      1,
+      2221.989990234375,
+      9329.5595703125,
+      2414.860107421875,
+      9260.8798828125,
+      684691948
+    ]
+  ],
+  "cut_area_m2": 9125.52,
+  "sources": [
+    "https://mediahub.seoul.go.kr/archives/1224411",
+    "https://www.seocho.go.kr/site/seocho/ex/bbs/View.do?bcIdx=283416&cbIdx=57",
+    "https://www.data.go.kr/data/15081955/fileData.do",
+    "https://www.its.go.kr/nodelink/nodelinkRef",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.data.go.kr/data/15059912/fileData.do",
+    "https://map.kakao.com/link/by/car/Start,37.4846557,126.9697688/Approach,37.4980652,127.0276749",
+    "https://map.kakao.com/link/roadview/37.4886784,126.9970955",
+    "https://map.kakao.com/link/roadview/37.4904750,127.0029327",
+    "https://map.kakao.com/link/roadview/37.4899810,127.0016406",
+    "https://map.kakao.com/link/roadview/37.4900798,127.0015612"
+  ],
+  "method": "Shared OSM road nodes at both ends. The Seoul opening report, national directional links and June 2026 Roadview show three lanes each way. The road inventory lists nine and the OSM way lists two. Used the opening report for the six lanes and 2.4 m path. The national register supplies the 400 m length check. A2 survey coverage is concentrated on the open approaches.",
+  "limits": "Game levels are estimated. The profile keeps the park and roads above the tunnel. The inner alignment interpolates between mapped portals. The road and path finishes, furniture, light spacing and portal details are models."
+}

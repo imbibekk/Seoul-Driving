@@ -1,5 +1,9 @@
 # Unreal-generated files and packaged builds
 /Seoul/Binaries/
+/Seoul/Build/Mac/FileOpenOrder/
+/Seoul/Build/Mac/Resources/Info.Template.plist
+/Seoul/Build/Mac/Resources/Sandbox.*.entitlements
+/Seoul/Build/Mac/Seoul.PackageVersionCounter
 /Seoul/DerivedDataCache/
 /Seoul/Intermediate/
 /Seoul/Saved/

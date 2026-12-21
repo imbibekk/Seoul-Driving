@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seoul Delivery · Metro and places</title>
+<style>
+:root{color-scheme:dark;--bg:#0c151b;--ink:#f3f6f2;--sub:#a8bbc1;--line:#2c414a;--sea:#7ae8ce;--amber:#ffcc78;--panel:#12222c}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif}
+main{max-width:1480px;margin:auto;padding:0 clamp(17px,4vw,68px) 38px}
+a{color:var(--sea);text-underline-offset:4px}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:20px 0;border-bottom:1px solid var(--line)}
+header b{font-size:17px;letter-spacing:-.04em}
+header b:before{content:"";display:inline-block;width:12px;height:12px;background:var(--sea);transform:rotate(45deg);margin-right:14px}
+nav{gap:24px}nav a{font-size:14px;color:var(--sub);text-decoration:none}a:hover{color:white}
+h1,h2,h3,p,figure,ol{margin:0}
+h1,h2{font-size:clamp(32px,3vw,47px);letter-spacing:-.046em;line-height:1.2}
+h3{font-size:clamp(22px,2vw,30px);letter-spacing:-.035em;line-height:1.3;overflow-wrap:anywhere}
+section{padding-top:34px;margin-bottom:12px}
+section>p{margin:8px 0 18px;max-width:89ch}
+p,label,footer{color:var(--sub)}
+small{color:var(--sea);font-size:12px;font-weight:640;text-transform:uppercase;letter-spacing:.08em}
+button,select,input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:9px 12px;min-width:0;max-width:100%}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--sea)}button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+[hidden]{display:none!important}
+.filters{display:grid;grid-template-columns:1.3fr auto 1.3fr .8fr .65fr;align-items:end;gap:12px;margin-bottom:17px}
+label{display:grid;min-width:0;gap:6px;font-size:13px}
+label input,label select{font-size:15px}
+#swap{font-size:21px;height:43px;line-height:1;padding:8px 13px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(336px,1fr);border-radius:10px;background:var(--panel);overflow:hidden;border:1px solid var(--line)}
+.map{position:relative;min-height:476px;overflow:hidden;background:#0b1a28}
+canvas{width:100%;height:100%;position:absolute;inset:0;display:block;cursor:crosshair}
+.zoom{position:absolute;top:14px;right:14px;background:#0b1924ee;font-size:13px}
+#note{position:absolute;bottom:13px;left:14px;font-size:13px;background:#0b1924ee;color:var(--sub);max-width:90%;padding:6px 10px;pointer-events:none}
+article{padding:clamp(19px,2vw,33px);display:flex;flex-direction:column;gap:12px;min-width:0}
+article p{font-size:14px}
+#duration{font-size:22px;letter-spacing:-.03em;color:var(--amber);font-weight:620}
+#summary{border-top:1px solid var(--line);padding-top:12px}
+#trip{list-style:none;padding:0 4px 0 0;overflow:auto;max-height:252px}
+#trip li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:baseline;margin:7px 0 13px}
+#trip b{display:grid;background:var(--route);place-items:center;font-size:14px;min-height:25px;min-width:25px;border-radius:50%;color:#081920}
+#trip strong{font-size:15px}
+#trip span{display:block;font-size:13px;color:var(--sub);margin-top:3px;font-variant-numeric:tabular-nums}
+code{display:block;font:500 13px ui-monospace,monospace;padding:8px;background:#203541;overflow-wrap:anywhere;border-radius:5px}
+button.launch{color:#082325;border-color:var(--sea);background:var(--sea);font-weight:690;padding:10px 15px}
+.play{margin-top:auto;padding-top:7px;display:grid;gap:10px}
+.play p{font-size:13px}
+#areas .map{min-height:388px}#areas article{gap:17px}
+#river .grid{align-items:center}
+#river img{display:block;width:100%;height:auto}
+#river article{gap:16px}
+footer{border-bottom:0;border-top:1px solid var(--line);margin-top:32px;font-size:13px}
+footer p{max-width:90ch}
+@media(max-width:980px){.grid{grid-template-columns:1fr}.map{min-height:0;aspect-ratio:1.55}#areas .map{min-height:0}.filters{grid-template-columns:1fr auto 1fr}.filters label:nth-child(4){grid-column:1/3}.filters label:last-child{grid-column:3}.filters button{height:43px}#trip{max-height:none}}
+@media(max-width:570px){nav{gap:13px}.map{aspect-ratio:1.04}#note{display:none}.filters{gap:8px}.filters input,.filters select{font-size:14px;padding:8px 6px}#swap{font-size:18px;height:39px;padding:6px 9px}section{padding-top:26px}section>p{font-size:14px}#note{font-size:12px}.zoom{top:8px;right:8px}.row{gap:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Seoul Delivery <span lang="ko">서울 배달</span></b>
+<nav><a href="index.html">Field guide</a><a href="Buses.html">Bus finder</a><a href="#areas">City areas</a><a href="#river">Hangang Bus</a></nav></header>
+<section>
+<h1>Plan a metro trip</h1>
+<p>Choose two platforms and a departure time in Seoul. The game uses the September 2025 local timetable for Lines 1–9 throughout the replay year.</p>
+<div class="filters">
+<label>From<select id="from"></select></label><button id="swap" title="Swap origin and destination" aria-label="Swap origin and destination">⇄</button>
+<label>To<select id="to"></select></label>
+<label>Replay date<input type="date" min="2025-01-01" max="2025-12-31" value="2025-05-08" id="day"></label>
+<label>Time · KST<input id="clock" type="time" value="08:15"></label>
+</div>
+<div class="grid">
+<div class="map"><canvas id="rail" aria-label="Train lines with the selected trip highlighted"></canvas>
+<button id="scope" class="zoom">All lines</button>
+<span id="note">Click a destination or Shift-click a starting platform.</span></div>
+<article>
+<div class="row"><small id="pattern"></small><span id="duration"></span></div>
+<h3 id="route"></h3>
+<p id="summary" role="status"></p>
+<ol id="trip"></ol>
+<div class="play"><button id="startRail" class="launch" hidden>Open trip in game</button>
+<code id="trainCmd"></code>
+<p id="railTip">Use the command from the game folder or choose this trip in Seoul Routes. Press Enter on the metro map to travel.</p>
+</div>
+</article></div>
+<p style="font-size:13px">The planner estimates three minutes to walk between lines and one minute to change trains on the same platform. Waits and movement are compressed during the game. Times are for this simulation only.</p>
+</section>
+<section id="areas">
+<h2>Explore the city on foot</h2>
+<p>Look up one of 121 municipal areas. The game finds an accessible pavement within the boundary for 120 of them.</p>
+<div class="grid">
+<div class="map"><canvas id="city" aria-label="Seoul city data boundaries and the selected area"></canvas><button id="viewArea" class="zoom">Show all areas</button></div>
+<article>
+<label>Find a place<input id="q" type="search" placeholder="Gwanghwamun, 홍대, POI088"></label>
+<label>City area<select id="poi"></select></label>
+<div><small id="poiId"></small><h3 id="areaName"></h3><p id="areaEn"></p></div>
+<div class="play"><p id="areaTip"></p><code id="areaCmd"></code><button id="startArea" class="launch" hidden>Open area in game</button></div>
+</article>
+</div>
+</section>
+<section id="river">
+<h2>Cross the Han River</h2>
+<p>Explore eight piers with the scheduled Hangang Bus services for 1 December 2026 through 28 February 2027.</p>
+<div class="grid">
+<img src="17.png" loading="lazy" width="1440" height="810" alt="In-game Hangang Bus map between Magok and Jamsil">
+<article><small>Winter timetable</small><h3>마곡 → 여의도 → 잠실</h3>
+<p>The winter schedule uses a separate clock. Choose a pier with the arrows and a sailing with the brackets. Enter starts the trip on the map. Press V to take your own boat out on the simulated river.</p>
+<p><a href="https://scpm.seoul.go.kr/seoul-policy/evt0324">Seoul’s winter service notice</a></p>
+<button class="launch" id="ferry" hidden>Open ferry map</button><code id="waterCmd">./Ferry.command</code>
+</article></div>
+</section>
+<footer><p>Station geometry © OpenStreetMap contributors. Service data from <a href="https://data.seoul.go.kr/dataList/OA-22522/F/1/datasetView.do">Seoul Metro</a>. Area boundaries from <a href="https://data.seoul.go.kr/dataList/OA-21285/A/1/datasetView.do">Seoul Open Data</a>.</p>
+<a href="index.html">Back to the field guide</a></footer>
+</main>
+<script>
+'use strict';
+const {towns,stations,arcs,areas,calendar,trips,patterns}=__TRANSPORT_DATA__;
+const ui=Object.fromEntries([...document.querySelectorAll('[id]')].map(e=>[e.id,e]));
+const bridge=window.webkit?.messageHandlers?.seoul;
+const send=(...args)=>bridge?.postMessage(args.map(String));
+const colors=['','#709efa','#48d384','#fba367','#53c4f7','#bf94fa','#ce9e7c','#c0c973','#ff849b','#f3da95'];
+const walks=stations.map(()=>[]);
+arcs.forEach(([a,b,metres],i)=>{if(!metres)walks[a].push([b,i]);});
+const schedules=patterns.map(text=>{
+ const s=atob(text),bytes=new Uint8Array(s.length);
+ for(let i=0;i<s.length;i++)bytes[i]=s.charCodeAt(i);
+ return new Int32Array(bytes.buffer);
+});
+// Mirror the game's connection scan and stable ordering in MetroSchedule.h.
+// A passenger can remain on the same service even during the reboarding buffer.
+function journey(from,to,day,second){
+ const n=stations.length,inf=4*86400;
+ if(from===to||day<0||day>=365||second<0||second>=86400)return [];
+ const best=new Int32Array(n).fill(inf),ready=best.slice(),last=new Int32Array(n).fill(-1),board=last.slice(),history=[];
+ function arrive(at,time,index,buffer){
+  if(ready[at]>time+buffer){ready[at]=time+buffer;board[at]=index;}
+  if(best[at]<=time)return;
+  best[at]=time;last[at]=index;
+  const pending=[at];
+  while(pending.length){
+   const u=pending.pop(),end=best[u]+180;
+   for(const [v,arc] of walks[u]){
+    if(ready[v]<=end&&best[v]<=end)continue;
+    const k=history.length;
+    history.push([arc,best[u],end,-1,last[u]]);
+    if(ready[v]>end){ready[v]=end;board[v]=k;}
+    if(best[v]>end){best[v]=end;last[v]=k;pending.push(v);}
+   }
+  }
+ }
+ arrive(from,second,-1,0);
+ const seat=new Int32Array(trips);
+ for(let i=second<14400?-1:0;i<=1;i++){
+  const offset=i*86400,a=schedules[calendar[day+1+i]];
+  if(a[0]+offset>=best[to])break;
+  seat.fill(-1);
+  let low=0,hi=a.length/4;
+  while(low<hi){
+   const mid=(low+hi)>>>1;
+   if(a[mid*4]<second-offset)low=mid+1;else hi=mid;
+  }
+  for(let k=low*4;k<a.length;k+=4){
+   const depart=a[k]+offset,end=a[k+1]+offset,arc=a[k+2],train=a[k+3];
+   if(depart>=best[to])break;
+   const [u,v]=arcs[arc],prev=seat[train];
+   const stay=prev>=0&&arcs[history[prev][0]][1]===u&&history[prev][2]<=depart;
+   if(!stay&&ready[u]>depart){seat[train]=-1;continue;}
+   seat[train]=history.length;
+   history.push([arc,depart,end,train,stay?prev:board[u]]);
+   arrive(v,end,seat[train],60);
+  }
+ }
+ const out=[];
+ for(let k=last[to];k>=0;k=history[k][4])out.push(history[k].slice(0,4));
+ return out.reverse();
+}
+const format=t=>String(t).padStart(2,'0');
+const when=t=>format(Math.floor(t/3600)%24)+':'+format(Math.floor(t/60)%60)+(t>=86400?' +1':'');
+const stationName=id=>stations[id][1];
+for(const [i,[line,name,district]] of stations.entries()){
+ if(district<0)continue;
+ for(const el of [ui.from,ui.to])el.add(new Option(line+' · '+name+'  /  '+towns[district],i));
+}
+ui.from.value='144';ui.to.value='317';
+let steps=[],full=false,cityWide=false,area=areas.find(a=>a[0]===88),railPins=[],areaPins=[];
+function plan(){
+ const from=+ui.from.value,to=+ui.to.value;
+ const day=Math.floor((ui.day.valueAsNumber-Date.UTC(2025,0,1))/86400000);
+ const seconds=ui.clock.valueAsNumber/1000;
+ const valid=Number.isInteger(day)&&day>=0&&day<365&&Number.isInteger(seconds)&&seconds>=0&&seconds<86400;
+ steps=valid?journey(from,to,day,seconds):[];
+ ui.pattern.textContent=valid?['Weekday','Saturday','Sunday or holiday'][calendar[day+1]]:'Replay date';
+ ui.route.textContent=stationName(from)+' → '+stationName(to);
+ ui.trip.replaceChildren();
+ ui.startRail.hidden=!bridge||!steps.length;ui.trainCmd.hidden=!!bridge||!steps.length;
+ ui.duration.textContent='';
+ ui.railTip.hidden=!steps.length;
+ if(!steps.length){
+  ui.summary.textContent=!valid?'Choose a date and time during 2025.':from===to?'Select a different destination.':'No scheduled trip in this time window.';
+  drawRail();return;
+ }
+ const groups=[];let metres=0;
+ for(const [arc,depart,arrival,train] of steps){
+  const [a,b,d]=arcs[arc];metres+=d;
+  const prev=groups[groups.length-1];
+  if(train>=0&&prev&&prev.train===train&&depart-prev.arrival<=3600){prev.end=b;prev.arrival=arrival;prev.count++;}
+  else groups.push({a,end:b,train,depart,arrival,count:1});
+ }
+ const start=groups.find(g=>g.train>=0)?.depart,end=groups[groups.length-1].arrival;
+ ui.duration.textContent=Math.ceil((end-seconds)/60)+' min';
+ ui.summary.textContent=(start!==undefined?'First train '+when(start):'Walk between lines')+' · Arrive '+when(end)+' · '+(metres/1000).toFixed(1)+' km by rail';
+ for(const leg of groups){
+  const item=document.createElement('li'),bullet=document.createElement('b'),text=document.createElement('div');
+  const line=stations[leg.a][0],walk=leg.train<0;
+  bullet.style.setProperty('--route',walk?'#bed1d8':colors[line]);bullet.textContent=walk?'↔':String(line);
+  const title=document.createElement('strong'),time=document.createElement('span');
+  title.textContent=walk?'Walk to Line '+stations[leg.end][0]+' · '+stationName(leg.end):stationName(leg.a)+' → '+stationName(leg.end);
+  time.textContent=when(leg.depart)+' – '+when(leg.arrival)+(walk?' · Estimated walk':' · '+leg.count+' stop'+(leg.count===1?'':'s'));
+  text.append(title,time);item.append(bullet,text);ui.trip.append(item);
+ }
+ const hour=day*24+Math.floor(seconds/3600),minute=Math.floor(seconds/60)%60;
+ ui.trainCmd.textContent='./Metro.command '+[from,to,hour,minute].join(' ');
+ if(bridge)ui.railTip.textContent='Press Enter in the game to travel. Escape returns you to the starting station.';
+ ui.startRail.onclick=()=>send('metro',from,to,hour,minute);
+ drawRail();
+}
+const base=new Image();
+function frame(canvas,coordinates,wide,pad){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpi=Math.min(2,window.devicePixelRatio||1);
+ if(!w||!h)return null;
+ canvas.width=w*dpi;canvas.height=h*dpi;
+ const c=canvas.getContext('2d');c.scale(dpi,dpi);
+ let cx=0,cy=1000,dx=39200,dy=30900;
+ if(coordinates.length&&!wide){
+  let l=Infinity,r=-Infinity,t=Infinity,b=-Infinity;
+  for(const [x,y] of coordinates){l=Math.min(x,l);r=Math.max(x,r);t=Math.min(t,y);b=Math.max(b,y);}
+  cx=(l+r)/2;cy=(t+b)/2;dx=r-l+pad;dy=b-t+pad;
+ }
+ const narrow=w<455,s=Math.min((w-48)/dx,(h-(narrow?132:105))/dy),X=x=>w/2+(x-cx)*s,Y=y=>h/2+(narrow?17:0)+(y-cy)*s;
+ if(base.complete&&base.naturalWidth)c.drawImage(base,X(-20000),Y(-19000),40000*s,40000*s);
+ c.fillStyle='#02101955';c.fillRect(0,0,w,h);
+ c.lineCap=c.lineJoin='round';
+ function path(points,color,width,fill){
+  c.lineWidth=width;c.strokeStyle=color;c.beginPath();
+  for(let i=0;i<points.length;i+=2)c.lineTo(X(points[i]),Y(points[i+1]));
+  if(fill){c.closePath();c.fillStyle=fill;c.fill();}
+  c.stroke();
+ }
+ function mark(x,y,size,color){
+  c.beginPath();c.arc(X(x),Y(y),size,0,Math.PI*2);c.fillStyle=color;c.fill();
+  if(size>2){c.lineWidth=1.4;c.strokeStyle='#102533';c.stroke();}
+ }
+ function label(x,y,name,above,color){
+  const a=X(x),b=Y(y);
+  c.font='650 '+(w<455?12:14)+'px system-ui';
+  const length=Math.min(c.measureText(name).width+20,w-18);
+  const left=Math.max(9,Math.min(w-length-9,a-length/2)),top=Math.max(8,Math.min(h-38,b+(above?-44:15)));
+  c.fillStyle=color;c.fillRect(left,top,length,28);c.fillStyle='#09232a';c.fillText(name,left+10,top+19,length-20);
+ }
+ return {X,Y,path,mark,label};
+}
+function drawRail(){
+ const from=+ui.from.value,to=+ui.to.value;
+ const line=steps.map(([arc])=>arcs[arc]),points=[stations[from].slice(3),stations[to].slice(3)];
+ for(const [a,b,,,,xy] of line){
+  points.push(stations[a].slice(3),stations[b].slice(3));
+  for(let j=0;j<xy.length;j+=2)points.push([xy[j],xy[j+1]]);
+ }
+ const g=frame(ui.rail,points,full,1950);
+ if(!g)return;
+ railPins=[];
+ for(const [a,b,d,,,xy] of arcs)if(a<b&&d>0)g.path(xy,colors[stations[a][0]]+(full?'99':'55'),full?1.65:2.1);
+ for(const [a,b,d,,,xy] of line){
+  if(d)g.path(xy,colors[stations[a][0]],4.6);
+  else g.path([...stations[a].slice(3),...stations[b].slice(3)],'#d5e0e4',3.2);
+ }
+ stations.forEach(([line,name,gu,x,y],i)=>{
+  if(gu<0)return;
+  railPins.push([g.X(x),g.Y(y),i]);g.mark(x,y,full?1.5:3.1,colors[line]);
+ });
+ for(const [a,b] of line)g.mark(stations[b][3],stations[b][4],4.2,'#f9faf7');
+ for(const [n,isFrom] of [[from,true],[to,false]]){
+  const [line,name,gu,x,y]=stations[n];
+  g.mark(x,y,7,'#ffe5a4');g.label(x,y,line+' · '+name,isFrom,'#ffdf9b');
+ }
+}
+function chooseArea(){
+ const q=ui.q.value.toLowerCase().replace(/[\s·.]/g,'');
+ const matches=areas.filter(([id,ko,en])=>('poi'+String(id).padStart(3,'0')+ko+en).toLowerCase().replace(/[\s·.]/g,'').includes(q));
+ matches.sort((a,b)=>a[1].localeCompare(b[1],'ko'));
+ ui.poi.replaceChildren(...matches.map(a=>new Option(a[1]+' · '+a[2],a[0])));
+ area=matches.includes(area)?area:matches[0];
+ showArea();
+}
+function showArea(){
+ ui.areaCmd.hidden=!!bridge||!area||!area[6];ui.startArea.hidden=!bridge||!area||!area[6];
+ ui.poi.disabled=!area;
+ if(area){
+  ui.poi.value=String(area[0]);
+  ui.areaName.textContent=area[1];ui.areaEn.textContent=area[2];
+  ui.poiId.textContent='POI'+String(area[0]).padStart(3,'0')+' · '+area[3].toLocaleString('en-US')+' m²';
+  ui.areaCmd.textContent='./Areas.command '+area[0];
+  ui.areaTip.textContent=area[6]?'Press Enter on the city area map to walk here. The shaded area marks the published boundary.':'Preview only. This park lies outside the playable streets.';
+ }else{
+  ui.areaName.textContent='No matching area';ui.areaEn.textContent='';ui.areaTip.textContent='Try an area name or code.';ui.poiId.textContent='';
+ }
+ drawAreas();
+}
+function drawAreas(){
+ const points=[];
+ if(area)for(const path of area[5])for(let j=0;j<path.length;j+=2)points.push([path[j],path[j+1]]);
+ const g=frame(ui.city,points,cityWide,1550);
+ if(!g)return;
+ areaPins=[];
+ for(const a of areas){
+  for(const path of a[5])g.path(path,'#81d7c485',1.2,'#58c7b224');
+  areaPins.push([g.X(a[4][0]),g.Y(a[4][1]),a]);
+  g.mark(...a[4],cityWide?2.3:3.5,'#7ae8ce');
+ }
+ if(area){
+  for(const p of area[5])g.path(p,'#ffcd77',2.4,'#ffc06846');
+  g.mark(...area[4],6,'#ffcc78');g.label(...area[4],area[1],true,'#ffdf9b');
+ }
+}
+function nearest(e,items){
+ const box=e.currentTarget.getBoundingClientRect();
+ let distance=18,item;
+ for(const [x,y,i] of items){
+  const d=Math.hypot(e.clientX-box.left-x,e.clientY-box.top-y);
+  if(d<distance){distance=d;item=i;}
+ }
+ return item;
+}
+ui.city.onclick=e=>{const a=nearest(e,areaPins);if(a){ui.q.value='';area=a;chooseArea();}};
+ui.rail.onclick=e=>{const i=nearest(e,railPins);if(i!==undefined){(e.shiftKey?ui.from:ui.to).value=String(i);plan();}};
+ui.viewArea.onclick=()=>{cityWide=!cityWide;ui.viewArea.textContent=cityWide?'Selected area':'Show all areas';drawAreas();};
+ui.scope.onclick=()=>{full=!full;ui.scope.textContent=full?'Selected trip':'All lines';drawRail();};
+ui.swap.onclick=()=>{const {value}=ui.from;ui.from.value=ui.to.value;ui.to.value=value;plan();};
+ui.from.onchange=ui.to.onchange=ui.day.onchange=ui.clock.onchange=plan;
+ui.q.oninput=chooseArea;
+ui.poi.onchange=()=>{area=areas.find(a=>a[0]===+ui.poi.value);showArea();};
+ui.startArea.onclick=()=>{if(area&&area[6])send('areas',area[0]);};
+ui.ferry.hidden=!bridge;ui.waterCmd.hidden=!!bridge;ui.ferry.onclick=()=>send('ferry');
+base.onload=()=>{drawRail();drawAreas();};base.src='map.png';
+new ResizeObserver(drawRail).observe(ui.rail);
+new ResizeObserver(drawAreas).observe(ui.city);
+plan();chooseArea();
+</script>
+</body></html>

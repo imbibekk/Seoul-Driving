@@ -1,0 +1,62 @@
+{
+  "drives": [
+    {
+      "start": "COEX west gate",
+      "id": 3214,
+      "from_no": 5,
+      "end": "사당문화회관",
+      "westbound_samples": 4,
+      "status": "arrived",
+      "hash": "8141127198919912827",
+      "edges": 337,
+      "planned_m": 9051.84,
+      "driven_m": 9047.74,
+      "endpoint_m": 1.158,
+      "simulation_s": 2136.6,
+      "static_guard": 0,
+      "vehicle_guard": 0,
+      "walker_guard": 0,
+      "red": 0
+    },
+    {
+      "start": "Gangnam Station",
+      "id": 2019,
+      "from_no": 6,
+      "end": "사당문화회관",
+      "westbound_samples": 3,
+      "status": "arrived",
+      "hash": "4860462482687368249",
+      "edges": 300,
+      "planned_m": 7101.32,
+      "driven_m": 7097.02,
+      "endpoint_m": 1.151,
+      "simulation_s": 1481.78,
+      "static_guard": 0,
+      "vehicle_guard": 0,
+      "walker_guard": 0,
+      "red": 0
+    },
+    {
+      "start": "Olympic Park N2",
+      "id": 2305,
+      "from_no": 10,
+      "end": "사당문화회관",
+      "westbound_samples": 3,
+      "status": "arrived",
+      "hash": "11468486085054998580",
+      "edges": 535,
+      "planned_m": 15479.45,
+      "driven_m": 15473.86,
+      "endpoint_m": 1.194,
+      "simulation_s": 3444.22,
+      "static_guard": 0,
+      "vehicle_guard": 0,
+      "walker_guard": 0,
+      "red": 0
+    }
+  ],
+  "executable": "696d5a25e1cdd0c371ef388f27f299efa7a4b8ff0e96cd329026d2aeadf43913",
+  "log": "dd14750bb7f02d8029ebc043805f668ab83a72c5e0bd0903a57b741b2447775b",
+  "graph": "1a5f555578121678dabd0acb1dc9b32e04fbd40db72e252eb4f5d2e402d627d2",
+  "places": "27337078daac2080d755cfa70f88df8e81eb2f330aa2319ceaa08c97123003aa"
+}

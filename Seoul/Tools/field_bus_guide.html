@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seoul Delivery · Bus finder</title>
+<style>
+:root{color-scheme:dark;--bg:#0c151b;--ink:#f3f6f2;--sub:#a8bbc1;--line:#2c414a;--sea:#7ae8ce;--amber:#ffcc78;--panel:#12222c}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif}
+main{max-width:1480px;margin:auto;padding:0 clamp(17px,4vw,68px) 38px}
+a{color:var(--sea);text-underline-offset:4px}
+header,nav,footer,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:20px 0;border-bottom:1px solid var(--line)}
+header b{font-size:17px;letter-spacing:-.04em}
+header b:before{content:"";display:inline-block;width:12px;height:12px;background:var(--sea);transform:rotate(45deg);margin-right:14px}
+nav{gap:24px}nav a{font-size:14px;color:var(--sub);text-decoration:none}a:hover{color:white}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(35px,3vw,52px);line-height:1.2;letter-spacing:-.05em}
+.intro{margin:32px 0 22px}
+.intro p{margin-top:7px}
+h2{font-size:clamp(22px,2.1vw,32px);letter-spacing:-.03em;line-height:1.32;word-break:keep-all;overflow-wrap:anywhere}
+small,.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sea);font-weight:650}
+p,label,footer{color:var(--sub)}
+button,select,input{appearance:auto;color:var(--ink);font:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:9px 12px;max-width:100%;min-width:0}
+button,select{cursor:pointer}button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true],button[aria-current=true]{background:var(--sea);color:#0c2925;border-color:var(--sea)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.filters{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:14px}
+.filters label{display:grid;gap:5px;font-size:13px;min-width:0}
+.filters input,.filters select{font-size:15px}
+.filters label:last-child{min-width:0}
+#reset{background:none;border:none;padding:8px 0;color:var(--sea);font-size:14px}
+.stats{margin:4px 0 10px;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(350px,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.map{position:relative;min-height:500px;background:#081520}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+#scope{position:absolute;top:15px;right:15px;font-size:13px;background:#0b1a21ed;padding:7px 10px}
+.legend{position:absolute;left:15px;bottom:14px;background:#0b1b22ed;color:var(--sub);font-size:13px;padding:8px 12px;border-radius:5px;pointer-events:none;display:flex;gap:18px}
+.legend i{width:20px;height:3px;background:var(--sea);display:inline-block;vertical-align:middle;margin-right:5px}.legend span:last-child i{background:var(--amber)}
+article{padding:clamp(17px,2vw,30px);min-width:0;display:flex;flex-direction:column;gap:14px}
+#district{color:var(--sub);font-size:14px}
+.route{font-size:19px;font-weight:740;padding:3px 12px;border-radius:6px;background:var(--sea);color:#092727}
+#title{margin:7px 0 3px}
+#dest{color:var(--amber);font-size:17px;overflow-wrap:anywhere}
+#facts,#play{font-size:14px}#facts{border-top:1px solid var(--line);padding-top:13px}
+#what{font-weight:650;font-size:17px;color:var(--ink);margin-bottom:4px}
+#instructions{font-size:14px;line-height:1.65}
+code,kbd{font:600 .91em ui-monospace,SFMono-Regular,monospace;background:#203541;color:var(--ink);padding:2px 5px;border-radius:3px}
+.command{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
+.command code{font-size:13px;overflow-wrap:anywhere;display:block;padding:7px 8px;font-weight:500}
+#copy{font-size:13px;padding:6px 10px}
+.controls{flex-wrap:nowrap;gap:10px;margin-top:auto}.controls button{font-size:14px}
+#counter{color:var(--sub);font-size:14px}
+#jump{width:100%;padding:8px;font-size:14px}
+#stops{margin-top:28px}
+#stops h2{font-size:23px}
+#stops p,footer{font-size:13px}
+#stations{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:12px 3px 16px;gap:8px;scrollbar-color:#526774 transparent;scrollbar-width:thin}
+#stations button{white-space:nowrap;text-align:left;flex-shrink:0;padding:8px 14px;font-weight:620}
+#stations span{display:block;font-size:12px;font-weight:460;opacity:.8;margin-bottom:4px}
+#others{display:flex;gap:7px;flex-wrap:wrap;margin:4px 0}
+#others button{font-size:13px;padding:4px 8px}
+footer{margin-top:24px;border-bottom:0;border-top:1px solid var(--line);max-width:100%;gap:6px}
+footer p{max-width:104ch}footer a{white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:935px){.layout{grid-template-columns:1fr}.map{min-height:0;aspect-ratio:1.65}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{margin-top:24px}.legend{gap:12px}article{gap:12px}}
+@media(max-width:530px){.map{aspect-ratio:1.12}.legend{left:9px;font-size:12px;bottom:9px;gap:10px}.filters{gap:10px}.filters input,.filters select{font-size:14px;padding:9px 6px}.intro p,.stats{font-size:13px}.stats{gap:5px}.controls button{font-size:13px;padding:8px 10px}.command{flex-wrap:wrap}.legend i{width:12px}.row{gap:8px}#counter{font-size:13px}#scope{right:9px;top:9px}nav{gap:18px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Seoul Delivery <span lang="ko">서울 배달</span></b>
+<nav><a href="index.html">Field guide</a><a href="index.html#street">Junctions</a><a href="Transport.html">Metro &amp; places</a><a href="index.html#tour">Street tour</a></nav></header>
+<div class="intro">
+<h1>Find a bus stop</h1>
+<p>Search 11,009 street stops on 712 routes. See where you can walk, ride or take the wheel.</p>
+</div>
+<div class="filters">
+<label>Stop, ARS code or route<input id="q" type="search" autocomplete="off" placeholder="광화문, 14015, 273"></label>
+<label>District<select id="gu"><option value="-1">All 25 districts</option></select></label>
+<label>Route<select id="line"><option value="-1">All routes</option></select></label>
+<label>Available in the game<select id="type">
+<option value="all">All street stops</option><option value="ride">3D rides</option><option value="fit">Matched 3D rides</option><option value="speed">With road speeds</option>
+</select></label>
+</div>
+<div class="row stats"><p id="count" role="status"></p><button id="reset">Reset search</button></div>
+<div id="layout" class="layout">
+<div class="map"><canvas id="map" aria-label="Bus route with the selected stop in amber. Use the stop menu to select a place."></canvas>
+<button id="scope" aria-pressed="false">Whole route</button>
+<div class="legend"><span><i></i>BIS trace</span><span><i></i>Selected section</span></div>
+</div>
+<article>
+<div class="row"><span class="route" id="route"></span><span id="district"></span></div>
+<div>
+<small id="address"></small><h2 id="title" lang="ko"></h2><p id="dest"></p>
+</div>
+<div id="facts"><div id="what"></div><p id="source"></p></div>
+<div id="play">
+<button id="startStop" hidden style="background:var(--sea);color:#092727;border-color:var(--sea);font-weight:680;margin-bottom:9px">Open in game</button><p id="instructions"></p>
+<div class="command" id="cmd"><code id="launch"></code><button id="copy">Copy</button></div>
+</div>
+<div id="related" hidden><small>Other routes at this stop</small><div id="others"></div></div>
+<div class="controls"><button id="prev">Previous</button><span id="counter"></span><button id="next">Next</button></div>
+<select aria-label="Jump to a matching stop" id="jump"></select>
+</article>
+</div>
+<section id="stops">
+<div class="row"><h2 id="listTitle"></h2><button id="allStops">Show full route</button></div>
+<p id="listHint">Stops follow the city’s sequence numbers. The map leaves gaps where a section could not be verified.</p>
+<div id="stations"></div>
+</section>
+<footer>
+<p>Compiled for the game from Seoul’s November 2026 stop list and BIS route files. An ARS code identifies a stop. Each visit by a route counts separately. A matched 3D ride follows the measured corridor within the game’s alignment tolerances. All bus movements and arrival times are simulated.</p>
+<p><a href="https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do">Seoul Open Data</a> · <a href="https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=58">Seoul T-Data</a> · <a href="index.html">Back to field guide</a></p>
+</footer>
+</main>
+<script>
+'use strict';
+const {towns,lines}=__BUS_BUNDLE__;
+const ui=Object.fromEntries([...document.querySelectorAll('[id]')].map(e=>[e.id,e]));
+const bridge=window.webkit?.messageHandlers?.seoul;
+ui.startStop.onclick=()=>bridge?.postMessage(['stop',String(current.id),String(current.seq)]);
+const fmt=n=>n.toLocaleString('en-US'), code=a=>String(a).padStart(5,'0');
+const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[.\s(),·\-]/g,'');
+const all=[],index=new Map(),byNode=new Map();
+const aliases={'광화문':'gwanghwamun','홍대입구':'hongdae hongik','서울역':'seoulstation','강남역':'gangnam','이태원':'itaewon','명동':'myeongdong','여의도':'yeouido','잠실':'jamsil','신촌':'sinchon','이화사거리':'ihwa','종로':'jongno','을지로':'euljiro'};
+towns.forEach((name,i)=>ui.gu.add(new Option(name,i)));
+lines.forEach(([id,title,digits,stops],k)=>{
+ ui.line.add(new Option(title,k));
+ stops.forEach(([seq,node,ars,g,x,y,name,leg,m,f,bis,pace,direct,path],i)=>{
+   if(f&8)return;
+   const alias=Object.keys(aliases).filter(t=>name.includes(t)).map(t=>aliases[t]).join(' ');
+   const row={k,i,id,title,digits,seq,node,ars,g,x,y,name,leg,m,f,bis,pace,direct,path,
+     hay:normalize(name+' '+alias),route:normalize(title)};
+   all.push(row);index.set(k+':'+i,row);
+   if(!byNode.has(node))byNode.set(node,[]);
+   byNode.get(node).push(row);
+ });
+});
+const home=all.find(r=>r.title==='273'&&r.ars===14015);
+let matches=[],current=home,pos=0,whole=false,hits=[];
+const base=new Image();base.onload=draw;base.src='map.png';
+function button(txt,fun){
+ const b=document.createElement('button');b.textContent=txt;b.onclick=fun;return b;
+}
+function results(preferred=current){
+ const g=+ui.gu.value,k=+ui.line.value,t=ui.type.value;
+ const bits=ui.q.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+ const possible=r=>t==='all'||(t==='ride'?r.leg>=0:t==='fit'?!!(r.f&1):!!r.pace);
+ matches=all.filter(r=>(g===-1||g===r.g)&&(k===-1||k===r.k)&&possible(r)&&bits.every(q=>{
+  if(/^\d+$/.test(q))return q.length===5?code(r.ars)===q:q.length>=8?String(r.node)===q||String(r.id)===q:r.route===q;
+  return r.hay.includes(q)||r.route.includes(q);
+ }));
+ const num=new Set(matches.map(r=>r.node)).size,ride=matches.reduce((s,r)=>s+(r.leg>=0),0);
+ const number=(x,word)=>fmt(x)+' '+word+(x===1?'':'s');
+ ui.count.textContent=matches.length?number(num,'stop')+' · '+number(matches.length,'call')+' · '+number(ride,'ride'):'No stops found. Try a different district, name or route.';
+ ui.stops.hidden=ui.layout.hidden=!matches.length;
+ if(!matches.length)return;
+ let at=matches.indexOf(preferred);
+ if(at<0)at=matches.findIndex(r=>r.f&1);
+ choose(at<0?0:at);
+}
+function clear(){
+ ui.gu.value=ui.line.value='-1';ui.type.value='all';ui.q.value='';
+}
+function follow(r){
+ if(matches.includes(r))return choose(matches.indexOf(r));
+ clear();ui.line.value=String(r.k);results(r);
+}
+function choose(i){
+ pos=(i+matches.length)%matches.length;
+ current=matches[pos];
+ const r=current,c=lines[r.k][3],next=c[r.i+1],adjacent=next&&next[0]===r.seq+1;
+ ui.route.textContent=r.title;ui.district.textContent=towns[r.g];
+ ui.address.textContent='ARS '+code(r.ars)+'  ·  Stop '+r.seq;
+ ui.title.textContent=r.name;
+ ui.dest.textContent=adjacent?'→ '+next[6]+(next[9]&8?' · waypoint':''):r.f&4?'Leaves the mapped area':'No next stop in this extract';
+ ui.what.textContent=r.f&1?'Matched 3D ride':r.leg>=0?'3D ride on local roads':'Explore on foot';
+ let note=r.m?'BIS section '+r.bis+' · '+fmt(r.m)+' m. ':'No verified line for the next section. ';
+ if(r.leg>=0)note+=(r.f&1?'The ride follows this section. ':'The simulated ride follows the street graph. ')+(r.pace?'Recorded road speeds are available.':'');
+ if(r.f&2)note+=' The trace includes a median bus lane.';
+ ui.source.textContent=note;
+ const keys=r.leg>=0?'Enter to ride, D to drive or W to walk.':'W to walk here.';
+ ui.instructions.textContent=bridge?keys:'In Seoul Routes, choose this stop and click Open in game. You can also run this command from the game folder. '+keys;
+ ui.cmd.hidden=!!bridge;
+ ui.startStop.hidden=!bridge;
+ ui.launch.textContent='./Stop.command '+r.id+' '+r.seq;
+ ui.copy.textContent='Copy';
+ const seen=new Set([r.k]);
+ ui.others.replaceChildren();
+ for(const alt of byNode.get(r.node)){
+   if(seen.has(alt.k))continue;seen.add(alt.k);
+   ui.others.append(button(alt.title,()=>{clear();ui.line.value=String(alt.k);results(alt);}));
+ }
+ ui.related.hidden=seen.size===1;
+ ui.counter.textContent=fmt(pos+1)+' / '+fmt(matches.length);
+ ui.prev.disabled=ui.next.disabled=matches.length===1;
+ ui.jump.replaceChildren();
+ // Keep the keyboard menu responsive even at all 37,404 arrivals.
+ const lo=Math.max(0,Math.min(pos-65,matches.length-130)),hi=Math.min(matches.length,lo+130);
+ for(let j=lo;j<hi;j++){
+   const v=matches[j];ui.jump.add(new Option(v.title+' · '+v.name+' · '+code(v.ars)+' · #'+v.seq,j));
+ }
+ ui.jump.value=String(pos);
+ ui.listTitle.textContent='Route '+r.title+' · street stops';
+ ui.stations.replaceChildren();
+ let mark;
+ c.forEach((s,j)=>{
+   const a=index.get(r.k+':'+j);
+   if(!a)return;
+   const b=button(a.name,()=>follow(a)),number=document.createElement('span');
+   number.textContent=String(a.seq).padStart(2,'0')+' · '+code(a.ars)+(a.f&1?' · Matched':a.leg>=0?' · Ride':'');
+   b.prepend(number);b.setAttribute('aria-current',String(a===r));
+   if(a===r)mark=b;
+   ui.stations.append(b);
+ });
+ ui.stations.scrollLeft=mark.offsetLeft-ui.stations.offsetLeft-(ui.stations.clientWidth-mark.offsetWidth)/2;
+ draw();
+}
+function draw(){
+ const canvas=ui.map,w=canvas.clientWidth,h=canvas.clientHeight;
+ if(!w||!h||!current)return;
+ const r=current,c=lines[r.k][3],n=c[r.i+1];
+ const pts=whole?c.map(s=>[s[4],s[5]]):[[r.x,r.y]];
+ if(!whole&&n&&n[0]===r.seq+1&&r.m)pts.push([n[4],n[5]]);
+ for(const s of whole?c:[c[r.i]]){
+  const a=s[13];for(let j=0;j<a.length;j+=2)pts.push([a[j],a[j+1]]);
+ }
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+ const left=Math.min(...xs),top=Math.min(...ys),right=Math.max(...xs),bottom=Math.max(...ys);
+ const d=Math.min((w-52)/Math.max(whole?1600:1250,right-left+420),(h-82)/Math.max(whole?1600:1100,bottom-top+390));
+ const X=x=>w/2+(x-(left+right)/2)*d,Y=y=>h/2+(y-(top+bottom)/2)*d;
+ const dpi=Math.min(2,window.devicePixelRatio||1);canvas.width=w*dpi;canvas.height=h*dpi;
+ const ctx=canvas.getContext('2d');ctx.scale(dpi,dpi);
+ if(base.complete&&base.naturalWidth)ctx.drawImage(base,X(-20000),Y(-19000),40000*d,40000*d);
+ ctx.fillStyle='rgba(3,16,24,.27)';ctx.fillRect(0,0,w,h);
+ ctx.lineCap=ctx.lineJoin='round';
+ function paint(trace,col,width){
+   if(trace.length<4)return;
+   ctx.beginPath();ctx.strokeStyle=col;ctx.lineWidth=width;
+   for(let j=0;j<trace.length;j+=2)ctx.lineTo(X(trace[j]),Y(trace[j+1]));
+   ctx.stroke();
+ }
+ c.forEach(s=>paint(s[13],'#7ae8cebf',whole?2.6:3.8));
+ paint(r.path,'#ffcc78',whole?5:6);hits=[];
+ c.forEach((s,j)=>{
+   const a=index.get(r.k+':'+j);if(!a)return;
+   const x=X(a.x),y=Y(a.y);hits.push({x,y,a});
+   ctx.fillStyle='#adede0';ctx.strokeStyle='#0d242c';ctx.lineWidth=1.6;
+   ctx.beginPath();ctx.arc(x,y,whole?3:5,0,Math.PI*2);ctx.fill();ctx.stroke();
+ });
+ function pin(x,y,text,selected){
+   const bg=selected?'#ffcc78':'#b9eede',m=selected?8:6;
+   ctx.beginPath();ctx.arc(x,y,m,0,2*Math.PI);ctx.fillStyle=bg;ctx.fill();ctx.stroke();
+   ctx.font='600 '+(w<450?12:14)+'px system-ui';
+   const width=Math.min(w-20,ctx.measureText(text).width+20);
+   const x0=Math.max(10,Math.min(w-width-10,x-width/2)),y0=y+(selected?-45:17);
+   ctx.fillStyle=bg;ctx.fillRect(x0,y0,width,28);
+   ctx.fillStyle='#09232a';ctx.fillText(text,x0+10,y0+19,width-20);
+ }
+ if(!whole&&n&&n[0]===r.seq+1&&r.m&&!(n[9]&8))pin(X(n[4]),Y(n[5]),n[6],false);
+ pin(X(r.x),Y(r.y),r.name,true);
+ const unit=d*500<90?500:d*200<90?200:100;
+ ctx.fillStyle='#edf9f7';ctx.font='12px system-ui';ctx.fillText(unit+' m',16,22);
+ ctx.fillRect(16,29,unit*d,2);
+}
+ui.map.onclick=e=>{
+ const box=ui.map.getBoundingClientRect();
+ const ranked=hits.map(t=>[Math.hypot(e.clientX-box.left-t.x,e.clientY-box.top-t.y),t.a]).sort((a,b)=>a[0]-b[0]);
+ if(ranked[0]&&ranked[0][0]<18)follow(ranked[0][1]);
+};
+ui.scope.onclick=()=>{whole=!whole;ui.scope.setAttribute('aria-pressed',String(whole));ui.scope.textContent=whole?'Selected stop':'Whole route';draw();};
+ui.reset.onclick=()=>{clear();if(whole)ui.scope.click();results(home);};
+ui.prev.onclick=()=>choose(pos-1);ui.next.onclick=()=>choose(pos+1);ui.jump.onchange=()=>choose(+ui.jump.value);
+ui.allStops.onclick=()=>{clear();ui.line.value=String(current.k);results();if(!whole)ui.scope.click();};
+ui.q.oninput=()=>results();ui.type.onchange=ui.gu.onchange=ui.line.onchange=()=>results();
+ui.copy.onclick=async()=>{
+ try{await navigator.clipboard.writeText(ui.launch.textContent);ui.copy.textContent='Copied';}
+ catch{
+  const range=document.createRange();range.selectNodeContents(ui.launch);
+  const s=window.getSelection();s.removeAllRanges();s.addRange(range);ui.copy.textContent='⌘C';
+ }
+};
+new ResizeObserver(draw).observe(ui.map);
+results(home);
+</script>
+</body></html>

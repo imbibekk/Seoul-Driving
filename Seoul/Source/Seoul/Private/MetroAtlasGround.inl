@@ -19,7 +19,8 @@ bool readClearing(){
 void mappedItems(Tile& t,DistrictTile& layer,Builder& b,TArray<FTransform>* batches){
  for(auto q:layer.items){
   P p=q.p,u=q.u,v(u.Y,-u.X);double z=terrain(p);
-  if(!pulseClear(t,p,.18)||courtClearing(p)||t.type(p)==2)continue;
+  if(siteObstacle(p,q.type==7?.18:.32)||!pulseClear(t,p,.18)||courtClearing(p)||t.type(p)==2)continue;
+  if(levels.clipsBore({p.X,p.Y},z,q.type==7?3.1:1.25,q.type==7?13.:3.))continue;
   bool dup=false;for(P post:t.posts)if((p-post).SizeSquared()<.27){dup=true;break;}
   if(dup)continue;
   auto piece=[&](int rgb,double a,double d,double base,double w,double depth,double h,int mat=Heritage){
@@ -28,7 +29,7 @@ void mappedItems(Tile& t,DistrictTile& layer,Builder& b,TArray<FTransform>* batc
   double radius=.24;
   if(q.type==7){
    // A mapped trunk with no species tag uses a generic deciduous crown.
-   batches[0].Emplace(FRotator(0,0,0),pos(p,z)*100.,V(.84));
+   batches[0].Emplace(FRotator(0,0,0),pos(p,publicLevel(p)-.047)*100.,V(.84));
    t.boughs.Add(Tile::Bough{p,0,.84});radius=.18;
   }else if(q.type==1||q.type==5){
    bool table=q.type==5;radius=table?1.:.75;
@@ -82,10 +83,21 @@ double publicLevel(P p)const{
    }
    b.tri(paving==0xc0bcb2||paving==0xb8afa4?CivicStone:Heritage,r,s,h);
   };
-  split(split,A,D,C,2);
+  if((paving==0xc0bcb2||paving==0xb8afa4)&&redPlaza((a+d+c)/3.))redPaving(b,A,D,C);
+  else split(split,A,D,C,2);
  }
  b.color=FColor::White;
  for(const auto& q:layer.arrows){
+  // Keep lane-tag arrows where the city has no fitted paint. Never
+  // cover a prohibition or draw two heads on the same piece of asphalt.
+  bool duplicate=false;
+  for(const auto& pair:t.appliedDirections){
+   auto delta=pair.Key-q.p;
+   if(FMath::Abs(pair.Value|q.u)>.88&&FMath::Abs(delta|q.u)<4.83&&FMath::Abs(cross(delta,q.u))<1.64){
+    duplicate=true;break;
+   }
+  }
+  if(duplicate)continue;
   P v(-q.u.Y,q.u.X);
   auto at=[&](double x,double y){P p=q.p+q.u*x+v*y;return pos(p,terrain(p)+.165);};
   auto line=[&](double x,double y,double dx,double dy){

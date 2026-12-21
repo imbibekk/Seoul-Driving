@@ -1,0 +1,21 @@
+{
+  "source": "9eba4c7b370fa43f542f35eeb05b436834c109d1",
+  "alley_sha256": "63f50ed4a176399f0f2ce6384502c9484f01eb11e1ed4bffa14b68b1ea6eda01",
+  "tiles": 762,
+  "posts": 72087,
+  "spans": 51442,
+  "taps": 88468,
+  "lights": 48071,
+  "excluded": 1682,
+  "cabinet_only": 1,
+  "excluded_spans": 1665,
+  "excluded_taps": 1245,
+  "excluded_lights": 1119,
+  "affected_tiles": 299,
+  "limits": "Estimated street furniture only. A2 driving-line distance under the normal 0.92 m vehicle plus fixture radius, aligned ground road within 20 degrees and within 0.8 m of its mapped width, at most 6 m from road axis. Excludes non-ground and reserved links within 15 m.",
+  "inputs": {
+    "graph.bin": "c56bea2fa7950b3e729c14ef7217a04e2fe092eac3585a11b23c1319d8454ae9",
+    "matched.json": "fbb8d915f4dec4d4c28c508a7da8dd2227f41f16aa509982cda3ad67ef2fd424",
+    "Source checks.json": "3d09328be6a3f19565567b1270a02ef0514a7b526b677e77089f970de8a921e6"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "edges": 727,
+  "source_ways": 122,
+  "cases": 187,
+  "different_ids": 187,
+  "pairs": 33,
+  "statuses": {
+    "no exact segment": 540,
+    "hold": 175,
+    "reopened at Isu": 12
+  },
+  "flags": {
+    "A2 incomplete": 162,
+    "national links incomplete": 146,
+    "turn relation": 14,
+    "lane count": 14,
+    "one-way check": 44,
+    "identity": 8
+  },
+  "executable_test": "Tests/LinkChecks.cpp",
+  "sources": {
+    "Alignment.json": "a75128a4d07b1419f934425df022fae0bf5c1c8029e0faa9922b8a3b92ec4a82",
+    "graph.bin": "85ce23e6760f8767fa8e239fc9c34af05b83093464513fbf18d45823960d8572",
+    "Source checks.json": "3d09328be6a3f19565567b1270a02ef0514a7b526b677e77089f970de8a921e6",
+    "ways.jsonl": "e4e12a0aa14e4a0d1dca52b295e6c74e78054196896b4a0e2b7095d99282aec9",
+    "refs.jsonl": "d095ac0262194b63a9b77df0212809225786bbde07e52fc0fda599404464af3f",
+    "tags.json": "0826a5a9b1dff6e86dcb1f42804012a5b8db51cbda58e503a8c9fa9ed31fe57a",
+    "roads.jsonl": "e636aa6a57871ffbe6eae33ff7d4edaf8a52d4b16391217333ec0d39b344e1d7",
+    "Seoripul.json": "1a5f555578121678dabd0acb1dc9b32e04fbd40db72e252eb4f5d2e402d627d2",
+    "Alignment review.csv": "85821bf2658136ff9175827cb01520fa4344c84068102423885b1d5f8c98284c"
+  },
+  "survey_revision": "9eba4c7b370fa43f542f35eeb05b436834c109d1",
+  "method": "Both endpoints must match one adjacent pair of source vertices within 25 mm each. Directed A2 screen within 6 m and 20 degrees. MOCT_LINK is a separate plan-view screen. The Isu deployment additionally requires the full block, lane and turn checks in pilot_seoripul.py.",
+  "limits": "Directed links can count the same road twice. The candidate list grants no driving permissions. No exact segment can also mean a different subdivision. Roadview links are for inspection, not proof of a review."
+}

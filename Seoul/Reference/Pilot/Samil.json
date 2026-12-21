@@ -1,0 +1,1033 @@
+{
+  "hannam": {
+    "cover_m": 5.72,
+    "grades": [
+      0.032488,
+      0.007957,
+      0.080862
+    ],
+    "surface_packet_bytes": 23568,
+    "exit_node": 348595,
+    "exit_edge": 691825,
+    "exit_z": 32.59788513183594,
+    "bridge_record": {
+      "row": 8700,
+      "name": "한남1고가도로교",
+      "district": "용산구",
+      "gu": "11170",
+      "road": "특별시도",
+      "lat1": 37.53947,
+      "lon1": 127.004031,
+      "lat2": 37.542218,
+      "lon2": 127.00161,
+      "length_m": 767.0,
+      "width_m": 9.0,
+      "sidewalk_m": null,
+      "structure_height_m": 5.0,
+      "lanes": 2,
+      "divided": false,
+      "structure": "강I거더교",
+      "year": 1991,
+      "recorded_limit_m": 3.5
+    },
+    "data": {
+      "NationalBridges.json": "fa0e853f3ad0e67e5ae106a3ade8bc9e3e1966bf383c723c0b32e1c01923ac93",
+      "Passages.json": "dd6a057e8d3ce203b998b8a8a411886790674c62674d5bb91567962facd80469"
+    }
+  },
+  "library": {
+    "clearance_cover_m": 5.82,
+    "approach_z": 54.92370838132255,
+    "portal_z": 55.293708381322546,
+    "exit_z": [
+      55.293708381322546,
+      56.28614991772972,
+      57.68344271649138
+    ],
+    "crossing": "06-0000029120",
+    "inventory": "Rejected an unrelated facility 960.45 m from this park passage. Height profile interpolated.",
+    "limits": "A2 direction and distance checked along every section. MOCT coverage on the curved approach is incomplete. The tile carries three lanes through the merge, with two or fewer before it in surveyed sources.",
+    "reviewed_turns": [
+      19897182,
+      19897183,
+      19897184,
+      19897185,
+      19897186,
+      19897187
+    ],
+    "adjusted": [
+      [
+        208.3000030517578,
+        2299.64990234375,
+        53.40471921749816
+      ],
+      [
+        209.0800018310547,
+        2282.469970703125,
+        53.71001046520303
+      ],
+      [
+        218.88999938964844,
+        2251.3701171875,
+        54.28890792621533
+      ],
+      [
+        228.58999633789062,
+        2232.10009765625,
+        54.67188252610061
+      ],
+      [
+        231.16000366210938,
+        2227.0,
+        54.77326448578215
+      ],
+      [
+        234.97000122070312,
+        2219.429931640625,
+        54.92370838132255
+      ]
+    ]
+  },
+  "base_nodes": 368646,
+  "base_edges": 714016,
+  "added_nodes": 672,
+  "added_edges": 677,
+  "branches": [
+    {
+      "direction": "south",
+      "origin": 194436,
+      "entry": 390487,
+      "terminal": 348560,
+      "continuation": 691778,
+      "first": 714017,
+      "last": 714040
+    },
+    {
+      "direction": "north",
+      "origin": 194378,
+      "entry": 691761,
+      "terminal": 348563,
+      "continuation": 691781,
+      "first": 714016,
+      "last": 714041
+    },
+    {
+      "direction": "outbound",
+      "origin": 348651,
+      "entry": 691891,
+      "terminal": 348659,
+      "continuation": 691900,
+      "first": 714019,
+      "last": 714090
+    },
+    {
+      "direction": "inbound",
+      "origin": 211643,
+      "entry": 425236,
+      "terminal": 348595,
+      "continuation": 691825,
+      "first": 714018,
+      "last": 714639
+    },
+    {
+      "direction": "library",
+      "origin": 146459,
+      "entry": 294855,
+      "additional_entry": 293803,
+      "terminal": 346238,
+      "continuation": 689345,
+      "first": 714640,
+      "last": 714692
+    }
+  ],
+  "sections": [
+    {
+      "direction": "south",
+      "way": 413953596,
+      "start": 194436,
+      "end": 368653,
+      "length_m": 182.084,
+      "original_mesh": 211,
+      "mesh_lanes": 2,
+      "level": "surface",
+      "osm_nodes": [
+        11059614391,
+        7311080410,
+        7319920021,
+        436852099,
+        1908148221,
+        436852098,
+        436852097,
+        1484324026,
+        1484324025
+      ],
+      "xy": [
+        [
+          1056.104,
+          1415.267
+        ],
+        [
+          1062.456,
+          1453.65
+        ],
+        [
+          1064.627,
+          1466.418
+        ],
+        [
+          1067.821,
+          1477.639
+        ],
+        [
+          1072.85,
+          1488.326
+        ],
+        [
+          1080.42,
+          1506.059
+        ],
+        [
+          1095.392,
+          1524.605
+        ],
+        [
+          1114.061,
+          1544.788
+        ],
+        [
+          1144.712,
+          1563.935
+        ]
+      ],
+      "z_model_m": [
+        4.526,
+        5.57,
+        6.115,
+        6.561,
+        6.939,
+        7.637,
+        8.232,
+        8.865,
+        9.399
+      ],
+      "lat": 37.5605433,
+      "lon": 126.9893215,
+      "ngii_agree": 61,
+      "ngii_samples": 61,
+      "national": {
+        "samples": 21,
+        "matched": 21,
+        "structural": 0,
+        "lanes": [
+          2
+        ],
+        "max_offset_m": 1.88,
+        "min_alignment": 0.9929,
+        "links": [
+          {
+            "id": "1010007704",
+            "lanes": 2,
+            "name": "삼일대로",
+            "speed_kmh": 50,
+            "road_type": "000",
+            "updated": "20250512"
+          },
+          {
+            "id": "1010003302",
+            "lanes": 2,
+            "name": "삼일대로",
+            "speed_kmh": 50,
+            "road_type": "000",
+            "updated": "20250512"
+          }
+        ]
+      }
+    },
+    {
+      "direction": "south",
+      "way": 413953595,
+      "start": 368653,
+      "end": 368654,
+      "length_m": 21.547,
+      "original_mesh": 210,
+      "mesh_lanes": 3,
+      "level": "bridge",
+      "osm_nodes": [
+        1484324025,
+        4151560490
+      ],
+      "xy": [
+        [
+          1144.712,
+          1563.935
+        ],
+        [
+          1164.722,
+          1571.927
+        ]
+      ],
+      "z_model_m": [
+        9.399,
+        9.408
+      ],
+      "lat": 37.5599151,
+      "lon": 126.9900878,
+      "ngii_agree": 5,
+      "ngii_samples": 8,
+      "national": {
+        "samples": 5,
+        "matched": 5,
+        "structural": 0,
+        "lanes": [
+          2
+        ],
+        "max_offset_m": 1.86,
+        "min_alignment": 0.991,
+        "links": [
+          {
+            "id": "1010003302",
+            "lanes": 2,
+            "name": "삼일대로",
+            "speed_kmh": 50,
+            "road_type": "000",
+            "updated": "20250512"
+          }
+        ]
+      }
+    },
+    {
+      "direction": "south",
+      "way": 135131181,
+      "start": 368654,
+      "end": 368666,
+      "length_m": 382.911,
+      "original_mesh": 5,
+      "mesh_lanes": 3,
+      "level": "surface",
+      "osm_nodes": [
+        4151560490,
+        4203029514,
+        436852096,
+        1908148211,
+        1484324020,
+        436852095,
+        1484324018,
+        436852094,
+        436852093,
+        1908148204,
+        1484324016,
+        436852092,
+        7179553775
+      ],
+      "xy": [
+        [
+          1164.722,
+          1571.927
+        ],
+        [
+          1193.582,
+          1582.024
+        ],
+        [
+          1196.07,
+          1582.948
+        ],
+        [
+          1225.847,
+          1600.247
+        ],
+        [
+          1257.688,
+          1619.851
+        ],
+        [
+          1275.44,
+          1635.747
+        ],
+        [
+          1296.43,
+          1659.547
+        ],
+        [
+          1310.731,
+          1680.42
+        ],
+        [
+          1321.407,
+          1702.762
+        ],
+        [
+          1330.283,
+          1726.796
+        ],
+        [
+          1336.159,
+          1760.092
+        ],
+        [
+          1340.711,
+          1798.096
+        ],
+        [
+          1355.498,
+          1871.133
+        ]
+      ],
+      "z_model_m": [
+        9.408,
+        9.229,
+        9.212,
+        9.157,
+        9.872,
+        10.62,
+        11.832,
+        12.86,
+        13.948,
+        15.456,
+        18.413,
+        23.147,
+        34.55
+      ],
+      "lat": 37.5587431,
+      "lon": 126.9916418,
+      "ngii_agree": 128,
+      "ngii_samples": 128,
+      "national": {
+        "samples": 43,
+        "matched": 43,
+        "structural": 0,
+        "lanes": [
+          2,
+          3
+        ],
+        "max_offset_m": 3.81,
+        "min_alignment": 0.9837,
+        "links": [
+          {
+            "id": "1010003302",
+            "lanes": 2,
+            "name": "삼일대로",
+            "speed_kmh": 50,
+            "road_type": "000",
+            "updated": "20250512"
+          },
+          {
+            "id": "1010003301",
+            "lanes": 3,
+            "name": "삼일대로",
+            "speed_kmh": 50,
+            "road_type": "000",
+            "updated": "20250512"
+          }
+        ]
+      }
+    },
+    {
+      "direction": "south",
+      "way": 769116604,
+      "start": 368666,
+      "end": 348560,
+      "length_m": 26.36,
+      "original_mesh": null,
+      "mesh_lanes": 3,
+      "level": "under footbridge",
+      "osm_nodes": [
+        7179553775,
+        7179553778
+      ],
+      "xy": [
+        [
+          1355.498,
+          1871.133
+        ],
+        [
+          1359.875,
+          1897.127
+        ]
+      ],
+      "z_model_m": [
+        34.55,
+        38.12
+      ],
+      "lat": 37.5570746,
+      "lon": 126.9923883,
+      "ngii_agree": 9,
+      "ngii_samples": 9,
+      "national": {
+        "samples": 5,
+        "matched": 5,
+        "structural": 0,
+        "lanes": [
+          3
+        ],
+        "max_offset_m": 0.98,
+        "min_alignment": 0.9999,
+        "links": [
+          {
+            "id": "1010003301",
+            "lanes": 3,
+            "name": "삼일대로",
+            "speed_kmh": 50,
+            "road_type": "000",
+            "updated": "20250512"
+          }
+        ]
+      }
+    },
+    {
+      "direction": "north",
+      "way": 135131180,
+      "start": 194378,
+      "end": 368667,
+      "length_m": 34.673,
+      "original_mesh": 4,
+      "mesh_lanes": 2,
+      "level": "surface",
+      "osm_nodes": [
+        1908148199,
+        7179553777
+      ],
+      "xy": [
+        [
+          1377.847,
+          1928.174
+        ],
+        [
+          1369.862,
+          1894.433
+        ]
+      ],
+      "z_model_m": [
+        37.648,
+        35.367
+      ],
+      "lat": 37.5568305,
+      "lon": 126.9925716,
+      "ngii_agree": 12,
+      "ngii_samples": 12,
+      "national": {
+        "samples": 5,
+        "matched": 5,
+        "structural": 0,
+        "lanes": [
+          2
+        ],
+        "max_offset_m": 2.58,
+        "min_alignment": 0.9986,
+        "links": [
+          {
+            "id": "1010003401",
+            "lanes": 2,
+            "name": "삼일대로",
+            "speed_kmh": 50,
+            "road_type": "000",
+            "updated": "20250512"
+          }
+        ]
+      }
+    },
+    {
+      "direction": "north",
+      "way": 769116602,
+      "start": 368667,
+      "end": 348563,
+      "length_m": 25.107,
+      "original_mesh": null,
+      "mesh_lanes": 2,
+      "level": "under footbridge",
+      "osm_nodes": [
+        7179553777,
+        7179553776
+      ],
+      "xy": [
+        [
+          1369.862,
+          1894.433
+        ],
+        [
+          1364.745,
+          1869.853
+        ]
+      ],
+      "z_model_m": [
+        35.367,
+        32.357
+      ],
+      "lat": 37.5570925,
+      "lon": 126.9924973,
+      "ngii_agree": 9,
+      "ngii_samples": 9,
+      "national": {
+        "samples": 5,
+        "matched": 5,
+        "structural": 0,
+        "lanes": [
+          2
+        ],
+        "max_offset_m": 3.43,
+        "min_alignment": 0.9995,
+        "links": [
+          {
+            "id": "1010003401",
+            "lanes": 2,
+            "name": "삼일대로",
+            "speed_kmh": 50,
+            "road_type": "000",
+            "updated": "20250512"
+          }
+        ]
+      }
+    },
+    {
+      "direction": "outbound",
+      "way": 1414486702,
+      "start": 348651,
+      "end": 368668,
+      "length_m": 8.707,
+      "level": "approach",
+      "mesh_lanes": 2,
+      "original_mesh": 194,
+      "lat": 37.5420762,
+      "lon": 127.0015386,
+      "osm_nodes": [
+        797008723,
+        12997876917
+      ],
+      "national": {
+        "matched": 6,
+        "samples": 6,
+        "max_offset_m": 4.09,
+        "min_alignment": 0.9943,
+        "links": [
+          "1020046900"
+        ]
+      }
+    },
+    {
+      "direction": "outbound",
+      "way": 65103669,
+      "start": 368668,
+      "end": 368714,
+      "length_m": 377.317,
+      "level": "flyover",
+      "mesh_lanes": 2,
+      "original_mesh": 3,
+      "lat": 37.5408961,
+      "lon": 127.0030489,
+      "osm_nodes": [
+        12997876917,
+        12997876918,
+        797009131,
+        797009133,
+        797009135,
+        797009137,
+        797009139,
+        797009140,
+        797009142,
+        797009143,
+        797009145,
+        5485726607,
+        797009147,
+        12997876910
+      ],
+      "national": {
+        "matched": 95,
+        "samples": 95,
+        "max_offset_m": 10.62,
+        "min_alignment": 0.988,
+        "links": [
+          "1020046900",
+          "1020046901"
+        ]
+      }
+    },
+    {
+      "direction": "outbound",
+      "way": 1414486701,
+      "start": 368714,
+      "end": 348659,
+      "length_m": 160.484,
+      "level": "approach",
+      "mesh_lanes": 2,
+      "original_mesh": 193,
+      "lat": 37.5387621,
+      "lon": 127.0041692,
+      "osm_nodes": [
+        12997876910,
+        12997876912,
+        2837156160,
+        2837156156,
+        11170853618,
+        10211007222,
+        436879805
+      ],
+      "national": {
+        "matched": 41,
+        "samples": 41,
+        "max_offset_m": 9.44,
+        "min_alignment": 0.9977,
+        "links": [
+          "1020046901"
+        ]
+      }
+    },
+    {
+      "direction": "inbound",
+      "way": 1414486700,
+      "start": 211643,
+      "end": 368722,
+      "length_m": 224.384,
+      "level": "approach",
+      "mesh_lanes": 2,
+      "original_mesh": 192,
+      "lat": 37.5385042,
+      "lon": 127.0043698,
+      "osm_nodes": [
+        2418534615,
+        2837156153,
+        10211007221,
+        2837156159,
+        12997876911,
+        2837156162
+      ],
+      "national": {
+        "matched": 57,
+        "samples": 57,
+        "max_offset_m": 8.03,
+        "min_alignment": 0.9716,
+        "links": [
+          "1020020404",
+          "1020013407"
+        ]
+      }
+    },
+    {
+      "direction": "inbound",
+      "way": 233473661,
+      "start": 368722,
+      "end": 368771,
+      "length_m": 393.72,
+      "level": "flyover",
+      "mesh_lanes": 2,
+      "original_mesh": 20,
+      "lat": 37.5409727,
+      "lon": 127.0031075,
+      "osm_nodes": [
+        2837156162,
+        2837156163,
+        2837156164,
+        2837156165,
+        2837156166,
+        2837156167,
+        4360970528,
+        2837156168,
+        4360970527,
+        2837156169,
+        2837156171,
+        2837156172,
+        4360970529,
+        2837156173,
+        2837156174,
+        4360970530,
+        2837156175,
+        2837156176
+      ],
+      "national": {
+        "matched": 99,
+        "samples": 99,
+        "max_offset_m": 6.63,
+        "min_alignment": 0.9857,
+        "links": [
+          "1020020404",
+          "1020020407"
+        ]
+      }
+    },
+    {
+      "direction": "inbound",
+      "way": 279488901,
+      "start": 368771,
+      "end": 368791,
+      "length_m": 63.041,
+      "level": "approach",
+      "mesh_lanes": 2,
+      "original_mesh": 27,
+      "lat": 37.542474,
+      "lon": 127.0014701,
+      "osm_nodes": [
+        2837156176,
+        1484324009
+      ],
+      "national": {
+        "matched": 16,
+        "samples": 16,
+        "max_offset_m": 4.11,
+        "min_alignment": 0.9994,
+        "links": [
+          "1020020407"
+        ]
+      }
+    },
+    {
+      "direction": "inbound",
+      "way": 135131177,
+      "start": 368791,
+      "end": 348595,
+      "length_m": 1540.592,
+      "level": "bore",
+      "mesh_lanes": 2,
+      "original_mesh": null,
+      "lat": 37.5489071,
+      "lon": 126.9973826,
+      "osm_nodes": [
+        1484324009,
+        9895468612,
+        14055713012,
+        14055713108,
+        1484324011
+      ],
+      "national": {
+        "samples": 172,
+        "matched": 172,
+        "structural": 172,
+        "lanes": [
+          2
+        ],
+        "max_offset_m": 8.1,
+        "min_alignment": 0.9993,
+        "links": [
+          {
+            "id": "1020020405",
+            "lanes": 2,
+            "name": "삼일대로",
+            "speed_kmh": 50,
+            "road_type": "004",
+            "updated": "20250512"
+          },
+          {
+            "id": "1020020406",
+            "lanes": 2,
+            "name": "삼일대로",
+            "speed_kmh": 50,
+            "road_type": "004",
+            "updated": "20250512"
+          },
+          {
+            "id": "1010051400",
+            "lanes": 2,
+            "name": "삼일대로",
+            "speed_kmh": 50,
+            "road_type": "004",
+            "updated": "20250512"
+          },
+          {
+            "id": "1010051401",
+            "lanes": 2,
+            "name": "삼일대로",
+            "speed_kmh": 50,
+            "road_type": "004",
+            "updated": "20250512"
+          }
+        ]
+      }
+    },
+    {
+      "direction": "library",
+      "way": 1454603281,
+      "start": 146459,
+      "end": 369282,
+      "length_m": 195.501,
+      "original_mesh": 164,
+      "mesh_lanes": 2,
+      "level": "surface",
+      "osm_nodes": [
+        436856276,
+        11043535787,
+        11043535786,
+        3971262486,
+        11043535785,
+        436856277,
+        2517230194,
+        3844645903,
+        436856278,
+        13339947045,
+        3844645902,
+        436856279,
+        11043535791,
+        11043535792,
+        436856281,
+        11043535793,
+        436856282,
+        2517933221
+      ],
+      "lat": 37.5522627,
+      "lon": 126.9809204,
+      "ngii_agree": 66,
+      "ngii_samples": 66,
+      "national": {
+        "samples": 22,
+        "matched": 22,
+        "structural": 0,
+        "lanes": [
+          2
+        ],
+        "max_offset_m": 6.41,
+        "min_alignment": 0.9858,
+        "links": [
+          {
+            "id": "1020022000",
+            "lanes": 2,
+            "name": "소월로",
+            "speed_kmh": 50,
+            "road_type": "000",
+            "updated": "20250512"
+          },
+          {
+            "id": "1020022002",
+            "lanes": 2,
+            "name": "소월로",
+            "speed_kmh": 50,
+            "road_type": "000",
+            "updated": "20250512"
+          }
+        ]
+      }
+    },
+    {
+      "direction": "library",
+      "way": 379943749,
+      "start": 369282,
+      "end": 369283,
+      "length_m": 28.047,
+      "original_mesh": 34,
+      "mesh_lanes": 2,
+      "level": "surface",
+      "osm_nodes": [
+        2517933221,
+        436856284
+      ],
+      "lat": 37.5526012,
+      "lon": 126.9798024,
+      "ngii_agree": 10,
+      "ngii_samples": 10,
+      "national": {
+        "samples": 5,
+        "matched": 5,
+        "structural": 0,
+        "lanes": [
+          2
+        ],
+        "max_offset_m": 5.4,
+        "min_alignment": 0.9994,
+        "links": [
+          {
+            "id": "1020022002",
+            "lanes": 2,
+            "name": "소월로",
+            "speed_kmh": 50,
+            "road_type": "000",
+            "updated": "20250512"
+          }
+        ]
+      }
+    },
+    {
+      "direction": "library",
+      "way": 37399713,
+      "start": 369283,
+      "end": 369300,
+      "length_m": 193.725,
+      "original_mesh": 0,
+      "mesh_lanes": 3,
+      "level": "approach",
+      "osm_nodes": [
+        436856284,
+        4276317237,
+        2517230191,
+        2517230188,
+        436830984,
+        436830985,
+        4276317241,
+        10253014059,
+        436830986,
+        436830987
+      ],
+      "lat": 37.5534817,
+      "lon": 126.9795153,
+      "ngii_agree": 65,
+      "ngii_samples": 65,
+      "national": {
+        "samples": 22,
+        "matched": 4,
+        "structural": 0,
+        "lanes": [
+          1,
+          3
+        ],
+        "max_offset_m": 6.83,
+        "min_alignment": 0.9724,
+        "links": [
+          {
+            "id": "1020022501",
+            "lanes": 1,
+            "name": "소월로3길",
+            "speed_kmh": 50,
+            "road_type": "000",
+            "updated": "20250512"
+          },
+          {
+            "id": "1010053100",
+            "lanes": 3,
+            "name": "소월로3길",
+            "speed_kmh": 50,
+            "road_type": "000",
+            "updated": "20250512"
+          }
+        ]
+      }
+    },
+    {
+      "direction": "library",
+      "way": 244399272,
+      "start": 369300,
+      "end": 346238,
+      "length_m": 53.608,
+      "original_mesh": null,
+      "mesh_lanes": 3,
+      "level": "park tunnel",
+      "osm_nodes": [
+        436830987,
+        2517230193,
+        436830988
+      ],
+      "lat": 37.5544444,
+      "lon": 126.9800487,
+      "ngii_agree": 18,
+      "ngii_samples": 18,
+      "national": {
+        "samples": 6,
+        "matched": 6,
+        "structural": 0,
+        "lanes": [
+          3
+        ],
+        "max_offset_m": 7.67,
+        "min_alignment": 0.9857,
+        "links": [
+          {
+            "id": "1010053100",
+            "lanes": 3,
+            "name": "소월로3길",
+            "speed_kmh": 50,
+            "road_type": "000",
+            "updated": "20250512"
+          }
+        ]
+      }
+    }
+  ],
+  "graph_sha256": "c56bea2fa7950b3e729c14ef7217a04e2fe092eac3585a11b23c1319d8454ae9",
+  "after_sha256": "a24b06d6cab1becdf90fb22774e02ead148996c66e10893a6228ce1e72d8d304",
+  "ngii_snapshot": "9eba4c7b370fa43f542f35eeb05b436834c109d1",
+  "note": "A2 is a simplified plan view. ITS validates direction and speed. Lane counts follow the adjoining game mesh where source counts differ. Height and roof dimensions are estimates."
+}

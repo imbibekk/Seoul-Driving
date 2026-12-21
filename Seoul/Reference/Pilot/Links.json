@@ -1,0 +1,10 @@
+{
+  "source_sha256": "2810b21b286dfa533b080d09bd1559025b87768c17c73970e3c7c0c94c870329",
+  "graph_sha256": "1e6fa0d63f24af2dd00063d330d573850dd938ac2b678505b9a549e425702abd",
+  "sha256": "02be6bce5eeb112cb464e35a25bc7f4f823e1bff094a5fd1e6fd690c08dd21e7",
+  "new_nodes": 6514,
+  "directed_edges": 6824,
+  "ways": 922,
+  "new_ways": 775,
+  "one_way": 6396
+}

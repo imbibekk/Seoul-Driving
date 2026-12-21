@@ -1,0 +1,108 @@
+[
+  {
+    "id": -250001,
+    "name": "굴다리입구 · 성산로",
+    "kind": "unsupported_reversal",
+    "edges": [
+      145904,
+      144198,
+      146020,
+      144422
+    ],
+    "ways": [
+      618545800,
+      662781472,
+      246158664
+    ],
+    "evidence": [
+      "TData 10145/10146/10147, junction 2500, motor lanes 1 and 2 straight. Left turns from Sinchon station are a different approach (41 and 42).",
+      "OA-15536/15 arrows 05-0000190975, 05-0000190976, 05-0000190977 straight. No corroborating turning arrow at the reversal."
+    ],
+    "note": "Prefer the signed turnaround under 봉원고가도로. Do not suppress connecting traffic from 신촌역로."
+  },
+  {
+    "id": -250002,
+    "name": "세브란스 응급진료센터",
+    "kind": "signed_turn",
+    "edges": [
+      146229,
+      146230,
+      144411
+    ],
+    "ways": [
+      1178739306,
+      1181169452,
+      246158664
+    ],
+    "evidence": [
+      "OA-15540/14 signs 04-0000235335 and 04-0000235339 (216). OA-15536/15 arrow 05-0000002202 on an earlier stretch disagrees.",
+      "Severance directions indicate a left into the hospital and a return under the overpass farther along. https://medicalhumanities.yonsei.ac.kr/about/traffic"
+    ],
+    "note": "Keep access into the hospital. Avoid a reversal across this entrance. Sign bearings are incomplete."
+  },
+  {
+    "id": -250003,
+    "name": "세브란스 응급진료센터 진입로",
+    "kind": "through_access",
+    "edges": [
+      146229,
+      146230,
+      144412,
+      146269,
+      146226,
+      146048,
+      146050,
+      146052,
+      146054,
+      144415
+    ],
+    "ways": [
+      1178739306,
+      1181169452,
+      1178747974,
+      1178739305,
+      722645745,
+      1178747964,
+      246158664
+    ],
+    "evidence": [
+      "OSM service ways in hospital access loop. OA-15540/14 sign 04-0000017643 (311) and dedicated turning way 1496993680 on the through road."
+    ],
+    "note": "Do not route a through driver around the hospital entrance as a shortcut to the opposing carriageway. This is a routing preference, with no new traffic sign assumed."
+  },
+  {
+    "id": -250004,
+    "name": "동교로8길 → 희우정로7길",
+    "kind": "vehicle_clearance",
+    "edges": [
+      247325,
+      246923
+    ],
+    "ways": [
+      314817978,
+      228807993
+    ],
+    "evidence": [
+      "At the corner of two 3.84 m service links, the front bumper contacts the mapped 진흥푸르지오 footprint g23378-8. The original bend fit protected walking segment 94277. Across two origins, 319 candidate steering profiles at six arrival speeds offered no solution with 5 cm to spare on both sides of the vehicle between the obstacle checks and the mapped footpath.",
+      "The adjacent continuation 246925 stays on OSM way 314817978 to 희우정로."
+    ],
+    "note": "Automated route choice for this vehicle. The streets remain in the playable network. This is not a reported turn prohibition."
+  },
+  {
+    "id": -250005,
+    "name": "동교로8길 → 희우정로 남측 이면도로",
+    "kind": "vehicle_clearance",
+    "edges": [
+      246925,
+      247085
+    ],
+    "ways": [
+      314817978,
+      299662512
+    ],
+    "evidence": [
+      "Eastbound service way 299662512 passes within 0.39 m of the registered 신우아트빌 and 0.47 m of 도토리 어린이집 at this end. Both automated turns reached a building. A car continuing north on 동교로8길 then turning onto 299662376 has 2.82 m or more to the nearest mapped wall along both road axes."
+    ],
+    "note": "Through routing precaution for automated driving on this model. This does not assert a signed turn restriction."
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "source": "ITS MOCT_LINK 2026-12-01",
+  "cached_sha256": "e636aa6a57871ffbe6eae33ff7d4edaf8a52d4b16391217333ec0d39b344e1d7",
+  "original_sha256": "1800293358e3888f3614ef3532140b11bf3bf444ac5c64ab278b3ef4736781b1",
+  "eligible": 118816,
+  "matched": 105975,
+  "ambiguous": 220,
+  "lower_ceiling": 4904,
+  "packed_sha256": "3cddbc5a86f6410a95268616fe64c3a85b5bf1510dcdb3399054a36d47bf3be3"
+}

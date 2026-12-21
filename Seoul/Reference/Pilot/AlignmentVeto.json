@@ -1,0 +1,43 @@
+{
+ "reason": "The first Unreal clearance pass added a pole or landmark conflict to these ground-level links. Keep the earlier geometric registration at both affected nodes, then repeat the entire clearance check.",
+ "baseline": "7975b0aa4a74b74e3fe4031d789361d021f5b9cbe14f1bd5705c6496a291360f",
+ "trial": "d2fe62b3f196e4709b9312306f3996b3c32e7baef37672d1049fc51e49ae0aa9",
+ "graph": "7aee31ea8217be03491338659ed90d507f3170350aee3352a8ba3c57d58ad40c",
+ "collisions": [
+  {
+   "edge": 569132,
+   "cause": "pole_or_landmark",
+   "at": [
+    6472.422,
+    -6040.202
+   ],
+   "nodes": [
+    283038
+   ]
+  },
+  {
+   "edge": 638395,
+   "cause": "pole_or_landmark",
+   "at": [
+    8184.557,
+    -8583.325
+   ],
+   "nodes": [
+    318336,
+    318337
+   ]
+  },
+  {
+   "edge": 638397,
+   "cause": "pole_or_landmark",
+   "at": [
+    8222.187,
+    -8624.868
+   ],
+   "nodes": [
+    318337,
+    318338
+   ]
+  }
+ ]
+}

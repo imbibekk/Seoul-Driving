@@ -10,7 +10,7 @@
   P p=P::ZeroVector,a=P::ZeroVector,u=P::ZeroVector,sidestep=P::ZeroVector;
   double length=0,s=0,phase=0,pace=0,delay=0,pause=0;
   double blend=1,yaw=0;
-  double support=0.,slopeX=0.,slopeY=0.;int pathId=-1;P axis=P::ZeroVector;double sign=1,velocity=0,stuck=0;
+  double support=0.,slopeX=0.,slopeY=0.;int pathId=-1;P axis=P::ZeroVector;double sign=1,velocity=0,stuck=0,walkFirst=0.,walkLast=0.;
   bool live=false;
  };
  Hongdae::FootTraffic people;
@@ -27,6 +27,21 @@
   auto& w=people.people[person.outfit];
   auto gaze=Hongdae::StreetAttention::pose(people.clips[w.cycle],person.phase,person.blend,person.outfit,animationTime,
    Hongdae::FootPoint{person.p.X,person.p.Y,0.,person.yaw});
+  // A short look toward an approaching courier, without changing mapped walking paths.
+  if(person.live&&runPhase==RunPhase::Ride&&car.speed>1.){
+   P d=here()-person.p;
+   double dist=d.Size(),front=d|P(cos(person.yaw),sin(person.yaw));
+   if(dist<8.&&front>0.){
+    double angle=FMath::UnwindRadians(atan2(d.Y,d.X)-person.yaw);
+    double interest=FMath::SmoothStep(.15,1.7,front)*(1.-FMath::SmoothStep(3.6,8.,dist));
+    double look=FMath::Lerp(atan2(gaze.sy,gaze.cy),FMath::Clamp(angle,-.85,.85),interest);
+    gaze.sy=sin(look);gaze.cy=cos(look);
+   }
+  }
+  if(&person==&attendant[1]&&atVenue()){
+   double nod=runPhase==RunPhase::Exchange?-.32*sin(PI*legTime/1.75):-.04;
+   gaze.cp=cos(nod);gaze.sp=sin(nod);gaze.cy=1.;gaze.sy=0.;
+  }
   if(&person==&barista){
    double bow=-.047-.38*baristaReach+.058*sin(animationTime*1.8);
    gaze.cy=cos(baristaYaw);gaze.sy=sin(baristaYaw);gaze.cp=cos(bow);gaze.sp=sin(bow);
@@ -108,6 +123,7 @@
  }
  #include "MetroWalks.inl"
  void resetPeople(){
+  clearLine();
   for(auto& walker:walkers){walker.live=false;walker.visible(false);}
   spawnIn=0;
  }
@@ -115,7 +131,13 @@
   if(aerial||map)return;
   P gathering=photo&&palaceSlot>=0?palaceOrigin:here();
   animationTime+=FMath::Min(dt,.14);
+  platformLife(dt);
   spawnIn-=dt;
+  if(spawnIn<=0){
+   int demandLeft=demand.people;
+   for(const auto& person:walkers)if(person.live)--demandLeft;
+   if(demandLeft<=0)spawnIn=1.25;
+  }
   if(spawnIn<=0){
    struct Candidate{P a,b;double s,score;int route=-1;};
    TArray<Candidate> starts;
@@ -150,7 +172,7 @@
    for(auto& walker:walkers)if(walker.live)--want;
    for(auto& walker:walkers)if(!walker.live&&want>0){
     while(k<starts.Num()){
-     auto item=starts[k++];P u=(item.b-item.a).GetSafeNormal();P pt=item.a+u*item.s;
+     auto item=starts[k++];P u=(item.b-item.a).GetSafeNormal();P pt=item.route>=0?walkAt(item.route,item.s):item.a+u*item.s;
      if(!walkSpace(pt)||nearCommuter(pt,1.15))continue;
      bool clear=true;for(auto& other:walkers)if(other.live&&(other.p-pt).Size()<3.){clear=false;break;}
      if(!clear)continue;
@@ -169,7 +191,7 @@
    double range=(w.p-gathering).SizeSquared();
    if(range>142.*142.){w.visible(false);w.live=false;continue;}
    double dt2=FMath::Min(dt,.085);
-   stepWalker(w,dt2,range);if(fastDuty)continue;
+   stepWalker(w,dt2,range);if(fastDuty||pilotFleet)continue;
    double yaw=w.yaw;
    double groundZ=w.pathId<0?terrain(w.p)+.111:pavementLevel(w.p)+.002;
    if(nativeSites&&plazaRise(w.p)>0.)groundZ=terrain(w.p)+.137+plazaRise(w.p);

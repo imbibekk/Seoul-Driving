@@ -1,0 +1,49 @@
+{
+  "file": "OA-22240-4.xlsx",
+  "sha256": "f2e90f6f11625c17c7c9be0cdcc1b8299cc358f94561f24244d86c702efc01d6",
+  "district_inventory_rows": 5650,
+  "matched_streets": 245,
+  "districts": 25,
+  "sajik": [
+    {
+      "id": 2612,
+      "street": "사직로",
+      "district": 12,
+      "width": 4.0,
+      "material": "기타(오나멘트)",
+      "direction": "독립문방향",
+      "location": "동십자각~효자로입구",
+      "cross_section": "보도"
+    },
+    {
+      "id": 2614,
+      "street": "사직로",
+      "district": 12,
+      "width": 5.0,
+      "material": "화강판석",
+      "direction": "독립문방향",
+      "location": "효자로입구 ~ 사직동주민센터",
+      "cross_section": "보도"
+    },
+    {
+      "id": 2621,
+      "street": "사직로",
+      "district": 12,
+      "width": 4.0,
+      "material": "화강판석",
+      "direction": "광화문방향",
+      "location": "중학동 110-2~사직로 55",
+      "cross_section": "보도"
+    },
+    {
+      "id": 2622,
+      "street": "사직로",
+      "district": 12,
+      "width": 4.0,
+      "material": "화강판석",
+      "direction": "광화문방향",
+      "location": "사직로 55 ~ 동십자각",
+      "cross_section": "보도"
+    }
+  ]
+}

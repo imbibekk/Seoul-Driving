@@ -1,0 +1,1426 @@
+{
+ "reference": "Kakao Map and Skyview for place and massing, AL_D010 for height. The centroid label in the link is a query, not independent evidence. Overlap is the smaller fraction of the two areas covered by their intersection. Records reviewed individually. No measurement inferred from imagery.",
+ "source_sha256": "de226002ea3bfe62baf41d5adc64fe2ea6cde754bd8c30592746c9a925f3f24b",
+ "footprint_sha256": "5eab79e955addb7e3d7691f9a066d983cbb1f6403313b181aa374c3a169009c9",
+ "checks": [
+  {
+   "id": "b:-4_1:7",
+   "source": "w324258395-0",
+   "district": "Seodaemun-gu",
+   "name": "창천교회",
+   "previous_m": 9.9,
+   "levels": 4,
+   "kind": 0,
+   "bounds": [
+    -3491.64,
+    1637.25,
+    -3450.77,
+    1662.52
+   ],
+   "vertices": 4,
+   "register": {
+    "row": 360427,
+    "record": 47308,
+    "metres": 29.1,
+    "floors": 4,
+    "approval": "1994-01-07",
+    "use": "종교시설",
+    "label": ""
+   },
+   "overlap": 0.84388,
+   "xy": [
+    -3471.2,
+    1649.89
+   ],
+   "url": "https://map.kakao.com/link/map/%EC%B0%BD%EC%B2%9C%EA%B5%90%ED%9A%8C,37.5591789,126.9376567",
+   "action": "apply",
+   "note": "West sanctuary has paired towers on the forecourt, a long ridge and a separate east building. The religious register row matches this volume."
+  },
+  {
+   "id": "b:-4_0:2",
+   "source": "w246156123-0",
+   "district": "Seodaemun-gu",
+   "name": "교육과학관 (526)",
+   "previous_m": 19.8,
+   "levels": 6,
+   "kind": 0,
+   "bounds": [
+    -3529.59,
+    785.03,
+    -3449.15,
+    842.3
+   ],
+   "vertices": 13,
+   "register": {
+    "row": 359480,
+    "record": 46383,
+    "metres": 31.9,
+    "floors": 6,
+    "approval": "1971-12-31",
+    "use": "교육연구시설",
+    "label": "A38. 종합관"
+   },
+   "overlap": 0.84174,
+   "xy": [
+    -3484.68,
+    810.48
+   ],
+   "url": "https://map.kakao.com/link/map/%EA%B5%90%EC%9C%A1%EA%B3%BC%ED%95%99%EA%B4%80%20(526),37.5667194,126.9375039",
+   "action": "hold",
+   "note": "Education building 526 has a solar field. The older record says General Hall. Keep current name and elevation pending identity check."
+  },
+  {
+   "id": "b:-13_3:17",
+   "source": "w473073459-0",
+   "district": "Gangseo-gu",
+   "name": "105동",
+   "previous_m": 36.3,
+   "levels": 11,
+   "kind": 3,
+   "bounds": [
+    -12681.02,
+    3151.69,
+    -12637.47,
+    3166.39
+   ],
+   "vertices": 8,
+   "register": {
+    "row": 442206,
+    "record": 1712,
+    "metres": 24.14,
+    "floors": 11,
+    "approval": "1998-11-16",
+    "use": "공동주택",
+    "label": "초록아파트"
+   },
+   "overlap": 0.91986,
+   "xy": [
+    -12659.53,
+    3158.99
+   ],
+   "url": "https://map.kakao.com/link/map/105%EB%8F%99,37.5456224,126.8335143",
+   "action": "hold",
+   "note": "Chorok complex visible. Proposed 11-floor height gives only 2.19 m per floor."
+  },
+  {
+   "id": "b:-4_9:12",
+   "source": "w374258473-0",
+   "district": "Gwanak-gu",
+   "name": "",
+   "previous_m": 16.5,
+   "levels": 5,
+   "kind": 6,
+   "bounds": [
+    -3165.52,
+    9226.44,
+    -3141.76,
+    9240.58
+   ],
+   "vertices": 4,
+   "register": {
+    "row": 561175,
+    "record": 34450,
+    "metres": 14.75,
+    "floors": 5,
+    "approval": "2002-10-17",
+    "use": "공동주택",
+    "label": "동서주택"
+   },
+   "overlap": 0.91513,
+   "xy": [
+    -3153.64,
+    9233.51
+   ],
+   "url": "https://map.kakao.com/link/map/%EB%8F%99%EC%84%9C%EC%A3%BC%ED%83%9D,37.4910543,126.9412560",
+   "action": "hold",
+   "note": "Several joined houses. Cannot isolate the named residence."
+  },
+  {
+   "id": "b:-5_-7:2",
+   "source": "w545770123-0",
+   "district": "Eunpyeong-gu",
+   "name": "롯데슈퍼 은평점",
+   "previous_m": 9.9,
+   "levels": 3,
+   "kind": 0,
+   "bounds": [
+    -4115.31,
+    -6761.13,
+    -4083.15,
+    -6710.9
+   ],
+   "vertices": 4,
+   "register": {
+    "row": 344797,
+    "record": 33481,
+    "metres": 15.85,
+    "floors": 3,
+    "approval": "2011-03-21",
+    "use": "자동차관련시설",
+    "label": ""
+   },
+   "overlap": 0.93456,
+   "xy": [
+    -4099.15,
+    -6735.94
+   ],
+   "url": "https://map.kakao.com/link/map/%EB%A1%AF%EB%8D%B0%EC%8A%88%ED%8D%BC%20%EC%9D%80%ED%8F%89%EC%A0%90,37.6345097,126.9305394",
+   "action": "hold",
+   "note": "Fresh supermarket and parking share the site. Record is for a vehicle facility."
+  },
+  {
+   "id": "b:-6_-3:97",
+   "source": "w1466719960-0",
+   "district": "Eunpyeong-gu",
+   "name": "",
+   "previous_m": 29.7,
+   "levels": 9,
+   "kind": 3,
+   "bounds": [
+    -5301.76,
+    -2771.8,
+    -5274.09,
+    -2759.51
+   ],
+   "vertices": 4,
+   "register": {
+    "row": 332413,
+    "record": 59233,
+    "metres": 23.3,
+    "floors": 9,
+    "approval": "2017-06-16",
+    "use": "업무시설",
+    "label": "미가오피스텔"
+   },
+   "overlap": 0.90464,
+   "xy": [
+    -5287.92,
+    -2765.65
+   ],
+   "url": "https://map.kakao.com/link/map/%EB%AF%B8%EA%B0%80%EC%98%A4%ED%94%BC%EC%8A%A4%ED%85%94,37.5988441,126.9170656",
+   "action": "apply",
+   "note": "The Miga building stands alone under a rooftop array. Nine-level officetel matches the registration."
+  },
+  {
+   "id": "b:-6_0:135",
+   "source": "w686060483-0",
+   "district": "Mapo-gu",
+   "name": "",
+   "previous_m": 6.6,
+   "levels": 2,
+   "kind": 6,
+   "bounds": [
+    -5044.68,
+    855.35,
+    -5032.15,
+    866.28
+   ],
+   "vertices": 6,
+   "register": {
+    "row": 398694,
+    "record": 9065,
+    "metres": 4.5,
+    "floors": 2,
+    "approval": "1985-05-22",
+    "use": "제2종근린생활시설",
+    "label": ""
+   },
+   "overlap": 0.94062,
+   "xy": [
+    -5038.37,
+    860.78
+   ],
+   "url": "https://map.kakao.com/link/map/%EC%A0%9C2%EC%A2%85%EA%B7%BC%EB%A6%B0%EC%83%9D%ED%99%9C%EC%8B%9C%EC%84%A4,37.5662675,126.9198941",
+   "action": "hold",
+   "note": "Shops and homes along two alleys. Cannot match the business to the housing record."
+  },
+  {
+   "id": "b:-8_-1:60",
+   "source": "w691017045-0",
+   "district": "Mapo-gu",
+   "name": "",
+   "previous_m": 13.2,
+   "levels": 4,
+   "kind": 3,
+   "bounds": [
+    -7111.25,
+    -247.53,
+    -7103.09,
+    -233.85
+   ],
+   "vertices": 16,
+   "register": {
+    "row": 403109,
+    "record": 495,
+    "metres": 10.15,
+    "floors": 4,
+    "approval": "2009-02-11",
+    "use": "단독주택",
+    "label": ""
+   },
+   "overlap": 0.90074,
+   "xy": [
+    -7106.86,
+    -241.97
+   ],
+   "url": "https://map.kakao.com/link/map/%EB%8B%A8%EB%8F%85%EC%A3%BC%ED%83%9D,37.5761736,126.8964494",
+   "action": "hold",
+   "note": "Detached-house use conflicts with apartments and current retail strip."
+  },
+  {
+   "id": "b:-8_-1:621",
+   "source": "w691116486-0",
+   "district": "Mapo-gu",
+   "name": "MBC몰 프라자",
+   "previous_m": 9.9,
+   "levels": 3,
+   "kind": 1,
+   "bounds": [
+    -7578.28,
+    -685.41,
+    -7519.05,
+    -629.2
+   ],
+   "vertices": 28,
+   "register": {
+    "row": 404352,
+    "record": 25703,
+    "metres": 20.0,
+    "floors": 3,
+    "approval": "2013-12-05",
+    "use": "제2종근린생활시설",
+    "label": "(주)문화방송"
+   },
+   "overlap": 0.97706,
+   "xy": [
+    -7547.26,
+    -658.05
+   ],
+   "url": "https://map.kakao.com/link/map/MBC%EB%AA%B0%20%ED%94%84%EB%9D%BC%EC%9E%90,37.5799113,126.8914578",
+   "action": "apply",
+   "note": "Distinct oval roof of the plaza on the MBC grounds. Separate from adjoining towers."
+  },
+  {
+   "id": "b:-9_-1:49",
+   "source": "w691122408-0",
+   "district": "Mapo-gu",
+   "name": "상암변전소",
+   "previous_m": 9.9,
+   "levels": 3,
+   "kind": 0,
+   "bounds": [
+    -8779.61,
+    -750.59,
+    -8731.82,
+    -706.73
+   ],
+   "vertices": 9,
+   "register": {
+    "row": 403555,
+    "record": 177,
+    "metres": 17.0,
+    "floors": 3,
+    "approval": "2003-08-08",
+    "use": "제1종근린생활시설",
+    "label": "상암변전소"
+   },
+   "overlap": 0.95719,
+   "xy": [
+    -8756.26,
+    -728.98
+   ],
+   "url": "https://map.kakao.com/link/map/%EC%83%81%EC%95%94%EB%B3%80%EC%A0%84%EC%86%8C,37.5805485,126.8777547",
+   "action": "apply",
+   "note": "The detached, narrow building and register name agree at the tree line."
+  },
+  {
+   "id": "b:-9_-1:100",
+   "source": "w691123305-0",
+   "district": "Mapo-gu",
+   "name": "서부운전면허시험장",
+   "previous_m": 9.9,
+   "levels": 3,
+   "kind": 0,
+   "bounds": [
+    -8432.73,
+    -582.99,
+    -8374.22,
+    -532.64
+   ],
+   "vertices": 12,
+   "register": {
+    "row": 403528,
+    "record": 147,
+    "metres": 18.25,
+    "floors": 3,
+    "approval": "1993-06-30",
+    "use": "업무시설",
+    "label": "서부운전면허시험장(본관동)"
+   },
+   "overlap": 0.94587,
+   "xy": [
+    -8403.38,
+    -557.71
+   ],
+   "url": "https://map.kakao.com/link/map/%EC%84%9C%EB%B6%80%EC%9A%B4%EC%A0%84%EB%A9%B4%ED%97%88%EC%8B%9C%ED%97%98%EC%9E%A5,37.5790100,126.8817544",
+   "action": "apply",
+   "note": "Main licensing office faces the test lot. The dining wing has a separate footprint."
+  },
+  {
+   "id": "b:-9_-1:101",
+   "source": "w691123306-0",
+   "district": "Mapo-gu",
+   "name": "구내식당",
+   "previous_m": 6.6,
+   "levels": 2,
+   "kind": 0,
+   "bounds": [
+    -8487.29,
+    -608.85,
+    -8457.57,
+    -574.95
+   ],
+   "vertices": 12,
+   "register": {
+    "row": 403531,
+    "record": 153,
+    "metres": 10.7,
+    "floors": 2,
+    "approval": "1993-06-30",
+    "use": "업무시설",
+    "label": "서부운전면허시험장(식당동)"
+   },
+   "overlap": 0.90135,
+   "xy": [
+    -8472.66,
+    -591.94
+   ],
+   "url": "https://map.kakao.com/link/map/%EA%B5%AC%EB%82%B4%EC%8B%9D%EB%8B%B9,37.5793175,126.8809691",
+   "action": "apply",
+   "note": "The smaller canteen building lies across the paved court from the licensing office."
+  },
+  {
+   "id": "b:-9_-2:67",
+   "source": "w691121932-0",
+   "district": "Mapo-gu",
+   "name": "한국교통안전공단 상암검사소",
+   "previous_m": 9.9,
+   "levels": 3,
+   "kind": 0,
+   "bounds": [
+    -8231.87,
+    -1441.07,
+    -8161.3,
+    -1346.66
+   ],
+   "vertices": 20,
+   "register": {
+    "row": 404723,
+    "record": 886,
+    "metres": 16.12,
+    "floors": 3,
+    "approval": "2012-10-05",
+    "use": "자동차관련시설",
+    "label": ""
+   },
+   "overlap": 0.92963,
+   "xy": [
+    -8198.94,
+    -1389.39
+   ],
+   "url": "https://map.kakao.com/link/map/%ED%95%9C%EA%B5%AD%EA%B5%90%ED%86%B5%EC%95%88%EC%A0%84%EA%B3%B5%EB%8B%A8%20%EC%83%81%EC%95%94%EA%B2%80%EC%82%AC%EC%86%8C,37.5864810,126.8840715",
+   "action": "apply",
+   "note": "Vehicle inspection hall and its parallel test lanes are distinct from nearby depot sheds."
+  },
+  {
+   "id": "b:-9_10:64",
+   "source": "w508301454-0",
+   "district": "Guro-gu",
+   "name": "",
+   "previous_m": 13.2,
+   "levels": 4,
+   "kind": 1,
+   "bounds": [
+    -8133.07,
+    10059.42,
+    -8123.38,
+    10071.44
+   ],
+   "vertices": 6,
+   "register": {
+    "row": 465494,
+    "record": 13200,
+    "metres": 9.01,
+    "floors": 4,
+    "approval": "1995-12-04",
+    "use": "단독주택",
+    "label": ""
+   },
+   "overlap": 0.91282,
+   "xy": [
+    -8127.86,
+    10064.92
+   ],
+   "url": "https://map.kakao.com/link/map/%EB%8B%A8%EB%8F%85%EC%A3%BC%ED%83%9D,37.4835857,126.8848772",
+   "action": "hold",
+   "note": "Roadside commercial label disagrees with the detached house record."
+  },
+  {
+   "id": "b:17_1:71",
+   "source": "w1481094944-0",
+   "district": "Gangdong-gu",
+   "name": "705동",
+   "previous_m": 46.2,
+   "levels": 14,
+   "kind": 3,
+   "bounds": [
+    17859.42,
+    1068.39,
+    17898.38,
+    1093.66
+   ],
+   "vertices": 12,
+   "register": {
+    "row": 695649,
+    "record": 5177,
+    "metres": 31.25,
+    "floors": 14,
+    "approval": "2009-06-09",
+    "use": "공동주택",
+    "label": "강일리버파크"
+   },
+   "overlap": 0.92302,
+   "xy": [
+    17878.75,
+    1080.68
+   ],
+   "url": "https://map.kakao.com/link/map/705%EB%8F%99,37.5642921,127.1796414",
+   "action": "hold",
+   "note": "Block 705 is identifiable but the proposed height implies only 2.23 m per floor."
+  },
+  {
+   "id": "b:2_-1:18",
+   "source": "w415971815-0",
+   "district": "Jongno-gu",
+   "name": "KT 혜화지사",
+   "previous_m": 23.1,
+   "levels": 7,
+   "kind": 0,
+   "bounds": [
+    2124.17,
+    -382.73,
+    2204.94,
+    -319.8
+   ],
+   "vertices": 20,
+   "register": {
+    "row": 12650,
+    "record": 2,
+    "metres": 43.4,
+    "floors": 7,
+    "approval": "1981-09-01",
+    "use": "제1종근린생활시설",
+    "label": ""
+   },
+   "overlap": 0.95564,
+   "xy": [
+    2166.77,
+    -350.34
+   ],
+   "url": "https://map.kakao.com/link/map/KT%20%ED%98%9C%ED%99%94%EC%A7%80%EC%82%AC,37.5771471,127.0015586",
+   "action": "hold",
+   "note": "KT Hyehwa label visible. Roof is obscured, so keep the existing model."
+  },
+  {
+   "id": "b:4_-3:0",
+   "source": "w172672467-0",
+   "district": "Seongbuk-gu",
+   "name": "화정체육관",
+   "previous_m": 9.9,
+   "levels": 3,
+   "kind": 0,
+   "bounds": [
+    4174.33,
+    -2116.22,
+    4278.24,
+    -2012.55
+   ],
+   "vertices": 54,
+   "register": {
+    "row": 212716,
+    "record": 44317,
+    "metres": 16.75,
+    "floors": 3,
+    "approval": "2006-07-19",
+    "use": "교육연구시설",
+    "label": "종합체육관"
+   },
+   "overlap": 0.95701,
+   "xy": [
+    4223.66,
+    -2069.36
+   ],
+   "url": "https://map.kakao.com/link/map/%ED%99%94%EC%A0%95%EC%B2%B4%EC%9C%A1%EA%B4%80,37.5925893,127.0248718",
+   "action": "apply",
+   "note": "Distinct rounded Hwajeong Gymnasium with central raised roof strip on university grounds."
+  },
+  {
+   "id": "b:4_5:30",
+   "source": "w417343936-0",
+   "district": "Gangnam-gu",
+   "name": "현대",
+   "previous_m": 16.5,
+   "levels": 5,
+   "kind": 0,
+   "bounds": [
+    4409.46,
+    5142.24,
+    4502.43,
+    5234.07
+   ],
+   "vertices": 12,
+   "register": {
+    "row": 642730,
+    "record": 16783,
+    "metres": 33.7,
+    "floors": 5,
+    "approval": "1986-03-27",
+    "use": "판매시설",
+    "label": "현대백화점본점"
+   },
+   "overlap": 0.99233,
+   "xy": [
+    4456.64,
+    5188.86
+   ],
+   "url": "https://map.kakao.com/link/map/%ED%98%84%EB%8C%80,37.5273879,127.0275125",
+   "action": "apply",
+   "note": "Apgujeong main department store at the station intersection. This is separate from the Sinchon branch."
+  },
+  {
+   "id": "b:5_-1:70",
+   "source": "w1280289804-0",
+   "district": "Dongdaemun-gu",
+   "name": "용두변전소",
+   "previous_m": 23.1,
+   "levels": 7,
+   "kind": 3,
+   "bounds": [
+    5471.4,
+    -206.48,
+    5502.64,
+    -166.0
+   ],
+   "vertices": 8,
+   "register": {
+    "row": 133507,
+    "record": 11878,
+    "metres": 29.8,
+    "floors": 7,
+    "approval": "2010-06-29",
+    "use": "제1종근린생활시설",
+    "label": ""
+   },
+   "overlap": 0.95689,
+   "xy": [
+    5487.76,
+    -188.73
+   ],
+   "url": "https://map.kakao.com/link/map/%EC%9A%A9%EB%91%90%EB%B3%80%EC%A0%84%EC%86%8C,37.5756954,127.0391994",
+   "action": "hold",
+   "note": "Current businesses and apartment tag cannot be reconciled with a substation."
+  },
+  {
+   "id": "b:8_-6:25",
+   "source": "w1126563222-0",
+   "district": "Nowon-gu",
+   "name": "",
+   "previous_m": 6.6,
+   "levels": 2,
+   "kind": 1,
+   "bounds": [
+    8769.47,
+    -5117.48,
+    8795.4,
+    -5092.75
+   ],
+   "vertices": 5,
+   "register": {
+    "row": 297207,
+    "record": 49438,
+    "metres": 12.5,
+    "floors": 2,
+    "approval": "1976-05-07",
+    "use": "문화및집회시설",
+    "label": "서울생활사박물관(구치감동)"
+   },
+   "overlap": 0.94654,
+   "xy": [
+    8782.43,
+    -5105.12
+   ],
+   "url": "https://map.kakao.com/link/map/%EC%84%9C%EC%9A%B8%EC%83%9D%ED%99%9C%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80(%EA%B5%AC%EC%B9%98%EA%B0%90%EB%8F%99),37.6198599,127.0765419",
+   "action": "apply",
+   "note": "Museum detention wing is distinct from the long, panelled museum building."
+  },
+  {
+   "id": "b:6_-10:58",
+   "source": "w973026808-0",
+   "district": "Dobong-gu",
+   "name": "301동",
+   "previous_m": 37.0,
+   "levels": 22,
+   "kind": 3,
+   "bounds": [
+    6059.18,
+    -9579.39,
+    6093.46,
+    -9562.42
+   ],
+   "vertices": 4,
+   "register": {
+    "row": 287164,
+    "record": 12657,
+    "metres": 59.5,
+    "floors": 22,
+    "approval": "2001-11-27",
+    "use": "공동주택",
+    "label": "창동3차 현대아파트"
+   },
+   "overlap": 0.90205,
+   "xy": [
+    6076.32,
+    -9570.91
+   ],
+   "url": "https://map.kakao.com/link/map/301%EB%8F%99,37.6599766,127.0458703",
+   "action": "apply",
+   "note": "Building 301 stands between the sports complex and 302. The complex and tower number agree."
+  },
+  {
+   "id": "b:7_1:10",
+   "source": "w1056408548-0",
+   "district": "Dongdaemun-gu",
+   "name": "SI팰리스",
+   "previous_m": 77.0,
+   "levels": 1,
+   "kind": 3,
+   "bounds": [
+    7597.23,
+    1285.51,
+    7625.77,
+    1309.74
+   ],
+   "vertices": 6,
+   "register": {
+    "row": 156147,
+    "record": 34257,
+    "metres": 4.25,
+    "floors": 1,
+    "approval": "1992-07-08",
+    "use": "제1종근린생활시설",
+    "label": ""
+   },
+   "overlap": 0.8977,
+   "xy": [
+    7610.98,
+    1297.57
+   ],
+   "url": "https://map.kakao.com/link/map/SI%ED%8C%B0%EB%A6%AC%EC%8A%A4,37.5623438,127.0632644",
+   "action": "hold",
+   "note": "No clear evidence that a one-floor record from 1992 still describes the current building."
+  },
+  {
+   "id": "b:-1_8:12",
+   "source": "w1384270181-0",
+   "district": "Dongjak-gu",
+   "name": "102동",
+   "previous_m": 34.0,
+   "levels": 9,
+   "kind": 3,
+   "bounds": [
+    -164.48,
+    8940.21,
+    -132.3,
+    8968.77
+   ],
+   "vertices": 18,
+   "register": {
+    "row": 550999,
+    "record": 10639,
+    "metres": 29.8,
+    "floors": 9,
+    "approval": "2009-02-03",
+    "use": "공동주택",
+    "label": "사당 유니드"
+   },
+   "overlap": 0.89366,
+   "xy": [
+    -148.44,
+    8955.62
+   ],
+   "url": "https://map.kakao.com/link/map/102%EB%8F%99,37.4935507,126.9753176",
+   "action": "apply",
+   "note": "Block 102 stands next to the hillside. Complex name and tower location agree."
+  },
+  {
+   "id": "b:-7_-2:146",
+   "source": "w478547240-0",
+   "district": "Eunpyeong-gu",
+   "name": "다베로",
+   "previous_m": 6.6,
+   "levels": 4,
+   "kind": 6,
+   "bounds": [
+    -6323.39,
+    -1133.01,
+    -6300.49,
+    -1114.28
+   ],
+   "vertices": 4,
+   "register": {
+    "row": 343877,
+    "record": 76486,
+    "metres": 13.0,
+    "floors": 4,
+    "approval": "2019-07-04",
+    "use": "단독주택",
+    "label": "다베로"
+   },
+   "overlap": 0.87158,
+   "xy": [
+    -6311.94,
+    -1123.64
+   ],
+   "url": "https://map.kakao.com/link/map/%EB%8B%A4%EB%B2%A0%EB%A1%9C,37.5840938,126.9054592",
+   "action": "hold",
+   "note": "Housing present. Cannot verify the individual name on a row of joined roofs."
+  },
+  {
+   "id": "b:5_-6:11",
+   "source": "w1013680659-0",
+   "district": "Gangbuk-gu",
+   "name": "103",
+   "previous_m": 44.0,
+   "levels": 15,
+   "kind": 3,
+   "bounds": [
+    5680.32,
+    -5863.06,
+    5739.18,
+    -5833.47
+   ],
+   "vertices": 8,
+   "register": {
+    "row": 254546,
+    "record": 18940,
+    "metres": 62.45,
+    "floors": 15,
+    "approval": "1992-11-06",
+    "use": "공동주택",
+    "label": "한양아파트"
+   },
+   "overlap": 0.96161,
+   "xy": [
+    5709.33,
+    -5847.59
+   ],
+   "url": "https://map.kakao.com/link/map/103,37.6265296,127.0417107",
+   "action": "hold",
+   "note": "Block 103 matches. The implied residential floor spacing is unusually large at 4.16 m."
+  },
+  {
+   "id": "b:4_7:76",
+   "source": "w1081707265-0",
+   "district": "Gangnam-gu",
+   "name": "한화꿈에그린1차아파트",
+   "previous_m": 36.3,
+   "levels": 11,
+   "kind": 3,
+   "bounds": [
+    4670.99,
+    7459.85,
+    4756.89,
+    7496.18
+   ],
+   "vertices": 8,
+   "register": {
+    "row": 641398,
+    "record": 25764,
+    "metres": 23.5,
+    "floors": 11,
+    "approval": "2005-05-03",
+    "use": "공동주택",
+    "label": "논현동한화꿈에그린아파트"
+   },
+   "overlap": 0.89447,
+   "xy": [
+    4715.07,
+    7478.06
+   ],
+   "url": "https://map.kakao.com/link/map/%ED%95%9C%ED%99%94%EA%BF%88%EC%97%90%EA%B7%B8%EB%A6%B01%EC%B0%A8%EC%95%84%ED%8C%8C%ED%8A%B8,37.5068238,127.0304416",
+   "action": "hold",
+   "note": "Block 101 matches. Proposed total implies only 2.14 m per floor."
+  },
+  {
+   "id": "b:-13_2:17",
+   "source": "w469404710-0",
+   "district": "Gangseo-gu",
+   "name": "태승 훼미리아파트 2",
+   "previous_m": 46.2,
+   "levels": 12,
+   "kind": 3,
+   "bounds": [
+    -12817.84,
+    2245.97,
+    -12759.42,
+    2273.35
+   ],
+   "vertices": 10,
+   "register": {
+    "row": 445145,
+    "record": 11464,
+    "metres": 34.4,
+    "floors": 12,
+    "approval": "2004-10-28",
+    "use": "공동주택",
+    "label": "태승 훼미리아파트 2"
+   },
+   "overlap": 0.87149,
+   "xy": [
+    -12791.99,
+    2261.24
+   ],
+   "url": "https://map.kakao.com/link/map/%ED%83%9C%EC%8A%B9%20%ED%9B%BC%EB%AF%B8%EB%A6%AC%EC%95%84%ED%8C%8C%ED%8A%B8%202,37.5536870,126.8320129",
+   "action": "apply",
+   "note": "Taeseung Family complex 2, long east-west block alongside the road. Registered name agrees."
+  },
+  {
+   "id": "b:-9_10:37",
+   "source": "w384018494-0",
+   "district": "Geumcheon-gu",
+   "name": "월드메르디앙벤처센터1차",
+   "previous_m": 33.0,
+   "levels": 15,
+   "kind": 1,
+   "bounds": [
+    -8121.95,
+    10674.06,
+    -8024.21,
+    10753.36
+   ],
+   "vertices": 8,
+   "register": {
+    "row": 480560,
+    "record": 17937,
+    "metres": 61.2,
+    "floors": 15,
+    "approval": "2004-01-06",
+    "use": "공장",
+    "label": "월드메르디앙벤처센타"
+   },
+   "overlap": 0.92093,
+   "xy": [
+    -8071.4,
+    10714.55
+   ],
+   "url": "https://map.kakao.com/link/map/%EC%9B%94%EB%93%9C%EB%A9%94%EB%A5%B4%EB%94%94%EC%95%99%EB%B2%A4%EC%B2%98%EC%84%BC%ED%84%B01%EC%B0%A8,37.4777500,126.8855171",
+   "action": "hold",
+   "note": "The business centre appears under a different name on the map. No independent confirmation of the factory record."
+  },
+  {
+   "id": "b:-9_8:23",
+   "source": "w253001749-0",
+   "district": "Guro-gu",
+   "name": "102",
+   "previous_m": 67.0,
+   "levels": 22,
+   "kind": 3,
+   "bounds": [
+    -8490.35,
+    8307.23,
+    -8465.07,
+    8357.32
+   ],
+   "vertices": 7,
+   "register": {
+    "row": 464996,
+    "record": 19389,
+    "metres": 61.7,
+    "floors": 22,
+    "approval": "2001-09-20",
+    "use": "공동주택",
+    "label": "구로중앙하이츠아파트"
+   },
+   "overlap": 0.90097,
+   "xy": [
+    -8481.51,
+    8329.17
+   ],
+   "url": "https://map.kakao.com/link/map/102,37.4991781,126.8808688",
+   "action": "apply",
+   "note": "Guro Jungang Heights 102 forms the eastern row next to the side street."
+  },
+  {
+   "id": "b:-6_11:0",
+   "source": "w799279952-0",
+   "district": "Gwanak-gu",
+   "name": "103동",
+   "previous_m": 26.4,
+   "levels": 8,
+   "kind": 3,
+   "bounds": [
+    -5733.48,
+    11238.39,
+    -5702.62,
+    11283.16
+   ],
+   "vertices": 4,
+   "register": {
+    "row": 591777,
+    "record": 9130,
+    "metres": 50.2,
+    "floors": 8,
+    "approval": "1998-02-27",
+    "use": "공동주택",
+    "label": "신림동쌍용아파트"
+   },
+   "overlap": 0.89953,
+   "xy": [
+    -5718.05,
+    11260.78
+   ],
+   "url": "https://map.kakao.com/link/map/103%EB%8F%99,37.4728432,126.9121904",
+   "action": "hold",
+   "note": "Block 103 matches. Proposed height represents 6.28 m per residential floor."
+  },
+  {
+   "id": "b:9_4:5",
+   "source": "w1209462207-0",
+   "district": "Gwangjin-gu",
+   "name": "블라인드아트홀",
+   "previous_m": 3.3,
+   "levels": 4,
+   "kind": 0,
+   "bounds": [
+    9072.84,
+    4036.92,
+    9086.51,
+    4052.99
+   ],
+   "vertices": 4,
+   "register": {
+    "row": 126850,
+    "record": 14211,
+    "metres": 13.35,
+    "floors": 4,
+    "approval": "1988-11-03",
+    "use": "제1종근린생활시설",
+    "label": ""
+   },
+   "overlap": 0.90525,
+   "xy": [
+    9079.68,
+    4044.95
+   ],
+   "url": "https://map.kakao.com/link/map/%EB%B8%94%EB%9D%BC%EC%9D%B8%EB%93%9C%EC%95%84%ED%8A%B8%ED%99%80,37.5376638,127.0799110",
+   "action": "apply",
+   "note": "Small four-storey building at the Blind Art Hall label on the main road. Old model was one storey tall."
+  },
+  {
+   "id": "b:1_0:22",
+   "source": "w668762961-0",
+   "district": "Jongno-gu",
+   "name": "단성쥬얼리",
+   "previous_m": 26.4,
+   "levels": 10,
+   "kind": 0,
+   "bounds": [
+    1347.66,
+    313.73,
+    1395.53,
+    347.41
+   ],
+   "vertices": 16,
+   "register": {
+    "row": 9062,
+    "record": 18499,
+    "metres": 49.5,
+    "floors": 10,
+    "approval": "2005-01-03",
+    "use": "업무시설",
+    "label": ""
+   },
+   "overlap": 0.95664,
+   "xy": [
+    1370.35,
+    331.84
+   ],
+   "url": "https://map.kakao.com/link/map/%EB%8B%A8%EC%84%B1%EC%A5%AC%EC%96%BC%EB%A6%AC,37.5710190,126.9925318",
+   "action": "hold",
+   "note": "The pin is by a bank across the street from Danseongsa. Hold the office match."
+  },
+  {
+   "id": "b:-2_2:13",
+   "source": "w328442796-0",
+   "district": "Jung-gu",
+   "name": "만리현교회",
+   "previous_m": 19.8,
+   "levels": 6,
+   "kind": 0,
+   "bounds": [
+    -1248.23,
+    2340.94,
+    -1212.97,
+    2377.06
+   ],
+   "vertices": 4,
+   "register": {
+    "row": 49872,
+    "record": 21370,
+    "metres": 33.7,
+    "floors": 6,
+    "approval": "2005-08-09",
+    "use": "종교시설",
+    "label": "만리현교회"
+   },
+   "overlap": 0.87386,
+   "xy": [
+    -1230.6,
+    2359.0
+   ],
+   "url": "https://map.kakao.com/link/map/%EB%A7%8C%EB%A6%AC%ED%98%84%EA%B5%90%ED%9A%8C,37.5528088,126.9630521",
+   "action": "apply",
+   "note": "Manrihyeon Church at the bend. The religious register record carries the same name."
+  },
+  {
+   "id": "b:8_-5:16",
+   "source": "w383460719-0",
+   "district": "Jungnang-gu",
+   "name": "102동",
+   "previous_m": 33.0,
+   "levels": 8,
+   "kind": 3,
+   "bounds": [
+    8481.12,
+    -4346.8,
+    8506.75,
+    -4317.6
+   ],
+   "vertices": 12,
+   "register": {
+    "row": 193653,
+    "record": 521,
+    "metres": 22.2,
+    "floors": 8,
+    "approval": "2009-03-19",
+    "use": "공동주택",
+    "label": "묵동월드메르디앙아파트"
+   },
+   "overlap": 0.92827,
+   "xy": [
+    8491.89,
+    -4332.69
+   ],
+   "url": "https://map.kakao.com/link/map/102%EB%8F%99,37.6129210,127.0732488",
+   "action": "apply",
+   "note": "World Meridian block 102 at the courtyard end. Building identity and floor count agree."
+  },
+  {
+   "id": "b:-3_2:122",
+   "source": "w879299982-0",
+   "district": "Mapo-gu",
+   "name": "서부교회",
+   "previous_m": 16.5,
+   "levels": 5,
+   "kind": 0,
+   "bounds": [
+    -2023.83,
+    2430.87,
+    -1979.19,
+    2457.89
+   ],
+   "vertices": 8,
+   "register": {
+    "row": 377808,
+    "record": 38723,
+    "metres": 28.2,
+    "floors": 5,
+    "approval": "2014-11-20",
+    "use": "종교시설",
+    "label": "기독교대한성결교회 서부교회"
+   },
+   "overlap": 0.86623,
+   "xy": [
+    -2001.43,
+    2444.55
+   ],
+   "url": "https://map.kakao.com/link/map/%EC%84%9C%EB%B6%80%EA%B5%90%ED%9A%8C,37.5520403,126.9543154",
+   "action": "hold",
+   "note": "The library shares the complex. The church label is offset from the pin."
+  },
+  {
+   "id": "b:8_-7:1",
+   "source": "w382499347-0",
+   "district": "Nowon-gu",
+   "name": "100주년기념관",
+   "previous_m": 13.2,
+   "levels": 4,
+   "kind": 0,
+   "bounds": [
+    8893.08,
+    -6332.26,
+    8992.26,
+    -6274.41
+   ],
+   "vertices": 16,
+   "register": {
+    "row": 294801,
+    "record": 43067,
+    "metres": 25.5,
+    "floors": 4,
+    "approval": "2010-02-25",
+    "use": "교육연구시설",
+    "label": "서울과학기술대학교"
+   },
+   "overlap": 0.88666,
+   "xy": [
+    8953.98,
+    -6302.85
+   ],
+   "url": "https://map.kakao.com/link/map/100%EC%A3%BC%EB%85%84%EA%B8%B0%EB%85%90%EA%B4%80,37.6306192,127.0784863",
+   "action": "apply",
+   "note": "Centennial Hall between the track and the student buildings on the science university campus."
+  },
+  {
+   "id": "b:4_9:174",
+   "source": "w676729518-0",
+   "district": "Seocho-gu",
+   "name": "서초동하나님의교회",
+   "previous_m": 28.0,
+   "levels": 5,
+   "kind": 0,
+   "bounds": [
+    4732.2,
+    9908.39,
+    4757.48,
+    9928.19
+   ],
+   "vertices": 4,
+   "register": {
+    "row": 613155,
+    "record": 23908,
+    "metres": 18.8,
+    "floors": 5,
+    "approval": "2005-07-06",
+    "use": "종교시설",
+    "label": "서초동하나님의교회"
+   },
+   "overlap": 0.89269,
+   "xy": [
+    4744.84,
+    9918.29
+   ],
+   "url": "https://map.kakao.com/link/map/%EC%84%9C%EC%B4%88%EB%8F%99%ED%95%98%EB%82%98%EB%8B%98%EC%9D%98%EA%B5%90%ED%9A%8C,37.4849029,127.0307790",
+   "action": "hold",
+   "note": "Church record and the current storefront labels need a separate use check."
+  },
+  {
+   "id": "b:4_-2:0",
+   "source": "w26628701-0",
+   "district": "Seongbuk-gu",
+   "name": "자연계 생활관",
+   "previous_m": 9.9,
+   "levels": 3,
+   "kind": 0,
+   "bounds": [
+    4425.03,
+    -1185.96,
+    4475.39,
+    -1135.58
+   ],
+   "vertices": 56,
+   "register": {
+    "row": 212650,
+    "record": 23289,
+    "metres": 16.8,
+    "floors": 3,
+    "approval": "1999-10-01",
+    "use": "교육연구시설",
+    "label": "애기능생활관"
+   },
+   "overlap": 0.89975,
+   "xy": [
+    4450.23,
+    -1160.78
+   ],
+   "url": "https://map.kakao.com/link/map/%EC%9E%90%EC%97%B0%EA%B3%84%20%EC%83%9D%ED%99%9C%EA%B4%80,37.5844274,127.0274398",
+   "action": "apply",
+   "note": "The distinctive circular Aegineung Hall is identified by the register name on the map."
+  },
+  {
+   "id": "b:5_1:6",
+   "source": "w187178766-0",
+   "district": "Seongdong-gu",
+   "name": "제2의학관",
+   "previous_m": 16.3,
+   "levels": 10,
+   "kind": 0,
+   "bounds": [
+    5735.89,
+    1641.85,
+    5760.03,
+    1704.47
+   ],
+   "vertices": 6,
+   "register": {
+    "row": 87049,
+    "record": 51035,
+    "metres": 37.22,
+    "floors": 10,
+    "approval": "1996-11-14",
+    "use": "교육연구시설",
+    "label": "전문대학박물관"
+   },
+   "overlap": 0.93506,
+   "xy": [
+    5748.23,
+    1672.73
+   ],
+   "url": "https://map.kakao.com/link/map/%EC%A0%9C2%EC%9D%98%ED%95%99%EA%B4%80,37.5589737,127.0421516",
+   "action": "hold",
+   "note": "Medical building and old museum record disagree on use."
+  },
+  {
+   "id": "b:10_6:65",
+   "source": "w606461832-0",
+   "district": "Songpa-gu",
+   "name": "롯데백화점",
+   "previous_m": 39.6,
+   "levels": 33,
+   "kind": 0,
+   "bounds": [
+    10736.96,
+    6839.41,
+    10857.31,
+    6931.25
+   ],
+   "vertices": 17,
+   "register": {
+    "row": 648567,
+    "record": 27958,
+    "metres": 128.65,
+    "floors": 33,
+    "approval": "1989-06-26",
+    "use": "숙박시설",
+    "label": "롯데월드"
+   },
+   "overlap": 0.96016,
+   "xy": [
+    10794.87,
+    6884.26
+   ],
+   "url": "https://map.kakao.com/link/map/%EB%A1%AF%EB%8D%B0%EB%B0%B1%ED%99%94%EC%A0%90,37.5121579,127.0993513",
+   "action": "hold",
+   "note": "Hotel register record must not be applied to the entire department store podium."
+  },
+  {
+   "id": "b:-10_5:67",
+   "source": "w300266832-0",
+   "district": "Yangcheon-gu",
+   "name": "본관",
+   "previous_m": 13.2,
+   "levels": 2,
+   "kind": 0,
+   "bounds": [
+    -9354.59,
+    5891.12,
+    -9263.93,
+    5917.95
+   ],
+   "vertices": 4,
+   "register": {
+    "row": 404891,
+    "record": 20334,
+    "metres": 11.5,
+    "floors": 2,
+    "approval": "2000-10-31",
+    "use": "교육연구시설",
+    "label": "목동중학교(체육관겸다목적실)"
+   },
+   "overlap": 0.89108,
+   "xy": [
+    -9309.13,
+    5904.5
+   ],
+   "url": "https://map.kakao.com/link/map/%EB%B3%B8%EA%B4%80,37.5209592,126.8714884",
+   "action": "hold",
+   "note": "The school main block is distinct from the gym and multi-purpose room named by the record."
+  },
+  {
+   "id": "b:-8_6:5",
+   "source": "w260251281-0",
+   "district": "Yeongdeungpo-gu",
+   "name": "Homeplus",
+   "previous_m": 13.2,
+   "levels": 5,
+   "kind": 0,
+   "bounds": [
+    -7224.59,
+    6160.42,
+    -7095.54,
+    6264.12
+   ],
+   "vertices": 8,
+   "register": {
+    "row": 507530,
+    "record": 3048,
+    "metres": 27.7,
+    "floors": 5,
+    "approval": "2001-11-28",
+    "use": "판매시설",
+    "label": "홈플러스 영등포점"
+   },
+   "overlap": 0.88826,
+   "xy": [
+    -7162.28,
+    6212.1
+   ],
+   "url": "https://map.kakao.com/link/map/Homeplus,37.5181960,126.8958212",
+   "action": "apply",
+   "note": "Homeplus and its roof parking deck fill a single retail block on the reviewed plot."
+  },
+  {
+   "id": "b:-1_5:9",
+   "source": "w363982489-0",
+   "district": "Yongsan-gu",
+   "name": "101",
+   "previous_m": 120.0,
+   "levels": 40,
+   "kind": 3,
+   "bounds": [
+    -603.65,
+    5448.05,
+    -553.67,
+    5498.12
+   ],
+   "vertices": 4,
+   "register": {
+    "row": 65874,
+    "record": 26033,
+    "metres": 135.0,
+    "floors": 40,
+    "approval": "2009-05-15",
+    "use": "공동주택",
+    "label": "파크타워"
+   },
+   "overlap": 0.9365,
+   "xy": [
+    -578.61,
+    5473.06
+   ],
+   "url": "https://map.kakao.com/link/map/101,37.5248349,126.9704419",
+   "action": "apply",
+   "note": "Park Tower block 101 with a distinctive four-corner frame and central green rooftop."
+  }
+ ]
+}

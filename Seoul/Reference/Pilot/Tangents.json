@@ -1,0 +1,558 @@
+[
+ {
+  "edges": [
+   231097,
+   231203
+  ],
+  "ways": [
+   377770279,
+   377770279
+  ],
+  "road": "수색로",
+  "tangents_m": [
+   -1.6,
+   -1.0
+  ],
+  "measurements": [
+   {
+    "origin": "junction-2431",
+    "east_m": -6223.359,
+    "south_m": -134.263,
+    "edge": 231097
+   }
+  ],
+  "obstruction": "g60598",
+  "estimated_clearance_m": 0.4,
+  "basis": "Probe sweep against solid footprints and posts. Fitted steering only on this turn."
+ },
+ {
+  "edges": [
+   488465,
+   488071
+  ],
+  "ways": [
+   380080703,
+   37400745
+  ],
+  "road": "오패산로79길",
+  "tangents_m": [
+   -1.6,
+   -1.0
+  ],
+  "measurements": [
+   {
+    "origin": "exit-3401474887",
+    "east_m": 4169.426,
+    "south_m": -6884.988,
+    "edge": 488465
+   },
+   {
+    "origin": "exit-3401474889",
+    "east_m": 4169.428,
+    "south_m": -6884.988,
+    "edge": 488465
+   },
+   {
+    "origin": "bus-108000004",
+    "east_m": 4169.475,
+    "south_m": -6884.76,
+    "edge": 488465
+   },
+   {
+    "origin": "bus-108900072",
+    "east_m": 4169.4,
+    "south_m": -6885.023,
+    "edge": 488465
+   },
+   {
+    "origin": "bus-108900178",
+    "east_m": 4169.397,
+    "south_m": -6885.023,
+    "edge": 488465
+   }
+  ],
+  "obstruction": "Alley pole 4167.402 -6883.443",
+  "estimated_clearance_m": 0.21,
+  "basis": "Probe sweep against solid footprints and posts. Fitted steering only on this turn."
+ },
+ {
+  "edges": [
+   173600,
+   171528
+  ],
+  "ways": [
+   1212005371,
+   378570051
+  ],
+  "road": "",
+  "tangents_m": [
+   1.2,
+   0.6
+  ],
+  "measurements": [
+   {
+    "origin": "bus-111000917",
+    "east_m": -4684.833,
+    "south_m": -4801.944,
+    "edge": 173600
+   },
+   {
+    "origin": "bus-111000930",
+    "east_m": -4684.855,
+    "south_m": -4801.921,
+    "edge": 173600
+   }
+  ],
+  "obstruction": "g23174-7",
+  "estimated_clearance_m": 0.19,
+  "basis": "Probe sweep against solid footprints and posts. Fitted steering only on this turn."
+ },
+ {
+  "edges": [
+   591233,
+   594910
+  ],
+  "ways": [
+   379781950,
+   379781910
+  ],
+  "road": "망우로23길",
+  "tangents_m": [
+   -0.8,
+   -0.6
+  ],
+  "measurements": [
+   {
+    "origin": "bike-4117",
+    "east_m": 7853.128,
+    "south_m": -2005.568,
+    "edge": 594910
+   }
+  ],
+  "obstruction": "building at 7853.158 -2005.642",
+  "estimated_clearance_m": 0.67,
+  "basis": "Probe sweep against solid footprints and posts. Fitted steering only on this turn."
+ },
+ {
+  "edges": [
+   305636,
+   305288
+  ],
+  "ways": [
+   419534364,
+   393900506
+  ],
+  "road": "동작대로33길",
+  "tangents_m": [
+   -0.6,
+   0.0
+  ],
+  "measurements": [
+   {
+    "origin": "bus-119000288",
+    "east_m": 428.884,
+    "south_m": 9401.872,
+    "edge": 305636
+   },
+   {
+    "origin": "bus-119000289",
+    "east_m": 428.864,
+    "south_m": 9401.87,
+    "edge": 305636
+   },
+   {
+    "origin": "bus-119900204",
+    "east_m": 428.788,
+    "south_m": 9401.862,
+    "edge": 305636
+   }
+  ],
+  "obstruction": "building at 428.710 9401.842",
+  "estimated_clearance_m": 0.57,
+  "basis": "Probe sweep against solid footprints and posts. Fitted steering only on this turn."
+ },
+ {
+  "edges": [
+   283355,
+   284085
+  ],
+  "ways": [
+   440188366,
+   440188367
+  ],
+  "road": "구로동로20길 인근",
+  "tangents_m": [
+   -0.8,
+   -0.2
+  ],
+  "measurements": [
+   {
+    "origin": "junction-30203",
+    "east_m": -8118.805,
+    "south_m": 9505.497,
+    "edge": 283355
+   }
+  ],
+  "obstruction": "g11098-13",
+  "estimated_clearance_m": 0.61,
+  "basis": "Four steering and pace variants checked against collision probes, mapped buildings and poles. Footprints unchanged."
+ },
+ {
+  "edges": [
+   481142,
+   480376
+  ],
+  "ways": [
+   380312413,
+   37401109
+  ],
+  "road": "삼양로9길",
+  "tangents_m": [
+   0.0,
+   -1.0
+  ],
+  "measurements": [
+   {
+    "origin": "bus-107900282",
+    "east_m": 4057.441,
+    "south_m": -3856.204,
+    "edge": 481142
+   }
+  ],
+  "obstruction": "g27349-7",
+  "estimated_clearance_m": 0.66,
+  "basis": "Four steering and pace variants checked against collision probes, mapped buildings and poles. Footprints unchanged.",
+  "supersedes": {
+   "edges": [
+    481142,
+    480376
+   ],
+   "way": 380312413,
+   "road": "삼양로9길",
+   "angle_deg": 90,
+   "east": 4062.171142578125,
+   "south": -3855.711669921875,
+   "turn_distance_m": 9.12,
+   "origin": "bus-107900118",
+   "sample": 10061,
+   "walk": 72426,
+   "source": 42710,
+   "near_m": 0.36,
+   "style": 2,
+   "observations": 12,
+   "pass": "47J",
+   "reason": "footway proximity",
+   "approach": "turn",
+   "offset_m": -1.2,
+   "peak_m": 0.535,
+   "pre_swept_m": 0.0,
+   "post_swept_m": 0.908
+  }
+ },
+ {
+  "edges": [
+   249675,
+   249710
+  ],
+  "ways": [
+   276956386,
+   276953051
+  ],
+  "road": "버드나루로15길",
+  "tangents_m": [
+   -1.2,
+   -1.2
+  ],
+  "measurements": [
+   {
+    "origin": "junction-3745",
+    "east_m": -6080.779,
+    "south_m": 5329.619,
+    "edge": 249675
+   }
+  ],
+  "obstruction": "pole near -6078.362,5329.808",
+  "estimated_clearance_m": 0.55,
+  "basis": "Four steering and pace variants checked against collision probes, mapped buildings and poles. Footprints unchanged."
+ },
+ {
+  "edges": [
+   667099,
+   667154
+  ],
+  "ways": [
+   1122882912,
+   1122882905
+  ],
+  "road": "신내로23길",
+  "tangents_m": [
+   -1.0,
+   -0.4
+  ],
+  "measurements": [
+   {
+    "origin": "bus-106000274",
+    "east_m": 9640.59,
+    "south_m": -4953.69,
+    "edge": 667099
+   },
+   {
+    "origin": "bus-106000272",
+    "east_m": 9640.483,
+    "south_m": -4953.572,
+    "edge": 667099
+   },
+   {
+    "origin": "bus-106000329",
+    "east_m": 9639.359,
+    "south_m": -4952.692,
+    "edge": 667160
+   }
+  ],
+  "obstruction": "g5454-6",
+  "estimated_clearance_m": 0.61,
+  "basis": "Four steering and pace variants checked against collision probes, mapped buildings and poles. Footprints unchanged."
+ },
+ {
+  "edges": [
+   23301,
+   22477
+  ],
+  "ways": [
+   477215973,
+   477216011
+  ],
+  "road": "우장산로10길",
+  "tangents_m": [
+   -0.2,
+   0.2
+  ],
+  "measurements": [
+   {
+    "origin": "dong-11500615",
+    "east_m": -11775.0,
+    "south_m": 2219.4,
+    "edge": 23301
+   }
+  ],
+  "obstruction": "oncoming vehicle at -11769.62,2220.37",
+  "estimated_clearance_m": 0.64,
+  "basis": "Four steering and pace variants checked against collision probes, mapped buildings and poles. Footprints unchanged. The limiting clearance is to the observed opposing car, tested at both affected origins.",
+  "supersedes": {
+   "edges": [
+    23301,
+    22477
+   ],
+   "way": 477215973,
+   "road": "우장산로10길",
+   "reason": "lateral",
+   "approach": "turn",
+   "angle_deg": 99.64,
+   "turn_distance_m": 5.88,
+   "east": -11779.336,
+   "south": 2221.146,
+   "origin": "walk-7-5",
+   "sample": 21413,
+   "peak_m": 0.715,
+   "observations": 1,
+   "offset_m": -2.09,
+   "prediction_m": 0.2672,
+   "baseline_m": 0.9573,
+   "pass": "20"
+  }
+ },
+ {
+  "edges": [
+   478926,
+   478825
+  ],
+  "ways": [
+   379553664,
+   416461517
+  ],
+  "road": "종암로19길",
+  "tangents_m": [
+   -1.6,
+   0.4
+  ],
+  "measurements": [
+   {
+    "origin": "bus-107900010",
+    "east_m": 4599.362,
+    "south_m": -2886.392,
+    "edge": 478926
+   },
+   {
+    "origin": "bus-107900114",
+    "east_m": 4599.362,
+    "south_m": -2886.392,
+    "edge": 478926
+   },
+   {
+    "origin": "bus-107900072",
+    "east_m": 4600.66,
+    "south_m": -2884.19,
+    "edge": 478825
+   },
+   {
+    "origin": "bus-107900116",
+    "east_m": 4600.63,
+    "south_m": -2884.16,
+    "edge": 478825
+   }
+  ],
+  "obstruction": "oncoming vehicle at 4601.50,-2890.96",
+  "estimated_clearance_m": 0.96,
+  "basis": "종암로19길 into 종암로25길. Check the turn across 12 matching origins and four speed or steering settings. A re-fit at the same road centre reduced the largest simulated excursion outside the two road strips from 1.196 m to 0.510 m. The closest modeled separation from the observed opposing car was 0.973 m. The aerial confirms the paved turn at this junction. No width, building, direction, opposing path or right of way is changed.",
+  "supersedes": {
+   "edges": [
+    478926,
+    478825
+   ],
+   "way": 379553664,
+   "road": "종암로19길",
+   "angle_deg": 100,
+   "east": 4599.00927734375,
+   "south": -2881.279296875,
+   "turn_distance_m": 6.96,
+   "origin": "bus-107900001",
+   "sample": 9961,
+   "walk": 5257,
+   "source": 7545,
+   "near_m": 1.292,
+   "style": 7,
+   "observations": 12,
+   "pass": "47K",
+   "reason": "crossing approach",
+   "approach": "turn",
+   "offset_m": -1.8,
+   "peak_m": 0.883,
+   "pre_swept_m": 0.393,
+   "post_swept_m": 0.565
+  },
+  "comparison": {
+   "approaches": 12,
+   "variants": 4,
+   "choices": 265,
+   "original": [
+    0.0,
+    0.8
+   ],
+   "initial_gap_m": 1.228,
+   "legacy_peak_m": 1.196,
+   "model_peak_m": 0.51,
+   "opposing_gap_m": 0.973,
+   "aerial_tile": [
+    19,
+    447143,
+    202970
+   ],
+   "review": "VWorld",
+   "date": "unknown"
+  }
+ },
+ {
+  "edges": [
+   223224,
+   223199
+  ],
+  "ways": [
+   532458280,
+   525873163
+  ],
+  "road": "여의서로",
+  "tangents_m": [
+   0.0,
+   0.6
+  ],
+  "measurements": [
+   {
+    "origin": "access-126-8",
+    "east_m": -5514.4,
+    "south_m": 4499.6,
+    "edge": 223224
+   }
+  ],
+  "obstruction": "oncoming vehicle at -5508.83,4497.11",
+  "estimated_clearance_m": 0.99,
+  "basis": "Four steering and pace variants checked against collision probes, mapped buildings and poles. Footprints unchanged. The limiting clearance is to the observed opposing car, checked alongside the following vehicle.",
+  "supersedes": {
+   "edges": [
+    223224,
+    223199
+   ],
+   "way": 532458280,
+   "road": "",
+   "angle_deg": 92,
+   "east": -5516.84521484375,
+   "south": 4503.755859375,
+   "turn_distance_m": 6.22,
+   "origin": "access-126-8",
+   "sample": 6430,
+   "walk": 43990,
+   "source": 1524794104,
+   "near_m": 0.0,
+   "style": 4,
+   "observations": 3,
+   "pass": "47J",
+   "reason": "footway proximity",
+   "approach": "turn",
+   "offset_m": -1.2,
+   "peak_m": 0.886,
+   "pre_swept_m": 0.0,
+   "post_swept_m": 0.0
+  }
+ },
+ {
+  "edges": [
+   236525,
+   236528
+  ],
+  "ways": [
+   378968903,
+   463178279
+  ],
+  "road": "서오릉로17길",
+  "tangents_m": [
+   0.4,
+   -0.8
+  ],
+  "measurements": [
+   {
+    "origin": "bus-111900146",
+    "east_m": -6074.408,
+    "south_m": -4303.331,
+    "edge": 236525
+   }
+  ],
+  "obstruction": "modelled alley pole at -6074.102,-4302.226",
+  "estimated_clearance_m": 0.47,
+  "basis": "Four steering and pace variants checked against collision probes, mapped buildings and poles. Footprints unchanged. The pole is decorative. VWorld z19 tiles 446967/202946 and 446967/202947 show the corner, with no evidence for an exact pole survey. The correction is limited to the sharp turn from the north. The parallel through approach keeps its original course."
+ },
+ {
+  "edges": [
+   101830,
+   101819
+  ],
+  "ways": [
+   38872118,
+   38872117
+  ],
+  "road": "새창로45길 → 원효로64길",
+  "tangents_m": [
+   -0.8,
+   -1.0
+  ],
+  "measurements": [
+   {
+    "origin": "bus-102900087",
+    "east_m": -1099.072,
+    "south_m": 4347.406,
+    "edge": 101830
+   }
+  ],
+  "obstruction": "northeast corner, building g16736-2",
+  "estimated_clearance_m": 0.7,
+  "basis": "Four steering and pace variants checked against collision probes, mapped buildings and poles. Footprints unchanged. The narrow right turn is visible in the VWorld z19 aerial tile 447049/203089. The swept car previously reached the northeastern building corner. Keep both roads and that building intact."
+ }
+]

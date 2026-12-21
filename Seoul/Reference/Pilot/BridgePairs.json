@@ -1,0 +1,4783 @@
+{
+ "method": "Positive bridge levels on both intersecting OSM ways. Surface heights are modeled. Layer numbers describe order only. Keep the existing surface ties. No inferred transport access.",
+ "source": "https://www.openstreetmap.org/copyright",
+ "aerial": "https://www.vworld.kr/",
+ "guro": "https://news.seoul.go.kr/citybuild/archives/201587",
+ "bridges": "https://news.seoul.go.kr/safe/archives/29950",
+ "model": "LP on vertex elevations with pinned ground, grade and deck crossing constraints. Local DEM bank fit under Olympic-daero beside Hangang Bridge. Width checks use offset paths on the same pair of ways.",
+ "upstream_graph": "621bfe499f6b28854206c1737377c111d1263f729771246880680de00bd2a12c",
+ "tags": "95417a1620dc6d1c9e8821fbd7c00587d6b30dbb21b1367b446985165a230e68",
+ "atlas": "2810b21b286dfa533b080d09bd1559025b87768c17c73970e3c7c0c94c870329",
+ "binary": "2d1ceaceda9c5dcf10a46d613136182276cfe9805fdd220a1283399e3a7bdfe3",
+ "surface": "d9d55bb2f998a71dd0cce964937660cff78af391f3bdf8cad6e8525d43744e72",
+ "optimizer": "scipy 1.18.1",
+ "ground": [
+  65370689,
+  65370729,
+  228476234,
+  228476242,
+  1384129336
+ ],
+ "max_grade": 0.08,
+ "vertices": 455,
+ "edges": 486,
+ "bindings": 486,
+ "ends": 11,
+ "target_m": 6.1,
+ "tested": 217,
+ "reviewed": 32,
+ "samples": 765,
+ "minimum_m": 5.836,
+ "prior": [
+  {
+   "upper": 613198,
+   "lower": 614668,
+   "before_m": 6.37,
+   "model_m": 6.588
+  },
+  {
+   "upper": 613202,
+   "lower": 613586,
+   "before_m": 7.294,
+   "model_m": 9.887
+  },
+  {
+   "upper": 613495,
+   "lower": 614665,
+   "before_m": 8.554,
+   "model_m": 8.358
+  },
+  {
+   "upper": 613496,
+   "lower": 613535,
+   "before_m": 7.68,
+   "model_m": 7.665
+  },
+  {
+   "upper": 613575,
+   "lower": 613247,
+   "before_m": 10.468,
+   "model_m": 8.843
+  },
+  {
+   "upper": 613575,
+   "lower": 613248,
+   "before_m": 9.686,
+   "model_m": 8.963
+  },
+  {
+   "upper": 613599,
+   "lower": 613535,
+   "before_m": 10.75,
+   "model_m": 10.748
+  },
+  {
+   "upper": 613600,
+   "lower": 614665,
+   "before_m": 11.088,
+   "model_m": 11.083
+  },
+  {
+   "upper": 614610,
+   "lower": 614665,
+   "before_m": 11.972,
+   "model_m": 11.547
+  },
+  {
+   "upper": 614612,
+   "lower": 613535,
+   "before_m": 11.239,
+   "model_m": 11.065
+  },
+  {
+   "upper": 614662,
+   "lower": 613247,
+   "before_m": 12.043,
+   "model_m": 9.274
+  },
+  {
+   "upper": 614663,
+   "lower": 613248,
+   "before_m": 10.932,
+   "model_m": 9.457
+  }
+ ],
+ "pairs": [
+  {
+   "upper": 8870,
+   "lower": 686775,
+   "upper_way": 475807863,
+   "lower_way": 204144679,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -10020.568,
+   "south": -179.814,
+   "before_m": 8.985,
+   "model_m": 8.985,
+   "reviewed": false,
+   "upper_edges": [
+    8870
+   ],
+   "lower_edges": [
+    686775
+   ]
+  },
+  {
+   "upper": 103952,
+   "lower": 104127,
+   "upper_way": 65370689,
+   "lower_way": 228476234,
+   "upper_name": "양녕로",
+   "lower_name": "올림픽대로",
+   "high": 2,
+   "low": 1,
+   "east": -1808.403,
+   "south": 6677.823,
+   "before_m": -11.035,
+   "model_m": 6.455,
+   "reviewed": true,
+   "upper_edges": [
+    103952
+   ],
+   "lower_edges": [
+    104127
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 103953,
+   "lower": 104765,
+   "upper_way": 65370689,
+   "lower_way": 1384129336,
+   "upper_name": "양녕로",
+   "lower_name": "올림픽대로",
+   "high": 2,
+   "low": 1,
+   "east": -1802.214,
+   "south": 6666.911,
+   "before_m": -8.543,
+   "model_m": 6.457,
+   "reviewed": true,
+   "upper_edges": [
+    103953
+   ],
+   "lower_edges": [
+    104765
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 103954,
+   "lower": 104270,
+   "upper_way": 65370689,
+   "lower_way": 228476242,
+   "upper_name": "양녕로",
+   "lower_name": "올림픽대로",
+   "high": 2,
+   "low": 1,
+   "east": -1795.185,
+   "south": 6654.517,
+   "before_m": -6.204,
+   "model_m": 7.044,
+   "reviewed": true,
+   "upper_edges": [
+    103954
+   ],
+   "lower_edges": [
+    104270
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 104031,
+   "lower": 104272,
+   "upper_way": 65370729,
+   "lower_way": 228476242,
+   "upper_name": "양녕로",
+   "lower_name": "올림픽대로",
+   "high": 2,
+   "low": 1,
+   "east": -1820.184,
+   "south": 6643.276,
+   "before_m": -6.411,
+   "model_m": 7.262,
+   "reviewed": true,
+   "upper_edges": [
+    104031
+   ],
+   "lower_edges": [
+    104272
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 104032,
+   "lower": 104762,
+   "upper_way": 65370729,
+   "lower_way": 1384129336,
+   "upper_name": "양녕로",
+   "lower_name": "올림픽대로",
+   "high": 2,
+   "low": 1,
+   "east": -1827.492,
+   "south": 6656.1,
+   "before_m": -9.445,
+   "model_m": 6.405,
+   "reviewed": true,
+   "upper_edges": [
+    104032
+   ],
+   "lower_edges": [
+    104762
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 104033,
+   "lower": 104124,
+   "upper_way": 65370729,
+   "lower_way": 228476234,
+   "upper_name": "양녕로",
+   "lower_name": "올림픽대로",
+   "high": 2,
+   "low": 1,
+   "east": -1833.732,
+   "south": 6667.05,
+   "before_m": -10.398,
+   "model_m": 6.137,
+   "reviewed": true,
+   "upper_edges": [
+    104033
+   ],
+   "lower_edges": [
+    104124
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 124076,
+   "lower": 124991,
+   "upper_way": 203981110,
+   "lower_way": 516417599,
+   "upper_name": "",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": -2273.271,
+   "south": 4914.132,
+   "before_m": 1.311,
+   "model_m": 6.98,
+   "reviewed": true,
+   "upper_edges": [
+    124076
+   ],
+   "lower_edges": [
+    124991
+   ],
+   "samples": 24,
+   "min_sample_m": 6.19
+  },
+  {
+   "upper": 124123,
+   "lower": 124990,
+   "upper_way": 204683967,
+   "lower_way": 516417599,
+   "upper_name": "여의대방로",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": -2275.357,
+   "south": 4911.617,
+   "before_m": 5.659,
+   "model_m": 11.599,
+   "reviewed": true,
+   "upper_edges": [
+    124123
+   ],
+   "lower_edges": [
+    124990
+   ],
+   "samples": 24,
+   "min_sample_m": 10.94
+  },
+  {
+   "upper": 124393,
+   "lower": 125576,
+   "upper_way": 452379109,
+   "lower_way": 1414486731,
+   "upper_name": "청파로",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": -2197.909,
+   "south": 4864.653,
+   "before_m": 12.146,
+   "model_m": 12.146,
+   "reviewed": false,
+   "upper_edges": [
+    124393
+   ],
+   "lower_edges": [
+    125576
+   ]
+  },
+  {
+   "upper": 124807,
+   "lower": 124989,
+   "upper_way": 475173550,
+   "lower_way": 516417599,
+   "upper_name": "",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": -2284.384,
+   "south": 4900.731,
+   "before_m": -0.335,
+   "model_m": 6.509,
+   "reviewed": true,
+   "upper_edges": [
+    124807
+   ],
+   "lower_edges": [
+    124989
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 125498,
+   "lower": 125577,
+   "upper_way": 1307413156,
+   "lower_way": 1414486731,
+   "upper_name": "청파로",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": -2206.033,
+   "south": 4855.178,
+   "before_m": 12.021,
+   "model_m": 12.021,
+   "reviewed": false,
+   "upper_edges": [
+    125498
+   ],
+   "lower_edges": [
+    125577
+   ]
+  },
+  {
+   "upper": 125527,
+   "lower": 125577,
+   "upper_way": 1307413162,
+   "lower_way": 1414486731,
+   "upper_name": "",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": -2204.217,
+   "south": 4857.296,
+   "before_m": 12.024,
+   "model_m": 12.024,
+   "reviewed": false,
+   "upper_edges": [
+    125527
+   ],
+   "lower_edges": [
+    125577
+   ]
+  },
+  {
+   "upper": 125536,
+   "lower": 124989,
+   "upper_way": 1307413162,
+   "lower_way": 516417599,
+   "upper_name": "",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": -2281.006,
+   "south": 4904.804,
+   "before_m": 4.509,
+   "model_m": 11.12,
+   "reviewed": true,
+   "upper_edges": [
+    125536
+   ],
+   "lower_edges": [
+    124989
+   ],
+   "samples": 24,
+   "min_sample_m": 10.527
+  },
+  {
+   "upper": 132045,
+   "lower": 133881,
+   "upper_way": 203924737,
+   "lower_way": 1512633790,
+   "upper_name": "내부순환로",
+   "lower_name": "연희로",
+   "high": 2,
+   "low": 1,
+   "east": -3608.161,
+   "south": -657.088,
+   "before_m": 10.657,
+   "model_m": 10.657,
+   "reviewed": false,
+   "upper_edges": [
+    132045
+   ],
+   "lower_edges": [
+    133881
+   ]
+  },
+  {
+   "upper": 132046,
+   "lower": 133534,
+   "upper_way": 203924737,
+   "lower_way": 1004279085,
+   "upper_name": "내부순환로",
+   "lower_name": "연희로",
+   "high": 2,
+   "low": 1,
+   "east": -3599.276,
+   "south": -662.807,
+   "before_m": 10.497,
+   "model_m": 10.497,
+   "reviewed": false,
+   "upper_edges": [
+    132046
+   ],
+   "lower_edges": [
+    133534
+   ]
+  },
+  {
+   "upper": 132084,
+   "lower": 133507,
+   "upper_way": 203924737,
+   "lower_way": 663494434,
+   "upper_name": "내부순환로",
+   "lower_name": "모래내로",
+   "high": 2,
+   "low": 1,
+   "east": -3509.641,
+   "south": -955.282,
+   "before_m": 9.755,
+   "model_m": 9.755,
+   "reviewed": false,
+   "upper_edges": [
+    132084
+   ],
+   "lower_edges": [
+    133507,
+    133509
+   ]
+  },
+  {
+   "upper": 133712,
+   "lower": 133512,
+   "upper_way": 1442862648,
+   "lower_way": 663494434,
+   "upper_name": "내부순환로",
+   "lower_name": "모래내로",
+   "high": 2,
+   "low": 1,
+   "east": -3519.876,
+   "south": -945.816,
+   "before_m": 10.946,
+   "model_m": 10.946,
+   "reviewed": false,
+   "upper_edges": [
+    133712
+   ],
+   "lower_edges": [
+    133512,
+    133513
+   ]
+  },
+  {
+   "upper": 133747,
+   "lower": 133535,
+   "upper_way": 1442862648,
+   "lower_way": 1004279085,
+   "upper_name": "내부순환로",
+   "lower_name": "연희로",
+   "high": 2,
+   "low": 1,
+   "east": -3598.135,
+   "south": -676.439,
+   "before_m": 10.128,
+   "model_m": 10.128,
+   "reviewed": false,
+   "upper_edges": [
+    133747
+   ],
+   "lower_edges": [
+    133535
+   ]
+  },
+  {
+   "upper": 133748,
+   "lower": 133879,
+   "upper_way": 1442862648,
+   "lower_way": 1512633790,
+   "upper_name": "내부순환로",
+   "lower_name": "연희로",
+   "high": 2,
+   "low": 1,
+   "east": -3607.485,
+   "south": -668.856,
+   "before_m": 10.298,
+   "model_m": 10.298,
+   "reviewed": false,
+   "upper_edges": [
+    133748
+   ],
+   "lower_edges": [
+    133879
+   ]
+  },
+  {
+   "upper": 134048,
+   "lower": 133952,
+   "upper_way": 204781416,
+   "lower_way": 51196068,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -3614.249,
+   "south": -1589.863,
+   "before_m": 12.439,
+   "model_m": 12.439,
+   "reviewed": false,
+   "upper_edges": [
+    134048
+   ],
+   "lower_edges": [
+    133952,
+    133953
+   ]
+  },
+  {
+   "upper": 135775,
+   "lower": 133944,
+   "upper_way": 1026961062,
+   "lower_way": 51196068,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -3586.299,
+   "south": -1558.79,
+   "before_m": 10.801,
+   "model_m": 10.801,
+   "reviewed": false,
+   "upper_edges": [
+    135775
+   ],
+   "lower_edges": [
+    133944,
+    133945
+   ]
+  },
+  {
+   "upper": 155399,
+   "lower": 155352,
+   "upper_way": 475189351,
+   "lower_way": 474754679,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -3295.18,
+   "south": 3839.321,
+   "before_m": 3.437,
+   "model_m": 6.12,
+   "reviewed": true,
+   "upper_edges": [
+    155399
+   ],
+   "lower_edges": [
+    155352
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 155818,
+   "lower": 156070,
+   "upper_way": 331322573,
+   "lower_way": 516948889,
+   "upper_name": "",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": -3155.038,
+   "south": 4142.904,
+   "before_m": -1.12,
+   "model_m": 6.825,
+   "reviewed": true,
+   "upper_edges": [
+    155818
+   ],
+   "lower_edges": [
+    156070
+   ],
+   "samples": 24,
+   "min_sample_m": 5.945
+  },
+  {
+   "upper": 156108,
+   "lower": 156074,
+   "upper_way": 650930758,
+   "lower_way": 516948889,
+   "upper_name": "마포대로",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": -3139.362,
+   "south": 4170.843,
+   "before_m": 2.143,
+   "model_m": 12.762,
+   "reviewed": true,
+   "upper_edges": [
+    156108
+   ],
+   "lower_edges": [
+    156074
+   ],
+   "samples": 24,
+   "min_sample_m": 11.455
+  },
+  {
+   "upper": 156138,
+   "lower": 156071,
+   "upper_way": 931397912,
+   "lower_way": 516948889,
+   "upper_name": "마포대로",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": -3151.708,
+   "south": 4148.838,
+   "before_m": 3.315,
+   "model_m": 11.832,
+   "reviewed": true,
+   "upper_edges": [
+    156138
+   ],
+   "lower_edges": [
+    156071
+   ],
+   "samples": 24,
+   "min_sample_m": 10.959
+  },
+  {
+   "upper": 156146,
+   "lower": 156075,
+   "upper_way": 1029213409,
+   "lower_way": 516948889,
+   "upper_name": "",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": -3134.005,
+   "south": 4180.392,
+   "before_m": -4.527,
+   "model_m": 6.542,
+   "reviewed": true,
+   "upper_edges": [
+    156146
+   ],
+   "lower_edges": [
+    156075
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 163530,
+   "lower": 163785,
+   "upper_way": 203924737,
+   "lower_way": 246164670,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -4460.773,
+   "south": -157.261,
+   "before_m": 10.4,
+   "model_m": 10.4,
+   "reviewed": false,
+   "upper_edges": [
+    163530
+   ],
+   "lower_edges": [
+    163785,
+    163786
+   ]
+  },
+  {
+   "upper": 163582,
+   "lower": 163768,
+   "upper_way": 203924737,
+   "lower_way": 246164665,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -4059.357,
+   "south": -420.755,
+   "before_m": 7.841,
+   "model_m": 7.841,
+   "reviewed": false,
+   "upper_edges": [
+    163582
+   ],
+   "lower_edges": [
+    163768,
+    163769
+   ]
+  },
+  {
+   "upper": 165909,
+   "lower": 163764,
+   "upper_way": 1442862648,
+   "lower_way": 246164665,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -4072.958,
+   "south": -427.15,
+   "before_m": 9.865,
+   "model_m": 9.865,
+   "reviewed": false,
+   "upper_edges": [
+    165909
+   ],
+   "lower_edges": [
+    163764,
+    163765
+   ]
+  },
+  {
+   "upper": 165960,
+   "lower": 163787,
+   "upper_way": 1442862648,
+   "lower_way": 246164670,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -4468.012,
+   "south": -167.799,
+   "before_m": 11.921,
+   "model_m": 11.921,
+   "reviewed": false,
+   "upper_edges": [
+    165960
+   ],
+   "lower_edges": [
+    163787,
+    163788
+   ]
+  },
+  {
+   "upper": 179006,
+   "lower": 179248,
+   "upper_way": 203924737,
+   "lower_way": 246164668,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -4863.462,
+   "south": 232.186,
+   "before_m": 10.445,
+   "model_m": 10.445,
+   "reviewed": false,
+   "upper_edges": [
+    179006
+   ],
+   "lower_edges": [
+    179248,
+    179249
+   ]
+  },
+  {
+   "upper": 179097,
+   "lower": 178981,
+   "upper_way": 204781432,
+   "lower_way": 246164668,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -4850.403,
+   "south": 244.057,
+   "before_m": 11.101,
+   "model_m": 11.101,
+   "reviewed": false,
+   "upper_edges": [
+    179097
+   ],
+   "lower_edges": [
+    178981,
+    179245
+   ]
+  },
+  {
+   "upper": 181376,
+   "lower": 179252,
+   "upper_way": 1456461541,
+   "lower_way": 246164668,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -4873.094,
+   "south": 223.43,
+   "before_m": 11.752,
+   "model_m": 11.752,
+   "reviewed": false,
+   "upper_edges": [
+    181376
+   ],
+   "lower_edges": [
+    179252,
+    179253
+   ]
+  },
+  {
+   "upper": 190703,
+   "lower": 190405,
+   "upper_way": 338588827,
+   "lower_way": 261477947,
+   "upper_name": "서강로",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": -4236.18,
+   "south": 3458.389,
+   "before_m": 6.351,
+   "model_m": 6.351,
+   "reviewed": false,
+   "upper_edges": [
+    190703
+   ],
+   "lower_edges": [
+    190405
+   ]
+  },
+  {
+   "upper": 190762,
+   "lower": 190406,
+   "upper_way": 338588828,
+   "lower_way": 261477947,
+   "upper_name": "",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": -4228.368,
+   "south": 3462.106,
+   "before_m": 6.5,
+   "model_m": 6.5,
+   "reviewed": false,
+   "upper_edges": [
+    190762
+   ],
+   "lower_edges": [
+    190406
+   ]
+  },
+  {
+   "upper": 191297,
+   "lower": 190403,
+   "upper_way": 475190603,
+   "lower_way": 261477947,
+   "upper_name": "",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": -4257.316,
+   "south": 3448.331,
+   "before_m": 6.5,
+   "model_m": 6.5,
+   "reviewed": false,
+   "upper_edges": [
+    191297
+   ],
+   "lower_edges": [
+    190403
+   ]
+  },
+  {
+   "upper": 191386,
+   "lower": 190404,
+   "upper_way": 620357093,
+   "lower_way": 261477947,
+   "upper_name": "서강로",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": -4246.662,
+   "south": 3453.401,
+   "before_m": 6.5,
+   "model_m": 6.5,
+   "reviewed": false,
+   "upper_edges": [
+    191386
+   ],
+   "lower_edges": [
+    190404
+   ]
+  },
+  {
+   "upper": 213467,
+   "lower": 212271,
+   "upper_way": 1456461541,
+   "lower_way": 246164674,
+   "upper_name": "내부순환로",
+   "lower_name": "수색로",
+   "high": 2,
+   "low": 1,
+   "east": -5275.729,
+   "south": 643.693,
+   "before_m": 9.852,
+   "model_m": 9.852,
+   "reviewed": false,
+   "upper_edges": [
+    213467
+   ],
+   "lower_edges": [
+    212271
+   ]
+  },
+  {
+   "upper": 213469,
+   "lower": 213410,
+   "upper_way": 1456461541,
+   "lower_way": 1287645439,
+   "upper_name": "내부순환로",
+   "lower_name": "수색로",
+   "high": 2,
+   "low": 1,
+   "east": -5285.364,
+   "south": 655.999,
+   "before_m": 11.336,
+   "model_m": 11.336,
+   "reviewed": false,
+   "upper_edges": [
+    213469
+   ],
+   "lower_edges": [
+    213410
+   ]
+  },
+  {
+   "upper": 213478,
+   "lower": 213316,
+   "upper_way": 1456461541,
+   "lower_way": 779847989,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -5340.154,
+   "south": 718.485,
+   "before_m": 15.321,
+   "model_m": 15.321,
+   "reviewed": false,
+   "upper_edges": [
+    213478
+   ],
+   "lower_edges": [
+    213316,
+    213317
+   ]
+  },
+  {
+   "upper": 213531,
+   "lower": 213067,
+   "upper_way": 1456461541,
+   "lower_way": 479855901,
+   "upper_name": "내부순환로",
+   "lower_name": "월드컵북로",
+   "high": 2,
+   "low": 1,
+   "east": -5778.878,
+   "south": 937.668,
+   "before_m": 11.402,
+   "model_m": 11.402,
+   "reviewed": false,
+   "upper_edges": [
+    213531
+   ],
+   "lower_edges": [
+    213067,
+    213068
+   ]
+  },
+  {
+   "upper": 213568,
+   "lower": 213065,
+   "upper_way": 1456461542,
+   "lower_way": 479855901,
+   "upper_name": "내부순환로",
+   "lower_name": "월드컵북로",
+   "high": 2,
+   "low": 1,
+   "east": -5773.245,
+   "south": 946.93,
+   "before_m": 11.917,
+   "model_m": 11.917,
+   "reviewed": false,
+   "upper_edges": [
+    213568
+   ],
+   "lower_edges": [
+    213065,
+    213066
+   ]
+  },
+  {
+   "upper": 213622,
+   "lower": 213314,
+   "upper_way": 1456461542,
+   "lower_way": 779847989,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -5329.223,
+   "south": 724.101,
+   "before_m": 12.353,
+   "model_m": 12.353,
+   "reviewed": false,
+   "upper_edges": [
+    213622
+   ],
+   "lower_edges": [
+    213314,
+    213315
+   ]
+  },
+  {
+   "upper": 213631,
+   "lower": 213411,
+   "upper_way": 1456461542,
+   "lower_way": 1287645439,
+   "upper_name": "내부순환로",
+   "lower_name": "수색로",
+   "high": 2,
+   "low": 1,
+   "east": -5276.62,
+   "south": 661.854,
+   "before_m": 9.923,
+   "model_m": 9.923,
+   "reviewed": false,
+   "upper_edges": [
+    213631
+   ],
+   "lower_edges": [
+    213411
+   ]
+  },
+  {
+   "upper": 213632,
+   "lower": 212270,
+   "upper_way": 1456461542,
+   "lower_way": 246164674,
+   "upper_name": "내부순환로",
+   "lower_name": "수색로",
+   "high": 2,
+   "low": 1,
+   "east": -5267.279,
+   "south": 648.961,
+   "before_m": 6.776,
+   "model_m": 6.776,
+   "reviewed": false,
+   "upper_edges": [
+    213632
+   ],
+   "lower_edges": [
+    212270
+   ]
+  },
+  {
+   "upper": 238561,
+   "lower": 239206,
+   "upper_way": 204781427,
+   "lower_way": 347780741,
+   "upper_name": "",
+   "lower_name": "성산3교",
+   "high": 2,
+   "low": 1,
+   "east": -6118.892,
+   "south": 1037.042,
+   "before_m": 10.919,
+   "model_m": 10.919,
+   "reviewed": false,
+   "upper_edges": [
+    238561
+   ],
+   "lower_edges": [
+    239206,
+    239207
+   ]
+  },
+  {
+   "upper": 239822,
+   "lower": 239202,
+   "upper_way": 1456461541,
+   "lower_way": 347780741,
+   "upper_name": "내부순환로",
+   "lower_name": "성산3교",
+   "high": 2,
+   "low": 1,
+   "east": -6114.905,
+   "south": 1050.495,
+   "before_m": 10.624,
+   "model_m": 10.624,
+   "reviewed": false,
+   "upper_edges": [
+    239822
+   ],
+   "lower_edges": [
+    239202,
+    239203
+   ]
+  },
+  {
+   "upper": 239840,
+   "lower": 239798,
+   "upper_way": 1456461541,
+   "lower_way": 1026970700,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -6280.396,
+   "south": 1106.188,
+   "before_m": 11.021,
+   "model_m": 11.021,
+   "reviewed": false,
+   "upper_edges": [
+    239840
+   ],
+   "lower_edges": [
+    239798
+   ]
+  },
+  {
+   "upper": 239863,
+   "lower": 240046,
+   "upper_way": 1456461541,
+   "lower_way": 1532248371,
+   "upper_name": "내부순환로",
+   "lower_name": "월드컵로",
+   "high": 2,
+   "low": 1,
+   "east": -6480.616,
+   "south": 1175.68,
+   "before_m": 14.503,
+   "model_m": 14.503,
+   "reviewed": false,
+   "upper_edges": [
+    239863
+   ],
+   "lower_edges": [
+    240046
+   ]
+  },
+  {
+   "upper": 239864,
+   "lower": 239293,
+   "upper_way": 1456461541,
+   "lower_way": 388546326,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -6490.215,
+   "south": 1179.088,
+   "before_m": 14.527,
+   "model_m": 14.527,
+   "reviewed": false,
+   "upper_edges": [
+    239864
+   ],
+   "lower_edges": [
+    239293
+   ]
+  },
+  {
+   "upper": 239908,
+   "lower": 238813,
+   "upper_way": 1456461541,
+   "lower_way": 246164684,
+   "upper_name": "내부순환로",
+   "lower_name": "농수산시장로",
+   "high": 2,
+   "low": 1,
+   "east": -6876.502,
+   "south": 1315.184,
+   "before_m": 9.353,
+   "model_m": 9.353,
+   "reviewed": false,
+   "upper_edges": [
+    239908
+   ],
+   "lower_edges": [
+    238813
+   ]
+  },
+  {
+   "upper": 239909,
+   "lower": 239419,
+   "upper_way": 1456461541,
+   "lower_way": 524280026,
+   "upper_name": "내부순환로",
+   "lower_name": "농수산시장로",
+   "high": 2,
+   "low": 1,
+   "east": -6885.867,
+   "south": 1318.529,
+   "before_m": 8.815,
+   "model_m": 8.815,
+   "reviewed": false,
+   "upper_edges": [
+    239909
+   ],
+   "lower_edges": [
+    239419
+   ]
+  },
+  {
+   "upper": 239928,
+   "lower": 239421,
+   "upper_way": 1456461542,
+   "lower_way": 524280026,
+   "upper_name": "내부순환로",
+   "lower_name": "농수산시장로",
+   "high": 2,
+   "low": 1,
+   "east": -6886.714,
+   "south": 1331.113,
+   "before_m": 8.903,
+   "model_m": 8.903,
+   "reviewed": false,
+   "upper_edges": [
+    239928
+   ],
+   "lower_edges": [
+    239421
+   ]
+  },
+  {
+   "upper": 239929,
+   "lower": 238811,
+   "upper_way": 1456461542,
+   "lower_way": 246164684,
+   "upper_name": "내부순환로",
+   "lower_name": "농수산시장로",
+   "high": 2,
+   "low": 1,
+   "east": -6877.955,
+   "south": 1327.931,
+   "before_m": 9.564,
+   "model_m": 9.564,
+   "reviewed": false,
+   "upper_edges": [
+    239929
+   ],
+   "lower_edges": [
+    238811
+   ]
+  },
+  {
+   "upper": 239973,
+   "lower": 239295,
+   "upper_way": 1456461542,
+   "lower_way": 388546326,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -6481.599,
+   "south": 1191.184,
+   "before_m": 10.908,
+   "model_m": 10.908,
+   "reviewed": false,
+   "upper_edges": [
+    239973
+   ],
+   "lower_edges": [
+    239295
+   ]
+  },
+  {
+   "upper": 239974,
+   "lower": 240045,
+   "upper_way": 1456461542,
+   "lower_way": 1532248371,
+   "upper_name": "내부순환로",
+   "lower_name": "월드컵로",
+   "high": 2,
+   "low": 1,
+   "east": -6471.416,
+   "south": 1187.865,
+   "before_m": 10.926,
+   "model_m": 10.926,
+   "reviewed": false,
+   "upper_edges": [
+    239974
+   ],
+   "lower_edges": [
+    240045
+   ]
+  },
+  {
+   "upper": 239993,
+   "lower": 239801,
+   "upper_way": 1456461542,
+   "lower_way": 1026970700,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -6295.837,
+   "south": 1128.937,
+   "before_m": 10.327,
+   "model_m": 10.327,
+   "reviewed": false,
+   "upper_edges": [
+    239993
+   ],
+   "lower_edges": [
+    239801
+   ]
+  },
+  {
+   "upper": 240013,
+   "lower": 239200,
+   "upper_way": 1456461542,
+   "lower_way": 347780741,
+   "upper_name": "내부순환로",
+   "lower_name": "성산3교",
+   "high": 2,
+   "low": 1,
+   "east": -6110.768,
+   "south": 1064.454,
+   "before_m": 10.842,
+   "model_m": 10.842,
+   "reviewed": false,
+   "upper_edges": [
+    240013
+   ],
+   "lower_edges": [
+    239200,
+    239201
+   ]
+  },
+  {
+   "upper": 255671,
+   "lower": 256550,
+   "upper_way": 172724368,
+   "lower_way": 425635585,
+   "upper_name": "봉천로",
+   "lower_name": "시흥대로",
+   "high": 2,
+   "low": 1,
+   "east": -6487.675,
+   "south": 9890.771,
+   "before_m": 10.938,
+   "model_m": 10.938,
+   "reviewed": false,
+   "upper_edges": [
+    255671
+   ],
+   "lower_edges": [
+    256550
+   ]
+  },
+  {
+   "upper": 256471,
+   "lower": 256546,
+   "upper_way": 403129342,
+   "lower_way": 425635585,
+   "upper_name": "봉천로",
+   "lower_name": "시흥대로",
+   "high": 2,
+   "low": 1,
+   "east": -6510.419,
+   "south": 9926.629,
+   "before_m": 10.47,
+   "model_m": 10.47,
+   "reviewed": false,
+   "upper_edges": [
+    256471
+   ],
+   "lower_edges": [
+    256546
+   ]
+  },
+  {
+   "upper": 256530,
+   "lower": 256542,
+   "upper_way": 403129348,
+   "lower_way": 425635584,
+   "upper_name": "도림천로",
+   "lower_name": "시흥대로",
+   "high": 2,
+   "low": 1,
+   "east": -6535.17,
+   "south": 9925.296,
+   "before_m": 10.853,
+   "model_m": 10.853,
+   "reviewed": false,
+   "upper_edges": [
+    256530
+   ],
+   "lower_edges": [
+    256542
+   ]
+  },
+  {
+   "upper": 256532,
+   "lower": 256537,
+   "upper_way": 403129352,
+   "lower_way": 425635584,
+   "upper_name": "도림천로",
+   "lower_name": "시흥대로",
+   "high": 2,
+   "low": 1,
+   "east": -6511.737,
+   "south": 9888.938,
+   "before_m": 10.787,
+   "model_m": 10.787,
+   "reviewed": false,
+   "upper_edges": [
+    256532
+   ],
+   "lower_edges": [
+    256537
+   ]
+  },
+  {
+   "upper": 260019,
+   "lower": 260243,
+   "upper_way": 867638584,
+   "lower_way": 1430821878,
+   "upper_name": "월드컵대교 RAMP-D",
+   "lower_name": "증산로",
+   "high": 3,
+   "low": 2,
+   "east": -7813.852,
+   "south": 1374.423,
+   "before_m": 6.042,
+   "model_m": 6.042,
+   "reviewed": false,
+   "upper_edges": [
+    260019
+   ],
+   "lower_edges": [
+    260243
+   ]
+  },
+  {
+   "upper": 263824,
+   "lower": 263002,
+   "upper_way": 867638579,
+   "lower_way": 204058483,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -7957.92,
+   "south": 3035.247,
+   "before_m": 7.426,
+   "model_m": 7.426,
+   "reviewed": false,
+   "upper_edges": [
+    263824
+   ],
+   "lower_edges": [
+    263002
+   ]
+  },
+  {
+   "upper": 263871,
+   "lower": 263115,
+   "upper_way": 975874967,
+   "lower_way": 204058501,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -7802.454,
+   "south": 3186.72,
+   "before_m": 8.953,
+   "model_m": 8.953,
+   "reviewed": false,
+   "upper_edges": [
+    263871
+   ],
+   "lower_edges": [
+    263115
+   ]
+  },
+  {
+   "upper": 263888,
+   "lower": 263028,
+   "upper_way": 975874967,
+   "lower_way": 204058484,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -7868.808,
+   "south": 3074.642,
+   "before_m": 6.575,
+   "model_m": 6.575,
+   "reviewed": false,
+   "upper_edges": [
+    263888
+   ],
+   "lower_edges": [
+    263028
+   ]
+  },
+  {
+   "upper": 263889,
+   "lower": 263926,
+   "upper_way": 1344544096,
+   "lower_way": 979458274,
+   "upper_name": "",
+   "lower_name": "서부간선로",
+   "high": 2,
+   "low": 1,
+   "east": -7871.105,
+   "south": 3072.072,
+   "before_m": 6.226,
+   "model_m": 6.226,
+   "reviewed": false,
+   "upper_edges": [
+    263889
+   ],
+   "lower_edges": [
+    263926
+   ]
+  },
+  {
+   "upper": 263978,
+   "lower": 262928,
+   "upper_way": 1344544096,
+   "lower_way": 37928544,
+   "upper_name": "",
+   "lower_name": "서부간선로",
+   "high": 2,
+   "low": 1,
+   "east": -7878.739,
+   "south": 3062.209,
+   "before_m": 6.374,
+   "model_m": 6.374,
+   "reviewed": false,
+   "upper_edges": [
+    263978
+   ],
+   "lower_edges": [
+    262928
+   ]
+  },
+  {
+   "upper": 263979,
+   "lower": 263023,
+   "upper_way": 1344544096,
+   "lower_way": 204058483,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -7882.296,
+   "south": 3058.14,
+   "before_m": 6.853,
+   "model_m": 6.853,
+   "reviewed": false,
+   "upper_edges": [
+    263979
+   ],
+   "lower_edges": [
+    263023
+   ]
+  },
+  {
+   "upper": 264001,
+   "lower": 263026,
+   "upper_way": 1344544097,
+   "lower_way": 204058484,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -7869.951,
+   "south": 3075.899,
+   "before_m": 6.1,
+   "model_m": 6.1,
+   "reviewed": false,
+   "upper_edges": [
+    264001
+   ],
+   "lower_edges": [
+    263026
+   ]
+  },
+  {
+   "upper": 267332,
+   "lower": 267216,
+   "upper_way": 172724374,
+   "lower_way": 37400420,
+   "upper_name": "도림천로",
+   "lower_name": "도영로",
+   "high": 2,
+   "low": 1,
+   "east": -7331.738,
+   "south": 7406.386,
+   "before_m": 10.929,
+   "model_m": 10.929,
+   "reviewed": false,
+   "upper_edges": [
+    267332,
+    267333
+   ],
+   "lower_edges": [
+    267216,
+    267217
+   ]
+  },
+  {
+   "upper": 268237,
+   "lower": 267570,
+   "upper_way": 298993743,
+   "lower_way": 252993608,
+   "upper_name": "대방천로",
+   "lower_name": "",
+   "high": 3,
+   "low": 1,
+   "east": -7487.829,
+   "south": 7160.0,
+   "before_m": 11.096,
+   "model_m": 11.096,
+   "reviewed": false,
+   "upper_edges": [
+    268237
+   ],
+   "lower_edges": [
+    267570,
+    267571
+   ]
+  },
+  {
+   "upper": 268263,
+   "lower": 267354,
+   "upper_way": 298993743,
+   "lower_way": 172724374,
+   "upper_name": "대방천로",
+   "lower_name": "도림천로",
+   "high": 3,
+   "low": 2,
+   "east": -7353.684,
+   "south": 7324.532,
+   "before_m": 6.816,
+   "model_m": 6.816,
+   "reviewed": false,
+   "upper_edges": [
+    268263
+   ],
+   "lower_edges": [
+    267354,
+    267355
+   ]
+  },
+  {
+   "upper": 268735,
+   "lower": 268769,
+   "upper_way": 1093030438,
+   "lower_way": 1258912454,
+   "upper_name": "도림천로",
+   "lower_name": "경인로",
+   "high": 2,
+   "low": 1,
+   "east": -7530.991,
+   "south": 7029.73,
+   "before_m": 11.922,
+   "model_m": 11.922,
+   "reviewed": false,
+   "upper_edges": [
+    268735,
+    268736
+   ],
+   "lower_edges": [
+    268769,
+    268770
+   ]
+  },
+  {
+   "upper": 268824,
+   "lower": 268765,
+   "upper_way": 1414258300,
+   "lower_way": 1258912454,
+   "upper_name": "대방천로",
+   "lower_name": "경인로",
+   "high": 2,
+   "low": 1,
+   "east": -7544.678,
+   "south": 7038.635,
+   "before_m": 10.242,
+   "model_m": 10.242,
+   "reviewed": false,
+   "upper_edges": [
+    268824
+   ],
+   "lower_edges": [
+    268765,
+    268766
+   ]
+  },
+  {
+   "upper": 275156,
+   "lower": 274353,
+   "upper_way": 867638578,
+   "lower_way": 204058490,
+   "upper_name": "공항대로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -8461.634,
+   "south": 2941.189,
+   "before_m": 7.691,
+   "model_m": 7.691,
+   "reviewed": false,
+   "upper_edges": [
+    275156
+   ],
+   "lower_edges": [
+    274353
+   ]
+  },
+  {
+   "upper": 275175,
+   "lower": 275249,
+   "upper_way": 867638578,
+   "lower_way": 867638580,
+   "upper_name": "공항대로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -8332.167,
+   "south": 2889.155,
+   "before_m": 7.824,
+   "model_m": 7.824,
+   "reviewed": false,
+   "upper_edges": [
+    275175
+   ],
+   "lower_edges": [
+    275249
+   ]
+  },
+  {
+   "upper": 282064,
+   "lower": 689048,
+   "upper_way": 440022720,
+   "lower_way": 402698783,
+   "upper_name": "벚꽃로",
+   "lower_name": "구로중앙로",
+   "high": 2,
+   "low": 1,
+   "east": -8432.843,
+   "south": 8072.581,
+   "before_m": 0.509,
+   "model_m": 6.186,
+   "reviewed": true,
+   "upper_edges": [
+    282064
+   ],
+   "lower_edges": [
+    689048
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 282570,
+   "lower": 689048,
+   "upper_way": 1512794709,
+   "lower_way": 402698783,
+   "upper_name": "새말로",
+   "lower_name": "구로중앙로",
+   "high": 2,
+   "low": 1,
+   "east": -8427.586,
+   "south": 8078.022,
+   "before_m": 0.414,
+   "model_m": 6.1,
+   "reviewed": true,
+   "upper_edges": [
+    282570
+   ],
+   "lower_edges": [
+    689048
+   ],
+   "samples": 24,
+   "min_sample_m": 5.836
+  },
+  {
+   "upper": 303408,
+   "lower": 304117,
+   "upper_way": 218870942,
+   "lower_way": 801468094,
+   "upper_name": "이수고가차도",
+   "lower_name": "신반포로",
+   "high": 2,
+   "low": 1,
+   "east": 711.631,
+   "south": 8245.452,
+   "before_m": 11.58,
+   "model_m": 11.58,
+   "reviewed": false,
+   "upper_edges": [
+    303408
+   ],
+   "lower_edges": [
+    304117,
+    304119
+   ]
+  },
+  {
+   "upper": 303409,
+   "lower": 304165,
+   "upper_way": 218870942,
+   "lower_way": 801469267,
+   "upper_name": "이수고가차도",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 700.669,
+   "south": 8234.505,
+   "before_m": 11.326,
+   "model_m": 11.326,
+   "reviewed": false,
+   "upper_edges": [
+    303409
+   ],
+   "lower_edges": [
+    304165
+   ]
+  },
+  {
+   "upper": 303413,
+   "lower": 304289,
+   "upper_way": 218870942,
+   "lower_way": 1028466479,
+   "upper_name": "이수고가차도",
+   "lower_name": "동작대로",
+   "high": 2,
+   "low": 1,
+   "east": 676.326,
+   "south": 8210.196,
+   "before_m": 7.688,
+   "model_m": 7.688,
+   "reviewed": false,
+   "upper_edges": [
+    303413
+   ],
+   "lower_edges": [
+    304289
+   ]
+  },
+  {
+   "upper": 322095,
+   "lower": 322535,
+   "upper_way": 59140596,
+   "lower_way": 844484884,
+   "upper_name": "강변북로",
+   "lower_name": "",
+   "high": 3,
+   "low": 2,
+   "east": 10003.085,
+   "south": 4958.342,
+   "before_m": 6.501,
+   "model_m": 6.501,
+   "reviewed": false,
+   "upper_edges": [
+    322095
+   ],
+   "lower_edges": [
+    322535
+   ]
+  },
+  {
+   "upper": 324963,
+   "lower": 325365,
+   "upper_way": 70998425,
+   "lower_way": 959025248,
+   "upper_name": "",
+   "lower_name": "양재대로",
+   "high": 2,
+   "low": 1,
+   "east": 10908.266,
+   "south": 8999.205,
+   "before_m": 9.809,
+   "model_m": 9.809,
+   "reviewed": false,
+   "upper_edges": [
+    324963
+   ],
+   "lower_edges": [
+    325365
+   ]
+  },
+  {
+   "upper": 324966,
+   "lower": 324958,
+   "upper_way": 70998425,
+   "lower_way": 70998384,
+   "upper_name": "",
+   "lower_name": "양재대로",
+   "high": 2,
+   "low": 1,
+   "east": 10888.633,
+   "south": 8988.436,
+   "before_m": 9.302,
+   "model_m": 9.302,
+   "reviewed": false,
+   "upper_edges": [
+    324966
+   ],
+   "lower_edges": [
+    324958
+   ]
+  },
+  {
+   "upper": 333530,
+   "lower": 689908,
+   "upper_way": 37928443,
+   "lower_way": 1443762657,
+   "upper_name": "구천면로",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": 11678.819,
+   "south": 3118.683,
+   "before_m": -4.202,
+   "model_m": 6.275,
+   "reviewed": true,
+   "upper_edges": [
+    333530,
+    333531
+   ],
+   "lower_edges": [
+    689908
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 334900,
+   "lower": 334971,
+   "upper_way": 37402465,
+   "lower_way": 65108327,
+   "upper_name": "",
+   "lower_name": "올림픽대로",
+   "high": 2,
+   "low": 1,
+   "east": 11040.812,
+   "south": 5602.483,
+   "before_m": 3.971,
+   "model_m": 6.166,
+   "reviewed": true,
+   "upper_edges": [
+    334900
+   ],
+   "lower_edges": [
+    334971
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 399923,
+   "lower": 399881,
+   "upper_way": 622707267,
+   "lower_way": 622707266,
+   "upper_name": "",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": 1511.053,
+   "south": 6116.615,
+   "before_m": 0.341,
+   "model_m": 6.65,
+   "reviewed": true,
+   "upper_edges": [
+    399923
+   ],
+   "lower_edges": [
+    399881
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 400035,
+   "lower": 399883,
+   "upper_way": 1091571409,
+   "lower_way": 622707266,
+   "upper_name": "녹사평대로",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": 1524.219,
+   "south": 6109.782,
+   "before_m": 6.51,
+   "model_m": 12.985,
+   "reviewed": false,
+   "upper_edges": [
+    400035
+   ],
+   "lower_edges": [
+    399883
+   ]
+  },
+  {
+   "upper": 400128,
+   "lower": 399884,
+   "upper_way": 1091571410,
+   "lower_way": 622707266,
+   "upper_name": "녹사평대로",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": 1531.571,
+   "south": 6105.966,
+   "before_m": 6.509,
+   "model_m": 13.493,
+   "reviewed": false,
+   "upper_edges": [
+    400128
+   ],
+   "lower_edges": [
+    399884
+   ]
+  },
+  {
+   "upper": 400167,
+   "lower": 399886,
+   "upper_way": 1494606035,
+   "lower_way": 622707266,
+   "upper_name": "",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": 1545.423,
+   "south": 6098.777,
+   "before_m": -1.484,
+   "model_m": 6.45,
+   "reviewed": true,
+   "upper_edges": [
+    400167
+   ],
+   "lower_edges": [
+    399886
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 424463,
+   "lower": 425404,
+   "upper_way": 46622811,
+   "lower_way": 524280031,
+   "upper_name": "한남대로",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": 2959.55,
+   "south": 4944.137,
+   "before_m": -2.369,
+   "model_m": 6.61,
+   "reviewed": true,
+   "upper_edges": [
+    424463
+   ],
+   "lower_edges": [
+    425404
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 424476,
+   "lower": 425406,
+   "upper_way": 59054221,
+   "lower_way": 524280031,
+   "upper_name": "한남대로",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": 2976.274,
+   "south": 4931.967,
+   "before_m": -1.921,
+   "model_m": 6.575,
+   "reviewed": true,
+   "upper_edges": [
+    424476
+   ],
+   "lower_edges": [
+    425406
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 425834,
+   "lower": 425898,
+   "upper_way": 183272645,
+   "lower_way": 183272673,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 2046.51,
+   "south": 5823.51,
+   "before_m": 0.595,
+   "model_m": 6.405,
+   "reviewed": true,
+   "upper_edges": [
+    425834
+   ],
+   "lower_edges": [
+    425898
+   ],
+   "samples": 21,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 425840,
+   "lower": 425717,
+   "upper_way": 183272645,
+   "lower_way": 65398838,
+   "upper_name": "",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": 2072.714,
+   "south": 5788.912,
+   "before_m": 6.592,
+   "model_m": 6.592,
+   "reviewed": false,
+   "upper_edges": [
+    425840
+   ],
+   "lower_edges": [
+    425717
+   ]
+  },
+  {
+   "upper": 440100,
+   "lower": 440893,
+   "upper_way": 399174157,
+   "lower_way": 1069458453,
+   "upper_name": "내부순환로",
+   "lower_name": "동소문로",
+   "high": 2,
+   "low": 1,
+   "east": 3990.294,
+   "south": -3092.163,
+   "before_m": 6.725,
+   "model_m": 6.725,
+   "reviewed": false,
+   "upper_edges": [
+    440100
+   ],
+   "lower_edges": [
+    440893
+   ]
+  },
+  {
+   "upper": 440101,
+   "lower": 440753,
+   "upper_way": 399174157,
+   "lower_way": 664389978,
+   "upper_name": "내부순환로",
+   "lower_name": "동소문로",
+   "high": 2,
+   "low": 1,
+   "east": 3978.255,
+   "south": -3094.211,
+   "before_m": 9.922,
+   "model_m": 9.922,
+   "reviewed": false,
+   "upper_edges": [
+    440101
+   ],
+   "lower_edges": [
+    440753
+   ]
+  },
+  {
+   "upper": 440327,
+   "lower": 440755,
+   "upper_way": 400120973,
+   "lower_way": 664389978,
+   "upper_name": "내부순환로",
+   "lower_name": "동소문로",
+   "high": 2,
+   "low": 1,
+   "east": 3975.817,
+   "south": -3082.23,
+   "before_m": 11.387,
+   "model_m": 11.387,
+   "reviewed": false,
+   "upper_edges": [
+    440327
+   ],
+   "lower_edges": [
+    440755
+   ]
+  },
+  {
+   "upper": 440328,
+   "lower": 440892,
+   "upper_way": 400120973,
+   "lower_way": 1069458453,
+   "upper_name": "내부순환로",
+   "lower_name": "동소문로",
+   "high": 2,
+   "low": 1,
+   "east": 3988.218,
+   "south": -3079.754,
+   "before_m": 7.946,
+   "model_m": 7.946,
+   "reviewed": false,
+   "upper_edges": [
+    440328
+   ],
+   "lower_edges": [
+    440892
+   ]
+  },
+  {
+   "upper": 464079,
+   "lower": 463468,
+   "upper_way": 972539093,
+   "lower_way": 524280031,
+   "upper_name": "동호로",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": 3663.604,
+   "south": 3821.263,
+   "before_m": 13.808,
+   "model_m": 13.808,
+   "reviewed": false,
+   "upper_edges": [
+    464079
+   ],
+   "lower_edges": [
+    463468
+   ]
+  },
+  {
+   "upper": 464123,
+   "lower": 463471,
+   "upper_way": 972539094,
+   "lower_way": 524280031,
+   "upper_name": "동호로",
+   "lower_name": "강변북로",
+   "high": 2,
+   "low": 1,
+   "east": 3684.017,
+   "south": 3804.108,
+   "before_m": 14.186,
+   "model_m": 14.186,
+   "reviewed": false,
+   "upper_edges": [
+    464123
+   ],
+   "lower_edges": [
+    463471
+   ]
+  },
+  {
+   "upper": 511789,
+   "lower": 513187,
+   "upper_way": 183272460,
+   "lower_way": 834587136,
+   "upper_name": "",
+   "lower_name": "천호대로",
+   "high": 2,
+   "low": 1,
+   "east": 5059.521,
+   "south": -6.237,
+   "before_m": 19.16,
+   "model_m": 19.16,
+   "reviewed": false,
+   "upper_edges": [
+    511789
+   ],
+   "lower_edges": [
+    513187
+   ]
+  },
+  {
+   "upper": 511790,
+   "lower": 535963,
+   "upper_way": 183272460,
+   "lower_way": 689266489,
+   "upper_name": "",
+   "lower_name": "천호대로",
+   "high": 2,
+   "low": 1,
+   "east": 5059.647,
+   "south": 4.913,
+   "before_m": 18.935,
+   "model_m": 18.935,
+   "reviewed": false,
+   "upper_edges": [
+    511790
+   ],
+   "lower_edges": [
+    535963
+   ]
+  },
+  {
+   "upper": 511791,
+   "lower": 513183,
+   "upper_way": 183272461,
+   "lower_way": 834587136,
+   "upper_name": "",
+   "lower_name": "천호대로",
+   "high": 2,
+   "low": 1,
+   "east": 5084.564,
+   "south": -7.187,
+   "before_m": 16.615,
+   "model_m": 16.615,
+   "reviewed": false,
+   "upper_edges": [
+    511791
+   ],
+   "lower_edges": [
+    513183
+   ]
+  },
+  {
+   "upper": 511883,
+   "lower": 513125,
+   "upper_way": 203491741,
+   "lower_way": 700433859,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5133.248,
+   "south": -981.83,
+   "before_m": 24.357,
+   "model_m": 24.357,
+   "reviewed": false,
+   "upper_edges": [
+    511883
+   ],
+   "lower_edges": [
+    513125,
+    513127
+   ]
+  },
+  {
+   "upper": 511937,
+   "lower": 513110,
+   "upper_way": 203491741,
+   "lower_way": 689327904,
+   "upper_name": "내부순환로",
+   "lower_name": "왕산로",
+   "high": 2,
+   "low": 1,
+   "east": 5059.672,
+   "south": -467.84,
+   "before_m": 21.415,
+   "model_m": 21.415,
+   "reviewed": false,
+   "upper_edges": [
+    511937
+   ],
+   "lower_edges": [
+    513110
+   ]
+  },
+  {
+   "upper": 511938,
+   "lower": 513113,
+   "upper_way": 203491741,
+   "lower_way": 689327906,
+   "upper_name": "내부순환로",
+   "lower_name": "왕산로",
+   "high": 2,
+   "low": 1,
+   "east": 5059.507,
+   "south": -458.345,
+   "before_m": 21.479,
+   "model_m": 21.479,
+   "reviewed": false,
+   "upper_edges": [
+    511938
+   ],
+   "lower_edges": [
+    513113
+   ]
+  },
+  {
+   "upper": 511958,
+   "lower": 513142,
+   "upper_way": 203491741,
+   "lower_way": 700433860,
+   "upper_name": "내부순환로",
+   "lower_name": "무학로34길",
+   "high": 2,
+   "low": 1,
+   "east": 5062.171,
+   "south": -273.615,
+   "before_m": 21.398,
+   "model_m": 21.398,
+   "reviewed": false,
+   "upper_edges": [
+    511958
+   ],
+   "lower_edges": [
+    513142,
+    513143
+   ]
+  },
+  {
+   "upper": 511985,
+   "lower": 513186,
+   "upper_way": 203491741,
+   "lower_way": 834587136,
+   "upper_name": "내부순환로",
+   "lower_name": "천호대로",
+   "high": 2,
+   "low": 1,
+   "east": 5067.728,
+   "south": -6.575,
+   "before_m": 23.471,
+   "model_m": 23.471,
+   "reviewed": false,
+   "upper_edges": [
+    511985
+   ],
+   "lower_edges": [
+    513186
+   ]
+  },
+  {
+   "upper": 511986,
+   "lower": 535964,
+   "upper_way": 203491741,
+   "lower_way": 689266489,
+   "upper_name": "내부순환로",
+   "lower_name": "천호대로",
+   "high": 2,
+   "low": 1,
+   "east": 5068.006,
+   "south": 4.66,
+   "before_m": 23.487,
+   "model_m": 23.487,
+   "reviewed": false,
+   "upper_edges": [
+    511986
+   ],
+   "lower_edges": [
+    535964
+   ]
+  },
+  {
+   "upper": 513303,
+   "lower": 513185,
+   "upper_way": 1059249202,
+   "lower_way": 834587136,
+   "upper_name": "내부순환로",
+   "lower_name": "천호대로",
+   "high": 2,
+   "low": 1,
+   "east": 5075.866,
+   "south": -6.876,
+   "before_m": 21.449,
+   "model_m": 21.449,
+   "reviewed": false,
+   "upper_edges": [
+    513303
+   ],
+   "lower_edges": [
+    513185
+   ]
+  },
+  {
+   "upper": 513360,
+   "lower": 513140,
+   "upper_way": 1108112561,
+   "lower_way": 700433860,
+   "upper_name": "내부순환로",
+   "lower_name": "무학로34길",
+   "high": 2,
+   "low": 1,
+   "east": 5071.949,
+   "south": -271.879,
+   "before_m": 20.295,
+   "model_m": 20.295,
+   "reviewed": false,
+   "upper_edges": [
+    513360
+   ],
+   "lower_edges": [
+    513140,
+    513141
+   ]
+  },
+  {
+   "upper": 513379,
+   "lower": 513114,
+   "upper_way": 1108112561,
+   "lower_way": 689327906,
+   "upper_name": "내부순환로",
+   "lower_name": "왕산로",
+   "high": 2,
+   "low": 1,
+   "east": 5072.12,
+   "south": -458.427,
+   "before_m": 19.68,
+   "model_m": 19.68,
+   "reviewed": false,
+   "upper_edges": [
+    513379
+   ],
+   "lower_edges": [
+    513114
+   ]
+  },
+  {
+   "upper": 513380,
+   "lower": 513109,
+   "upper_way": 1108112561,
+   "lower_way": 689327904,
+   "upper_name": "내부순환로",
+   "lower_name": "왕산로",
+   "high": 2,
+   "low": 1,
+   "east": 5072.326,
+   "south": -467.994,
+   "before_m": 19.585,
+   "model_m": 19.585,
+   "reviewed": false,
+   "upper_edges": [
+    513380
+   ],
+   "lower_edges": [
+    513109
+   ]
+  },
+  {
+   "upper": 513437,
+   "lower": 513130,
+   "upper_way": 1108112561,
+   "lower_way": 700433859,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5145.938,
+   "south": -982.173,
+   "before_m": 21.442,
+   "model_m": 21.442,
+   "reviewed": false,
+   "upper_edges": [
+    513437
+   ],
+   "lower_edges": [
+    513130,
+    513131
+   ]
+  },
+  {
+   "upper": 519545,
+   "lower": 519408,
+   "upper_way": 203491741,
+   "lower_way": 183895350,
+   "upper_name": "내부순환로",
+   "lower_name": "회기로",
+   "high": 2,
+   "low": 1,
+   "east": 5437.742,
+   "south": -1921.905,
+   "before_m": 24.346,
+   "model_m": 24.346,
+   "reviewed": false,
+   "upper_edges": [
+    519545
+   ],
+   "lower_edges": [
+    519408,
+    519536
+   ]
+  },
+  {
+   "upper": 519568,
+   "lower": 521224,
+   "upper_way": 203491741,
+   "lower_way": 700433857,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5366.14,
+   "south": -1717.927,
+   "before_m": 23.3,
+   "model_m": 23.3,
+   "reviewed": false,
+   "upper_edges": [
+    519568
+   ],
+   "lower_edges": [
+    521224,
+    521225
+   ]
+  },
+  {
+   "upper": 519582,
+   "lower": 519517,
+   "upper_way": 203491741,
+   "lower_way": 183895349,
+   "upper_name": "내부순환로",
+   "lower_name": "고산자로",
+   "high": 2,
+   "low": 1,
+   "east": 5315.402,
+   "south": -1587.148,
+   "before_m": 21.9,
+   "model_m": 21.9,
+   "reviewed": false,
+   "upper_edges": [
+    519582
+   ],
+   "lower_edges": [
+    519517,
+    519518
+   ]
+  },
+  {
+   "upper": 519604,
+   "lower": 519454,
+   "upper_way": 203491741,
+   "lower_way": 183895345,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5234.764,
+   "south": -1396.748,
+   "before_m": 23.77,
+   "model_m": 23.77,
+   "reviewed": false,
+   "upper_edges": [
+    519604
+   ],
+   "lower_edges": [
+    519454,
+    519455
+   ]
+  },
+  {
+   "upper": 519623,
+   "lower": 521609,
+   "upper_way": 203491741,
+   "lower_way": 1106859020,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5175.645,
+   "south": -1225.007,
+   "before_m": 21.585,
+   "model_m": 21.585,
+   "reviewed": false,
+   "upper_edges": [
+    519623
+   ],
+   "lower_edges": [
+    521609,
+    521610
+   ]
+  },
+  {
+   "upper": 521641,
+   "lower": 521611,
+   "upper_way": 1108112561,
+   "lower_way": 1106859020,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5186.471,
+   "south": -1223.145,
+   "before_m": 18.26,
+   "model_m": 18.26,
+   "reviewed": false,
+   "upper_edges": [
+    521641
+   ],
+   "lower_edges": [
+    521611,
+    521612
+   ]
+  },
+  {
+   "upper": 521662,
+   "lower": 519456,
+   "upper_way": 1108112561,
+   "lower_way": 183895345,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5247.166,
+   "south": -1397.129,
+   "before_m": 19.452,
+   "model_m": 19.452,
+   "reviewed": false,
+   "upper_edges": [
+    521662
+   ],
+   "lower_edges": [
+    519456,
+    519457
+   ]
+  },
+  {
+   "upper": 521683,
+   "lower": 519513,
+   "upper_way": 1108112561,
+   "lower_way": 183895349,
+   "upper_name": "내부순환로",
+   "lower_name": "고산자로",
+   "high": 2,
+   "low": 1,
+   "east": 5322.659,
+   "south": -1573.543,
+   "before_m": 17.174,
+   "model_m": 17.174,
+   "reviewed": false,
+   "upper_edges": [
+    521683
+   ],
+   "lower_edges": [
+    519513,
+    519514
+   ]
+  },
+  {
+   "upper": 521699,
+   "lower": 521226,
+   "upper_way": 1108112561,
+   "lower_way": 700433857,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5377.798,
+   "south": -1713.591,
+   "before_m": 18.757,
+   "model_m": 18.757,
+   "reviewed": false,
+   "upper_edges": [
+    521699
+   ],
+   "lower_edges": [
+    521226,
+    521227
+   ]
+  },
+  {
+   "upper": 521724,
+   "lower": 519532,
+   "upper_way": 1108112561,
+   "lower_way": 183895350,
+   "upper_name": "내부순환로",
+   "lower_name": "회기로",
+   "high": 2,
+   "low": 1,
+   "east": 5450.528,
+   "south": -1921.791,
+   "before_m": 19.309,
+   "model_m": 19.309,
+   "reviewed": false,
+   "upper_edges": [
+    521724
+   ],
+   "lower_edges": [
+    519532,
+    519533
+   ]
+  },
+  {
+   "upper": 523227,
+   "lower": 522101,
+   "upper_way": 399174158,
+   "lower_way": 1028953202,
+   "upper_name": "내부순환로",
+   "lower_name": "종암로30길",
+   "high": 2,
+   "low": 1,
+   "east": 5602.384,
+   "south": -2950.956,
+   "before_m": 21.613,
+   "model_m": 21.613,
+   "reviewed": false,
+   "upper_edges": [
+    523227
+   ],
+   "lower_edges": [
+    522101
+   ]
+  },
+  {
+   "upper": 523228,
+   "lower": 523979,
+   "upper_way": 399174158,
+   "lower_way": 1028953203,
+   "upper_name": "내부순환로",
+   "lower_name": "월곡로",
+   "high": 2,
+   "low": 1,
+   "east": 5605.764,
+   "south": -2942.921,
+   "before_m": 20.803,
+   "model_m": 20.803,
+   "reviewed": false,
+   "upper_edges": [
+    523228
+   ],
+   "lower_edges": [
+    523979
+   ]
+  },
+  {
+   "upper": 524445,
+   "lower": 524523,
+   "upper_way": 183272304,
+   "lower_way": 183272733,
+   "upper_name": "북부간선도로",
+   "lower_name": "",
+   "high": 3,
+   "low": 1,
+   "east": 5369.284,
+   "south": -3180.54,
+   "before_m": 18.661,
+   "model_m": 18.661,
+   "reviewed": false,
+   "upper_edges": [
+    524445
+   ],
+   "lower_edges": [
+    524523
+   ]
+  },
+  {
+   "upper": 524446,
+   "lower": 527046,
+   "upper_way": 183272304,
+   "lower_way": 1352498485,
+   "upper_name": "북부간선도로",
+   "lower_name": "",
+   "high": 3,
+   "low": 2,
+   "east": 5361.101,
+   "south": -3180.156,
+   "before_m": 10.7,
+   "model_m": 10.7,
+   "reviewed": false,
+   "upper_edges": [
+    524446
+   ],
+   "lower_edges": [
+    527046
+   ]
+  },
+  {
+   "upper": 524604,
+   "lower": 526395,
+   "upper_way": 204782620,
+   "lower_way": 704467800,
+   "upper_name": "북부간선도로",
+   "lower_name": "화랑로",
+   "high": 3,
+   "low": 1,
+   "east": 5183.202,
+   "south": -3164.12,
+   "before_m": 21.964,
+   "model_m": 21.964,
+   "reviewed": false,
+   "upper_edges": [
+    524604
+   ],
+   "lower_edges": [
+    526395,
+    526401
+   ]
+  },
+  {
+   "upper": 524623,
+   "lower": 526032,
+   "upper_way": 204782620,
+   "lower_way": 399174158,
+   "upper_name": "북부간선도로",
+   "lower_name": "내부순환로",
+   "high": 3,
+   "low": 2,
+   "east": 5351.887,
+   "south": -3151.733,
+   "before_m": 6.504,
+   "model_m": 6.504,
+   "reviewed": false,
+   "upper_edges": [
+    524623
+   ],
+   "lower_edges": [
+    526032
+   ]
+  },
+  {
+   "upper": 524625,
+   "lower": 526950,
+   "upper_way": 204782620,
+   "lower_way": 1108259147,
+   "upper_name": "북부간선도로",
+   "lower_name": "내부순환로",
+   "high": 3,
+   "low": 2,
+   "east": 5367.958,
+   "south": -3156.551,
+   "before_m": 12.351,
+   "model_m": 12.351,
+   "reviewed": false,
+   "upper_edges": [
+    524625
+   ],
+   "lower_edges": [
+    526950
+   ]
+  },
+  {
+   "upper": 524626,
+   "lower": 524520,
+   "upper_way": 204782620,
+   "lower_way": 183272733,
+   "upper_name": "북부간선도로",
+   "lower_name": "",
+   "high": 3,
+   "low": 1,
+   "east": 5374.759,
+   "south": -3158.574,
+   "before_m": 23.399,
+   "model_m": 23.399,
+   "reviewed": false,
+   "upper_edges": [
+    524626
+   ],
+   "lower_edges": [
+    524520
+   ]
+  },
+  {
+   "upper": 524629,
+   "lower": 526404,
+   "upper_way": 204782620,
+   "lower_way": 704467805,
+   "upper_name": "북부간선도로",
+   "lower_name": "",
+   "high": 3,
+   "low": 1,
+   "east": 5399.132,
+   "south": -3165.013,
+   "before_m": 23.706,
+   "model_m": 23.706,
+   "reviewed": false,
+   "upper_edges": [
+    524629
+   ],
+   "lower_edges": [
+    526404
+   ]
+  },
+  {
+   "upper": 524630,
+   "lower": 527040,
+   "upper_way": 204782620,
+   "lower_way": 1352498485,
+   "upper_name": "북부간선도로",
+   "lower_name": "",
+   "high": 3,
+   "low": 2,
+   "east": 5407.756,
+   "south": -3166.683,
+   "before_m": 11.261,
+   "model_m": 11.261,
+   "reviewed": false,
+   "upper_edges": [
+    524630
+   ],
+   "lower_edges": [
+    527040
+   ]
+  },
+  {
+   "upper": 526015,
+   "lower": 526397,
+   "upper_way": 399174158,
+   "lower_way": 704467800,
+   "upper_name": "내부순환로",
+   "lower_name": "화랑로",
+   "high": 2,
+   "low": 1,
+   "east": 5185.089,
+   "south": -3177.322,
+   "before_m": 21.443,
+   "model_m": 21.443,
+   "reviewed": false,
+   "upper_edges": [
+    526015
+   ],
+   "lower_edges": [
+    526397,
+    526398
+   ]
+  },
+  {
+   "upper": 526035,
+   "lower": 524518,
+   "upper_way": 399174158,
+   "lower_way": 183272733,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5372.698,
+   "south": -3147.847,
+   "before_m": 17.217,
+   "model_m": 17.217,
+   "reviewed": false,
+   "upper_edges": [
+    526035
+   ],
+   "lower_edges": [
+    524518
+   ]
+  },
+  {
+   "upper": 526037,
+   "lower": 526408,
+   "upper_way": 399174158,
+   "lower_way": 704467805,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5395.613,
+   "south": -3140.359,
+   "before_m": 18.365,
+   "model_m": 18.365,
+   "reviewed": false,
+   "upper_edges": [
+    526037
+   ],
+   "lower_edges": [
+    526408
+   ]
+  },
+  {
+   "upper": 526947,
+   "lower": 526406,
+   "upper_way": 1108259147,
+   "lower_way": 704467805,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5395.777,
+   "south": -3149.507,
+   "before_m": 12.578,
+   "model_m": 12.578,
+   "reviewed": false,
+   "upper_edges": [
+    526947
+   ],
+   "lower_edges": [
+    526406
+   ]
+  },
+  {
+   "upper": 526949,
+   "lower": 524519,
+   "upper_way": 1108259147,
+   "lower_way": 183272733,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5374.061,
+   "south": -3155.375,
+   "before_m": 11.344,
+   "model_m": 11.344,
+   "reviewed": false,
+   "upper_edges": [
+    526949
+   ],
+   "lower_edges": [
+    524519
+   ]
+  },
+  {
+   "upper": 526970,
+   "lower": 526393,
+   "upper_way": 1108259147,
+   "lower_way": 704467800,
+   "upper_name": "내부순환로",
+   "lower_name": "화랑로",
+   "high": 2,
+   "low": 1,
+   "east": 5186.459,
+   "south": -3186.904,
+   "before_m": 15.023,
+   "model_m": 15.023,
+   "reviewed": false,
+   "upper_edges": [
+    526970
+   ],
+   "lower_edges": [
+    526393,
+    526396
+   ]
+  },
+  {
+   "upper": 527041,
+   "lower": 526330,
+   "upper_way": 1352498485,
+   "lower_way": 704467805,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5401.563,
+   "south": -3168.674,
+   "before_m": 11.605,
+   "model_m": 11.605,
+   "reviewed": false,
+   "upper_edges": [
+    527041
+   ],
+   "lower_edges": [
+    526330
+   ]
+  },
+  {
+   "upper": 527045,
+   "lower": 524522,
+   "upper_way": 1352498485,
+   "lower_way": 183272733,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5369.991,
+   "south": -3178.455,
+   "before_m": 8.305,
+   "model_m": 8.305,
+   "reviewed": false,
+   "upper_edges": [
+    527045
+   ],
+   "lower_edges": [
+    524522
+   ]
+  },
+  {
+   "upper": 534737,
+   "lower": 535966,
+   "upper_way": 183272461,
+   "lower_way": 689266489,
+   "upper_name": "",
+   "lower_name": "천호대로",
+   "high": 2,
+   "low": 1,
+   "east": 5085.545,
+   "south": 4.13,
+   "before_m": 15.547,
+   "model_m": 15.547,
+   "reviewed": false,
+   "upper_edges": [
+    534737
+   ],
+   "lower_edges": [
+    535966
+   ]
+  },
+  {
+   "upper": 534797,
+   "lower": 534686,
+   "upper_way": 203491741,
+   "lower_way": 183272436,
+   "upper_name": "내부순환로",
+   "lower_name": "청계천로",
+   "high": 2,
+   "low": 1,
+   "east": 5193.218,
+   "south": 177.175,
+   "before_m": 21.354,
+   "model_m": 21.354,
+   "reviewed": false,
+   "upper_edges": [
+    534797
+   ],
+   "lower_edges": [
+    534686
+   ]
+  },
+  {
+   "upper": 534817,
+   "lower": 535957,
+   "upper_way": 203491741,
+   "lower_way": 521919715,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5362.119,
+   "south": 202.951,
+   "before_m": 23.234,
+   "model_m": 23.234,
+   "reviewed": false,
+   "upper_edges": [
+    534817
+   ],
+   "lower_edges": [
+    535957
+   ]
+  },
+  {
+   "upper": 534818,
+   "lower": 535944,
+   "upper_way": 203491741,
+   "lower_way": 521919713,
+   "upper_name": "내부순환로",
+   "lower_name": "고산자로",
+   "high": 2,
+   "low": 1,
+   "east": 5376.827,
+   "south": 204.241,
+   "before_m": 20.582,
+   "model_m": 20.582,
+   "reviewed": false,
+   "upper_edges": [
+    534818
+   ],
+   "lower_edges": [
+    535944,
+    535945
+   ]
+  },
+  {
+   "upper": 536148,
+   "lower": 535948,
+   "upper_way": 1059249202,
+   "lower_way": 521919713,
+   "upper_name": "내부순환로",
+   "lower_name": "고산자로",
+   "high": 2,
+   "low": 1,
+   "east": 5376.999,
+   "south": 193.441,
+   "before_m": 19.071,
+   "model_m": 19.071,
+   "reviewed": false,
+   "upper_edges": [
+    536148
+   ],
+   "lower_edges": [
+    535948,
+    535949
+   ]
+  },
+  {
+   "upper": 536150,
+   "lower": 535958,
+   "upper_way": 1059249202,
+   "lower_way": 521919715,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5362.334,
+   "south": 192.324,
+   "before_m": 21.447,
+   "model_m": 21.447,
+   "reviewed": false,
+   "upper_edges": [
+    536150
+   ],
+   "lower_edges": [
+    535958
+   ]
+  },
+  {
+   "upper": 536205,
+   "lower": 535965,
+   "upper_way": 1059249202,
+   "lower_way": 689266489,
+   "upper_name": "내부순환로",
+   "lower_name": "천호대로",
+   "high": 2,
+   "low": 1,
+   "east": 5076.831,
+   "south": 4.393,
+   "before_m": 21.697,
+   "model_m": 21.697,
+   "reviewed": false,
+   "upper_edges": [
+    536205
+   ],
+   "lower_edges": [
+    535965
+   ]
+  },
+  {
+   "upper": 543759,
+   "lower": 543185,
+   "upper_way": 1091572952,
+   "lower_way": 59079404,
+   "upper_name": "고산자로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5182.914,
+   "south": 3666.473,
+   "before_m": 8.416,
+   "model_m": 8.416,
+   "reviewed": false,
+   "upper_edges": [
+    543759
+   ],
+   "lower_edges": [
+    543185
+   ]
+  },
+  {
+   "upper": 543791,
+   "lower": 543187,
+   "upper_way": 1091572953,
+   "lower_way": 59079404,
+   "upper_name": "고산자로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5171.386,
+   "south": 3661.573,
+   "before_m": 7.614,
+   "model_m": 7.614,
+   "reviewed": false,
+   "upper_edges": [
+    543791
+   ],
+   "lower_edges": [
+    543187
+   ]
+  },
+  {
+   "upper": 544055,
+   "lower": 543934,
+   "upper_way": 59079477,
+   "lower_way": 59079454,
+   "upper_name": "언주로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5069.305,
+   "south": 4538.785,
+   "before_m": 10.142,
+   "model_m": 10.142,
+   "reviewed": false,
+   "upper_edges": [
+    544055
+   ],
+   "lower_edges": [
+    543934
+   ]
+  },
+  {
+   "upper": 544058,
+   "lower": 543985,
+   "upper_way": 59079477,
+   "lower_way": 59079474,
+   "upper_name": "언주로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5073.41,
+   "south": 4509.57,
+   "before_m": 1.968,
+   "model_m": 6.244,
+   "reviewed": true,
+   "upper_edges": [
+    544058
+   ],
+   "lower_edges": [
+    543985
+   ],
+   "samples": 24,
+   "min_sample_m": 6.209
+  },
+  {
+   "upper": 544130,
+   "lower": 543933,
+   "upper_way": 59079485,
+   "lower_way": 59079454,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5078.258,
+   "south": 4540.135,
+   "before_m": 9.253,
+   "model_m": 9.253,
+   "reviewed": false,
+   "upper_edges": [
+    544130
+   ],
+   "lower_edges": [
+    543933
+   ]
+  },
+  {
+   "upper": 544134,
+   "lower": 543984,
+   "upper_way": 59079485,
+   "lower_way": 59079474,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5083.8,
+   "south": 4511.644,
+   "before_m": 1.919,
+   "model_m": 6.1,
+   "reviewed": true,
+   "upper_edges": [
+    544134
+   ],
+   "lower_edges": [
+    543984
+   ],
+   "samples": 24,
+   "min_sample_m": 6.074
+  },
+  {
+   "upper": 544164,
+   "lower": 543973,
+   "upper_way": 59079485,
+   "lower_way": 59079474,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5152.764,
+   "south": 4536.298,
+   "before_m": 4.074,
+   "model_m": 6.179,
+   "reviewed": true,
+   "upper_edges": [
+    544164
+   ],
+   "lower_edges": [
+    543973
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 544253,
+   "lower": 543986,
+   "upper_way": 59079493,
+   "lower_way": 59079474,
+   "upper_name": "언주로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5061.161,
+   "south": 4507.125,
+   "before_m": 1.771,
+   "model_m": 6.1,
+   "reviewed": true,
+   "upper_edges": [
+    544253
+   ],
+   "lower_edges": [
+    543986
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 544256,
+   "lower": 543936,
+   "upper_way": 59079493,
+   "lower_way": 59079454,
+   "upper_name": "언주로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5057.122,
+   "south": 4536.674,
+   "before_m": 11.078,
+   "model_m": 11.078,
+   "reviewed": false,
+   "upper_edges": [
+    544256
+   ],
+   "lower_edges": [
+    543936
+   ]
+  },
+  {
+   "upper": 544400,
+   "lower": 543987,
+   "upper_way": 359930727,
+   "lower_way": 59079474,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5051.219,
+   "south": 4505.141,
+   "before_m": 6.297,
+   "model_m": 10.138,
+   "reviewed": false,
+   "upper_edges": [
+    544400
+   ],
+   "lower_edges": [
+    543987
+   ]
+  },
+  {
+   "upper": 544404,
+   "lower": 543937,
+   "upper_way": 359930727,
+   "lower_way": 59079454,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 5049.24,
+   "south": 4535.089,
+   "before_m": 14.718,
+   "model_m": 14.718,
+   "reviewed": false,
+   "upper_edges": [
+    544404
+   ],
+   "lower_edges": [
+    543937
+   ]
+  },
+  {
+   "upper": 572066,
+   "lower": 571573,
+   "upper_way": 1108108032,
+   "lower_way": 389643513,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 6261.781,
+   "south": 937.117,
+   "before_m": 10.877,
+   "model_m": 10.877,
+   "reviewed": false,
+   "upper_edges": [
+    572066
+   ],
+   "lower_edges": [
+    571573
+   ]
+  },
+  {
+   "upper": 572103,
+   "lower": 570868,
+   "upper_way": 1108108032,
+   "lower_way": 183521073,
+   "upper_name": "내부순환로",
+   "lower_name": "Majang 2 Gyo",
+   "high": 2,
+   "low": 1,
+   "east": 6132.848,
+   "south": 615.559,
+   "before_m": 20.542,
+   "model_m": 20.542,
+   "reviewed": false,
+   "upper_edges": [
+    572103
+   ],
+   "lower_edges": [
+    570868,
+    570869
+   ]
+  },
+  {
+   "upper": 572485,
+   "lower": 570870,
+   "upper_way": 1456461540,
+   "lower_way": 183521073,
+   "upper_name": "내부순환로",
+   "lower_name": "Majang 2 Gyo",
+   "high": 2,
+   "low": 1,
+   "east": 6124.445,
+   "south": 622.386,
+   "before_m": 20.794,
+   "model_m": 20.794,
+   "reviewed": false,
+   "upper_edges": [
+    572485
+   ],
+   "lower_edges": [
+    570870,
+    570871
+   ]
+  },
+  {
+   "upper": 572519,
+   "lower": 571575,
+   "upper_way": 1456461540,
+   "lower_way": 389643513,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 6251.623,
+   "south": 930.482,
+   "before_m": 13.178,
+   "model_m": 13.178,
+   "reviewed": false,
+   "upper_edges": [
+    572519
+   ],
+   "lower_edges": [
+    571575
+   ]
+  },
+  {
+   "upper": 600385,
+   "lower": 600652,
+   "upper_way": 183521095,
+   "lower_way": 183521262,
+   "upper_name": "북부간선도로",
+   "lower_name": "화랑로",
+   "high": 2,
+   "low": 1,
+   "east": 7624.405,
+   "south": -4482.269,
+   "before_m": 22.769,
+   "model_m": 22.769,
+   "reviewed": false,
+   "upper_edges": [
+    600385
+   ],
+   "lower_edges": [
+    600652
+   ]
+  },
+  {
+   "upper": 613214,
+   "lower": 613604,
+   "upper_way": 47072611,
+   "lower_way": 86096521,
+   "upper_name": "",
+   "lower_name": "동일로",
+   "high": 2,
+   "low": 1,
+   "east": 7230.292,
+   "south": 4523.783,
+   "before_m": 0.156,
+   "model_m": 6.337,
+   "reviewed": true,
+   "upper_edges": [
+    613214
+   ],
+   "lower_edges": [
+    613604
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 613216,
+   "lower": 614661,
+   "upper_way": 47072611,
+   "lower_way": 603067519,
+   "upper_name": "",
+   "lower_name": "동일로",
+   "high": 2,
+   "low": 1,
+   "east": 7240.225,
+   "south": 4527.656,
+   "before_m": 0.533,
+   "model_m": 6.292,
+   "reviewed": true,
+   "upper_edges": [
+    613216
+   ],
+   "lower_edges": [
+    614661
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 613986,
+   "lower": 614561,
+   "upper_way": 202271438,
+   "lower_way": 565664982,
+   "upper_name": "",
+   "lower_name": "분당수서로",
+   "high": 3,
+   "low": 2,
+   "east": 7873.905,
+   "south": 4822.016,
+   "before_m": 6.5,
+   "model_m": 6.5,
+   "reviewed": false,
+   "upper_edges": [
+    613986
+   ],
+   "lower_edges": [
+    614561
+   ]
+  },
+  {
+   "upper": 613991,
+   "lower": 613170,
+   "upper_way": 202271438,
+   "lower_way": 46709876,
+   "upper_name": "",
+   "lower_name": "분당수서로",
+   "high": 3,
+   "low": 2,
+   "east": 7860.275,
+   "south": 4842.894,
+   "before_m": 6.506,
+   "model_m": 6.506,
+   "reviewed": false,
+   "upper_edges": [
+    613991
+   ],
+   "lower_edges": [
+    613170
+   ]
+  },
+  {
+   "upper": 613994,
+   "lower": 613882,
+   "upper_way": 202271438,
+   "lower_way": 202271433,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 3,
+   "low": 2,
+   "east": 7843.849,
+   "south": 4856.243,
+   "before_m": 6.506,
+   "model_m": 6.506,
+   "reviewed": false,
+   "upper_edges": [
+    613994
+   ],
+   "lower_edges": [
+    613882
+   ]
+  },
+  {
+   "upper": 615315,
+   "lower": 615472,
+   "upper_way": 46709843,
+   "lower_way": 46709880,
+   "upper_name": "분당수서로",
+   "lower_name": "올림픽대로",
+   "high": 3,
+   "low": 1,
+   "east": 7842.592,
+   "south": 6144.347,
+   "before_m": 6.576,
+   "model_m": 6.576,
+   "reviewed": false,
+   "upper_edges": [
+    615315
+   ],
+   "lower_edges": [
+    615472
+   ]
+  },
+  {
+   "upper": 615322,
+   "lower": 615436,
+   "upper_way": 46709843,
+   "lower_way": 46709878,
+   "upper_name": "분당수서로",
+   "lower_name": "올림픽대로",
+   "high": 3,
+   "low": 1,
+   "east": 7869.257,
+   "south": 6204.392,
+   "before_m": 8.228,
+   "model_m": 8.228,
+   "reviewed": false,
+   "upper_edges": [
+    615322
+   ],
+   "lower_edges": [
+    615436
+   ]
+  },
+  {
+   "upper": 615323,
+   "lower": 615418,
+   "upper_way": 46709843,
+   "lower_way": 46709852,
+   "upper_name": "분당수서로",
+   "lower_name": "",
+   "high": 3,
+   "low": 1,
+   "east": 7869.695,
+   "south": 6205.562,
+   "before_m": 8.223,
+   "model_m": 8.223,
+   "reviewed": false,
+   "upper_edges": [
+    615323
+   ],
+   "lower_edges": [
+    615418
+   ]
+  },
+  {
+   "upper": 615337,
+   "lower": 616299,
+   "upper_way": 46709843,
+   "lower_way": 669367836,
+   "upper_name": "분당수서로",
+   "lower_name": "",
+   "high": 3,
+   "low": 2,
+   "east": 7901.22,
+   "south": 6334.401,
+   "before_m": 12.308,
+   "model_m": 12.308,
+   "reviewed": false,
+   "upper_edges": [
+    615337
+   ],
+   "lower_edges": [
+    616299
+   ]
+  },
+  {
+   "upper": 615377,
+   "lower": 616583,
+   "upper_way": 46709843,
+   "lower_way": 1041363416,
+   "upper_name": "분당수서로",
+   "lower_name": "",
+   "high": 3,
+   "low": 2,
+   "east": 7945.969,
+   "south": 6709.578,
+   "before_m": 10.154,
+   "model_m": 10.154,
+   "reviewed": false,
+   "upper_edges": [
+    615377
+   ],
+   "lower_edges": [
+    616583
+   ]
+  },
+  {
+   "upper": 615544,
+   "lower": 615411,
+   "upper_way": 46709887,
+   "lower_way": 46709852,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 3,
+   "low": 1,
+   "east": 7804.81,
+   "south": 6200.028,
+   "before_m": 14.765,
+   "model_m": 14.765,
+   "reviewed": false,
+   "upper_edges": [
+    615544
+   ],
+   "lower_edges": [
+    615411
+   ]
+  },
+  {
+   "upper": 615565,
+   "lower": 616302,
+   "upper_way": 46709887,
+   "lower_way": 669367836,
+   "upper_name": "",
+   "lower_name": "",
+   "high": 3,
+   "low": 2,
+   "east": 7887.345,
+   "south": 6318.553,
+   "before_m": 16.818,
+   "model_m": 16.818,
+   "reviewed": false,
+   "upper_edges": [
+    615565
+   ],
+   "lower_edges": [
+    616302
+   ]
+  },
+  {
+   "upper": 615607,
+   "lower": 616579,
+   "upper_way": 59228755,
+   "lower_way": 1041363416,
+   "upper_name": "분당수서로",
+   "lower_name": "",
+   "high": 3,
+   "low": 2,
+   "east": 7964.192,
+   "south": 6749.495,
+   "before_m": 6.518,
+   "model_m": 6.518,
+   "reviewed": false,
+   "upper_edges": [
+    615607
+   ],
+   "lower_edges": [
+    616579
+   ]
+  },
+  {
+   "upper": 615649,
+   "lower": 616296,
+   "upper_way": 59228755,
+   "lower_way": 669367836,
+   "upper_name": "분당수서로",
+   "lower_name": "",
+   "high": 3,
+   "low": 2,
+   "east": 7914.931,
+   "south": 6352.802,
+   "before_m": 6.262,
+   "model_m": 6.262,
+   "reviewed": false,
+   "upper_edges": [
+    615649
+   ],
+   "lower_edges": [
+    616296
+   ]
+  },
+  {
+   "upper": 615667,
+   "lower": 615437,
+   "upper_way": 59228755,
+   "lower_way": 46709878,
+   "upper_name": "분당수서로",
+   "lower_name": "올림픽대로",
+   "high": 3,
+   "low": 1,
+   "east": 7884.246,
+   "south": 6206.2,
+   "before_m": 7.899,
+   "model_m": 7.899,
+   "reviewed": false,
+   "upper_edges": [
+    615667
+   ],
+   "lower_edges": [
+    615437
+   ]
+  },
+  {
+   "upper": 615674,
+   "lower": 615470,
+   "upper_way": 59228755,
+   "lower_way": 46709880,
+   "upper_name": "분당수서로",
+   "lower_name": "올림픽대로",
+   "high": 3,
+   "low": 1,
+   "east": 7862.357,
+   "south": 6152.645,
+   "before_m": 6.563,
+   "model_m": 6.563,
+   "reviewed": false,
+   "upper_edges": [
+    615674
+   ],
+   "lower_edges": [
+    615470
+   ]
+  },
+  {
+   "upper": 616695,
+   "lower": 617422,
+   "upper_way": 46709843,
+   "lower_way": 471814499,
+   "upper_name": "분당수서로",
+   "lower_name": "올림픽로",
+   "high": 3,
+   "low": 1,
+   "east": 7994.068,
+   "south": 7104.166,
+   "before_m": 13.217,
+   "model_m": 13.217,
+   "reviewed": false,
+   "upper_edges": [
+    616695
+   ],
+   "lower_edges": [
+    617422
+   ]
+  },
+  {
+   "upper": 616696,
+   "lower": 617426,
+   "upper_way": 46709843,
+   "lower_way": 471814501,
+   "upper_name": "분당수서로",
+   "lower_name": "올림픽로",
+   "high": 3,
+   "low": 1,
+   "east": 7995.56,
+   "south": 7117.725,
+   "before_m": 13.015,
+   "model_m": 13.015,
+   "reviewed": false,
+   "upper_edges": [
+    616696
+   ],
+   "lower_edges": [
+    617426
+   ]
+  },
+  {
+   "upper": 632020,
+   "lower": 633887,
+   "upper_way": 183272297,
+   "lower_way": 551180043,
+   "upper_name": "북부간선도로",
+   "lower_name": "동일로",
+   "high": 2,
+   "low": 1,
+   "east": 8713.668,
+   "south": -4792.171,
+   "before_m": 26.607,
+   "model_m": 26.607,
+   "reviewed": false,
+   "upper_edges": [
+    632020
+   ],
+   "lower_edges": [
+    633887
+   ]
+  },
+  {
+   "upper": 632022,
+   "lower": 633845,
+   "upper_way": 183272297,
+   "lower_way": 550331978,
+   "upper_name": "북부간선도로",
+   "lower_name": "동일로",
+   "high": 2,
+   "low": 1,
+   "east": 8726.858,
+   "south": -4798.015,
+   "before_m": 26.756,
+   "model_m": 26.756,
+   "reviewed": false,
+   "upper_edges": [
+    632022
+   ],
+   "lower_edges": [
+    633845
+   ]
+  },
+  {
+   "upper": 632051,
+   "lower": 633835,
+   "upper_way": 183272297,
+   "lower_way": 550331976,
+   "upper_name": "북부간선도로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 8985.072,
+   "south": -4915.296,
+   "before_m": 28.952,
+   "model_m": 28.952,
+   "reviewed": false,
+   "upper_edges": [
+    632051
+   ],
+   "lower_edges": [
+    633835,
+    633836
+   ]
+  },
+  {
+   "upper": 632060,
+   "lower": 632587,
+   "upper_way": 183272298,
+   "lower_way": 183272704,
+   "upper_name": "북부간선도로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 8464.192,
+   "south": -4698.42,
+   "before_m": 29.472,
+   "model_m": 29.472,
+   "reviewed": false,
+   "upper_edges": [
+    632060
+   ],
+   "lower_edges": [
+    632587
+   ]
+  },
+  {
+   "upper": 632742,
+   "lower": 632586,
+   "upper_way": 183521100,
+   "lower_way": 183272704,
+   "upper_name": "북부간선도로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 8463.682,
+   "south": -4687.582,
+   "before_m": 30.145,
+   "model_m": 30.145,
+   "reviewed": false,
+   "upper_edges": [
+    632742
+   ],
+   "lower_edges": [
+    632586
+   ]
+  },
+  {
+   "upper": 632799,
+   "lower": 633837,
+   "upper_way": 183895314,
+   "lower_way": 550331976,
+   "upper_name": "북부간선도로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 8981.78,
+   "south": -4924.082,
+   "before_m": 26.833,
+   "model_m": 26.833,
+   "reviewed": false,
+   "upper_edges": [
+    632799
+   ],
+   "lower_edges": [
+    633837,
+    633838
+   ]
+  },
+  {
+   "upper": 632828,
+   "lower": 633846,
+   "upper_way": 183895314,
+   "lower_way": 550331978,
+   "upper_name": "북부간선도로",
+   "lower_name": "동일로",
+   "high": 2,
+   "low": 1,
+   "east": 8724.513,
+   "south": -4807.086,
+   "before_m": 25.341,
+   "model_m": 25.341,
+   "reviewed": false,
+   "upper_edges": [
+    632828
+   ],
+   "lower_edges": [
+    633846
+   ]
+  },
+  {
+   "upper": 632830,
+   "lower": 633886,
+   "upper_way": 183895314,
+   "lower_way": 551180043,
+   "upper_name": "북부간선도로",
+   "lower_name": "동일로",
+   "high": 2,
+   "low": 1,
+   "east": 8711.274,
+   "south": -4801.248,
+   "before_m": 25.221,
+   "model_m": 25.221,
+   "reviewed": false,
+   "upper_edges": [
+    632830
+   ],
+   "lower_edges": [
+    633886
+   ]
+  },
+  {
+   "upper": 651301,
+   "lower": 651543,
+   "upper_way": 46709843,
+   "lower_way": 59228760,
+   "upper_name": "분당수서로",
+   "lower_name": "도곡로",
+   "high": 3,
+   "low": 1,
+   "east": 8294.21,
+   "south": 7994.618,
+   "before_m": 9.713,
+   "model_m": 9.713,
+   "reviewed": false,
+   "upper_edges": [
+    651301
+   ],
+   "lower_edges": [
+    651543
+   ]
+  },
+  {
+   "upper": 651303,
+   "lower": 652240,
+   "upper_way": 46709843,
+   "lower_way": 59228750,
+   "upper_name": "분당수서로",
+   "lower_name": "도곡로",
+   "high": 3,
+   "low": 1,
+   "east": 8305.367,
+   "south": 8002.209,
+   "before_m": 10.112,
+   "model_m": 10.112,
+   "reviewed": false,
+   "upper_edges": [
+    651303
+   ],
+   "lower_edges": [
+    652240
+   ]
+  },
+  {
+   "upper": 651323,
+   "lower": 651980,
+   "upper_way": 46709860,
+   "lower_way": 471814501,
+   "upper_name": "",
+   "lower_name": "올림픽로",
+   "high": 3,
+   "low": 1,
+   "east": 8022.532,
+   "south": 7112.03,
+   "before_m": 10.076,
+   "model_m": 10.076,
+   "reviewed": false,
+   "upper_edges": [
+    651323
+   ],
+   "lower_edges": [
+    651980
+   ]
+  },
+  {
+   "upper": 651324,
+   "lower": 651976,
+   "upper_way": 46709860,
+   "lower_way": 471814499,
+   "upper_name": "",
+   "lower_name": "올림픽로",
+   "high": 3,
+   "low": 1,
+   "east": 8021.648,
+   "south": 7098.219,
+   "before_m": 9.571,
+   "model_m": 9.571,
+   "reviewed": false,
+   "upper_edges": [
+    651324
+   ],
+   "lower_edges": [
+    651976
+   ]
+  },
+  {
+   "upper": 651390,
+   "lower": 651357,
+   "upper_way": 59228755,
+   "lower_way": 59228750,
+   "upper_name": "분당수서로",
+   "lower_name": "도곡로",
+   "high": 3,
+   "low": 1,
+   "east": 8319.743,
+   "south": 7996.417,
+   "before_m": 8.914,
+   "model_m": 8.914,
+   "reviewed": false,
+   "upper_edges": [
+    651390
+   ],
+   "lower_edges": [
+    651357
+   ]
+  },
+  {
+   "upper": 651392,
+   "lower": 651542,
+   "upper_way": 59228755,
+   "lower_way": 59228760,
+   "upper_name": "분당수서로",
+   "lower_name": "도곡로",
+   "high": 3,
+   "low": 1,
+   "east": 8308.05,
+   "south": 7988.997,
+   "before_m": 6.373,
+   "model_m": 6.373,
+   "reviewed": false,
+   "upper_edges": [
+    651392
+   ],
+   "lower_edges": [
+    651542
+   ]
+  },
+  {
+   "upper": 651503,
+   "lower": 617427,
+   "upper_way": 59228755,
+   "lower_way": 471814501,
+   "upper_name": "분당수서로",
+   "lower_name": "올림픽로",
+   "high": 3,
+   "low": 1,
+   "east": 8008.513,
+   "south": 7114.991,
+   "before_m": 11.389,
+   "model_m": 11.389,
+   "reviewed": false,
+   "upper_edges": [
+    651503
+   ],
+   "lower_edges": [
+    617427
+   ]
+  },
+  {
+   "upper": 651504,
+   "lower": 651978,
+   "upper_way": 59228755,
+   "lower_way": 471814499,
+   "upper_name": "분당수서로",
+   "lower_name": "올림픽로",
+   "high": 3,
+   "low": 1,
+   "east": 8006.884,
+   "south": 7101.405,
+   "before_m": 11.121,
+   "model_m": 11.121,
+   "reviewed": false,
+   "upper_edges": [
+    651504
+   ],
+   "lower_edges": [
+    651978
+   ]
+  },
+  {
+   "upper": 652072,
+   "lower": 651979,
+   "upper_way": 1041363414,
+   "lower_way": 471814501,
+   "upper_name": "",
+   "lower_name": "올림픽로",
+   "high": 3,
+   "low": 1,
+   "east": 8015.123,
+   "south": 7113.595,
+   "before_m": 11.108,
+   "model_m": 11.108,
+   "reviewed": false,
+   "upper_edges": [
+    652072
+   ],
+   "lower_edges": [
+    651979
+   ]
+  },
+  {
+   "upper": 652073,
+   "lower": 651977,
+   "upper_way": 1041363414,
+   "lower_way": 471814499,
+   "upper_name": "",
+   "lower_name": "올림픽로",
+   "high": 3,
+   "low": 1,
+   "east": 8014.671,
+   "south": 7099.724,
+   "before_m": 10.63,
+   "model_m": 10.63,
+   "reviewed": false,
+   "upper_edges": [
+    652073
+   ],
+   "lower_edges": [
+    651977
+   ]
+  },
+  {
+   "upper": 667346,
+   "lower": 668221,
+   "upper_way": 183272297,
+   "lower_way": 1122882871,
+   "upper_name": "북부간선도로",
+   "lower_name": "신내로",
+   "high": 2,
+   "low": 1,
+   "east": 9543.653,
+   "south": -5123.375,
+   "before_m": 21.411,
+   "model_m": 21.411,
+   "reviewed": false,
+   "upper_edges": [
+    667346
+   ],
+   "lower_edges": [
+    668221,
+    668222
+   ]
+  },
+  {
+   "upper": 667536,
+   "lower": 669098,
+   "upper_way": 183895314,
+   "lower_way": 1151978489,
+   "upper_name": "북부간선도로",
+   "lower_name": "신내로",
+   "high": 2,
+   "low": 1,
+   "east": 9527.32,
+   "south": -5131.515,
+   "before_m": 20.363,
+   "model_m": 20.363,
+   "reviewed": false,
+   "upper_edges": [
+    667536
+   ],
+   "lower_edges": [
+    669098,
+    669099
+   ]
+  },
+  {
+   "upper": 680450,
+   "lower": 680824,
+   "upper_way": 59097520,
+   "lower_way": 1039285432,
+   "upper_name": "자양로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 9824.059,
+   "south": 5068.514,
+   "before_m": 5.602,
+   "model_m": 6.1,
+   "reviewed": true,
+   "upper_edges": [
+    680450
+   ],
+   "lower_edges": [
+    680824
+   ],
+   "samples": 24,
+   "min_sample_m": 5.96
+  },
+  {
+   "upper": 680560,
+   "lower": 680737,
+   "upper_way": 59140596,
+   "lower_way": 174866921,
+   "upper_name": "강변북로",
+   "lower_name": "",
+   "high": 3,
+   "low": 2,
+   "east": 9808.885,
+   "south": 5103.248,
+   "before_m": 6.589,
+   "model_m": 6.589,
+   "reviewed": false,
+   "upper_edges": [
+    680560
+   ],
+   "lower_edges": [
+    680737
+   ]
+  },
+  {
+   "upper": 680563,
+   "lower": 680453,
+   "upper_way": 59140596,
+   "lower_way": 59097520,
+   "upper_name": "강변북로",
+   "lower_name": "자양로",
+   "high": 3,
+   "low": 2,
+   "east": 9834.958,
+   "south": 5086.686,
+   "before_m": 7.53,
+   "model_m": 6.846,
+   "reviewed": false,
+   "upper_edges": [
+    680563
+   ],
+   "lower_edges": [
+    680453
+   ]
+  },
+  {
+   "upper": 680564,
+   "lower": 680808,
+   "upper_way": 59140596,
+   "lower_way": 844484887,
+   "upper_name": "강변북로",
+   "lower_name": "자양로",
+   "high": 3,
+   "low": 2,
+   "east": 9848.349,
+   "south": 5078.18,
+   "before_m": 7.777,
+   "model_m": 7.27,
+   "reviewed": false,
+   "upper_edges": [
+    680564
+   ],
+   "lower_edges": [
+    680808
+   ]
+  },
+  {
+   "upper": 680569,
+   "lower": 680671,
+   "upper_way": 59140596,
+   "lower_way": 85983722,
+   "upper_name": "강변북로",
+   "lower_name": "",
+   "high": 3,
+   "low": 2,
+   "east": 9885.712,
+   "south": 5053.684,
+   "before_m": 6.494,
+   "model_m": 6.494,
+   "reviewed": false,
+   "upper_edges": [
+    680569
+   ],
+   "lower_edges": [
+    680671
+   ]
+  },
+  {
+   "upper": 680810,
+   "lower": 680826,
+   "upper_way": 844484887,
+   "lower_way": 1039285432,
+   "upper_name": "자양로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 9837.785,
+   "south": 5060.119,
+   "before_m": 4.941,
+   "model_m": 6.1,
+   "reviewed": true,
+   "upper_edges": [
+    680810
+   ],
+   "lower_edges": [
+    680826
+   ],
+   "samples": 24,
+   "min_sample_m": 5.9
+  },
+  {
+   "upper": 682486,
+   "lower": 682664,
+   "upper_way": 48406328,
+   "lower_way": 61225068,
+   "upper_name": "분당수서로",
+   "lower_name": "",
+   "high": 3,
+   "low": 1,
+   "east": 9178.519,
+   "south": 8267.323,
+   "before_m": 7.899,
+   "model_m": 7.899,
+   "reviewed": false,
+   "upper_edges": [
+    682486
+   ],
+   "lower_edges": [
+    682664
+   ]
+  },
+  {
+   "upper": 682488,
+   "lower": 682763,
+   "upper_way": 48406328,
+   "lower_way": 61225070,
+   "upper_name": "분당수서로",
+   "lower_name": "",
+   "high": 3,
+   "low": 1,
+   "east": 9161.612,
+   "south": 8259.77,
+   "before_m": 8.653,
+   "model_m": 8.653,
+   "reviewed": false,
+   "upper_edges": [
+    682488
+   ],
+   "lower_edges": [
+    682763
+   ]
+  },
+  {
+   "upper": 687530,
+   "lower": 87634,
+   "upper_way": 37395768,
+   "lower_way": 463362594,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -1986.75,
+   "south": -2489.605,
+   "before_m": 10.965,
+   "model_m": 10.965,
+   "reviewed": false,
+   "upper_edges": [
+    687530
+   ],
+   "lower_edges": [
+    87634,
+    87635
+   ]
+  },
+  {
+   "upper": 688090,
+   "lower": 133948,
+   "upper_way": 1442862648,
+   "lower_way": 51196068,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": -3602.726,
+   "south": -1577.052,
+   "before_m": 10.799,
+   "model_m": 10.799,
+   "reviewed": false,
+   "upper_edges": [
+    688090
+   ],
+   "lower_edges": [
+    133948,
+    133949
+   ]
+  },
+  {
+   "upper": 691709,
+   "lower": 387362,
+   "upper_way": 400120973,
+   "lower_way": 554495031,
+   "upper_name": "내부순환로",
+   "lower_name": "",
+   "high": 2,
+   "low": 1,
+   "east": 1897.455,
+   "south": -3877.14,
+   "before_m": 6.763,
+   "model_m": 6.763,
+   "reviewed": false,
+   "upper_edges": [
+    691709
+   ],
+   "lower_edges": [
+    387362
+   ]
+  },
+  {
+   "upper": 692495,
+   "lower": 557424,
+   "upper_way": 830250846,
+   "lower_way": 1487430387,
+   "upper_name": "동부간선로",
+   "lower_name": "동일로243길",
+   "high": 2,
+   "low": 1,
+   "east": 6577.706,
+   "south": -11672.616,
+   "before_m": 7.579,
+   "model_m": 7.579,
+   "reviewed": false,
+   "upper_edges": [
+    692495
+   ],
+   "lower_edges": [
+    557424,
+    557426
+   ]
+  }
+ ]
+}

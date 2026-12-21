@@ -13,9 +13,13 @@ double dutyLimit=1.e6,dutyCap=0,dutyRest=0,dutyBlockedTime=0,dutyBell=0;
 bool dutyLimiter=true;
 double dutyTarget()const{return duty.stops?lines[service].b:lines[service].a;}
 double dutyLeft()const{return dutyTarget()-duty.s;}
+double dutySlope=0.;
 void dutySync(){
  busP=pt(duty.p);busU=pt(duty.dir);busYaw=atan2(busU.Y,busU.X);
- busZ=.14+(.5*terrain(busP+busU*3.022)+.5*terrain(busP-busU*3.046));
+ double frontHeight=serviceFloor(lines[service],duty.s+3.022,busP+busU*3.022);
+ double rearHeight=serviceFloor(lines[service],duty.s-3.046,busP-busU*3.046);
+ busZ=.14+.5*(frontHeight+rearHeight);
+ dutySlope=(frontHeight-rearHeight)/6.068;
  trip.velocity=duty.speed;trip.along=duty.s;trip.travel=duty.odometer;
  trip.dwell=duty.state==SeoulDuty::Closing?5.:duty.doorTime;
  trip.phase=duty.state==SeoulDuty::Approach?(duty.stops==0?SeoulBus::Inbound:SeoulBus::Running):
@@ -23,7 +27,7 @@ void dutySync(){
  car.x=busP.X;car.y=busP.Y;car.heading=busYaw;car.speed=duty.speed;lastZ=busZ;
 }
 void dutyRender(double dt){
- double slope=(terrain(busP+busU*3.022)-terrain(busP-busU*3.046))/6.068;
+ double slope=dutySlope;
  coach->SetWorldLocationAndRotation(pos(busP,busZ)*100.,FRotator(FMath::RadiansToDegrees(atan(slope)),FMath::RadiansToDegrees(busYaw),0));
  for(int i=0;i<fixtures.Num();i++){
   int h=hinge[i];bool front=!h&&fixtures[i]->GetRelativeLocation().X>0;
@@ -101,9 +105,9 @@ void dutyAdvance(double dt){
  double zebra=stopBeforeStripes(busP+busU*3.23,busU,busZ,duty.speed);
  if(zebra<46.)stopDutyAt(zebra,1);
  for(const auto& pole:l.path.stops){
-  double d=pole.s-duty.s-8.4;
+  double d=pole.s-duty.s-network.coachFront(pole);
   if(d<-.05)continue;
-  auto lamp=SeoulRoads::lamp(signalClock,pole.group,pole.phase);
+  auto lamp=observedLight(pole.group,pole.phase);
   if(d<68.&&(lamp==SeoulRoads::Lamp::Red||(lamp==SeoulRoads::Lamp::Amber&&d>duty.speed*.9)))stopDutyAt(d,2);
   break;
  }
@@ -136,7 +140,7 @@ void dutyAdvance(double dt){
  dutySync();
 }
 bool startDuty(int index){
- if(!lines.IsValidIndex(index))return false;
+ if(!lines.IsValidIndex(index)||!lines[index].passenger())return false;
  auto& leg=lines[index];
  if(!jump(leg.at(leg.a),leg.origin))return false;
  schedule=false;withBus=true;headView=false;car.walking=true;

@@ -1,0 +1,14 @@
+{
+  "extract_sha256": "ffdbc8dd88db6109cc7545ed0d9fbd18dfaa3f909f8eac27988073ba2987380e",
+  "services": 26659,
+  "flagged": 28,
+  "held": 9,
+  "retained": 3,
+  "service_corrections": 16,
+  "adjoining_turns": 1,
+  "mesh_parts": 20,
+  "length_m": 1504.272,
+  "directed": 118,
+  "clear_hud": 13,
+  "method": "The screen counts any service way with at least one fragment of six or more lanes. The access at Mokdong ends at parking point 6218236534. A separate two-lane turn crosses below the bridge. Retain all existing direction and access filters. Circulation widths and 13 or 20 km/h simulation caps are modeled. They are not posted restrictions. Unreliable inherited limits are cleared from the HUD."
+}

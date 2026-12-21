@@ -1,0 +1,27 @@
+{
+  "section": "Achasan-ro • elevated Line 2, west of Seongsu Station",
+  "source": "NGII A2 and B2 surveys via KoreaWorld, existing OSM rail line and game piers",
+  "hd_revision": "9eba4c7b370fa43f542f35eeb05b436834c109d1",
+  "track_sha256": "03fcf1c3a8d99962d96355f8727e3da734ee7858807c20c5c786a537ce915daf",
+  "chainages_m": [
+    5987.358,
+    6023.355,
+    6059.352,
+    6095.349
+  ],
+  "markings": 501,
+  "sections": 51,
+  "median_span_m": [
+    2.888,
+    3.017
+  ],
+  "protection_runs": 6,
+  "total_rail_m": 191.98,
+  "smallest_xy_distance_m": {
+    "A2": 1.613,
+    "B2_edge": 0.214,
+    "support_centre": 2.084,
+    "game_road_edge": 1.324
+  },
+  "limits": "Barrier layout follows the B2 pair. Pitch, ends, height, striping and steel sections are estimates. Pier stations come from the existing model. July 2026 Roadview checked visually."
+}

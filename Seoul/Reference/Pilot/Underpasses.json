@@ -1,0 +1,1522 @@
+{
+ "accepted": [
+  {
+   "way": 222843827,
+   "name": "성산로22길",
+   "osm_nodes": [
+    2317896075,
+    2237153697
+   ],
+   "vertices": [
+    71862,
+    70891
+   ],
+   "attached_ways": [
+    832628691,
+    222843828
+   ],
+   "length_m": 20.889,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 13,
+   "source": {
+    "highway": "residential",
+    "name": "성산로22길",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     -3768.407,
+     1592.054
+    ],
+    [
+     -3763.96,
+     1612.459
+    ]
+   ]
+  },
+  {
+   "way": 305375838,
+   "name": "양화진지하차도",
+   "osm_nodes": [
+    3085414842,
+    9510550198
+   ],
+   "vertices": [
+    108878,
+    345325
+   ],
+   "attached_ways": [
+    304026380,
+    1032004554
+   ],
+   "length_m": 80.15,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "tertiary",
+    "name": "양화진지하차도",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     -5776.276,
+     3138.846
+    ],
+    [
+     -5789.783,
+     3136.975
+    ],
+    [
+     -5799.833,
+     3134.693
+    ],
+    [
+     -5807.905,
+     3132.422
+    ],
+    [
+     -5817.681,
+     3128.493
+    ],
+    [
+     -5824.413,
+     3126.3
+    ],
+    [
+     -5836.28,
+     3125.365
+    ],
+    [
+     -5845.826,
+     3126.333
+    ],
+    [
+     -5854.367,
+     3128.025
+    ]
+   ]
+  },
+  {
+   "way": 364000305,
+   "name": "다산로",
+   "osm_nodes": [
+    3681037027,
+    12891901308
+   ],
+   "vertices": [
+    209737,
+    210604
+   ],
+   "attached_ways": [
+    218910324,
+    1392679400
+   ],
+   "length_m": 31.724,
+   "model_width_m": 13.8,
+   "lanes": 4,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 50,
+   "source": {
+    "highway": "secondary",
+    "name": "다산로",
+    "name:en": "Dasan-ro",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     2409.794,
+     2941.241
+    ],
+    [
+     2394.38,
+     2946.373
+    ],
+    [
+     2379.69,
+     2951.26
+    ]
+   ]
+  },
+  {
+   "way": 370736544,
+   "name": "태봉로",
+   "osm_nodes": [
+    3744265259,
+    3744265260
+   ],
+   "vertices": [
+    248194,
+    248150
+   ],
+   "attached_ways": [
+    990620901,
+    576208620
+   ],
+   "length_m": 32.933,
+   "model_width_m": 19.2,
+   "lanes": 6,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 50,
+   "source": {
+    "highway": "tertiary",
+    "name": "태봉로",
+    "name:en": "Taebongno",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     4140.466,
+     12294.793
+    ],
+    [
+     4162.85,
+     12270.625
+    ]
+   ]
+  },
+  {
+   "way": 381941448,
+   "name": "매봉길",
+   "osm_nodes": [
+    12891901398,
+    12891901399
+   ],
+   "vertices": [
+    229396,
+    229397
+   ],
+   "attached_ways": [
+    1392679410,
+    1392679411
+   ],
+   "length_m": 22.427,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "tertiary",
+    "name": "매봉길",
+    "name:en": "Maebong-gil",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     3127.533,
+     2727.396
+    ],
+    [
+     3118.11,
+     2716.464
+    ],
+    [
+     3112.41,
+     2710.865
+    ]
+   ]
+  },
+  {
+   "way": 415667974,
+   "name": "솔샘로",
+   "osm_nodes": [
+    436856595,
+    4166612184
+   ],
+   "vertices": [
+    205641,
+    205649
+   ],
+   "attached_ways": [
+    393793274,
+    415667973
+   ],
+   "length_m": 44.637,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "secondary",
+    "name": "솔샘로",
+    "name:en": "Solsaem-ro",
+    "tunnel": "yes",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     2539.869,
+     -4265.059
+    ],
+    [
+     2565.738,
+     -4276.959
+    ],
+    [
+     2580.931,
+     -4282.48
+    ]
+   ]
+  },
+  {
+   "way": 440027018,
+   "name": "구로중앙로",
+   "osm_nodes": [
+    4377350202,
+    4377350212
+   ],
+   "vertices": [
+    133319,
+    133302
+   ],
+   "attached_ways": [
+    440027015,
+    440026984
+   ],
+   "length_m": 26.455,
+   "model_width_m": 13.8,
+   "lanes": 4,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 50,
+   "source": {
+    "highway": "tertiary",
+    "name": "구로중앙로",
+    "name:en": "Gurojungang-ro",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     -7952.025,
+     8504.169
+    ],
+    [
+     -7966.31,
+     8481.905
+    ]
+   ]
+  },
+  {
+   "way": 469280634,
+   "name": "초안산로",
+   "osm_nodes": [
+    4636479451,
+    4636479452
+   ],
+   "vertices": [
+    283319,
+    283320
+   ],
+   "attached_ways": [
+    469280633,
+    469280635
+   ],
+   "length_m": 43.996,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "OSM",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "residential",
+    "name": "초안산로",
+    "name:en": "Choansan-ro",
+    "lanes": "2",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     6678.474,
+     -7157.564
+    ],
+    [
+     6679.171,
+     -7113.571
+    ]
+   ]
+  },
+  {
+   "way": 477216010,
+   "name": "우장산로",
+   "osm_nodes": [
+    4706049144,
+    436865523
+   ],
+   "vertices": [
+    10805,
+    11304
+   ],
+   "attached_ways": [
+    37402159,
+    477216011
+   ],
+   "length_m": 17.227,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "tertiary",
+    "name": "우장산로",
+    "name:en": "Ujangsan-ro",
+    "tunnel": "yes",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     -11706.086,
+     2340.47
+    ],
+    [
+     -11715.041,
+     2325.753
+    ]
+   ]
+  },
+  {
+   "way": 522941410,
+   "name": "청계산로9길",
+   "osm_nodes": [
+    3547291977,
+    3547291973
+   ],
+   "vertices": [
+    302972,
+    303109
+   ],
+   "attached_ways": [
+    348676770,
+    522941409
+   ],
+   "length_m": 59.275,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "residential",
+    "name": "청계산로9길",
+    "name:en": "Cheonggyesan-ro 9-gil",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     7201.766,
+     13540.82
+    ],
+    [
+     7208.85,
+     13481.965
+    ]
+   ]
+  },
+  {
+   "way": 544771986,
+   "name": "신반포지하보차도",
+   "osm_nodes": [
+    5265810397,
+    4726179825
+   ],
+   "vertices": [
+    199543,
+    199545
+   ],
+   "attached_ways": [
+    479535034,
+    479535045
+   ],
+   "length_m": 57.97,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "residential",
+    "name": "신반포지하보차도",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     1420.788,
+     7534.895
+    ],
+    [
+     1447.733,
+     7586.224
+    ]
+   ]
+  },
+  {
+   "way": 547864409,
+   "name": "생태터널",
+   "osm_nodes": [
+    307931313,
+    5293367271
+   ],
+   "vertices": [
+    69153,
+    69258
+   ],
+   "attached_ways": [
+    175559197,
+    547864410
+   ],
+   "length_m": 55.777,
+   "model_width_m": 13.8,
+   "lanes": 4,
+   "lanes_source": "OSM",
+   "speed_cap_kmh": 50,
+   "source": {
+    "highway": "secondary",
+    "name": "생태터널",
+    "lanes": "4",
+    "maxspeed": "50",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     -3611.836,
+     -7277.923
+    ],
+    [
+     -3607.743,
+     -7283.133
+    ],
+    [
+     -3587.424,
+     -7311.62
+    ],
+    [
+     -3578.689,
+     -7322.763
+    ]
+   ]
+  },
+  {
+   "way": 548673569,
+   "name": "생태터널",
+   "osm_nodes": [
+    436862262,
+    11152867133
+   ],
+   "vertices": [
+    69165,
+    69556
+   ],
+   "attached_ways": [
+    175559198,
+    848774446
+   ],
+   "length_m": 34.203,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "OSM",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "residential",
+    "name": "생태터널",
+    "lanes": "2",
+    "maxspeed": "30",
+    "oneway": "no",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     -3458.531,
+     -7075.9
+    ],
+    [
+     -3452.628,
+     -7078.594
+    ],
+    [
+     -3430.95,
+     -7088.49
+    ],
+    [
+     -3427.412,
+     -7090.093
+    ]
+   ]
+  },
+  {
+   "way": 554387909,
+   "name": "월계로53길",
+   "osm_nodes": [
+    5350432188,
+    5350432187
+   ],
+   "vertices": [
+    300294,
+    300450
+   ],
+   "attached_ways": [
+    380123729,
+    554387908
+   ],
+   "length_m": 22.531,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "tertiary",
+    "name": "월계로53길",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     7234.534,
+     -6739.558
+    ],
+    [
+     7212.0,
+     -6739.291
+    ]
+   ]
+  },
+  {
+   "way": 554727794,
+   "name": "서해안로",
+   "osm_nodes": [
+    5353306677,
+    5353306678
+   ],
+   "vertices": [
+    21264,
+    21129
+   ],
+   "attached_ways": [
+    730449378,
+    554727795
+   ],
+   "length_m": 81.341,
+   "model_width_m": 19.2,
+   "lanes": 6,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 50,
+   "source": {
+    "highway": "secondary",
+    "name": "서해안로",
+    "name:en": "Seohaean-ro",
+    "tunnel": "yes",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     -12998.801,
+     9877.602
+    ],
+    [
+     -12939.724,
+     9821.686
+    ]
+   ]
+  },
+  {
+   "way": 584841566,
+   "name": "갈월동지하차도",
+   "osm_nodes": [
+    5589801250,
+    5589801249
+   ],
+   "vertices": [
+    37526,
+    37511
+   ],
+   "attached_ways": [
+    613475017,
+    584841567
+   ],
+   "length_m": 53.138,
+   "model_width_m": 13.8,
+   "lanes": 4,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 50,
+   "source": {
+    "highway": "secondary",
+    "name": "갈월동지하차도",
+    "maxspeed": "50",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     -543.973,
+     3233.345
+    ],
+    [
+     -491.468,
+     3225.141
+    ]
+   ]
+  },
+  {
+   "way": 590233055,
+   "name": "오리로",
+   "osm_nodes": [
+    2108483929,
+    436863015
+   ],
+   "vertices": [
+    21262,
+    21138
+   ],
+   "attached_ways": [
+    694294175,
+    590233052
+   ],
+   "length_m": 33.444,
+   "model_width_m": 17.0,
+   "lanes": 5,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 40,
+   "source": {
+    "highway": "secondary",
+    "name": "오리로",
+    "name:en": "Ori-ro",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     -12067.832,
+     9978.135
+    ],
+    [
+     -12085.328,
+     9949.626
+    ]
+   ]
+  },
+  {
+   "way": 590233099,
+   "name": "천왕로",
+   "osm_nodes": [
+    2589280582,
+    5635616101
+   ],
+   "vertices": [
+    15847,
+    15893
+   ],
+   "attached_ways": [
+    252914768,
+    590233095
+   ],
+   "length_m": 37.559,
+   "model_width_m": 13.8,
+   "lanes": 4,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "tertiary",
+    "name": "천왕로",
+    "name:en": "Cheonwang-ro",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     -12250.835,
+     10050.081
+    ],
+    [
+     -12242.418,
+     10069.785
+    ],
+    [
+     -12237.636,
+     10085.191
+    ]
+   ]
+  },
+  {
+   "way": 607546467,
+   "name": "동교로",
+   "osm_nodes": [
+    5757607032,
+    5757607033
+   ],
+   "vertices": [
+    89432,
+    90305
+   ],
+   "attached_ways": [
+    306078499,
+    607546468
+   ],
+   "length_m": 30.858,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "tertiary",
+    "name": "동교로",
+    "name:en": "Donggyo-ro",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     -4419.348,
+     1045.829
+    ],
+    [
+     -4440.69,
+     1068.115
+    ]
+   ]
+  },
+  {
+   "way": 618121292,
+   "name": "금낭화로26가길",
+   "osm_nodes": [
+    5842903314,
+    2691141085
+   ],
+   "vertices": [
+    25595,
+    25617
+   ],
+   "attached_ways": [
+    263497799,
+    618121291
+   ],
+   "length_m": 51.971,
+   "model_width_m": 5.76,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "residential",
+    "name": "금낭화로26가길",
+    "name:en": "Geumnanghwa-ro 26ga-gil",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     -14241.597,
+     -1291.279
+    ],
+    [
+     -14289.205,
+     -1312.14
+    ]
+   ]
+  },
+  {
+   "way": 973007602,
+   "name": "마들로5길",
+   "osm_nodes": [
+    9005904319,
+    6278698753
+   ],
+   "vertices": [
+    283303,
+    283388
+   ],
+   "attached_ways": [
+    380123650,
+    670475620
+   ],
+   "length_m": 17.869,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "residential",
+    "name": "마들로5길",
+    "name:en": "Madeul-ro 5-gil",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     6783.616,
+     -7418.12
+    ],
+    [
+     6770.143,
+     -7406.387
+    ]
+   ]
+  },
+  {
+   "way": 1122019323,
+   "name": "서달로",
+   "osm_nodes": [
+    2824759239,
+    2824759247
+   ],
+   "vertices": [
+    51969,
+    51914
+   ],
+   "attached_ways": [
+    1122019322,
+    521182518
+   ],
+   "length_m": 27.727,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "residential",
+    "name": "서달로",
+    "name:en": "Seodal-ro",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     -1542.878,
+     8393.806
+    ],
+    [
+     -1556.73,
+     8417.829
+    ]
+   ]
+  },
+  {
+   "way": 1133800924,
+   "name": "상도로50길",
+   "osm_nodes": [
+    3958853413,
+    3958853414
+   ],
+   "vertices": [
+    63794,
+    63246
+   ],
+   "attached_ways": [
+    1133800923,
+    278024797
+   ],
+   "length_m": 13.964,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "residential",
+    "name": "상도로50길",
+    "name:en": "Sangdo-ro 50-gil",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     -2425.49,
+     8981.921
+    ],
+    [
+     -2419.755,
+     8969.186
+    ]
+   ]
+  },
+  {
+   "way": 1151972360,
+   "name": "노원로1길",
+   "osm_nodes": [
+    10716433304,
+    10716433305
+   ],
+   "vertices": [
+    333166,
+    333854
+   ],
+   "attached_ways": [
+    287523446,
+    1151972359
+   ],
+   "length_m": 16.285,
+   "model_width_m": 5.76,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "residential",
+    "name": "노원로1길",
+    "name:en": "Nowon-ro 1-gil",
+    "oneway": "no",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     9105.481,
+     -5111.781
+    ],
+    [
+     9093.049,
+     -5101.261
+    ]
+   ]
+  },
+  {
+   "way": 1415815256,
+   "name": "석계역지하차도",
+   "osm_nodes": [
+    13011059079,
+    1936512175
+   ],
+   "vertices": [
+    299592,
+    298186
+   ],
+   "attached_ways": [
+    1415815255,
+    183272394
+   ],
+   "length_m": 33.883,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 50,
+   "source": {
+    "highway": "residential",
+    "name": "석계역지하차도",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     7897.774,
+     -4427.909
+    ],
+    [
+     7865.747,
+     -4416.833
+    ]
+   ]
+  },
+  {
+   "way": 1415815313,
+   "name": "화랑로45길",
+   "osm_nodes": [
+    1795189932,
+    13011059424
+   ],
+   "vertices": [
+    299616,
+    298013
+   ],
+   "attached_ways": [
+    1415815312,
+    26252133
+   ],
+   "length_m": 28.91,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 40,
+   "source": {
+    "highway": "tertiary",
+    "name": "화랑로45길",
+    "name:en": "Hwarang-ro 45-gil",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     7744.68,
+     -4772.967
+    ],
+    [
+     7772.145,
+     -4781.984
+    ]
+   ]
+  },
+  {
+   "way": 1430115420,
+   "name": "솔밭로",
+   "osm_nodes": [
+    13146208165,
+    13146208166
+   ],
+   "vertices": [
+    46444,
+    45799
+   ],
+   "attached_ways": [
+    1430115421,
+    37399310
+   ],
+   "length_m": 17.152,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "tertiary",
+    "name": "솔밭로",
+    "name:en": "Solbat-ro",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     -1091.607,
+     10437.341
+    ],
+    [
+     -1079.202,
+     10425.496
+    ]
+   ]
+  },
+  {
+   "way": 1452320910,
+   "name": "양녕로20길",
+   "osm_nodes": [
+    13319101602,
+    13319101601
+   ],
+   "vertices": [
+    64619,
+    64304
+   ],
+   "attached_ways": [
+    1452320909,
+    374057323
+   ],
+   "length_m": 10.211,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "residential",
+    "name": "양녕로20길",
+    "name:en": "Yangnyeong-ro 20-gil",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     -2943.267,
+     9021.506
+    ],
+    [
+     -2943.1,
+     9011.298
+    ]
+   ]
+  },
+  {
+   "way": 1477342130,
+   "name": "외대역동로5길",
+   "osm_nodes": [
+    13550993929,
+    13550993931
+   ],
+   "vertices": [
+    296531,
+    296532
+   ],
+   "attached_ways": [
+    1477342128,
+    1477342131
+   ],
+   "length_m": 13.016,
+   "model_width_m": 5.76,
+   "lanes": 2,
+   "lanes_source": "approaches",
+   "speed_cap_kmh": 30,
+   "source": {
+    "highway": "residential",
+    "name": "외대역동로5길",
+    "name:en": "OedaeYeokdong-ro 5-gil",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     7593.624,
+     -2019.078
+    ],
+    [
+     7597.726,
+     -2006.732
+    ]
+   ]
+  },
+  {
+   "way": 1481462645,
+   "name": "방학로",
+   "osm_nodes": [
+    436844759,
+    436844758
+   ],
+   "vertices": [
+    216683,
+    216026
+   ],
+   "attached_ways": [
+    1481462644,
+    37400675
+   ],
+   "length_m": 35.607,
+   "model_width_m": 6.4,
+   "lanes": 2,
+   "lanes_source": "OSM",
+   "speed_cap_kmh": 50,
+   "source": {
+    "highway": "secondary",
+    "name": "방학로",
+    "name:en": "Banghak-ro",
+    "lanes": "2",
+    "oneway": "no",
+    "tunnel": "yes",
+    "layer": "-1",
+    "car": ""
+   },
+   "vertices_xy": [
+    [
+     3498.013,
+     -9796.705
+    ],
+    [
+     3518.879,
+     -9825.56
+    ]
+   ]
+  }
+ ],
+ "rejected": [
+  {
+   "way": 37402525,
+   "name": "장안벚꽃로",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 85960698,
+   "name": "자양나들목",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 175320385,
+   "name": "광장앞지하차도",
+   "reason": "check existing road 615539815"
+  },
+  {
+   "way": 183272362,
+   "name": "동일로",
+   "reason": "check existing road 908803253"
+  },
+  {
+   "way": 183521070,
+   "name": "미아굴다리",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 219684251,
+   "name": "구로큰길2지하차도",
+   "reason": "check existing road 219684242"
+  },
+  {
+   "way": 239298581,
+   "name": "신내지하차도",
+   "reason": "check existing road 239707741"
+  },
+  {
+   "way": 244221645,
+   "name": "퇴계로26길",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 277524632,
+   "name": "신길로",
+   "reason": "check existing road 456710486"
+  },
+  {
+   "way": 282194888,
+   "name": "신잠원나들목",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 296976577,
+   "name": "양녕로",
+   "reason": "check existing road 1101008418"
+  },
+  {
+   "way": 311725630,
+   "name": "오류로",
+   "reason": "check existing road 1336788096"
+  },
+  {
+   "way": 344056788,
+   "name": "망원지하보도차로",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 360298846,
+   "name": "와우산로37길",
+   "reason": "check existing road 360298848"
+  },
+  {
+   "way": 369922386,
+   "name": "동교로",
+   "reason": "check existing road 816363924"
+  },
+  {
+   "way": 369925236,
+   "name": "개나리골 연결통로",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 379777268,
+   "name": "외대앞역지하차도",
+   "reason": "check existing road 379777285"
+  },
+  {
+   "way": 379944883,
+   "name": "행당지하보차도",
+   "reason": "check existing road 188174604"
+  },
+  {
+   "way": 381061453,
+   "name": "중계로",
+   "reason": "structure within portal envelope"
+  },
+  {
+   "way": 381161680,
+   "name": "도봉로150길",
+   "reason": "structure within portal envelope"
+  },
+  {
+   "way": 385685282,
+   "name": "삼성산2터널",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 403136402,
+   "name": "대림로",
+   "reason": "check existing road 173925500"
+  },
+  {
+   "way": 408000168,
+   "name": "선사로",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 413947954,
+   "name": "서빙고나들목",
+   "reason": "check existing road 464445125"
+  },
+  {
+   "way": 415667972,
+   "name": "솔샘지하차도",
+   "reason": "check existing road 913838128"
+  },
+  {
+   "way": 416550356,
+   "name": "이촌로",
+   "reason": "check existing road 1571979560"
+  },
+  {
+   "way": 432172980,
+   "name": "바람골 연결통로",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 468219628,
+   "name": "중랑역로",
+   "reason": "structure within portal envelope"
+  },
+  {
+   "way": 470800888,
+   "name": "선사로",
+   "reason": "check existing road 86099086"
+  },
+  {
+   "way": 542683436,
+   "name": "도봉로",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 545200189,
+   "name": "시흥대로12길",
+   "reason": "check existing road 428769835"
+  },
+  {
+   "way": 578745122,
+   "name": "신내역로1길",
+   "reason": "check existing road 183895315"
+  },
+  {
+   "way": 607913401,
+   "name": "성북로31길",
+   "reason": "check existing road 1573660156"
+  },
+  {
+   "way": 613982597,
+   "name": "월드컵로",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 613982605,
+   "name": "월드컵로",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 704261080,
+   "name": "도봉로180가길",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 768399562,
+   "name": "퇴계로26길",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 772651754,
+   "name": "신이문지하보·차도",
+   "reason": "structure within portal envelope"
+  },
+  {
+   "way": 798288403,
+   "name": "새원마을 연결통로",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 813690866,
+   "name": "한천로",
+   "reason": "check existing road 756845394"
+  },
+  {
+   "way": 831753867,
+   "name": "대사관로",
+   "reason": "check existing road 831753865"
+  },
+  {
+   "way": 907041495,
+   "name": "초광로294번길",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 907041497,
+   "name": "초광로294번길",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 907041499,
+   "name": "초광로294번길",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 925878102,
+   "name": "새창로49길",
+   "reason": "check existing road 37397278"
+  },
+  {
+   "way": 1004836025,
+   "name": "삼일대로13길",
+   "reason": "check existing road 1004836023"
+  },
+  {
+   "way": 1013396417,
+   "name": "돈화문로11길",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 1055077193,
+   "name": "신사지하차도",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 1125640021,
+   "name": "청계천로",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 1125640023,
+   "name": "청계천로",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 1125773041,
+   "name": "퇴계로",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 1125773043,
+   "name": "마른내로8길",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 1131105194,
+   "name": "독서당로51길",
+   "reason": "check existing road 1054180191"
+  },
+  {
+   "way": 1204573892,
+   "name": "도봉로152길",
+   "reason": "unverified lane group"
+  },
+  {
+   "way": 1346364121,
+   "name": "장안벚꽃로",
+   "reason": "unverified or ambiguous portal"
+  },
+  {
+   "way": 1461858636,
+   "name": "정릉로34길",
+   "reason": "unverified or ambiguous portal"
+  }
+ ],
+ "added_nodes": 355,
+ "directed_edges": 770,
+ "note": "Geometry and shared nodes from OpenStreetMap. Heights interpolate the game terrain. Shells, clearance, widths and lighting are modeled.",
+ "digests": {
+  "PilotSurfaces.bin": "d35db3520a6483f1bd3466e414ed875a8bf69030e7b670e11e3222795c728063",
+  "PilotCrossings.bin": "7f934362d6c152573ba9fcbdf02a6ccf3bea001760bc5ed32a050f895362be88"
+ }
+}

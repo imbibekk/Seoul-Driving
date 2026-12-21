@@ -1,9 +1,36 @@
 // A photograph can start at the current street or at any of the twelve marked views.
 // The car stays at the selected stop while the lens moves independently.
 struct ViewPoint{ const TCHAR* label;int site;double x,y,turn,pitch,height,fov; };
-bool alleyTour=false;
-int photoCount()const{return alleyTour?25:viewCount;}
+bool alleyTour=false,placeTour=false,civicTour=false,civicHigh=false;
+V civicOrigin=V::ZeroVector;
+static constexpr int placeCount=21;
+int photoCount()const{return civicTour?25:placeTour?placeCount:alleyTour?25:viewCount;}
 const ViewPoint* views()const{
+ static const ViewPoint landmarks[]={
+  {TEXT("Yonsei  /  Main gate"),-1,-3548.7,1535.3,-82.,3.5,2.34,78},
+  {TEXT("Yonsei  /  East wall"),-1,-3543.62,1528.88,-25.84,1.6,1.89,67},
+  {TEXT("Yonsei  /  Gate court"),-1,-3534.,1540.4,-112.,3.,2.61,72},
+  {TEXT("Yonsei  /  Eagle"),-1,-3504.7,1224.9,-64.6,4.,6.12,61},
+  {TEXT("Yonsei  /  Underwood Hall"),-1,-3391.8,885.97,-63.,9.,3.67,84},
+  {TEXT("Yonsei  /  Quadrangle"),-1,-3396.,919.,-73.,1.,10.8,76},
+  {TEXT("Yonsei  /  Engineering"),-1,-3598.,1542.,-134.,8.,2.41,77},
+  {TEXT("Sinchon  /  Changcheon Church"),-1,-3518.12,1659.5,-16.,20.,3.21,84},
+  {TEXT("Sinchon  /  U-PLEX"),-1,-3546.82,1863.89,110.,22.,3.09,86},
+  {TEXT("Sinchon  /  Red periscope"),-1,-3541.54,1905.65,-122.,10.,1.98,69},
+  {TEXT("Sinchon  /  Hyundai"),-1,-3646.54,2070.31,-79.,22.4,4.18,92},
+  {TEXT("Sinchon  /  Hongik Books"),-1,-3537.05,2027.84,7.,8.,1.67,87},
+  {TEXT("Gwanghwamun  /  Museum"),-1,11.,32.,-23.,10.,2.45,80},
+  {TEXT("Gwanghwamun  /  KT West"),-1,-8.,273.,-43.,17.,3.25,81},
+  {TEXT("Sangam  /  World Cup Stadium"),-1,-6828.,908.,-128.,-28.,207.,68},
+  {TEXT("Sangam  /  South stand"),-1,-7052.,691.,-75.,4.2,11.6,95},
+  {TEXT("Yongma Falls  /  Climbing centre"),-1,10038.,82.,-25.,5.,7.8,66},
+  {TEXT("Hangang  /  Seoul Forest"),-1,5617.,4067.,-63.,-3.,8.25,72},
+  {TEXT("Hangang  /  Oksu"),-1,3659.,3951.,-145.,-6.,12.,63},
+  {TEXT("Hangang  /  Yeouido"),-1,-3708.,4970.,129.,-6.,15.,65},
+  {TEXT("Guil  /  Train hall"),-1,-9578.,8797.,-106.,-3.,16.1,72}
+ };
+ static_assert(UE_ARRAY_COUNT(landmarks)==placeCount);
+ if(placeTour)return landmarks;
  static const ViewPoint backstreets[]={
  #include "MetroAlleyViews.inl"
  };
@@ -49,18 +76,35 @@ void exitLens(){
  palaceSlot=-1;palaceHigh=false;photo=false;housingTour=false;loft=false;camera(0);
 }
 bool visit(int n){
+ if(n<0||n>=photoCount())return false;
+ if(civicTour){
+  if(!districtStart(n))return false;
+  photo=true;postcard=n;photoNote=0;
+  V aim;angleView=districtPose(n,civicHigh,optic,aim);
+  civicOrigin=optic;
+  const auto rot=(aim-optic).Rotation();
+  azimuth=rot.Yaw;altitude=rot.Pitch;look();
+  return true;
+ }
  const auto& view=views()[n];
- if(!jump(view.site<0?P(view.x,view.y):stops[view.site].point,view.site))return false;
+ // The camera can be over the river south of Guil. Park the car on
+ // Anyangcheon-ro inside Seoul rather than on the district boundary.
+ P arrival=view.site<0?P(view.x,view.y):stops[view.site].point;
+ if(placeTour&&n==20)arrival=P(-9619.,8577.);
+ if(!jump(arrival,view.site))return false;
  photo=true;postcard=n;photoNote=0;
  for(int i=0;i<13;i++)bustle(.045);
  camera(0);
  optic=pos(here(),lastZ+view.height);
- if(alleyTour){
+ if(placeTour){
+  P mark(view.x,view.y);
+  optic=pos(mark,publicLevel(mark)+view.height);
+ }else if(alleyTour){
   P mark(view.x,view.y);
   if((mark-here()).SizeSquared()<35.*35.&&free(mark,.28,true))
    optic=pos(mark,terrain(mark)+.137+view.height);
  }
- azimuth=(alleyTour?0.:FMath::RadiansToDegrees(car.heading))+view.turn;
+ azimuth=((alleyTour||placeTour)?0.:FMath::RadiansToDegrees(car.heading))+view.turn;
  altitude=view.pitch;angleView=view.fov;
  look();return true;
 }
@@ -70,16 +114,20 @@ void moveLens(double distance,double side,double up,double rotate,double pitch,d
  angleView=FMath::Clamp(angleView+zoom,19.,99.);
  double a=FMath::DegreesToRadians(azimuth);
  P forward(cos(a),sin(a)),delta=forward*distance+P(-forward.Y,forward.X)*side;
+ const bool atLandmark=placeTour&&postcard>=0&&!housingTour&&palaceSlot<0;
+ const bool atCivic=civicTour&&postcard>=0&&!housingTour&&palaceSlot<0;
+ P viewCentre=atCivic?P(civicOrigin.X,civicOrigin.Y):atLandmark?P(views()[postcard].x,views()[postcard].y):here();
  int steps=FMath::Max(1,FMath::CeilToInt(delta.Size()/.14));
  P p(optic.X,optic.Y);
  for(int i=0;i<steps;i++){
   P q=p+delta/steps;
-  if((q-(palaceSlot>=0?palaceOrigin:here())).SizeSquared()>35.*35.||!free(q,.24,true))break;
+  if((q-(palaceSlot>=0?palaceOrigin:viewCentre)).SizeSquared()>35.*35.||(!(atCivic&&civicHigh)&&!free(q,.24,true)))break;
   p=q;
  }
  optic.X=p.X;optic.Y=p.Y;
- double low=FMath::Max(terrain(p),palaceSlot>=0?palaceGrade-.7:lastZ-.7)+.53;
- optic.Z=FMath::Clamp(optic.Z+up,low,FMath::Max(low,palaceSlot>=0?palaceGrade+100.:housingTour?homeTop+65.:lastZ+42.));
+ const double grade=(atLandmark||atCivic)?publicLevel(viewCentre):lastZ;
+ double low=FMath::Max(terrain(p),palaceSlot>=0?palaceGrade-.7:grade-.7)+.53;
+ optic.Z=FMath::Clamp(optic.Z+up,low,FMath::Max(low,atCivic&&civicHigh?civicOrigin.Z+45.:palaceSlot>=0?palaceGrade+100.:housingTour?homeTop+65.:grade+(riverShow()?80.:42.)));
  look();
 }
 void shutter(const FString& file){
@@ -102,7 +150,21 @@ void lensInput(APlayerController* pc,double dt){
   else if(!visitEstate(current>=0&&current<25?current:12)){photoMessage=TEXT("View unavailable");photoNote=2.;}
   return;
  }
+ if(key(EKeys::V)){
+  int next=civicTour&&postcard>=0&&!housingTour&&palaceSlot<0?postcard:current>=0&&current<25?current:12;
+  civicHigh=civicTour&&postcard>=0&&!housingTour&&palaceSlot<0&&!civicHigh;
+  palaceSlot=-1;palaceHigh=housingTour=loft=alleyTour=placeTour=false;civicTour=true;
+  if(!visit(next)){civicTour=false;postcard=-1;photoMessage=TEXT("View unavailable");photoNote=2.;}
+  return;
+ }
+ if(key(EKeys::Y)){
+  civicTour=false;
+  palaceSlot=-1;palaceHigh=housingTour=loft=alleyTour=false;placeTour=!placeTour;
+  if(!visit(0)){placeTour=!placeTour;postcard=-1;photoMessage=TEXT("View unavailable");photoNote=2.;}
+  return;
+ }
  if(key(EKeys::U)){
+  civicTour=placeTour=false;postcard=-1;
   palaceSlot=-1;palaceHigh=false;housingTour=false;loft=false;
   alleyTour=!alleyTour;
   if(!visit(0)){alleyTour=!alleyTour;photoMessage=TEXT("Street unavailable");photoNote=2.;}
@@ -151,14 +213,14 @@ void photoTest(double dt){
   stage=9;FPlatformMisc::RequestExit(false);return;
  }
  if(!stage){
-  if(!photoFilm&&curPhoto==0){
+  if(!photoFilm&&curPhoto==0&&!placeTour&&!civicTour){
    enterLens();V prev=optic;moveLens(.2,0.,1.,10.,-1.,-90.);
    if(!photo||angleView!=19.||optic.Z<prev.Z+.99){fail(TEXT("motion"));return;}
    moveLens(-.2,0.,0.,0.,-97.,150.);
    if(altitude!=-87.||angleView!=99.){fail(TEXT("clamp"));return;}
    exitLens();
   }
-  illuminate(photoFilm?(curPhoto+1)%3:1);
+  illuminate(photoFilm?(curPhoto+1)%3:(placeTour||civicTour)?0:1);
   if(!visit(curPhoto)){fail(TEXT("arrival"));return;}
   gridLines=false;seeControls=false;shot=0;stage=1;clock=0;
   if(alleyTour)UE_LOG(LogTemp,Display,TEXT("ALLEY_AT %d poles %d spans %d drops %d lamps %d"),curPhoto,localPoles,localSpans,localDrops,localLamps);
@@ -172,9 +234,9 @@ void photoTest(double dt){
   const double tick=1./24.;
   double t=shot/95.;
   const auto& view=views()[curPhoto];
-  azimuth=(alleyTour?0.:FMath::RadiansToDegrees(car.heading))+view.turn+(t-.5)*(curPhoto%2?-14.:14.);
+  azimuth=((alleyTour||placeTour)?0.:FMath::RadiansToDegrees(car.heading))+view.turn+(t-.5)*(curPhoto%2?-14.:14.);
   angleView=view.fov+4.-9.*t;
-  optic.Z=(alleyTour?terrain(P(view.x,view.y))+.137:lastZ)+view.height+2.15*(.5-.5*cos(t*PI));
+  optic.Z=(placeTour?publicLevel(P(view.x,view.y)):alleyTour?terrain(P(view.x,view.y))+.137:lastZ)+view.height+2.15*(.5-.5*cos(t*PI));
   altitude=view.pitch-3.*t;
   bustle(tick);footfall(tick);lightStreet();look();
   int16 samples[1000];streetSound(samples,1000,0,false);pcm.Append(reinterpret_cast<uint8*>(samples),sizeof(samples));
@@ -187,6 +249,12 @@ void photoTest(double dt){
   shutter(review/name);stage=2;clock=0;return;
  }
  if(IFileManager::Get().FileSize(*photoFile)<16000){if(clock>12)fail(TEXT("file"));return;}
+ if(civicTour&&!civicHigh){
+  civicHigh=true;
+  if(!visit(curPhoto)){fail(TEXT("high"));return;}
+  shot=1;stage=1;clock=0;return;
+ }
+ if(placeTour||civicTour){civicHigh=false;exitLens();curPhoto++;stage=0;return;}
  if(++shot==1){illuminate(0);lightStreet();}
  else if(shot==2){illuminate(2);lightStreet();}
  else if(shot==3&&curPhoto==0&&!previousFront){seeControls=true;gridLines=true;}

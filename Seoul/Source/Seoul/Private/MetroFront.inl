@@ -54,6 +54,9 @@ void mouldings(Builder& b,const Block& block,P a,P d,P eye){
  const bool apt=skin.apartments;
  uint32 accent=curtain?(skin.seed%2?0x65727a:0x36434b):skin.brick?(skin.seed%3?0xbbb6ac:0x5c5a5b):skin.family==2?0xd4cab6:0xbdbcb7;
  uint32 metal=skin.seed%3==0?0x373f44:skin.seed%3==1?0x636c6f:0x9e9e94;
+ const auto fabric=Front::finish(block.yearStamp,block.structure);
+ if(fabric.wood||fabric.brick)accent=fabric.edge;
+ if(fabric.steel||fabric.newer)metal=fabric.steel?0x4d585f:0x90999d;
  auto strip=[&](uint32 paint,double x,double nearY,double bottom,double width,double depth,double high,bool full=false){
   if(width<.012||high<.008)return;
   P s=a+u*(x-width*.5)+v*nearY,t=s+u*width,f=s+v*depth,g=t+v*depth;
@@ -73,7 +76,26 @@ void mouldings(Builder& b,const Block& block,P a,P d,P eye){
   strip(accent,w*.5,-.035,z+l.origin-.093,w+.025,.272,.174);
   for(int j=1,n=FMath::Max(1,FMath::RoundToInt(w/4.9));j<n;j++)strip(metal,w*j/n,-.012,z+.09,.098,.134,l.origin-.14,true);
  }
- if(!trade&&w>3.4)strip(accent,w*.5,-.018,z-.29,w,.095,.63);
+ if(!trade&&w>3.4&&normal>=-5.&&normal<79.){
+  // Follow the actual paved grade. Do not run the moisture skirt as a
+  // horizontal floating beam across a sloped frontage.
+  int skirtParts=FMath::Clamp(FMath::CeilToInt(w/2.),2,64);
+  for(int k=0;k<skirtParts&&detailsDrawn<49000;k++){
+   P root=a+u*(w*k/skirtParts)+v*.072,end=a+u*(w*(k+1)/skirtParts)+v*.072;
+   double h0=publicLevel(root),h1=publicLevel(end);
+   if(FMath::Max(h0,h1)+.42>block.top)continue;
+   double high=fabric.brick?.415:fabric.wood?.317:fabric.early?.366:.292;
+   b.ink(fabric.plinth);
+   b.face(Heritage,pos(root,h0-.125),pos(end,h1-.125),pos(end,h1+high),pos(root,h0+high));
+   b.ink(fabric.edge);
+   b.face(Heritage,pos(root,h0+high),pos(end,h1+high),pos(end-v*.10,h1+high+.022),pos(root-v*.10,h0+high+.022));
+   detailsDrawn+=2;
+  }
+ }
+ if(fabric.brick&&w>2.85&&h>3.6&&normal>-3.&&normal<74.){
+  strip(fabric.edge,w*.5,-.012,block.top-.29,w+.04,.192,.136);
+  strip(metal,w*.5,-.016,block.top-.131,w+.04,.209,.047);
+ }
  if(h<5.6&&trade)return;
  double low=z+l.origin;
  if(office&&w>3.5){
@@ -98,6 +120,17 @@ void mouldings(Builder& b,const Block& block,P a,P d,P eye){
    if(!trade&&row==0&&FMath::Abs(x-w*.5)<1.79)continue;
    double width=l.pane;
    strip(accent,x,-.021,base+l.sill-.094,width+.145,.197,.102,true);
+   if(dist<48.*48.&&row<6&&(fabric.brick||fabric.wood||fabric.steel||fabric.early||fabric.newer)){
+    // Reveal the lintel and window jambs within the existing pane module.
+    double reveal=fabric.wood?.088:fabric.steel?.044:fabric.brick?.104:.055;
+    uint32 edge=fabric.wood?0x664c39:fabric.brick?0x9e8b7b:metal;
+    double above=base+l.storey-l.sill;
+    if(above+.13<block.top){
+     if(fabric.brick||fabric.early)strip(accent,x,-.004,above+.029,width+.263,.132,.14,true);
+     for(int side:{-1,1})strip(edge,x+side*(width*.5+.006),-.023,base+l.sill,reveal,.082,l.storey-2*l.sill);
+     if((fabric.early||fabric.wood)&&width>1.44)strip(edge,x,-.021,base+l.sill,.044,.085,l.storey-2*l.sill);
+    }
+   }
    if(dist>76.*76.)continue;
    strip(metal,x,-.01,base+l.storey-l.sill-.018,width+.1,.086,.047);
    if(!office&&row>0&&(apt||skin.family==5||skin.brick)&&width>1.2&&dist<71.*71.&&row<8){

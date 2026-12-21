@@ -25,8 +25,9 @@ void seasonTest(double dt){
   }
   almanac=shot==16;seasonMenu=true;seasonPick=index;hide=!almanac;first=false;
   int count=0,nearby=0;
-  for(auto& pair:tiles)for(int j=0;j<11;j++)if(auto* comp=pair.Value.planted[j]){
-   if(comp->GetStaticMesh()!=owner->CrownMeshes[j+2]){fail(TEXT("tree mesh"));return;}
+  for(auto& pair:tiles)for(int q=0;q<44;q++)if(auto* comp=pair.Value.planted[q<11?q:q+1]){
+   const int j=q%11;
+   if(comp->GetStaticMesh()!=owner->CrownMeshes[q<11?j+2:16+q-11]){fail(TEXT("tree mesh"));return;}
    auto id=comp->GetMaterialIndex(j==5?TEXT("M_Annual"):TEXT("M_Bud"));
    if(id<0||comp->GetMaterial(id)!=sprays[j][0]){fail(TEXT("leaves"));return;}
    count+=comp->GetInstanceCount();

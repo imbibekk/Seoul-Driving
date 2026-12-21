@@ -32,6 +32,7 @@ void applyLane(Builder& b,V a,V end,V c,V d,double x,double y,double l,double r,
  int firstVertex=b.parts[Boulevard].ProcVertexBuffer.Num();
  b.face(Boulevard,a,end,c,d,P(x,l),P(y,r),false,true);
  auto& vertices=b.parts[Boulevard].ProcVertexBuffer;
+ if(namsanActive&&deck&&vertices.Num()>firstVertex)b.elevatedFaces.Add(firstVertex);
  for(int index=firstVertex;index<vertices.Num();index++){
   auto& vertex=vertices[index];
   vertex.UV1=P(width,one?lanes:-lanes);
@@ -112,10 +113,10 @@ void readLimit(){
    P axis=delta.GetSafeNormal();
    double alignment=forward|axis;if(!road.one)alignment=FMath::Abs(alignment);
    if(alignment<.58)continue;
-   double z=road.bridge?FMath::Max(terrain(limitSample),FMath::Lerp(road.za,road.zb,f)):terrain(limitSample);
+   double z=road.grade?FMath::Lerp(road.za,road.zb,f):road.bridge?FMath::Max(terrain(limitSample),FMath::Lerp(road.za,road.zb,f)):terrain(limitSample);
    if(FMath::Abs(z-lastZ)>2.1)continue;
    double score=(1.-alignment)*5.4+local.Size()/road.w+FMath::Abs(local|axis)*1.21+FMath::Abs(z-lastZ);
-   if(score<penalty){penalty=score;roadLimit=road.posted;}
+   if(score<penalty){penalty=score;roadLimit=priorityLimit(t,road,f);}
   }
  }
 }

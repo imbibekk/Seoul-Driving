@@ -46,23 +46,23 @@ struct DistrictTile {
   return f.n+28*faces==f.b.Num();
  }
 };
-void districtPaint(Builder& b,const DistrictTile::Mark& m){
+void districtPaint(Builder& b,const DistrictTile::Mark& m,int material){
  P u=m.u,v(-u.Y,u.X);
  int stripesN=FMath::Max(3,FMath::RoundToInt(m.length/.88));
  double stepAcross=m.length/stripesN;
- int cuts=FMath::CeilToInt(m.width/2.5);
+ int cuts=FMath::CeilToInt(m.width/(namsanActive?1.25:2.5));
  for(int j=0;j<stripesN;j++)for(int s=0;s<cuts;s++){
   auto at=[&](double x,double y){
    P p=m.p+u*((j+x)*stepAcross-.5*m.length)+v*(((s+y)/cuts-.5)*m.width);
    return pos(p,terrain(p)+.188);
   };
-  b.face(Paint,at(.24,0.),at(.76,0.),at(.76,1.),at(.24,1.),P(0,0),P(1,1),false,true);
+  b.face(material,at(.24,0.),at(.76,0.),at(.76,1.),at(.24,1.),P(0,0),P(1,1),false,true);
  }
 }
 void districtFronts(Tile& t,DistrictTile& layer,Builder& b){
  for(const auto& q:layer.entries){
   if(!t.blocks.IsValidIndex(q.index))continue;
-  auto& block=t.blocks[q.index];if(block.palace||block.special||block.coffee)continue;
+  auto& block=t.blocks[q.index];if(block.place!=SeoulPlaces::Generic||block.overStreet||block.underGarage||block.onRailDeck||block.palace||block.special||block.coffee)continue;
   block.mappedDoor=true;
   P u=q.u,v(u.Y,-u.X);double z=terrain(q.p),h=FMath::Min(2.63,block.top-z-.24);
   if(h<1.95)continue;
@@ -77,7 +77,7 @@ void districtFronts(Tile& t,DistrictTile& layer,Builder& b){
  }
  for(auto& q:layer.boards){
   if(!t.blocks.IsValidIndex(q.index))continue;
-  auto& block=t.blocks[q.index];if(block.palace||block.special||block.coffee)continue;
+  auto& block=t.blocks[q.index];if(block.place!=SeoulPlaces::Generic||block.overStreet||block.underGarage||block.onRailDeck||block.palace||block.special||block.coffee)continue;
   auto& s=q.label;P u=s.axis,v(u.Y,-u.X),p=s.p;
   double ground=terrain(p),rise=block.top-ground;
   if(rise<3.92)continue;

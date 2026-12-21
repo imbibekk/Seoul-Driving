@@ -48,10 +48,14 @@ bool loadShift(){
   int n=f.i(),m=f.i();
   if(n<2||n>300||m<0||m>2)return false;
   TArray<double> arc;
-  for(int j=0;j<n;j++){P p=f.point();order.path.add(xy(p),terrain(p)+.137,0);arc.Add(order.path.length());}
+  for(int j=0;j<n;j++){
+   P p=f.point();if(!fitShiftCorner(i,j,n,p))return false;
+   order.path.add(xy(p),terrain(p)+.137,0);arc.Add(order.path.length());
+  }
   for(int j=0;j<m;j++){
    int a=f.i();if(a<=0||a>=n-1)return false;
-   P q=f.point();order.calls.Add({arc[a],arc[a+1],q});
+   P q=f.point();if(!fitShiftCall(i,a,q))return false;
+   order.calls.Add({arc[a],arc[a+1],q});
   }
   if(order.path.length()<59.||order.path.length()>361.)return false;
  }

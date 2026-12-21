@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seoul Delivery · Divider review</title>
+<style>
+:root{color-scheme:dark;--mint:#7ae8ce;--red:#ff906e;--gold:#ffce75;--line:#2c424d;--dim:#a9bfc8;--bg:#0b151b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f2f8f5;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1490px;margin:auto;padding:0 clamp(14px,3vw,44px) 26px}
+header,.row,nav,.legend,.meta,.title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,nav,.meta,.title{justify-content:space-between}
+header{padding:19px 0;border-bottom:1px solid var(--line)}
+header b{font-size:18px;letter-spacing:-.45px}
+header b span{font-size:13px;color:var(--mint);padding-left:9px}
+a{color:var(--mint);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select{border:1px solid #38505b;background:#14252f;color:inherit;font:inherit;padding:9px 12px;border-radius:7px;min-width:0}
+button,select,summary,label{cursor:pointer}
+button:hover,select:hover{border-color:var(--mint)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+h1{font-size:clamp(27px,3.1vw,40px);letter-spacing:-1.25px;line-height:1.18;word-break:keep-all}
+h2{font-size:18px}
+.title{padding:22px 0 20px}
+.kicker{font-size:11px;color:var(--mint);text-transform:uppercase;letter-spacing:1.5px;font-weight:660;margin-bottom:7px}
+.small,p,summary,footer{color:var(--dim)}
+.small{font-size:13px}
+.grid{display:grid;grid-template-columns:clamp(246px,23vw,320px) minmax(0,1fr);gap:24px}
+.pool{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+#list{height:clamp(320px,53vh,650px);overflow:auto;overscroll-behavior:contain;border-block:1px solid var(--line);scrollbar-width:thin}
+#list button{display:block;width:100%;border:0;border-bottom:1px solid var(--line);text-align:left;background:transparent;border-radius:0;padding:11px 9px}
+#list button:hover{background:#142732}
+#list button[aria-current=true]{background:#19363a;border-left:3px solid var(--mint);padding-left:6px}
+#list button strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#list button span{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+#list button[aria-current=true] span{color:var(--mint)}
+.row button{font-size:13px;padding:6px 11px}
+#map{display:block;width:100%;border:1px solid #354955;border-radius:10px;background:#152731}
+#map .trace{stroke:var(--mint);stroke-width:11;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#map .active{cursor:pointer}
+#map .active:hover,#map .active.on,#map .active:focus{stroke:white;stroke-width:18;outline:none}
+#map .stripe{fill:var(--gold);stroke-width:0}
+.legend{font-size:13px;margin:13px 0;color:var(--dim)}
+.legend label{display:flex;align-items:center;gap:6px}
+input[type=checkbox]{margin:0;accent-color:var(--mint)}
+#lold{accent-color:var(--red)}
+#lmark{accent-color:var(--gold)}
+#info{font-size:14px;min-height:24px;overflow-wrap:anywhere}
+.meta{margin-top:13px;border-top:1px solid var(--line);padding:15px 0}
+.meta p{max-width:580px}
+#launch{background:var(--mint);color:#092725;font-weight:650}
+#cmd{font-size:12px;color:var(--mint);background:#112830;padding:11px;border-radius:6px}
+small{font-size:12px;color:var(--dim)}
+footer{font-size:12px;padding:16px 0;border-top:1px solid var(--line)}
+#details{margin:6px 0 8px}
+#outcome{line-height:1.55;margin:0 0 8px;overflow-wrap:anywhere}
+#outcome b{font-weight:600;color:#f2f8f5}
+#outcome button{border:0;background:none;padding:0;color:var(--mint);font-size:13px}
+#outcome button:hover{text-decoration:underline}
+#status{max-width:100%}
+#details a{margin-right:10px}
+@media(max-width:850px){.grid{display:flex;flex-direction:column;gap:16px}.pool{display:grid;grid-template-columns:1fr 1fr}.pool .row,#list,#status{grid-column:span 2}#list{height:115px}#list button{padding:8px 9px}.title{padding:16px 0}.small{font-size:12px}header b{font-size:16px}header b span{display:none}.legend{font-size:12px}}
+@media(max-width:465px){.pool{gap:7px}.pool select,.pool input{font-size:13px;padding:9px}nav{font-size:12px}.row{gap:6px}#cmd{width:100%;overflow-wrap:anywhere}.row button{padding:6px 9px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Seoul Delivery <span lang="ko">서울 배달</span></b><nav><a href="@@BACK@@" id="back">Game views</a><a href="Locations.csv">CSV ↗</a></nav></header>
+<div class="title">
+<div><div id="label" class="kicker"></div><h1 id="road" lang="ko"></h1></div>
+<div id="location" class="small"></div>
+</div>
+<div class="grid">
+<aside class="pool" aria-label="Find an old walking route">
+<select id="gu" aria-label="District"></select>
+<input type="search" id="query" placeholder="Street, area or path ID" aria-label="Search street, district or old route number">
+<select id="status" aria-label="Result of the divider check">
+<option value="all">All results</option>
+<option value="clear">No walk in tested sections</option>
+<option value="at">Mapped walk at marker</option>
+<option value="other">Mapped walk elsewhere on route</option>
+<option value="no">Explicit no-sidewalk tag</option>
+<option value="bus">Near a bus facility</option>
+</select>
+<div class="row"><span id="results" class="small" aria-live="polite"></span><button id="reset">Clear filters</button></div>
+<div id="list" aria-label="Survey locations"></div>
+</aside>
+<section>
+<svg viewBox="-1300 -830 2600 1660" id="map" role="group" aria-label="Street detail, north up"></svg>
+<div class="legend">
+<label><input type="checkbox" checked id="lold">Flagged routes</label>
+<label><input type="checkbox" checked id="lwalk">Current walks</label>
+<label><input type="checkbox" checked id="lmark">Active crossings</label>
+</div>
+<div class="small" id="outcome"></div>
+<div id="info" aria-live="polite"></div>
+<div id="details" class="small"></div>
+<div class="meta">
+<div><h2 id="junction"></h2><p id="distance"></p></div>
+<button id="launch" hidden>Drive from nearby junction</button>
+<code id="cmd"></code>
+</div>
+</section>
+</div>
+<footer>
+<p>The orange dot marks a sampled divider section along an old route. Dashed lines trace previous routes. Each check covers every section where the old walk overlapped the divider by more than half a metre. The result counts current footpaths and their allowed sideways movement. Crossings are checked separately. An old route can overlap the same mapped walk as another route. Select a mint line or gold crossing for its record. Distances are straight-line estimates. The road shapes follow the game’s ground-level geometry.</p>
+<p>Seoul Metropolitan Government · <a href="https://data.seoul.go.kr/dataList/OA-21208/S/1/datasetView.do">Walking network</a> · <a href="https://data.seoul.go.kr/dataList/OA-22906/S/1/datasetView.do">District crossings</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, ODbL</a></p>
+</footer>
+</main>
+<script>
+'use strict'
+const geo=@@ATLAS@@
+const $=id=>document.getElementById(id),api=window.webkit?.messageHandlers?.seoul
+const detail=$('list'),fmt=v=>v.toLocaleString('en-US')
+const rows=geo.cases.map(([id,gu,road,x,y,lat,lon,ways,banned,bus,streets,paths,before,cross,junction,name,distance,sections,nearest,gap,at,any])=>
+ ({id,gu,road:road||'Unnamed road',x,y,lat,lon,ways,banned,bus,streets,paths,before,cross,junction,name,distance,sections,nearest,gap,at,any,
+   verdict:at.length?'at':any.length?'other':'clear',
+   key:[road,id,geo.gu[gu],name,...ways,...any.flatMap(k=>geo.retained[k])].join(' ').toLowerCase()}))
+const byID=new Map(rows.map(r=>[r.id,r]))
+const text=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const way=w=>'<a href="https://www.openstreetmap.org/way/'+w+'">'+w+' ↗</a>'
+let active
+function showLayers(){
+ for(const key of ['walk','old','mark'])if($(key))$(key).style.display=$('l'+key).checked?'':'none'
+}
+function draw(r){
+ const map=$('map')
+ const streets=r.streets.map(k=>'<path d="'+geo.streets[k]+'Z"/>').join('')
+ const walks=r.paths.map(k=>{
+  const [id,source,ref,d]=geo.walks[k]
+  return '<path class="trace active" data-w="'+k+'" role="button" tabindex="0" aria-label="Route '+id+'" d="'+d+'"><title>Route '+id+'</title></path>'
+ }).join('')
+ const previous=r.before.map(k=>{
+  const [old,d]=geo.old[k]
+  return '<path opacity="'+(old===r.id?1:.5)+'" stroke-width="'+(old===r.id?16:9)+'" d="'+d+'"/>'
+ }).join('')
+ const stripes=r.cross.map(k=>'<path d="'+geo.marks[k][2]+'Z" class="active stripe" role="button" tabindex="0" aria-label="Crossing '+geo.marks[k][0]+'" data-z="'+k+'"/>').join('')
+ map.innerHTML='<g transform="translate('+(-r.x)+' '+(-r.y)+')"><g fill="#435966">'+streets+'</g>'+
+  '<g id="mark">'+stripes+'</g><g id="old" fill="none" stroke="#ff906e" stroke-dasharray="29 16" pointer-events="none">'+previous+
+  '<circle cx="'+r.x+'" cy="'+r.y+'" r="30" stroke-dasharray="none" fill="#0b151b" stroke-width="6"/><circle cx="'+r.x+'" cy="'+r.y+'" r="11" fill="#ff906e" stroke="none"/></g>'+
+  '<g id="walk">'+walks+'</g></g><g stroke="#132129" fill="#f0fbfa" stroke-width="9" paint-order="stroke" font-size="50" pointer-events="none">'+
+  '<text text-anchor="middle" x="1180" y="-706">N</text><path d="M1180 -685L1216 -569L1180 -593L1144 -569Z"/><text x="-1210" y="690">25 m</text>'+
+  '<path d="M-1210 718V741H-960V718" stroke="#fff" fill="none" stroke-width="8"/></g>'
+ const inspect=path=>{
+  if(!path.classList.contains('active'))return
+  map.querySelectorAll('.on').forEach(s=>s.classList.remove('on'))
+  path.classList.add('on')
+  if(path.hasAttribute('data-w')){
+   const [id,kind,ref]=geo.walks[+path.dataset.w]
+   $('info').innerHTML='Route '+id+' · '+text(kind)+' · '+(kind.startsWith('OSM')?ref.split(' ').map(way).join(' '):text(ref))
+  }else{
+   const [no,kind]=geo.marks[+path.dataset.z]
+   $('info').textContent='Municipal crossing '+no+' · '+kind
+  }
+ }
+ for(const t of map.querySelectorAll('.active'))t.addEventListener('focus',()=>inspect(t))
+ map.onclick=e=>inspect(e.target)
+ map.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();inspect(e.target)}}
+ showLayers()
+}
+function pick(r,scroll){
+ active=r
+ $('label').textContent=geo.gu[r.gu]+' / Old path '+r.id
+ $('road').textContent=r.road
+ $('back').href='@@BACK@@#'+(r.gu||13)
+ $('location').innerHTML=r.lat.toFixed(5)+'° N &nbsp; '+r.lon.toFixed(5)+'° E &nbsp; <a href="https://www.openstreetmap.org/?mlat='+r.lat+'&amp;mlon='+r.lon+'#map=19/'+r.lat+'/'+r.lon+'">View on OSM ↗</a>'
+ const carried=r.any.flatMap(k=>geo.retained[k]).map(way).join(' ')
+ const nearby=r.paths.find(k=>geo.walks[k][0]===r.nearest)
+ const closest='Closest walk · '+r.gap.toFixed(1)+' m'
+ const readout=nearby!==undefined && r.gap<=80?'<button type="button" id="nearest">'+closest+' ↗</button>':closest
+ const verdict=r.verdict==='clear'?'No current walk in the tested divider sections':r.verdict==='at'?'Mapped walk at this divider':'Mapped walk farther along the old route'
+ $('outcome').innerHTML='<b>'+verdict+'</b> '+carried+'<br>'+fmt(r.sections)+(r.sections===1?' section checked':' sections checked')+' · '+readout
+ if($('nearest'))$('nearest').onclick=()=>{
+   $('lwalk').checked=true
+   showLayers()
+   $('walk').querySelector('[data-w="'+nearby+'"]').focus({preventScroll:true})
+ }
+ $('info').textContent='In this area · '+r.paths.length+' current walking routes · '+r.cross.length+' active crossings'
+ $('details').innerHTML='Roads '+r.ways.map(way).join(' ')+(r.banned?'· Inner sidewalk explicitly excluded &nbsp;':'')+(r.bus?'· Near a bus facility':'')
+ $('junction').textContent=r.name||'Junction '+r.junction
+ $('distance').textContent='Closest game junction · '+fmt(r.distance)+' m from the flagged point. The drive starts on its approach.'
+ $('cmd').textContent='bash Play.command '+r.junction+' 3056'
+ $('cmd').hidden=!!api
+ $('launch').hidden=!api
+ $('launch').onclick=()=>api?.postMessage(['play',String(r.junction),'3056'])
+ detail.querySelector('[aria-current=true]')?.removeAttribute('aria-current')
+ const selected=$('p'+r.id)
+ if(selected){
+   selected.setAttribute('aria-current','true')
+   if(scroll)detail.scrollTop=Math.max(0,selected.offsetTop-detail.firstElementChild.offsetTop-62)
+ }
+ draw(r)
+}
+function filter(jump){
+ const uid=Number($('gu').value),phrase=$('query').value.trim().toLowerCase()
+ const status=$('status').value
+ const found=rows.filter(r=>(uid===-1||uid===r.gu)&&(!phrase||r.key.includes(phrase))&&
+   (status==='all'||status===r.verdict||(status==='no'&&r.banned)||(status==='bus'&&r.bus)))
+ $('results').textContent=fmt(found.length)+(found.length===1?' location':' locations')
+ detail.innerHTML=found.map(r=>'<button id="p'+r.id+'" data-id="'+r.id+'"><strong>'+text(r.road)+'</strong><span>'+text(geo.gu[r.gu])+' · Path '+r.id+'</span></button>').join('')
+ if(!found.length){
+   detail.innerHTML='<p style="padding:14px">No match. Clear the filters to see every district. The previous selection stays on the map.</p>'
+   return
+ }
+ const requested=found.find(r=>r.id===jump)||(phrase&&found.find(r=>String(r.id)===phrase))
+ detail.scrollTop=0
+ pick(requested||found[0],true)
+}
+$('gu').add(new Option('All locations','-1'))
+for(let i=1;i<geo.gu.length;i++)$('gu').add(new Option(geo.gu[i],String(i)))
+$('gu').add(new Option('Boundary cases','0'))
+$('gu').onchange=$('status').onchange=()=>filter()
+$('query').oninput=()=>filter()
+$('reset').onclick=()=>{$('gu').value='-1';$('query').value='';$('status').value='all';filter(active?.id)}
+detail.onclick=e=>{const b=e.target.closest('button');if(b)pick(byID.get(+b.dataset.id),false)}
+for(const c of document.querySelectorAll('.legend input'))c.onchange=showLayers
+const initial=byID.get(Number(location.hash.slice(1)))||byID.get(geo.default)
+$('gu').value=String(initial.gu)
+filter(initial.id)
+</script>
+</body>
+</html>

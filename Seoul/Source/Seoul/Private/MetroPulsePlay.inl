@@ -26,6 +26,7 @@ void switchYear(bool yes){
 }
 void pulseHour(int value,bool replaceActors=true){
  switchYear(true);moment=((value%8760)+8760)%8760;
+ loadFieldHours(moment);
  setHour(moment+(moment>=1416?24:0));
  pulseRefresh=0.;litCentre=P(1.e8,1.e8);sampleDemand(0.);
  if(replaceActors&&!riding&&!job.live()){

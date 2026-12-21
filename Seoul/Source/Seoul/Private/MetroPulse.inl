@@ -151,6 +151,12 @@ void sampleDemand(double dt){
  if(pulseRefresh>0.&&(here()-observedFrom).SizeSquared()<38.*38.)return;
  observedFrom=here();pulseRefresh=1.;
  demand=observeCity(here(),moment);
+ int level=recentCrowd();
+ if(level>=0){
+  // Public categories describe an area, never a particular person or path.
+  constexpr double pressure[]={.76,1.,1.18,1.4};
+  demand.people=FMath::Clamp(FMath::RoundToInt(demand.people*pressure[level]),2,42);
+ }
  sceneLights();
  // When time runs, retire only distant actors outside the camera to avoid popping.
  int livePeople=0,liveCars=0;
@@ -163,7 +169,12 @@ void sampleDemand(double dt){
   m.retire();--liveCars;
  }
 }
-double vehicleCeiling(P p,P u,double speed)const{
+double vehicleCeiling(P p,P u,double speed,int edge=-1)const{
+ double direct=directPace(edge,demand.slot);
+ if(direct>0.){
+  double cap=FMath::Min(speed,direct/3.6*1.15+.35);
+  return dateIndex>=0?cap*(1.-archive[dateIndex].strength()*.12):cap;
+ }
  double score=4000.,limit=speed;
  auto k=sampleBin(p);
  for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){

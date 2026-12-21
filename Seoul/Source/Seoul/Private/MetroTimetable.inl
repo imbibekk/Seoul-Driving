@@ -28,7 +28,7 @@ if(s.schedule){
   int count=0;for(int j=index;j>=0;j=s.lines[j].next)count++;
   put(925,top+10,FString::FromInt(count),mint,1.27);
  }
- put(29,539,TEXT("Up / Down   Select     Left / Right   Page     Enter   Ride     D   Drive     Backspace   Edit     G   Close"),white,1.05);
+ put(29,539,TEXT("Up / Down   Select     Left / Right   Page     Enter   Ride     D   Drive     M   Route map     G   Close"),white,1.05);
  put(29,571,TEXT("Seoul Open Data     /     November 2026     /     Simulated service"),gray,.95);
  put(820,568,FString::Printf(TEXT("%d   /   %d"),s.matches.IsEmpty()?0:s.busIndex+1,s.matches.Num()),mint,1.13);
  return;

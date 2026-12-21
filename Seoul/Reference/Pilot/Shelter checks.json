@@ -1,0 +1,688 @@
+{
+  "campus": {
+    "id": "06-0000019144",
+    "school": "명지전문대",
+    "signal": "무",
+    "source": "OA-23081 + A004_A",
+    "corroboration": "-3_-1:208",
+    "prior_length_m": 3.90049,
+    "new_edges_m": [
+      10.936,
+      15.11
+    ],
+    "area_m2": 55.99,
+    "corners": [
+      [
+        -4631.974609,
+        -1139.360596
+      ],
+      [
+        -4625.223145,
+        -1130.757812
+      ],
+      [
+        -4627.281738,
+        -1126.137451
+      ],
+      [
+        -4636.34375,
+        -1138.22876
+      ]
+    ],
+    "site": "https://map.kakao.com/link/roadview/37.5840068,126.9242798",
+    "checked": "2026-06",
+    "note": "Hand-off between the school and Gajwa-ro. The opening uses the four vertices of the same registered crossing, verified against B3. Paint pitch and the taper into the campus are estimates."
+  },
+  "counts": {
+    "outlines": 690,
+    "potential_posts": 4320,
+    "proximity": 47,
+    "road": 248,
+    "candidates": 17,
+    "sites": 10,
+    "previous_custom": 2,
+    "adjusted": 8
+  },
+  "sites": [
+    {
+      "tile": "-5_1",
+      "building": 25,
+      "location": "홍대입구역",
+      "kind": "station",
+      "prior_area_m2": 28.15,
+      "sites_flagged": 2,
+      "exits": [
+        {
+          "osm_node": 3404932011,
+          "reference": "9"
+        }
+      ],
+      "visual_check": "2026-06",
+      "reference": "https://map.kakao.com/link/roadview/37.5560596,126.9229482",
+      "old_axis_cut_m": 0.0,
+      "roadside_setback_m": 2.6,
+      "outline": [
+        [
+          -4771.36041,
+          2001.14686
+        ],
+        [
+          -4769.16182,
+          2003.29852
+        ],
+        [
+          -4762.75167,
+          1996.7486
+        ],
+        [
+          -4764.95025,
+          1994.59693
+        ]
+      ],
+      "post_points": [
+        [
+          -4771.36041,
+          2001.14686
+        ],
+        [
+          -4769.16182,
+          2003.29852
+        ],
+        [
+          -4762.75167,
+          1996.7486
+        ],
+        [
+          -4764.95025,
+          1994.59693
+        ]
+      ],
+      "area_m2": 28.19,
+      "posts": 4,
+      "nearest_post_to_survey_m": 3.37,
+      "new_axis_cut_m": 0.0,
+      "height_m": 3.3
+    },
+    {
+      "tile": "-6_0",
+      "building": 43,
+      "location": "가좌역",
+      "kind": "station",
+      "prior_area_m2": 81.42,
+      "sites_flagged": 2,
+      "exits": [
+        {
+          "osm_node": 3405024658,
+          "reference": "2"
+        }
+      ],
+      "visual_check": "2025-06",
+      "reference": "https://map.kakao.com/link/roadview/37.5686129,126.9141940",
+      "old_axis_cut_m": 16.66,
+      "roadside_setback_m": 3.25,
+      "outline": [
+        [
+          -5548.30515,
+          595.14411
+        ],
+        [
+          -5546.65675,
+          591.96135
+        ],
+        [
+          -5531.86495,
+          599.62224
+        ],
+        [
+          -5533.51334,
+          602.805
+        ]
+      ],
+      "post_points": [
+        [
+          -5548.30515,
+          595.14411
+        ],
+        [
+          -5546.65675,
+          591.96135
+        ],
+        [
+          -5531.86495,
+          599.62224
+        ],
+        [
+          -5533.51334,
+          602.805
+        ]
+      ],
+      "area_m2": 59.71,
+      "posts": 4,
+      "nearest_post_to_survey_m": 2.82,
+      "new_axis_cut_m": 0.0,
+      "height_m": 3.3
+    },
+    {
+      "tile": "-6_0",
+      "building": 44,
+      "location": "가좌역",
+      "kind": "station",
+      "prior_area_m2": 131.02,
+      "sites_flagged": 1,
+      "exits": [
+        {
+          "osm_node": 3405024659,
+          "reference": "1"
+        }
+      ],
+      "visual_check": "2025-06",
+      "reference": "https://map.kakao.com/link/roadview/37.5683997,126.9147475",
+      "old_axis_cut_m": 0.0,
+      "roadside_setback_m": 1.75,
+      "outline": [
+        [
+          -5483.55501,
+          629.44104
+        ],
+        [
+          -5480.76116,
+          623.96301
+        ],
+        [
+          -5499.74496,
+          614.28107
+        ],
+        [
+          -5502.53881,
+          619.75911
+        ]
+      ],
+      "post_points": [
+        [
+          -5483.55501,
+          629.44104
+        ],
+        [
+          -5480.76116,
+          623.96301
+        ],
+        [
+          -5499.74496,
+          614.28107
+        ],
+        [
+          -5502.53881,
+          619.75911
+        ]
+      ],
+      "area_m2": 131.04,
+      "posts": 4,
+      "nearest_post_to_survey_m": 1.78,
+      "new_axis_cut_m": 0.0,
+      "height_m": 3.3
+    },
+    {
+      "tile": "0_8",
+      "building": 3,
+      "location": "구반포역",
+      "kind": "paired",
+      "prior_area_m2": 265.3,
+      "sites_flagged": 2,
+      "exits": [
+        {
+          "osm_node": 3413867729,
+          "reference": "2"
+        },
+        {
+          "osm_node": 3413867730,
+          "reference": "3"
+        }
+      ],
+      "visual_check": "2025-06 and 2026-06",
+      "reference": "https://map.kakao.com/link/roadview/37.5015330,126.9868508",
+      "old_axis_cut_m": 8.48,
+      "outline": [
+        [
+          855.45923,
+          8052.6633
+        ],
+        [
+          856.59209,
+          8056.79692
+        ],
+        [
+          857.36932,
+          8059.32673
+        ],
+        [
+          866.02002,
+          8064.29004
+        ],
+        [
+          862.46431,
+          8070.4767
+        ],
+        [
+          862.93163,
+          8070.86747
+        ],
+        [
+          868.19789,
+          8074.17019
+        ],
+        [
+          870.09327,
+          8074.69485
+        ],
+        [
+          873.47998,
+          8068.79004
+        ],
+        [
+          881.29406,
+          8073.27232
+        ],
+        [
+          887.99514,
+          8071.32796
+        ]
+      ],
+      "post_points": [
+        [
+          855.45923,
+          8052.6633
+        ],
+        [
+          856.59209,
+          8056.79692
+        ],
+        [
+          857.36932,
+          8059.32673
+        ],
+        [
+          866.02002,
+          8064.29004
+        ],
+        [
+          862.46431,
+          8070.4767
+        ],
+        [
+          862.93163,
+          8070.86747
+        ],
+        [
+          868.19789,
+          8074.17019
+        ],
+        [
+          870.09327,
+          8074.69485
+        ],
+        [
+          873.47998,
+          8068.79004
+        ],
+        [
+          881.29406,
+          8073.27232
+        ],
+        [
+          887.99514,
+          8071.32796
+        ]
+      ],
+      "area_m2": 223.65,
+      "posts": 11,
+      "nearest_post_to_survey_m": 1.83,
+      "new_axis_cut_m": 0.0,
+      "height_m": 3.3
+    },
+    {
+      "tile": "2_0",
+      "building": 110,
+      "location": "동호로",
+      "kind": "awning",
+      "prior_area_m2": 22.63,
+      "sites_flagged": 2,
+      "exits": [],
+      "visual_check": "2026-07",
+      "reference": "https://map.kakao.com/link/roadview/37.5702652,127.0018505",
+      "old_axis_cut_m": 0.0,
+      "outline": [
+        [
+          2189.80005,
+          413.48999
+        ],
+        [
+          2190.20996,
+          418.23001
+        ],
+        [
+          2191.00176,
+          418.16281
+        ],
+        [
+          2190.60523,
+          413.39211
+        ]
+      ],
+      "post_points": [
+        [
+          2189.80005,
+          413.48999
+        ],
+        [
+          2190.20996,
+          418.23001
+        ],
+        [
+          2191.00176,
+          418.16281
+        ],
+        [
+          2190.60523,
+          413.39211
+        ]
+      ],
+      "area_m2": 3.83,
+      "posts": 4,
+      "nearest_post_to_survey_m": 4.45,
+      "new_axis_cut_m": 0.0,
+      "height_m": 3.3
+    },
+    {
+      "tile": "2_0",
+      "building": 109,
+      "location": "청계천로",
+      "kind": "awning",
+      "prior_area_m2": 46.47,
+      "sites_flagged": 1,
+      "exits": [],
+      "visual_check": "2026-06",
+      "reference": "https://map.kakao.com/link/roadview/37.5698200,127.0018379",
+      "old_axis_cut_m": 1.6,
+      "outline": [
+        [
+          2194.61951,
+          461.68863
+        ],
+        [
+          2192.5,
+          460.01999
+        ],
+        [
+          2186.52002,
+          467.64001
+        ],
+        [
+          2187.70753,
+          468.56627
+        ],
+        [
+          2189.84772,
+          468.13005
+        ],
+        [
+          2192.63141,
+          466.86858
+        ],
+        [
+          2193.84866,
+          466.07465
+        ],
+        [
+          2194.87504,
+          464.76288
+        ]
+      ],
+      "post_points": [
+        [
+          2194.61951,
+          461.68863
+        ],
+        [
+          2192.5,
+          460.01999
+        ],
+        [
+          2186.52002,
+          467.64001
+        ],
+        [
+          2187.70753,
+          468.56627
+        ],
+        [
+          2189.84772,
+          468.13005
+        ],
+        [
+          2192.63141,
+          466.86858
+        ],
+        [
+          2193.84866,
+          466.07465
+        ],
+        [
+          2194.87504,
+          464.76288
+        ]
+      ],
+      "area_m2": 36.27,
+      "posts": 8,
+      "nearest_post_to_survey_m": 1.83,
+      "new_axis_cut_m": 0.0,
+      "height_m": 3.3
+    },
+    {
+      "tile": "-5_-2",
+      "building": 43,
+      "location": "명지전문대",
+      "kind": "gate",
+      "prior_area_m2": 153.7,
+      "sites_flagged": 1,
+      "exits": [],
+      "visual_check": "2025-06 and 2026-06",
+      "reference": "https://map.kakao.com/link/roadview/37.5841709,126.9245867",
+      "old_axis_cut_m": 15.09,
+      "outline": [
+        [
+          -4635.87988,
+          -1140.90002
+        ],
+        [
+          -4634.5498,
+          -1142.57996
+        ],
+        [
+          -4633.75,
+          -1142.80005
+        ],
+        [
+          -4633.00977,
+          -1142.64001
+        ],
+        [
+          -4631.0498,
+          -1139.75
+        ],
+        [
+          -4629.89014,
+          -1138.57996
+        ],
+        [
+          -4628.79004,
+          -1137.88
+        ],
+        [
+          -4626.14014,
+          -1136.47998
+        ],
+        [
+          -4625.43018,
+          -1136.17004
+        ],
+        [
+          -4624.02979,
+          -1135.22998
+        ],
+        [
+          -4623.16992,
+          -1134.13
+        ],
+        [
+          -4622.22998,
+          -1132.41003
+        ],
+        [
+          -4621.52979,
+          -1131.31995
+        ],
+        [
+          -4618.7998,
+          -1129.37
+        ],
+        [
+          -4617.24023,
+          -1128.52002
+        ],
+        [
+          -4616.45996,
+          -1127.56995
+        ],
+        [
+          -4615.58984,
+          -1126.40002
+        ],
+        [
+          -4615.29004,
+          -1124.77002
+        ],
+        [
+          -4615.29004,
+          -1123.13
+        ],
+        [
+          -4615.83008,
+          -1122.12
+        ],
+        [
+          -4617.16016,
+          -1121.40002
+        ],
+        [
+          -4618.49023,
+          -1120.93994
+        ],
+        [
+          -4620.0498,
+          -1120.93994
+        ],
+        [
+          -4621.37012,
+          -1121.64001
+        ],
+        [
+          -4635.9502,
+          -1139.71997
+        ],
+        [
+          -4635.97998,
+          -1140.32996
+        ]
+      ],
+      "post_points": [
+        [
+          -4635.87988,
+          -1140.90002
+        ],
+        [
+          -4633.00977,
+          -1142.64001
+        ],
+        [
+          -4618.7998,
+          -1129.37
+        ],
+        [
+          -4615.58984,
+          -1126.40002
+        ],
+        [
+          -4615.29004,
+          -1123.13
+        ],
+        [
+          -4618.49023,
+          -1120.93994
+        ]
+      ],
+      "area_m2": 153.7,
+      "posts": 6,
+      "nearest_post_to_survey_m": 4.48,
+      "new_axis_cut_m": 15.09,
+      "height_m": 5.8
+    },
+    {
+      "tile": "12_-5",
+      "building": 23,
+      "location": "신내동",
+      "kind": "screen",
+      "prior_area_m2": 4306.84,
+      "sites_flagged": 1,
+      "exits": [],
+      "visual_check": "2024-03",
+      "reference": "https://map.kakao.com/link/roadview/37.6159702,127.1132945"
+    }
+  ],
+  "noise_enclosure": {
+    "start_station": 5810,
+    "end_station": 5960,
+    "length_m": 150,
+    "width_m": [
+      24.89316,
+      27.61963
+    ],
+    "taper_m": 70,
+    "profile_height_m": 10.0,
+    "radii_m": [
+      150.0,
+      5.0
+    ],
+    "frame_interval_m": 3.0,
+    "purlin_pitch_m": 2.0,
+    "frames": 51,
+    "minimum_axis_separation_m": {
+      "median_a2": 2.64,
+      "outside_a2": 4.944,
+      "game_axis": 5.11
+    },
+    "max_median_shift_m": 0.78,
+    "source": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=20240310891&bidPbancOrd=000&fileSeq=13&fileType=&prcmBsneSeCd=07",
+    "document_sha256": "2da022afcd7fe2bb2399004d842bd2b54451157811cb671918564c91061e2361",
+    "sheets": [
+      "2-001",
+      "2-002",
+      "2-003"
+    ],
+    "orientation": "Guri-bound, increasing game south. Stationing decreases along travel.",
+    "three_lane_samples": 51,
+    "ramp_sample_count": 66,
+    "a2_vs_b2_estimated_max_centre_delta_m": 0.204,
+    "first_ramp_divider_m_from_north": 126,
+    "last_section_separation_m": 3.791,
+    "fit": "Three mainline lanes. Two B2 stripes at all 51 sections. End tapers blend over 12 m. The adjacent single lane forks as A2 separates by 3 m. Shoulder widths, painted dash phase, post sizes, vertical alignment and 1.5% crossfall are estimates."
+  },
+  "inputs": {
+    "graph": "c56bea2fa7950b3e729c14ef7217a04e2fe092eac3585a11b23c1319d8454ae9",
+    "station_access": "0826a5a9b1dff6e86dcb1f42804012a5b8db51cbda58e503a8c9fa9ed31fe57a",
+    "hd": "3d09328be6a3f19565567b1270a02ef0514a7b526b677e77089f970de8a921e6",
+    "polygons": "2a79567bae4ff5636335c8c4b3aeb199defac53c15c170f3e4df4cba742b4572",
+    "register": "1a5db9ea7a1cd58e2d7f2b4246baf099a3e4d5278f2867a1b87f3d50d21541be"
+  },
+  "method": "Individual game roofs checked against OSM station exits, city surfaces, NGII A2 and B2, and dated external visual references. City-wide screen thresholds are 1.25 m to A2 and 0.23 m inside a mapped road.",
+  "estimates": "Game DEM, station widths, ramp transitions, material colours and entrance structure heights are approximate. Guri-bound enclosure profile follows public drawings. Its alignment interpolates B2 measurements. Surface road links are unchanged."
+}

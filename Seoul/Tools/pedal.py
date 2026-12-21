@@ -64,5 +64,6 @@ def solve(idle):
  keys=list(range(32))+[0]
  encoded=encode((np.column_stack((p,uv)),tri,1.47,np.array(pose)[keys],np.array(normals)[keys]))
  (base/('balance.bin' if idle else 'pedal.bin')).write_bytes(struct.pack('<i',0)+encoded)
-solve(0)
-solve(1)
+if __name__=='__main__':
+ solve(0)
+ solve(1)

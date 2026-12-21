@@ -31,6 +31,19 @@ bool readSurvey(){
   }
   total+=rows;
  }
+ if(!FParse::Param(FCommandLine::Get(),TEXT("OriginalLinks"))){
+  for(const TCHAR* sourceFile:{TEXT("PilotAlignment.bin"),TEXT("PilotApproaches.bin"),TEXT("PilotMeasured.bin"),TEXT("PilotCurves.bin"),TEXT("PilotUicheon.bin")}){
+  Bytes coordinates;
+  std::vector<SeoulRoads::Network::PointEdit> patches;
+  if(!coordinates.load(sourceFile)||
+     !SeoulRoads::Network::readAlignment(coordinates.b.GetData(),coordinates.b.Num(),patches,FCString::Strcmp(sourceFile,TEXT("PilotMeasured.bin"))==0))return false;
+  for(const auto& patch:patches){
+   auto& list=revised.FindOrAdd(FString(UTF8_TO_TCHAR(patch.name)));
+   list.Add(FieldEdit{patch.offset,4,patch.from,patch.to});
+  }
+  UE_LOG(LogTemp,Display,TEXT("PILOT_ALIGNMENT %d coordinate fields"),int(patches.size()));
+  }
+ }
  UE_LOG(LogTemp,Display,TEXT("SURVEY_LOADED edits %d files %d towers %d"),total,files,additions);
  return fields.n==fields.b.Num()&&FFileHelper::LoadFileToArray(plazaFloor,*path(TEXT("Survey/Levels.bin")))&&plazaFloor.Num()==280*2160;
 }

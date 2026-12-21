@@ -1,0 +1,1558 @@
+{
+  "service": {
+    "extract_sha256": "ffdbc8dd88db6109cc7545ed0d9fbd18dfaa3f909f8eac27988073ba2987380e",
+    "services": 26659,
+    "flagged": 28,
+    "held": 9,
+    "retained": 3,
+    "service_corrections": 16,
+    "adjoining_turns": 1,
+    "mesh_parts": 20,
+    "length_m": 1504.272,
+    "directed": 118,
+    "clear_hud": 13,
+    "method": "The screen counts any service way with at least one fragment of six or more lanes. The access at Mokdong ends at parking point 6218236534. A separate two-lane turn crosses below the bridge. Retain all existing direction and access filters. Circulation widths and 13 or 20 km/h simulation caps are modeled. They are not posted restrictions. Unreliable inherited limits are cleared from the HUD."
+  },
+  "source_graph": "85ce23e6760f8767fa8e239fc9c34af05b83093464513fbf18d45823960d8572",
+  "expanded_sha256": "1fc033eeb915b3afc1b0572cacaa47344489679ca316301b61e41aa28a548f30",
+  "inventory_sha256": "b6dc7f69033913dd1fe60471c9532d8b96009bbe471d5027a3e62ece129d8f68",
+  "national_sha256": "e636aa6a57871ffbe6eae33ff7d4edaf8a52d4b16391217333ec0d39b344e1d7",
+  "name": "남산3호터널 · 이태원지하차도",
+  "graph": {
+    "nodes": 372435,
+    "edges": 717928,
+    "added_nodes": 1072,
+    "added_edges": 1128,
+    "joins": [
+      [
+        144829,
+        346248
+      ],
+      [
+        196758,
+        346242
+      ],
+      [
+        148952,
+        148466
+      ]
+    ],
+    "revised": [
+      298135,
+      298157,
+      298158,
+      298159,
+      299207,
+      299208,
+      299209,
+      299210,
+      299211,
+      299212,
+      299213,
+      299214,
+      299215,
+      396543,
+      396544,
+      396545,
+      689117,
+      689118,
+      689119,
+      689120,
+      689121,
+      689350,
+      689351,
+      689356,
+      689357,
+      689358,
+      689359,
+      689360,
+      691832,
+      691833
+    ],
+    "moved": [
+      148466,
+      148467,
+      148948,
+      148949,
+      148950,
+      148951,
+      148952,
+      197364,
+      346072,
+      346073,
+      346074,
+      346075,
+      346076,
+      346242,
+      346243,
+      346248,
+      346249,
+      346250,
+      346251,
+      346252,
+      348600,
+      348601
+    ],
+    "gates": [
+      689117,
+      689119
+    ]
+  },
+  "isugyo": {
+    "reopened": 304290,
+    "ids": [
+      304149,
+      304286,
+      304287,
+      304288,
+      304289,
+      304290,
+      304291,
+      304284,
+      304292,
+      304293,
+      304294,
+      304295,
+      304296,
+      304297,
+      304298,
+      304299,
+      304300,
+      304301,
+      304302,
+      304303,
+      304304,
+      304305,
+      304306
+    ],
+    "vertices": [
+      151949,
+      152030,
+      152031,
+      152032,
+      152033,
+      152034,
+      152035,
+      152028,
+      152036,
+      152037,
+      152038,
+      152039,
+      152040,
+      152041,
+      152042,
+      152043,
+      152044,
+      152045,
+      152046,
+      152047,
+      152048,
+      152049,
+      152050,
+      151904
+    ],
+    "original_z": [
+      -23.699127197265625,
+      -22.9442081451416,
+      -22.18475341796875,
+      -21.421220779418945,
+      -20.666301727294922,
+      -19.701358795166016,
+      -20.56999969482422,
+      -21.469999313354492,
+      -21.68000030517578,
+      -20.773944854736328,
+      -19.860187530517578,
+      -18.940526962280273,
+      -18.03447151184082,
+      -17.12071418762207,
+      -16.214658737182617,
+      -15.294998168945312,
+      -14.539999961853027,
+      -14.0,
+      -13.080339431762695,
+      -12.174284934997559,
+      -12.6899995803833,
+      -13.420000076293945,
+      -13.420000076293945,
+      -13.5
+    ],
+    "levels": [
+      -23.699127197265625,
+      -22.980742731671146,
+      -22.36,
+      -21.97338054240463,
+      -21.78516427339853,
+      -21.69,
+      -21.634764399943744,
+      -21.469999313354492,
+      -21.140815294547576,
+      -20.709971160193938,
+      -20.194420353558108,
+      -19.61110345400049,
+      -18.977015760687724,
+      -18.30910125308335,
+      -17.624310933783573,
+      -16.939606119996277,
+      -16.27192745666067,
+      -15.63826863373751,
+      -15.055569620234738,
+      -14.540790813706149,
+      -14.110884793298608,
+      -13.782803761982287,
+      -13.57352761515059,
+      -13.5
+    ],
+    "length_m": 211.597,
+    "max_grade": 0.0919,
+    "restrictions": "The previous fit classified one deck link as water. Restore the through movement only on the deck, including the two lanes up to the side merge. Preserve the upper Isu flyover and the grade at the lower merge.",
+    "official": [
+      {
+        "id": "1190021800",
+        "gap_m": 2.739,
+        "lanes": 2,
+        "date": "20250512"
+      },
+      {
+        "id": "1190044700",
+        "gap_m": 5.746,
+        "lanes": 2,
+        "date": "20250512"
+      }
+    ],
+    "overhead": [
+      {
+        "upper": 303413,
+        "lower": 304289,
+        "upper_way": 218870942,
+        "lower_way": 1028466479,
+        "upper_name": "이수고가차도",
+        "lower_name": "동작대로",
+        "high": 2,
+        "low": 1,
+        "east": 676.326,
+        "south": 8210.196,
+        "before_m": 7.688,
+        "model_m": 7.688,
+        "reviewed": false,
+        "upper_edges": [
+          303413
+        ],
+        "lower_edges": [
+          304289
+        ]
+      }
+    ],
+    "a2": [
+      {
+        "link": 304289,
+        "offset": -1.6,
+        "total": 41,
+        "within6": 41
+      },
+      {
+        "link": 304289,
+        "offset": 1.6,
+        "total": 41,
+        "within6": 41
+      },
+      {
+        "link": 304290,
+        "offset": -1.6,
+        "total": 41,
+        "within6": 41
+      },
+      {
+        "link": 304290,
+        "offset": 1.6,
+        "total": 41,
+        "within6": 41
+      },
+      {
+        "link": 304291,
+        "offset": -1.6,
+        "total": 41,
+        "within6": 41
+      },
+      {
+        "link": 304291,
+        "offset": 1.6,
+        "total": 41,
+        "within6": 41
+      }
+    ]
+  },
+  "high_street": {
+    "runs": [
+      [
+        [
+          148433,
+          885.84,
+          4180.9702,
+          0.0,
+          -1.5659228563308716
+        ],
+        [
+          148434,
+          894.03,
+          4260.5498,
+          2.74,
+          3.3656538033485415
+        ],
+        [
+          148435,
+          896.7,
+          4286.8701,
+          4.52,
+          5.229420442581176
+        ],
+        [
+          148436,
+          900.02,
+          4307.23,
+          5.42,
+          6.446838302612305
+        ],
+        [
+          148437,
+          905.34,
+          4328.54,
+          5.56,
+          7.638272342681884
+        ],
+        [
+          148438,
+          908.78,
+          4336.54,
+          5.24,
+          7.828810205459595
+        ],
+        [
+          148439,
+          909.62,
+          4338.9902,
+          5.11,
+          7.8305810546875
+        ],
+        [
+          148440,
+          914.32,
+          4350.2998,
+          4.67,
+          8.054787082672119
+        ],
+        [
+          148441,
+          923.34,
+          4366.3999,
+          3.77,
+          8.229294319152832
+        ],
+        [
+          148442,
+          934.06,
+          4380.7598,
+          2.76,
+          8.060101280212402
+        ],
+        [
+          148443,
+          944.89,
+          4393.3301,
+          1.54,
+          7.3601398849487305
+        ],
+        [
+          148444,
+          960.92,
+          4409.3101,
+          0.0,
+          6.492532253265381
+        ]
+      ],
+      [
+        [
+          148438,
+          908.78,
+          4336.54,
+          5.24,
+          7.828810205459595
+        ],
+        [
+          148788,
+          910.45,
+          4336.3301,
+          5.16,
+          7.904892835617066
+        ],
+        [
+          148789,
+          912.9,
+          4328.9302,
+          5.09,
+          7.925522890090942
+        ],
+        [
+          148790,
+          932.04,
+          4311.4199,
+          3.86,
+          8.377899990081787
+        ],
+        [
+          148791,
+          943.07,
+          4292.2402,
+          2.17,
+          7.632821960449219
+        ],
+        [
+          148792,
+          948.43,
+          4232.1699,
+          0.0,
+          4.7469024658203125
+        ]
+      ]
+    ],
+    "lane_ids": [
+      298099,
+      298101,
+      298102,
+      298103,
+      298104,
+      298105,
+      298107,
+      298108,
+      298109,
+      298110,
+      298111
+    ],
+    "width_m": 3.84,
+    "limit_kmh": 30,
+    "raised_landing_m": 7.968,
+    "evidence": [
+      "https://map.kakao.com/link/roadview/37.5350402,126.9872915",
+      "https://map.kakao.com/link/roadview/37.5353367,126.9871895",
+      "https://map.kakao.com/link/roadview/37.5348246,126.9874275"
+    ],
+    "method": "July 2026 views show one lane, a 30 km/h marking and a level connection with the footbridge. The width and height profile are estimates. Keep the mapped one-way direction and school spur."
+  },
+  "official": [
+    {
+      "way": 37930783,
+      "links": [
+        "1010021200",
+        "1020021102",
+        "1020021104",
+        "1020021105"
+      ],
+      "kmh": 50,
+      "lanes": 2,
+      "reference_m": 1333.84,
+      "at_start_end_m": [
+        21.8,
+        3.43
+      ],
+      "checked": 636,
+      "samples": 647,
+      "mean_offset_m": 5.022,
+      "max_offset_m": 8.537,
+      "dates": [
+        "20250512"
+      ]
+    },
+    {
+      "way": 379943301,
+      "links": [
+        "1020021202",
+        "1020021203",
+        "1020021204",
+        "1010021100"
+      ],
+      "kmh": 50,
+      "lanes": 2,
+      "reference_m": 1334.48,
+      "at_start_end_m": [
+        8.47,
+        50.27
+      ],
+      "checked": 634,
+      "samples": 659,
+      "mean_offset_m": 3.95,
+      "max_offset_m": 10.503,
+      "dates": [
+        "20250512"
+      ]
+    },
+    {
+      "way": 229955888,
+      "links": [
+        "1020040300"
+      ],
+      "kmh": 50,
+      "lanes": 2,
+      "reference_m": 460.4,
+      "at_start_end_m": [
+        3.78,
+        6.98
+      ],
+      "checked": 78,
+      "samples": 78,
+      "mean_offset_m": 5.897,
+      "max_offset_m": 7.404,
+      "dates": [
+        "20250512"
+      ]
+    },
+    {
+      "way": 229955888,
+      "links": [
+        "1020040400"
+      ],
+      "kmh": 50,
+      "lanes": 2,
+      "reference_m": 454.68,
+      "at_start_end_m": [
+        11.73,
+        8.29
+      ],
+      "checked": 78,
+      "samples": 78,
+      "mean_offset_m": 11.098,
+      "max_offset_m": 13.11,
+      "dates": [
+        "20250512"
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "name": "남산3호터널",
+      "kind": "도로터널",
+      "direction": "상행",
+      "portals": [
+        [
+          568.72,
+          2082.35
+        ],
+        [
+          1000.16,
+          3227.61
+        ]
+      ],
+      "length_m": 1280.0,
+      "total_width_m": 9.2,
+      "sidewalk_m": 1.2,
+      "listed_height_m": 4.0,
+      "lanes": 2,
+      "data_as_of": "2025-12-31"
+    },
+    {
+      "name": "이태원지하차도",
+      "kind": "지하차도",
+      "direction": "양방향",
+      "portals": [
+        [
+          904.25,
+          4367.08
+        ],
+        [
+          999.63,
+          4480.18
+        ]
+      ],
+      "length_m": 150.0,
+      "total_width_m": 15.3,
+      "sidewalk_m": 0.0,
+      "listed_height_m": 4.4,
+      "lanes": 4,
+      "data_as_of": "2025-12-31"
+    }
+  ],
+  "sections": [
+    {
+      "way": 383097721,
+      "start_z": 16.1027,
+      "end_z": 20.749,
+      "length_m": 60.477,
+      "width_m": 7.52,
+      "lanes": 2,
+      "max_grade": 0.08458,
+      "min_cover_m": -0.659,
+      "a2": [
+        {
+          "offset_m": -1.88,
+          "total": 22,
+          "within6": 0
+        },
+        {
+          "offset_m": 1.88,
+          "total": 22,
+          "within6": 0
+        }
+      ],
+      "max_horizontal_change_m": 0.1091
+    },
+    {
+      "way": 468186050,
+      "start_z": 20.749,
+      "end_z": 21.4,
+      "length_m": 16.034,
+      "width_m": 7.52,
+      "lanes": 2,
+      "max_grade": 0.05176,
+      "min_cover_m": -0.676,
+      "a2": [
+        {
+          "offset_m": -1.88,
+          "total": 7,
+          "within6": 0
+        },
+        {
+          "offset_m": 1.88,
+          "total": 7,
+          "within6": 0
+        }
+      ],
+      "max_horizontal_change_m": 0.0
+    },
+    {
+      "way": 383097718,
+      "start_z": 21.4,
+      "end_z": 21.8,
+      "length_m": 17.86,
+      "width_m": 7.52,
+      "lanes": 2,
+      "max_grade": 0.02607,
+      "min_cover_m": -0.55,
+      "a2": [
+        {
+          "offset_m": -1.88,
+          "total": 8,
+          "within6": 0
+        },
+        {
+          "offset_m": 1.88,
+          "total": 8,
+          "within6": 0
+        }
+      ],
+      "max_horizontal_change_m": 0.0
+    },
+    {
+      "way": 468186051,
+      "start_z": 21.8,
+      "end_z": 22.6384,
+      "length_m": 63.744,
+      "width_m": 7.52,
+      "lanes": 2,
+      "max_grade": 0.01441,
+      "min_cover_m": -0.047,
+      "a2": [
+        {
+          "offset_m": -1.88,
+          "total": 23,
+          "within6": 0
+        },
+        {
+          "offset_m": 1.88,
+          "total": 23,
+          "within6": 0
+        }
+      ],
+      "max_horizontal_change_m": 0.0958
+    },
+    {
+      "way": 383097717,
+      "start_z": 22.6384,
+      "end_z": 22.83,
+      "length_m": 36.435,
+      "width_m": 7.0,
+      "lanes": 2,
+      "max_grade": 0.00937,
+      "min_cover_m": 7.885,
+      "a2": [
+        {
+          "offset_m": -1.75,
+          "total": 14,
+          "within6": 13
+        },
+        {
+          "offset_m": 1.75,
+          "total": 14,
+          "within6": 13
+        }
+      ],
+      "max_horizontal_change_m": 0.0
+    },
+    {
+      "way": 37930783,
+      "start_z": 22.83,
+      "end_z": 19.45,
+      "length_m": 1291.363,
+      "width_m": 7.0,
+      "lanes": 2,
+      "max_grade": 0.004,
+      "min_cover_m": 8.969,
+      "a2": [
+        {
+          "offset_m": -1.75,
+          "total": 439,
+          "within6": 6
+        },
+        {
+          "offset_m": 1.75,
+          "total": 439,
+          "within6": 5
+        }
+      ],
+      "max_horizontal_change_m": 0.65
+    },
+    {
+      "way": 379943272,
+      "start_z": 19.45,
+      "end_z": 13.7036,
+      "length_m": 166.799,
+      "width_m": 7.0,
+      "lanes": 2,
+      "max_grade": 0.05095,
+      "min_cover_m": -0.0,
+      "a2": [
+        {
+          "offset_m": -1.75,
+          "total": 58,
+          "within6": 58
+        },
+        {
+          "offset_m": 1.75,
+          "total": 58,
+          "within6": 58
+        }
+      ],
+      "max_horizontal_change_m": 0.0
+    },
+    {
+      "way": 379943273,
+      "start_z": 12.5111,
+      "end_z": 19.48,
+      "length_m": 202.185,
+      "width_m": 7.0,
+      "lanes": 2,
+      "max_grade": 0.04601,
+      "min_cover_m": -0.091,
+      "a2": [
+        {
+          "offset_m": -1.75,
+          "total": 70,
+          "within6": 70
+        },
+        {
+          "offset_m": 1.75,
+          "total": 70,
+          "within6": 70
+        }
+      ],
+      "max_horizontal_change_m": 0.498
+    },
+    {
+      "way": 379943301,
+      "start_z": 19.48,
+      "end_z": 22.83,
+      "length_m": 1314.493,
+      "width_m": 7.0,
+      "lanes": 2,
+      "max_grade": 0.00343,
+      "min_cover_m": 8.605,
+      "a2": [
+        {
+          "offset_m": -1.75,
+          "total": 447,
+          "within6": 6
+        },
+        {
+          "offset_m": 1.75,
+          "total": 447,
+          "within6": 6
+        }
+      ],
+      "max_horizontal_change_m": 0.65
+    },
+    {
+      "way": 383097715,
+      "start_z": 22.83,
+      "end_z": 22.7404,
+      "length_m": 13.958,
+      "width_m": 7.0,
+      "lanes": 2,
+      "max_grade": 0.01105,
+      "min_cover_m": 6.623,
+      "a2": [
+        {
+          "offset_m": -1.75,
+          "total": 6,
+          "within6": 6
+        },
+        {
+          "offset_m": 1.75,
+          "total": 6,
+          "within6": 6
+        }
+      ],
+      "max_horizontal_change_m": 0.0
+    },
+    {
+      "way": 468186048,
+      "start_z": 22.7404,
+      "end_z": 21.82,
+      "length_m": 47.189,
+      "width_m": 7.52,
+      "lanes": 2,
+      "max_grade": 0.02206,
+      "min_cover_m": 2.029,
+      "a2": [
+        {
+          "offset_m": -1.88,
+          "total": 18,
+          "within6": 6
+        },
+        {
+          "offset_m": 1.88,
+          "total": 18,
+          "within6": 5
+        }
+      ],
+      "max_horizontal_change_m": 0.0
+    },
+    {
+      "way": 383097716,
+      "start_z": 21.82,
+      "end_z": 21.4,
+      "length_m": 23.599,
+      "width_m": 7.52,
+      "lanes": 2,
+      "max_grade": 0.01971,
+      "min_cover_m": 1.532,
+      "a2": [
+        {
+          "offset_m": -1.88,
+          "total": 9,
+          "within6": 0
+        },
+        {
+          "offset_m": 1.88,
+          "total": 9,
+          "within6": 0
+        }
+      ],
+      "max_horizontal_change_m": 0.0
+    },
+    {
+      "way": 379943280,
+      "start_z": 21.4,
+      "end_z": 20.98,
+      "length_m": 29.132,
+      "width_m": 7.52,
+      "lanes": 2,
+      "max_grade": 0.01754,
+      "min_cover_m": 0.876,
+      "a2": [
+        {
+          "offset_m": -1.88,
+          "total": 11,
+          "within6": 0
+        },
+        {
+          "offset_m": 1.88,
+          "total": 11,
+          "within6": 0
+        }
+      ],
+      "max_horizontal_change_m": 0.0
+    },
+    {
+      "way": 468186049,
+      "start_z": 20.98,
+      "end_z": 19.8499,
+      "length_m": 34.854,
+      "width_m": 7.0,
+      "lanes": 2,
+      "max_grade": 0.04409,
+      "min_cover_m": -0.546,
+      "a2": [
+        {
+          "offset_m": -1.75,
+          "total": 13,
+          "within6": 0
+        },
+        {
+          "offset_m": 1.75,
+          "total": 13,
+          "within6": 0
+        }
+      ],
+      "max_horizontal_change_m": 0.0
+    },
+    {
+      "way": 516163752,
+      "start_z": -3.0094,
+      "end_z": -5.02,
+      "length_m": 195.058,
+      "width_m": 13.8,
+      "lanes": 4,
+      "max_grade": 0.01542,
+      "min_cover_m": -0.449,
+      "a2": [
+        {
+          "offset_m": -5.175,
+          "total": 67,
+          "within6": 59
+        },
+        {
+          "offset_m": -1.725,
+          "total": 67,
+          "within6": 31
+        },
+        {
+          "offset_m": 1.725,
+          "total": 67,
+          "within6": 31
+        },
+        {
+          "offset_m": 5.175,
+          "total": 67,
+          "within6": 67
+        }
+      ],
+      "max_horizontal_change_m": 0.0
+    },
+    {
+      "way": 229955888,
+      "start_z": -5.02,
+      "end_z": -3.24,
+      "length_m": 153.711,
+      "width_m": 13.8,
+      "lanes": 4,
+      "max_grade": 0.01774,
+      "min_cover_m": 7.451,
+      "a2": [
+        {
+          "offset_m": -5.175,
+          "total": 54,
+          "within6": 25
+        },
+        {
+          "offset_m": -1.725,
+          "total": 54,
+          "within6": 11
+        },
+        {
+          "offset_m": 1.725,
+          "total": 54,
+          "within6": 38
+        },
+        {
+          "offset_m": 5.175,
+          "total": 54,
+          "within6": 54
+        }
+      ],
+      "max_horizontal_change_m": 0.6477
+    },
+    {
+      "way": 229955889,
+      "start_z": -3.24,
+      "end_z": 2.8875,
+      "length_m": 109.964,
+      "width_m": 13.8,
+      "lanes": 4,
+      "max_grade": 0.07927,
+      "min_cover_m": -0.0,
+      "a2": [
+        {
+          "offset_m": -5.175,
+          "total": 38,
+          "within6": 24
+        },
+        {
+          "offset_m": -1.725,
+          "total": 38,
+          "within6": 9
+        },
+        {
+          "offset_m": 1.725,
+          "total": 38,
+          "within6": 11
+        },
+        {
+          "offset_m": 5.175,
+          "total": 38,
+          "within6": 38
+        }
+      ],
+      "max_horizontal_change_m": 0.0
+    }
+  ],
+  "overhead": [
+    {
+      "way": 37930783,
+      "tile": "0_2",
+      "road": 31,
+      "foot": false,
+      "at_m": 755.287,
+      "gap_to_land_m": 96.081,
+      "flags": 8
+    },
+    {
+      "way": 37930783,
+      "tile": "0_2",
+      "road": 115,
+      "foot": false,
+      "at_m": 107.989,
+      "gap_to_land_m": 45.178,
+      "flags": 4
+    },
+    {
+      "way": 37930783,
+      "tile": "0_2",
+      "road": 182,
+      "foot": false,
+      "at_m": 123.202,
+      "gap_to_land_m": 50.496,
+      "flags": 0
+    },
+    {
+      "way": 37930783,
+      "tile": "0_2",
+      "road": 184,
+      "foot": true,
+      "at_m": 762.597,
+      "gap_to_land_m": 96.05,
+      "flags": 1
+    },
+    {
+      "way": 37930783,
+      "tile": "0_2",
+      "road": 222,
+      "foot": true,
+      "at_m": 204.97,
+      "gap_to_land_m": 70.629,
+      "flags": 1
+    },
+    {
+      "way": 37930783,
+      "tile": "0_2",
+      "road": 228,
+      "foot": true,
+      "at_m": 507.346,
+      "gap_to_land_m": 99.121,
+      "flags": 1
+    },
+    {
+      "way": 37930783,
+      "tile": "0_2",
+      "road": 228,
+      "foot": true,
+      "at_m": 507.323,
+      "gap_to_land_m": 99.123,
+      "flags": 1
+    },
+    {
+      "way": 37930783,
+      "tile": "0_2",
+      "road": 228,
+      "foot": true,
+      "at_m": 496.39,
+      "gap_to_land_m": 99.975,
+      "flags": 1
+    },
+    {
+      "way": 37930783,
+      "tile": "0_2",
+      "road": 228,
+      "foot": true,
+      "at_m": 482.437,
+      "gap_to_land_m": 101.034,
+      "flags": 1
+    },
+    {
+      "way": 37930783,
+      "tile": "0_2",
+      "road": 228,
+      "foot": true,
+      "at_m": 482.432,
+      "gap_to_land_m": 101.034,
+      "flags": 1
+    },
+    {
+      "way": 37930783,
+      "tile": "0_2",
+      "road": 229,
+      "foot": true,
+      "at_m": 452.745,
+      "gap_to_land_m": 100.713,
+      "flags": 1
+    },
+    {
+      "way": 37930783,
+      "tile": "0_2",
+      "road": 229,
+      "foot": true,
+      "at_m": 472.36,
+      "gap_to_land_m": 101.329,
+      "flags": 1
+    },
+    {
+      "way": 37930783,
+      "tile": "0_3",
+      "road": 82,
+      "foot": false,
+      "at_m": 1226.584,
+      "gap_to_land_m": 20.77,
+      "flags": 0
+    },
+    {
+      "way": 37930783,
+      "tile": "0_3",
+      "road": 275,
+      "foot": true,
+      "at_m": 1045.565,
+      "gap_to_land_m": 64.567,
+      "flags": 1
+    },
+    {
+      "way": 37930783,
+      "tile": "0_3",
+      "road": 347,
+      "foot": false,
+      "at_m": 1136.798,
+      "gap_to_land_m": 41.648,
+      "flags": 4
+    },
+    {
+      "way": 379943301,
+      "tile": "0_2",
+      "road": 31,
+      "foot": false,
+      "at_m": 494.615,
+      "gap_to_land_m": 103.701,
+      "flags": 8
+    },
+    {
+      "way": 379943301,
+      "tile": "0_2",
+      "road": 115,
+      "foot": false,
+      "at_m": 1187.344,
+      "gap_to_land_m": 44.538,
+      "flags": 4
+    },
+    {
+      "way": 379943301,
+      "tile": "0_2",
+      "road": 182,
+      "foot": false,
+      "at_m": 1164.667,
+      "gap_to_land_m": 52.297,
+      "flags": 0
+    },
+    {
+      "way": 379943301,
+      "tile": "0_2",
+      "road": 184,
+      "foot": true,
+      "at_m": 487.526,
+      "gap_to_land_m": 103.856,
+      "flags": 1
+    },
+    {
+      "way": 379943301,
+      "tile": "0_2",
+      "road": 228,
+      "foot": true,
+      "at_m": 680.67,
+      "gap_to_land_m": 105.057,
+      "flags": 1
+    },
+    {
+      "way": 379943301,
+      "tile": "0_2",
+      "road": 228,
+      "foot": true,
+      "at_m": 651.1,
+      "gap_to_land_m": 107.116,
+      "flags": 1
+    },
+    {
+      "way": 379943301,
+      "tile": "0_2",
+      "road": 228,
+      "foot": true,
+      "at_m": 670.049,
+      "gap_to_land_m": 105.84,
+      "flags": 1
+    },
+    {
+      "way": 379943301,
+      "tile": "0_2",
+      "road": 228,
+      "foot": true,
+      "at_m": 731.362,
+      "gap_to_land_m": 105.416,
+      "flags": 1
+    },
+    {
+      "way": 379943301,
+      "tile": "0_2",
+      "road": 228,
+      "foot": true,
+      "at_m": 656.867,
+      "gap_to_land_m": 106.744,
+      "flags": 1
+    },
+    {
+      "way": 379943301,
+      "tile": "0_3",
+      "road": 82,
+      "foot": false,
+      "at_m": 70.343,
+      "gap_to_land_m": 24.451,
+      "flags": 0
+    },
+    {
+      "way": 379943301,
+      "tile": "0_3",
+      "road": 83,
+      "foot": false,
+      "at_m": 125.548,
+      "gap_to_land_m": 38.602,
+      "flags": 0
+    },
+    {
+      "way": 379943301,
+      "tile": "0_3",
+      "road": 275,
+      "foot": true,
+      "at_m": 243.085,
+      "gap_to_land_m": 68.494,
+      "flags": 1
+    },
+    {
+      "way": 379943301,
+      "tile": "0_3",
+      "road": 347,
+      "foot": false,
+      "at_m": 144.894,
+      "gap_to_land_m": 43.139,
+      "flags": 4
+    },
+    {
+      "way": 229955888,
+      "tile": "0_4",
+      "road": 17,
+      "foot": false,
+      "at_m": 17.04,
+      "gap_to_land_m": 8.674,
+      "flags": 8
+    },
+    {
+      "way": 229955888,
+      "tile": "0_4",
+      "road": 18,
+      "foot": false,
+      "at_m": 128.641,
+      "gap_to_land_m": 9.61,
+      "flags": 8
+    },
+    {
+      "way": 229955888,
+      "tile": "0_4",
+      "road": 125,
+      "foot": false,
+      "at_m": 52.033,
+      "gap_to_land_m": 10.108,
+      "flags": 4
+    },
+    {
+      "way": 229955888,
+      "tile": "0_4",
+      "road": 301,
+      "foot": false,
+      "at_m": 150.395,
+      "gap_to_land_m": 8.871,
+      "flags": 8
+    },
+    {
+      "way": 229955888,
+      "tile": "0_4",
+      "road": 317,
+      "foot": true,
+      "at_m": 141.84,
+      "gap_to_land_m": 9.183,
+      "flags": 1
+    },
+    {
+      "way": 229955888,
+      "tile": "0_4",
+      "road": 321,
+      "foot": true,
+      "at_m": 2.679,
+      "gap_to_land_m": 7.822,
+      "flags": 1
+    }
+  ],
+  "retired": [
+    [
+      0,
+      1,
+      129,
+      1,
+      2,
+      540.5399780273438,
+      1857.93994140625,
+      536.9600219726562,
+      1918.300048828125,
+      383097721
+    ],
+    [
+      0,
+      1,
+      160,
+      1,
+      1,
+      536.9600219726562,
+      1918.300048828125,
+      535.1400146484375,
+      1934.22998046875,
+      468186050
+    ],
+    [
+      0,
+      1,
+      126,
+      1,
+      1,
+      535.1400146484375,
+      1934.22998046875,
+      532.989990234375,
+      1951.9599609375,
+      383097718
+    ],
+    [
+      0,
+      1,
+      161,
+      1,
+      2,
+      532.989990234375,
+      1951.9599609375,
+      527.5700073242188,
+      2000.0,
+      468186051
+    ],
+    [
+      0,
+      2,
+      102,
+      1,
+      1,
+      527.5700073242188,
+      2000.0,
+      526.27001953125,
+      2015.3299560546875,
+      468186051
+    ],
+    [
+      0,
+      2,
+      38,
+      1,
+      1,
+      526.27001953125,
+      2015.3299560546875,
+      527.6400146484375,
+      2051.739990234375,
+      383097717
+    ],
+    [
+      0,
+      3,
+      61,
+      1,
+      4,
+      981.52001953125,
+      3260.1298828125,
+      1000.0,
+      3325.580078125,
+      379943272
+    ],
+    [
+      1,
+      3,
+      60,
+      1,
+      3,
+      1000.0,
+      3325.580078125,
+      1000.0,
+      3423.64990234375,
+      379943272
+    ],
+    [
+      1,
+      3,
+      61,
+      4,
+      10,
+      1011.5499877929688,
+      3448.699951171875,
+      1002.6400146484375,
+      3248.6298828125,
+      379943273
+    ],
+    [
+      0,
+      2,
+      37,
+      1,
+      1,
+      550.280029296875,
+      2017.9000244140625,
+      551.4400024414062,
+      2003.989990234375,
+      383097715
+    ],
+    [
+      0,
+      2,
+      101,
+      1,
+      1,
+      551.4400024414062,
+      2003.989990234375,
+      552.0399780273438,
+      2000.0,
+      468186048
+    ],
+    [
+      0,
+      1,
+      158,
+      1,
+      2,
+      552.0399780273438,
+      2000.0,
+      558.7999877929688,
+      1957.3800048828125,
+      468186048
+    ],
+    [
+      0,
+      1,
+      125,
+      1,
+      1,
+      558.7999877929688,
+      1957.3800048828125,
+      562.9000244140625,
+      1934.1400146484375,
+      383097716
+    ],
+    [
+      0,
+      1,
+      110,
+      1,
+      1,
+      562.9000244140625,
+      1934.1400146484375,
+      566.239990234375,
+      1905.199951171875,
+      379943280
+    ],
+    [
+      0,
+      1,
+      159,
+      1,
+      1,
+      566.239990234375,
+      1905.199951171875,
+      567.5399780273438,
+      1870.3699951171875,
+      468186049
+    ],
+    [
+      0,
+      4,
+      122,
+      1,
+      5,
+      865.72998046875,
+      4176.740234375,
+      896.239990234375,
+      4367.830078125,
+      516163752
+    ],
+    [
+      0,
+      4,
+      14,
+      1,
+      1,
+      995.239990234375,
+      4483.35009765625,
+      1000.0,
+      4488.72021484375,
+      229955889
+    ],
+    [
+      1,
+      4,
+      40,
+      1,
+      2,
+      1000.0,
+      4488.72021484375,
+      1063.77001953125,
+      4569.06982421875,
+      229955889
+    ]
+  ],
+  "cut_area_m2": 13180.83,
+  "gate": {
+    "tile": "0_1",
+    "block": 1400,
+    "name": "남산3호터널요금소",
+    "area_m2": 382.16,
+    "south_island_node": 3832844750,
+    "gate_kmh": 30,
+    "original_node_motor_vehicle": "no"
+  },
+  "sources": [
+    "https://www.sisul.or.kr/open_content/traffic/toll/guide.jsp",
+    "https://map.kakao.com/link/by/car/Start,37.4846557,126.9697688/Exit7,37.5609880,126.9853360",
+    "https://map.kakao.com/link/by/car/Start,37.499352,126.9915973/Exit7,37.5609880,126.9853360",
+    "https://map.kakao.com/link/roadview/37.5002936,126.9846279",
+    "https://map.kakao.com/link/roadview/37.5011290,126.9833358",
+    "https://map.kakao.com/link/roadview/37.5185652,126.9834378",
+    "https://archives.seoul.go.kr/item/2639",
+    "https://www.data.go.kr/data/15081955/fileData.do",
+    "https://www.its.go.kr/nodelink/nodelinkRef",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.data.go.kr/data/15059912/fileData.do",
+    "https://map.kakao.com/link/by/car/Start,37.4846557,126.9697688/Approach,37.5608692,126.9853574",
+    "https://map.kakao.com/link/by/car/Sogong,37.55844,126.98296/Noksapyeong,37.53800,126.98681",
+    "https://map.kakao.com/link/roadview/37.5571117,126.9831091",
+    "https://map.kakao.com/link/roadview/37.5558990,126.9829731",
+    "https://map.kakao.com/link/roadview/37.5438706,126.9885269",
+    "https://map.kakao.com/link/roadview/37.5352109,126.9869854",
+    "https://map.kakao.com/link/roadview/37.5332885,126.9888102",
+    "https://map.kakao.com/link/roadview/37.5343665,126.9874841",
+    "https://map.kakao.com/link/roadview/37.5568063,126.9830638",
+    "https://map.kakao.com/link/roadview/37.5564650,126.9833698",
+    "https://map.kakao.com/link/roadview/37.5520273,126.9845939"
+  ],
+  "method": "Connect only the shared mapped end nodes. The ten ITS directional links support two lanes per direction. Use the Seoul facilities guide, Kakao directions in both directions and June 2026 Roadview at the disputed southbound toll point. Keep a physical island there and put the through lanes on its two sides. The northbound canopy keeps its mapped polygon. July 2026 Roadview shows the Itaewon median and both surface branches.",
+  "limits": "The marks through the tunnels, longitudinal levels, gantry and booths are reconstructions. The one available Namsan register entry is 1,280 m. Seoul lists directional lengths of 1,260 and 1,280 m. The ITS and map portals use different limits. The route follows the mapped entrances. NGII A2 can refer to adjacent or overhead streets. It is not a survey of the inside of either tunnel. No toll is collected in the game."
+}

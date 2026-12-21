@@ -1,0 +1,82 @@
+{
+  "city": {
+    "nodes": 212066,
+    "links": 279016,
+    "permissions": {
+      "1111": 236575,
+      "1000": 15131,
+      "1011": 26975,
+      "1100": 49,
+      "0111": 38,
+      "0100": 109,
+      "1110": 4,
+      "1010": 29,
+      "0011": 6,
+      "0000": 99,
+      "0101": 1
+    },
+    "arterial_links": 11560,
+    "matching_crossing_links": 11559,
+    "crossing_flag_32": 15,
+    "crossing_flag_128": 11559,
+    "missing_endpoints": 3663,
+    "rejected_geometry": 4135,
+    "grade_or_interior": 13831,
+    "walk_only_or_cycle": 21284,
+    "shared": 228107,
+    "crossing": 11433,
+    "forbidden": 226
+  },
+  "osm": {
+    "snapshot": "2026-12-12T00:00:00Z",
+    "sha256": "21a7e527aeca7ceccc4f5da287d2cb5393255d9784e7b63cf41604415ecf2604",
+    "file": "Seoul.osm.pbf",
+    "mapped_sidewalks": 14524,
+    "paths": 37033,
+    "crossing_ways": 16237,
+    "road_tags": 8556
+  },
+  "gis": {
+    "OA-22906": {
+      "coordinates": 40281,
+      "invalid": [
+        "06-0000023497"
+      ],
+      "anchors": {
+        "both": 21499,
+        "district": 18716,
+        "conflict": 66
+      },
+      "offset_m": [
+        0.10654,
+        5.40834
+      ],
+      "districts": 25
+    },
+    "A004_A": {
+      "original": 37324,
+      "matched": 32534,
+      "central": 18138,
+      "district_only": 14396
+    },
+    "A005_A": {
+      "original": 12425,
+      "matched": 12188
+    }
+  },
+  "digests": {
+    "OA-22906.csv": "2ccd31ed15f9f9709f1fc838d30ee046c6a0029975805620728e876b91b7289f",
+    "OA-21208.csv": "6e8369548f09d0553e2c9d60764c62bd2f1c93881957f0b8b2e36d2264752d48",
+    "OA-21208-1.xlsx": "c718a21352d91b2a9be50e8c52ed886d92a495adb14070995b487b0ca5ab4e4f",
+    "OA-21209.csv": "f4df6803db71928b9259589745aad40c5bf0345c51a63fd97574751a3c4abf92",
+    "OA-22240-4.xlsx": "f2e90f6f11625c17c7c9be0cdcc1b8299cc358f94561f24244d86c702efc01d6",
+    "OA-15533-11.zip": "79a4758ac7e23670142ba4aa3e6596ab0664962f3d52f00678946bcaa07b78cd",
+    "OA-15554-10.zip": "a99a0e19c0b0c50013ca2261bd885ab91f2cc81a72348dfa9136f8f2167b9cdd",
+    "OA-23081-1.xlsx": "1a5db9ea7a1cd58e2d7f2b4246baf099a3e4d5278f2867a1b87f3d50d21541be",
+    "TData-10144.csv": "0f3e178a597dd05345ef0a9ef5d6ba1e317424f71ddff94f05c90fcf7a5248eb",
+    "TData-10145.csv": "bf2ba4911849ef2bc789e115e1a9aa4fd7ee67b150cb6a4d71608f94aab4f897",
+    "TData-10147.csv": "6d93f4ca9b41f030fc9629f3374116ab8c92f0c589abb60c605cba0552fabe9a",
+    "OA-15537-9.zip": "6a930a8b70b76f6fd0e2ee5576f2ca666620396ac3653e9a7ca28bdec8a00120",
+    "OA-15537-11.xlsx": "d3056d40a251ca3c51eb8a8656a863a6c8b54f39fd3411877ff39a31bbc83792"
+  }
+}

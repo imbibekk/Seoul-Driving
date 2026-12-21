@@ -1,0 +1,23 @@
+// The four masks describe observations at street level. An unmapped lot
+// retains neutral concrete instead of two automatic brick sidewalks.
+float4 foot=Texture2DSampleLevel(Sidewalks,SidewalksSampler,Coord,0)*HasSidewalks;
+float exclusion=saturate(foot.b);
+float asphaltCover=smoothstep(.15,.64,foot.a);
+float sidewalk=saturate(foot.r+foot.g);
+float front=smoothstep(.22,.84,sidewalk)*(1.-exclusion);
+float granite=foot.g/max(.001,sidewalk);
+float3 plain=(stone*.69+.025)*float3(.754,.759,.761);
+float2 tile=metres*float2(1.25,1.75);
+tile.x+=.5*fmod(floor(tile.y),2.);
+float2 grout=abs(frac(tile)-.5);
+float2 grad=clamp(fwidth(tile),.001,.15);
+float2 joinMask=smoothstep(.492-grad,.5+grad,grout);
+float kerf=max(joinMask.x,joinMask.y)*(1.-smoothstep(1900.,4800.,ViewDistance));
+float3 polished=(stone*.53+.082)*float3(.898,.915,.93);
+polished*=(.944+.095*fleck)*(1.-.33*kerf);
+float3 blocks=lerp(paving*float3(.817,.871,.91),polished,granite);
+float3 fill=lerp(plain,(surface*.84+.027)*float3(.81,.845,.866),.82*exclusion);
+float3 lot=lerp(lerp(plain,paving*.85,1.-smoothstep(2.25,3.4,dr)),lerp(fill,blocks,front),HasSidewalks);
+float plants=max(cover.r*smoothstep(.01,.87,dr),smoothstep(6.,10.,min(dw,dr))*.72);
+plants*=1.-max(front,asphaltCover);
+float3 soil=lerp(lot,turf*float3(.58,.79,.44),plants);

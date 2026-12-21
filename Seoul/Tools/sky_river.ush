@@ -1,0 +1,43 @@
+// Screen space specular is supplemented with a world-space skyline and moving light images.
+if(cover.g>.03){
+ float3 surfaceM=WorldPos*.01;
+ float2 flow=float2(.053,-.22)*PhaseTime;
+ float2 texUV=surfaceM.xy*float2(.061,.25)+flow*.16;
+ float noiseWave=Texture2DSampleLevel(Stone,StoneSampler,texUV,1.).r-.174;
+ float slopeWave=.022*sin(dot(surfaceM.xy,float2(.74,1.02))+PhaseTime*1.213)+.013*sin(texUV.y*10.+PhaseTime*.64);
+ float3 rayDir=normalize(float3(-EyeDir.xy,max(.002,EyeDir.z))+float3(.053*noiseWave,slopeWave,.19*noiseWave));
+ float2 walk=normalize(rayDir.xy+.000001);
+ float slopeZ=rayDir.z/max(.001,length(rayDir.xy));
+ float blockHit=0.,probeLength=0.;
+ [loop]for(int j=0;j<26;j++){
+  float runM=18.+j*(8.+j*3.26);
+  float2 at=surfaceM.xy+walk*runM;
+  float v=Texture2DSampleLevel(Heights,HeightsSampler,(at+float2(20000.,19000.))/40000.,0.).r;
+  float h=v*v*720.-40.;
+  float2 dt=at-float2(-3242.255,6028.14);
+  if(dot(dt,dt)<920.)h=max(h,249.6);
+  float contact=smoothstep(-3.,4.,h-surfaceM.z-runM*slopeZ)*step(.005,slopeZ);
+  if(contact>blockHit){probeLength=runM;blockHit=contact;}
+  if(blockHit>.998)break;
+ }
+ float3 spot=surfaceM+float3(walk,slopeZ)*probeLength;
+ float golden=1.-smoothstep(25.,65.,length(spot.xy-float2(-3242.255,6028.14)));
+ float2 districtWindow=float2(dot(spot.xy,float2(.89,.52)),spot.z)*float2(.277,.303);
+ float paneLight=smoothstep(.73,.94,frac(dot(floor(districtWindow),float2(.8241,.367))))*smoothstep(.12,.33,frac(districtWindow.y));
+ float3 city=lerp(float3(.071,.1,.127),float3(.245,.158,.046),golden)*(1.-.79*Night);
+ city+=Night*paneLight*float3(.51,.289,.124);
+ float3 air=float3(.23,.34,.48)*(1.-Night*.89);
+ float glitter=pow(saturate(dot(rayDir,SunDir)),156.)*SunGain;
+ float3 image=lerp(air,city,blockHit)+glitter*float3(3.8,2.2,.86);
+ float3 points[4]={FerryPos,RailPos,ShowPos,OtherPos};
+ [unroll]for(int l=0;l<4;l++){
+  float3 rel=points[l]-surfaceM;
+  float radial=dot(rel.xy,walk);
+  float gap=dot(rel.xy,float2(-walk.y,walk.x));
+  float wid=l==2?12.:l==1?8.:4.;
+  float blurY=rel.z-slopeZ*radial;
+  float streak=step(.01,rel.z)*step(0.,radial)*exp2(-pow(abs(gap)/(wid+.012*abs(radial)),2.)-pow(abs(blurY)/(3.+.08*abs(radial)),2.));
+  image+=streak*(l==2?ShowTint*2.3:Night*(l==1?float3(.66,.79,.95):float3(1.15,.74,.23)));
+ }
+ river=lerp(river*(1.-Night*.7),image,.19+.54*glint);
+}

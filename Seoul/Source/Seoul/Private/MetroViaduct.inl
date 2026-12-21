@@ -15,8 +15,23 @@ void viaduct(RailSpan& span){
  };
  for(double a=span.a;a<span.b;a+=6){
   double d=FMath::Min(a+6.,span.b);
-  box(a,d,0,-1.74,8.34,1.31,0x848783);
-  box(a,d,0,-.48,10.28,.47,0xb9bab4);
+  const bool split=samilActive&&span.line==0&&a>=5982.&&a<6102.;
+  if(split){
+   for(int side:{-1,1}){
+    const double mid=side*2.707;
+    box(a,d,mid,-.48,4.806,.47,0xd1d0c6);
+    box(a,d,mid,-.71,3.36,.25,0x939594);
+    for(double offset:{-1.28,1.28}){
+     box(a,d,mid+offset,-1.63,.38,.95,0x646e70);
+     box(a,d,mid+offset,-1.74,.77,.139,0x858e8a);
+     box(a,d,mid+offset,-.93,.73,.23,0x808987);
+    }
+    local(a+1.74,mid,-1.46,.163,2.68,.762,0x999f9c);
+   }
+  }else{
+   box(a,d,0,-1.74,8.34,1.31,0x848783);
+   box(a,d,0,-.48,10.28,.47,0xb9bab4);
+  }
   for(int side:{-1,1}){
    double y=side*ElevatedRail::lateral;
    box(a,d,y,0.,3.55,.09,0x666563);
@@ -36,6 +51,7 @@ void viaduct(RailSpan& span){
   for(int side:{-1,1})local(s,side*ElevatedRail::lateral,.088,.235,2.48,.112,0xa3a09a);
  }
  for(double s=span.a+10.;s<span.b;s+=30.){
+  if(samilActive&&span.line==0&&s>=5982.&&s<6102.)local(s,0,-.19,.61,1.41,.21,0x81898d);
   local(s,0,0,.19,.19,6.45,0x59636b);
   local(s,0,6.13,.13,5.74,.13,0x556670);
   for(int side:{-1,1}){
@@ -53,6 +69,47 @@ void viaduct(RailSpan& span){
    local(s,y,-deep,1.62,1.59,FMath::Max(1.,deep-2.8),0xaaa9a1);
    local(s,y,-3.36,1.97,2.14,.48,0x919590);
    local(s,y,-deep+3.94,1.72,1.66,.66,0x777d77);
+   if(samilActive&&span.line==0&&s>=5986.&&s<=6096.&&!arch){
+    const double baseZ=terrain(P(foot.X,foot.Y))-v.Z;
+    local(s,y,baseZ-.25,1.739,1.686,2.60,0x252828);
+    local(s,y,baseZ+2.32,1.78,1.721,.084,0x555954);
+    local(s,y,baseZ-.25,1.895,1.804,.55,0x868888);
+    const V axis=V(r.dir(s).X,r.dir(s).Y,0.).GetSafeNormal(),lateral(-axis.Y,axis.X,0.);
+    for(double side:{-1.,1.}){
+     // Clip each contrasting strip at the top and bottom of the sleeve.
+     for(int plane=0;plane<2;plane++){
+      V norm=(plane?lateral:axis)*side,crossDir(-norm.Y,norm.X,0.);
+      const double half=plane?.868:.842;
+      const V centre=foot+norm*(plane?.849:.875)+V(0,0,baseZ);
+      auto pt=[&](double x,double h){return centre+crossDir*x+V(0.,0.,FMath::Clamp(h,.32,2.304));};
+      b.ink(0xffc225);
+      for(double bias=-1.;bias<3.5;bias+=.679){
+       TArray<double,TInlineAllocator<6>> cuts={-half,half};
+       for(double tt:{.32,2.304})for(double dy:{0.,.30}){
+        double x=(tt-bias-dy)/.82;
+        if(x>-half&&x<half)cuts.Add(x);
+       }
+       cuts.Sort();
+       for(int k=1;k<cuts.Num();k++){
+        const double x=cuts[k-1],xx=cuts[k],h=bias+.82*x,hh=bias+.82*xx;
+        V bl=pt(x,h),br=pt(xx,hh),tr=pt(xx,hh+.30),tl=pt(x,h+.30);
+        if(hh+.30<.32||h>2.304)continue;
+        if((tr-br).SizeSquared()<1.e-10)b.face(Heritage,bl,br,tl,tl,P(0,0),P(1,1),true);
+        else b.face(Heritage,bl,br,tr,tl,P(0,0),P(1,1),(tl-bl).SizeSquared()<1.e-10);
+       }
+      }
+     }
+     b.ink(0xbbbdb8);
+     auto wing=[&](double end,double off,double rise){return foot+axis*end+lateral*(off*side)+V(0,0,rise);};
+     for(double end:{-1.035,1.035}){
+      V v1=wing(end,.76,-4.58),v2=wing(end,3.89,-2.867),v3=wing(end,.76,-2.867);
+      if(end*side<0.)Swap(v1,v2);
+      b.face(Heritage,v1,v2,v3,v3,P(0,0),P(1,1),true);
+     }
+     b.face(Heritage,wing(-side*1.035,.76,-4.58),wing(-side*1.035,3.89,-2.867),wing(side*1.035,3.89,-2.867),wing(side*1.035,.76,-4.58));
+     for(double off:{1.49,3.97})local(s,side*off,-1.795,.93,.68,.081,0x494f51);
+    }
+   }
    if(!arch)break;
   }
  }
@@ -121,6 +178,7 @@ void viaduct(RailSpan& span){
    }
   }
  }
+ if(samilActive&&span.line==0&&span.a<=5987.&&span.b>=6096.)seongsuFence(b);
  span.part=b.finish(owner);
 }
 void railGeometry(P p){

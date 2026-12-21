@@ -1,0 +1,301 @@
+[
+  {
+    "district": "용산구",
+    "name": "녹사평보도육교",
+    "date": "2026-09-22",
+    "register_length_m": 44.0,
+    "width_m": 3.0,
+    "posted_m": 4.9,
+    "way": 229951994,
+    "distance_m": 10.298,
+    "length_m": 39.088,
+    "candidate_count": 1,
+    "steps_at_ends": 0,
+    "stored_as": "0_4/12/1",
+    "intersections": 3,
+    "classification": "flat span over road",
+    "game_update": "review",
+    "top_m": 7.968,
+    "view": "https://map.kakao.com/link/roadview/37.5352109,126.9869854",
+    "tile": "0_4",
+    "base": [
+      {
+        "mesh": 12,
+        "way": 229951994,
+        "points": 2
+      },
+      {
+        "mesh": 11,
+        "way": 229951993,
+        "points": 2
+      },
+      {
+        "mesh": 13,
+        "way": 229951996,
+        "points": 2
+      }
+    ],
+    "stair_lines": {
+      "229951995": [
+        [
+          858.16,
+          4356.92
+        ],
+        [
+          864.42,
+          4358.66
+        ]
+      ]
+    },
+    "inspected": "2026-04-24",
+    "equipment": "엘리베이터",
+    "equipment_count": "1"
+  },
+  {
+    "district": "용산구",
+    "name": "남산3호터널앞보도육교",
+    "date": "2026-09-22",
+    "register_length_m": 27.3,
+    "width_m": 4.0,
+    "posted_m": 4.2,
+    "way": 822896789,
+    "distance_m": 10.951,
+    "length_m": 25.008,
+    "candidate_count": 1,
+    "steps_at_ends": 2,
+    "stored_as": "0_3/239/1",
+    "intersections": 1,
+    "classification": "flat span over road",
+    "game_update": "review",
+    "top_m": 2.02,
+    "view": "https://map.kakao.com/link/roadview/37.5397384,126.9874955",
+    "tile": "0_3",
+    "base": [
+      {
+        "mesh": 239,
+        "way": 822896789,
+        "points": 2
+      },
+      {
+        "mesh": 240,
+        "way": 822896792,
+        "points": 2
+      },
+      {
+        "mesh": 241,
+        "way": 822896796,
+        "points": 2
+      }
+    ],
+    "stair_lines": {
+      "822896790": [
+        [
+          915.13,
+          3829.19
+        ],
+        [
+          918.81,
+          3815.4
+        ]
+      ],
+      "822896791": [
+        [
+          886.93,
+          3836.67
+        ],
+        [
+          891.23,
+          3821.83
+        ]
+      ]
+    },
+    "inspected": "2026-04-24",
+    "equipment": "엘리베이터",
+    "equipment_count": "2"
+  },
+  {
+    "district": "동대문구",
+    "name": "배봉초교앞보도육교",
+    "date": "2026-02-19",
+    "register_length_m": 20.7,
+    "width_m": 4.1,
+    "posted_m": 4.5,
+    "way": 871062292,
+    "distance_m": 13.463,
+    "length_m": 18.751,
+    "candidate_count": 1,
+    "steps_at_ends": 2,
+    "stored_as": "7_-1/100/1",
+    "intersections": 1,
+    "classification": "flat span over road",
+    "game_update": "review",
+    "top_m": -18.08,
+    "view": "https://map.kakao.com/link/roadview/37.5785904,127.0671749",
+    "tile": "7_-1",
+    "base": [
+      {
+        "mesh": 100,
+        "way": 871062292,
+        "points": 2
+      }
+    ],
+    "stair_lines": {
+      "871062291": [
+        [
+          7952.91,
+          -502.6
+        ],
+        [
+          7938.75,
+          -501.53
+        ]
+      ],
+      "871062293": [
+        [
+          7926.02,
+          -519.52
+        ],
+        [
+          7937.67,
+          -520.25
+        ]
+      ],
+      "1339768079": [
+        [
+          7950.42,
+          -521.06
+        ],
+        [
+          7937.67,
+          -520.25
+        ]
+      ],
+      "1339768176": [
+        [
+          7926.02,
+          -500.56
+        ],
+        [
+          7938.75,
+          -501.53
+        ]
+      ]
+    },
+    "inspected": "2026-01-06",
+    "equipment": "",
+    "equipment_count": ""
+  },
+  {
+    "district": "강동구",
+    "name": "상일육교",
+    "date": "2026-06-18",
+    "register_length_m": 60.5,
+    "width_m": 3.4,
+    "posted_m": 4.5,
+    "way": 944161466,
+    "distance_m": 2.136,
+    "length_m": 58.062,
+    "candidate_count": 1,
+    "steps_at_ends": 2,
+    "stored_as": "17_3/49/1",
+    "intersections": 4,
+    "classification": "flat span over road",
+    "game_update": "review",
+    "top_m": -10.68,
+    "view": "https://map.kakao.com/link/roadview/37.5466554,127.1729571",
+    "tile": "17_3",
+    "base": [
+      {
+        "mesh": 49,
+        "way": 944161466,
+        "points": 2
+      }
+    ],
+    "stair_lines": {
+      "944161465": [
+        [
+          17225.28,
+          3047.36
+        ],
+        [
+          17240.47,
+          3039.04
+        ]
+      ],
+      "944161467": [
+        [
+          17266.4,
+          3090.99
+        ],
+        [
+          17280.87,
+          3085.27
+        ]
+      ]
+    },
+    "inspected": "2022-12-31",
+    "equipment": "",
+    "equipment_count": ""
+  },
+  {
+    "district": "서대문구",
+    "name": "연대병원 앞 보도육교",
+    "date": "2026-10-13",
+    "register_length_m": 58.0,
+    "width_m": 4.0,
+    "posted_m": 4.5,
+    "way": 662781473,
+    "distance_m": 94.738,
+    "length_m": 50.796,
+    "candidate_count": 1,
+    "steps_at_ends": 0,
+    "stored_as": "-4_1/259/1",
+    "intersections": 4,
+    "classification": "named hospital span",
+    "game_update": "review",
+    "top_m": -2.71,
+    "view": "https://map.kakao.com/link/roadview/37.5608757,126.9406965",
+    "tile": "-4_1",
+    "base": [
+      {
+        "mesh": 259,
+        "way": 662781473,
+        "points": 3
+      },
+      {
+        "mesh": 301,
+        "way": 1178739298,
+        "points": 3
+      },
+      {
+        "mesh": 302,
+        "way": 1178739299,
+        "points": 2
+      },
+      {
+        "mesh": 462,
+        "way": 1356777092,
+        "points": 3
+      },
+      {
+        "mesh": 463,
+        "way": 1356777093,
+        "points": 2
+      },
+      {
+        "mesh": 955,
+        "way": 1471865599,
+        "points": 2
+      },
+      {
+        "mesh": 956,
+        "way": 1471865600,
+        "points": 5
+      }
+    ],
+    "stair_lines": {},
+    "inspected": "2022-10-04",
+    "equipment": "",
+    "equipment_count": ""
+  }
+]

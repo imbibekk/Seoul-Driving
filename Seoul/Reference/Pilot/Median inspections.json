@@ -1,0 +1,626 @@
+[
+  {
+    "key": [
+      324319,
+      -15,
+      2,
+      21,
+      38.2968,
+      52.2229
+    ],
+    "imagery": "2026-07",
+    "category": "rail",
+    "comment": "Yellow painted edges and black centre posts."
+  },
+  {
+    "key": [
+      207258,
+      -13,
+      0,
+      36,
+      80.6612,
+      95.8582
+    ],
+    "imagery": "2026-07",
+    "category": "obscured",
+    "comment": "Vehicles conceal the centre line."
+  },
+  {
+    "key": [
+      254318,
+      -12,
+      2,
+      0,
+      118.9898,
+      143.4877
+    ],
+    "imagery": "2026-08",
+    "category": "posts",
+    "comment": "Double stripes with slim orange flexible posts."
+  },
+  {
+    "key": [
+      307739,
+      -12,
+      6,
+      98,
+      156.5635,
+      188.1099
+    ],
+    "imagery": "2026-07",
+    "category": "double",
+    "comment": "Double line beside the school-zone lettering."
+  },
+  {
+    "key": [
+      263037,
+      -10,
+      2,
+      32,
+      242.6233,
+      279.95
+    ],
+    "imagery": "2026-07",
+    "category": "double",
+    "comment": "Two strokes by the yellow and white hump."
+  },
+  {
+    "key": [
+      234273,
+      -10,
+      4,
+      198,
+      56.6278,
+      78.5855
+    ],
+    "imagery": "2026-07",
+    "category": "posts",
+    "comment": "Orange posts stand in the gap."
+  },
+  {
+    "key": [
+      263201,
+      -9,
+      3,
+      42,
+      32.7401,
+      60.803
+    ],
+    "imagery": "2026-08",
+    "category": "double",
+    "comment": "Two lines by the turn arrows."
+  },
+  {
+    "key": [
+      294732,
+      -9,
+      9,
+      20,
+      388.2289,
+      409.2774
+    ],
+    "imagery": "2026-07",
+    "category": "double",
+    "comment": "Two yellow lines between the shopping frontages."
+  },
+  {
+    "key": [
+      159557,
+      -8,
+      6,
+      94,
+      332.082,
+      358.976
+    ],
+    "imagery": "2026-07",
+    "category": "double",
+    "comment": "Pair follows the bend between the wall and the river."
+  },
+  {
+    "key": [
+      312454,
+      -6,
+      1,
+      202,
+      38.4526,
+      88.5574
+    ],
+    "imagery": "2026-07",
+    "category": "double",
+    "comment": "Unbroken yellow pair at the tree-lined edge."
+  },
+  {
+    "key": [
+      274014,
+      -6,
+      8,
+      5,
+      811.9427,
+      828.3219
+    ],
+    "imagery": "2026-08",
+    "category": "double",
+    "comment": "The pair ends near a stop bar and a crossing."
+  },
+  {
+    "key": [
+      240276,
+      -5,
+      3,
+      107,
+      272.2957,
+      289.8255
+    ],
+    "imagery": "2026-06",
+    "category": "double",
+    "comment": "Two lines are clear between the park and the construction wall."
+  },
+  {
+    "key": [
+      135455,
+      -4,
+      6,
+      227,
+      188.2755,
+      203.4778
+    ],
+    "imagery": "2026-07",
+    "category": "hold",
+    "comment": "The paired lines end at a side entrance. Check the gap before applying paint."
+  },
+  {
+    "key": [
+      97261,
+      -2,
+      3,
+      164,
+      40.8692,
+      67.7261
+    ],
+    "imagery": "2026-07",
+    "category": "double",
+    "comment": "Yellow pair approaching the marked hump."
+  },
+  {
+    "key": [
+      158156,
+      0,
+      -1,
+      458,
+      492.1118,
+      510.8144
+    ],
+    "imagery": "2026-07",
+    "category": "double",
+    "comment": "Two yellow lines visible near the traffic calming markings."
+  },
+  {
+    "key": [
+      221629,
+      2,
+      0,
+      562,
+      79.1759,
+      91.9838
+    ],
+    "imagery": "2026-07",
+    "category": "hold",
+    "comment": "The nearest view is an open junction. No continuous pair established."
+  },
+  {
+    "key": [
+      111884,
+      3,
+      -7,
+      3,
+      97.0316,
+      120.4127
+    ],
+    "imagery": "2026-06",
+    "category": "double",
+    "comment": "A yellow pair follows the school zone."
+  },
+  {
+    "key": [
+      255922,
+      3,
+      0,
+      0,
+      68.6438,
+      83.7687
+    ],
+    "imagery": "2026-07",
+    "category": "double",
+    "comment": "Two central strokes with separate yellow edge lines."
+  },
+  {
+    "key": [
+      211413,
+      3,
+      1,
+      0,
+      121.5196,
+      141.3834
+    ],
+    "imagery": "2026-07",
+    "category": "obscured",
+    "comment": "Camera offset by traffic near the petrol station."
+  },
+  {
+    "key": [
+      104768,
+      3,
+      8,
+      126,
+      354.407,
+      373.1216
+    ],
+    "imagery": "2026-06",
+    "category": "double",
+    "comment": "Clear strokes in the six-lane section."
+  },
+  {
+    "key": [
+      175756,
+      4,
+      9,
+      312,
+      13.8946,
+      34.7365
+    ],
+    "imagery": "2026-06",
+    "category": "double",
+    "comment": "Yellow pair before the school crossing, broken at the stripes."
+  },
+  {
+    "key": [
+      222564,
+      5,
+      -11,
+      156,
+      374.1702,
+      398.7251
+    ],
+    "imagery": "2026-06",
+    "category": "rail",
+    "comment": "Paired lines beneath a black and yellow barrier."
+  },
+  {
+    "key": [
+      222564,
+      5,
+      -11,
+      156,
+      401.0636,
+      420.9414
+    ],
+    "imagery": "2026-06",
+    "category": "rail",
+    "comment": "Barrier between two yellow lines, opening before the crossing."
+  },
+  {
+    "key": [
+      255058,
+      5,
+      -2,
+      4,
+      407.1231,
+      437.5404
+    ],
+    "imagery": "2026-06",
+    "category": "hold",
+    "comment": "Wide hatched separator and parallel service lane. Do not assume this is a two-line section."
+  },
+  {
+    "key": [
+      235602,
+      5,
+      0,
+      122,
+      41.846,
+      68.5809
+    ],
+    "imagery": "2026-07",
+    "category": "double",
+    "comment": "A clear pair between the walled properties."
+  },
+  {
+    "key": [
+      188014,
+      5,
+      0,
+      173,
+      682.53,
+      697.7233
+    ],
+    "imagery": "2026-07",
+    "category": "double",
+    "comment": "Two yellow lines between turn arrows on the bend."
+  },
+  {
+    "key": [
+      209520,
+      5,
+      6,
+      59,
+      579.4511,
+      621.508
+    ],
+    "imagery": "2026-06",
+    "category": "rail",
+    "comment": "Black and yellow posts above the paired lines."
+  },
+  {
+    "key": [
+      278093,
+      5,
+      9,
+      26,
+      472.5655,
+      502.9782
+    ],
+    "imagery": "2026-06",
+    "category": "double",
+    "comment": "Two yellow lines alongside the LPG station."
+  },
+  {
+    "key": [
+      255813,
+      6,
+      -12,
+      172,
+      664.2092,
+      740.2191
+    ],
+    "imagery": "2026-06",
+    "category": "double",
+    "comment": "Two strokes on the approach by the turn markings."
+  },
+  {
+    "key": [
+      160234,
+      6,
+      -12,
+      297,
+      76.9545,
+      173.7306
+    ],
+    "imagery": "2026-06",
+    "category": "double",
+    "comment": "Clear double line between the library and the river."
+  },
+  {
+    "key": [
+      188014,
+      6,
+      0,
+      171,
+      56.0645,
+      112.129
+    ],
+    "imagery": "2025-07",
+    "category": "double",
+    "comment": "A pair at the edge of the red road surface."
+  },
+  {
+    "key": [
+      218828,
+      6,
+      7,
+      168,
+      226.0807,
+      245.8919
+    ],
+    "imagery": "2025-07",
+    "category": "double",
+    "comment": "Two stripes near the turn box. An isolated post is visible."
+  },
+  {
+    "key": [
+      15029,
+      6,
+      8,
+      90,
+      35.0541,
+      81.793
+    ],
+    "imagery": "2026-06",
+    "category": "rail",
+    "comment": "Black centre rails above double lines."
+  },
+  {
+    "key": [
+      207933,
+      7,
+      -3,
+      142,
+      232.1891,
+      253.1912
+    ],
+    "imagery": "2026-06",
+    "category": "double",
+    "comment": "Yellow pair ahead of the bus stop."
+  },
+  {
+    "key": [
+      16414,
+      7,
+      4,
+      134,
+      31.5755,
+      72.5066
+    ],
+    "imagery": "2026-06",
+    "category": "double",
+    "comment": "Yellow pair between the commercial frontages."
+  },
+  {
+    "key": [
+      191335,
+      8,
+      -9,
+      11,
+      63.0653,
+      75.912
+    ],
+    "imagery": "2026-06",
+    "category": "rail",
+    "comment": "Fencing over the centre pair, ending before the junction."
+  },
+  {
+    "key": [
+      26105,
+      8,
+      -8,
+      1,
+      26.8925,
+      40.9234
+    ],
+    "imagery": "2026-06",
+    "category": "rail",
+    "comment": "Low black railing and a yellow pair across the red roadway."
+  },
+  {
+    "key": [
+      26051,
+      8,
+      -8,
+      20,
+      79.3239,
+      108.4871
+    ],
+    "imagery": "2026-06",
+    "category": "rail",
+    "comment": "Low fence ending before the zebra crossing."
+  },
+  {
+    "key": [
+      291258,
+      8,
+      -5,
+      217,
+      40.8875,
+      66.5883
+    ],
+    "imagery": "2026-06",
+    "category": "rail",
+    "comment": "Low posts with rails on the lines between parked cars."
+  },
+  {
+    "key": [
+      121616,
+      9,
+      9,
+      17,
+      183.3447,
+      196.1905
+    ],
+    "imagery": "2025-07",
+    "category": "rail",
+    "comment": "Centre railing stops at a broad junction."
+  },
+  {
+    "key": [
+      191232,
+      10,
+      6,
+      105,
+      1.1693,
+      37.4171
+    ],
+    "imagery": "2026-07",
+    "category": "posts",
+    "comment": "Flexible orange posts along the pair."
+  },
+  {
+    "key": [
+      274707,
+      11,
+      11,
+      44,
+      123.7955,
+      142.4817
+    ],
+    "imagery": "2025-07",
+    "category": "rail",
+    "comment": "A continuous low barrier on the curve in the school zone."
+  },
+  {
+    "key": [
+      165623,
+      13,
+      7,
+      195,
+      337.1018,
+      349.9327
+    ],
+    "imagery": "2026-06",
+    "category": "double",
+    "comment": "Double stripes on the signed Olympic Park approach."
+  },
+  {
+    "key": [
+      179774,
+      13,
+      8,
+      150,
+      70.1281,
+      125.0617
+    ],
+    "imagery": "2026-06",
+    "category": "double",
+    "comment": "Double yellow along the green edge opposite the apartment blocks."
+  },
+  {
+    "key": [
+      236585,
+      13,
+      10,
+      30,
+      107.448,
+      136.6458
+    ],
+    "imagery": "2026-07",
+    "category": "double",
+    "comment": "Two yellow strokes below the approach signage."
+  },
+  {
+    "key": [
+      154286,
+      14,
+      7,
+      110,
+      73.0106,
+      96.1886
+    ],
+    "imagery": "2026-06",
+    "category": "double",
+    "comment": "A pair leading to the local crossing before the stop line."
+  },
+  {
+    "key": [
+      310120,
+      17,
+      1,
+      58,
+      73.5093,
+      89.8447
+    ],
+    "imagery": "2026-06",
+    "category": "double",
+    "comment": "Paired lines before the crossing on the apartment frontage."
+  },
+  {
+    "key": [
+      163120,
+      17,
+      1,
+      95,
+      52.6219,
+      93.5501
+    ],
+    "imagery": "2026-06",
+    "category": "double",
+    "comment": "Unbroken yellow pair along the green road."
+  }
+]

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seoul Delivery • On the bus</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c161c;color:#f7f8f7;font:15px/1.48 system-ui,sans-serif}main{max-width:1530px;margin:auto;padding:26px 4vw}
+header,nav,.turn,.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-bottom:1px solid #36434a;padding-bottom:17px;margin-bottom:24px;font-weight:700}
+i{background:#ffd276;color:#0c161c;padding:4px 9px;font-style:normal;margin-right:9px}
+a,b,small{color:#7ee4d6}a{font-weight:600;text-underline-offset:4px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,50px);letter-spacing:-.045em}
+button,select{font:inherit;color:inherit;background:#1c2a32;border:1px solid #475359;padding:9px 14px;border-radius:8px;cursor:pointer}button:hover,select:hover{border-color:#7ee4d6}
+[aria-pressed=true]{background:#7ee4d6;color:#0c161c}small{letter-spacing:.1em;text-transform:uppercase;font-weight:700;font-size:11px}
+section{display:grid;grid-template-columns:1.75fr 1fr;gap:2.4vw;margin-top:22px}article,aside{min-width:0}aside .bar button,aside .bar select{font-size:14px;padding:8px}#coord{font-size:13px}
+img{width:100%;display:block;border-radius:10px;aspect-ratio:16/9;object-fit:contain;background:#14232b}
+.gray,p,footer{color:#b0bec6;font-size:14px}h2{font-size:clamp(19px,2.1vw,28px);letter-spacing:-.03em;margin:12px 0 3px;overflow-wrap:anywhere}
+aside{background:#15252d;border-radius:12px;padding:18px}#chart{width:100%;height:clamp(230px,34vh,400px);display:block;cursor:crosshair}
+#stop{max-width:100%;width:100%;margin:10px 0;font-size:14px;text-overflow:ellipsis}
+input{accent-color:#7ee4d6;flex:1;min-width:86px}output{font-weight:700;font-size:21px}
+strong{color:#ffd276}nav{justify-content:start;margin:14px 0;gap:6px}nav button{font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}.stats span{color:#b0bec6;font-size:13px}
+.stats b{font-size:28px;display:block}footer{border-top:1px solid #36434a;margin-top:24px;padding:18px 0}footer p{margin-bottom:12px}
+#meta{margin-bottom:16px}#trend{height:56px;display:flex;align-items:flex-end;gap:3px;margin:10px 0 4px}#trend button{padding:0;border:none;background:#477670;flex:1;min-height:4px;border-radius:2px}#trend button[aria-pressed=true]{background:#ffd276}
+@media(max-width:900px){section{grid-template-columns:1fr}main{padding:18px}aside{padding:14px}nav button{padding:8px 10px}}
+</style>
+<main>
+<header><div><i>서울</i> SEOUL DELIVERY</div><a href="../Shift/index.html">Scooter shifts ↗</a></header>
+<div class="turn"><div><small>Street atlas &nbsp; / &nbsp; 25 districts</small><h1>On the bus</h1></div>
+<div class="bar"><button id="prev" aria-label="Previous district">←</button><select id="gu" aria-label="District"></select><button id="next" aria-label="Next district">→</button></div></div>
+<section><article>
+<a id="large" target="_blank"><img id="photo" alt="Game capture"></a>
+<nav id="choices"><button>Curb</button><button>On board</button><button>Mapo evening</button><button>Mapo rain</button><button>Red Road</button></nav>
+<small id="caption"></small><h2 id="scene"></h2><p id="meta"></p><p id="leg" style="margin-bottom:15px"></p>
+<p>Open <b>Commute.command</b> to start in Mapo. Press <b>M</b>, select a district and press <b>Shift + U</b> to visit its stop at the current game hour. At the front door press <b>Y</b> to board. Use <b>V</b> for another view.</p>
+</article><aside>
+<div class="bar"><select id="month" aria-label="Month of 2025"></select><button id="zoom" aria-pressed="false">Zoom to stop</button><button id="reset">Trip stop ↺</button></div>
+<canvas id="chart" aria-label="District outline and searchable bus stop locations"></canvas>
+<p id="legend"></p>
+<select id="stop" aria-label="Inspect a bus stop"></select>
+<div class="bar"><output id="time"></output><input id="hour" aria-label="Hour of day in Seoul" type="range" min="0" max="23" value="8"> KST</div>
+<small>Daily average in this hour</small><div class="stats"><span><b id="on"></b>Boardings</span><span><b id="off"></b>Alightings</span></div>
+<div id="trend" aria-label="Hourly boardings"></div>
+<div class="bar gray"><span>00</span><span>12</span><span>23</span></div>
+<p id="kind"></p><p><a id="coord" rel="noopener" target="_blank"></a></p>
+</aside></section>
+<footer><p>Pick a dot to inspect a stop. Its size follows hourly boardings across all lines. The gold ring marks your selection. The blue line follows the first playable leg. Use Zoom to stop to see nearby streets. Changing the month, hour or stop updates the data panel only. Game captures show one playable morning trip per district and three Mapo scenes. Passenger counts are rounded monthly averages. People, bus timing, platform shapes and lighting are simulated.</p>
+Street network © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) · Seoul Metropolitan Government · <a href="https://data.seoul.go.kr/dataList/OA-15067/F/1/datasetView.do">Stop locations</a> · <a href="https://data.seoul.go.kr/dataList/OA-12913/A/1/datasetView.do">Passenger counts</a> · <a href="https://data.seoul.go.kr/dataList/OA-15546/S/1/datasetView.do">Traffic signals</a> · <a href="../Seoul/CREDITS.md">Credits and map sources</a></footer>
+</main>
+<script>
+const data=__SEOUL_DATA__;
+const $=id=>document.getElementById(id),pad=x=>String(x).padStart(2,'0'),gu=$('gu'),hour=$('hour'),stopBox=$('stop'),canvas=$('chart'),ctx=canvas.getContext('2d');
+const series=new DataView(Uint8Array.from(atob(data.calendar),c=>c.charCodeAt(0)).buffer);
+const monthBox=$('month'),days=[31,28,31,30,31,30,31,31,30,31,30,31];
+'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ').forEach((m,i)=>monthBox.add(new Option(m+' 2025',i)));
+monthBox.value=4;
+function mean(i,t,side=0){
+ const m=+monthBox.value;
+ return Math.round(series.getUint16(i*1152+m*96+t*4+side*2,true)/days[m]);
+}
+const bytes=Uint8Array.from(atob(data.roads),c=>c.charCodeAt(0)),roads=new DataView(bytes.buffer);
+const blocks=new Map();
+for(let i=0;i<bytes.length;i+=9){
+ const a=roads.getInt16(i,true),b=roads.getInt16(i+2,true),c=roads.getInt16(i+4,true),d=roads.getInt16(i+6,true),w=bytes[i+8];
+ for(let u=Math.floor(Math.min(a,c)/1000);u<=Math.floor(Math.max(a,c)/1000);u++){
+  for(let v=Math.floor(Math.min(b,d)/1000);v<=Math.floor(Math.max(b,d)/1000);v++){
+   const key=u*1000+v;
+   if(!blocks.has(key))blocks.set(key,[new Path2D(),new Path2D(),new Path2D()]);
+   const path=blocks.get(key)[w>50?2:w>24?1:0];path.moveTo(a,b);path.lineTo(c,d);
+  }
+ }
+}
+let zoom=false;
+let district=15,scene=0,dots=[],pins=[],masts=[];
+function shot(k){
+ scene=k;const v=data.visits[district],extra=k>1;
+ const name=extra?'Extra_'+(23+k)+'.png':'Bus_'+pad(district)+(k?'_Window.png':'_Wait.png');
+ $('large').href=$('photo').src=name;
+ $('caption').textContent='Gameplay  /  '+(extra?['Mapo · 19:00','Mapo · 20:00','Mapo · 08:00'][k-2]:v.district+' · 08 May 2025 · 08:00 KST');
+ $('photo').alt=$('scene').textContent=extra?['Evening service','Rain at the platform','Hongdae · Red Road'][k-2]:v.route+'  ·  '+v.name;
+ $('meta').textContent=extra?'Mapo-gu  /  Open the image for full resolution.':'ARS '+v.ars+'  /  '+v.volume+' average boardings on bus '+v.route+' in this hour, '+v.morning+' across all routes.';
+ $('leg').textContent=extra?'':'→ '+v.destination+' · '+v.metres+' m on the playable route. Boarding point '+v.landingGap+' m from the published origin pin.';
+ [...$('choices').children].forEach((el,i)=>el.setAttribute('aria-pressed',k===i));
+}
+function draw(){
+ const region=data.regions[district],ring=region.ring,w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio;
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
+ const id=Number(stopBox.value),t=Number(hour.value),v=data.visits[district],sel=data.points[id];
+ const frame=zoom?[sel,...(id===v.assignedIndex?v.path:[])]:ring;
+ const X=frame.map(p=>p[0]),Y=frame.map(p=>p[1]),x=Math.min(...X),y=Math.min(...Y),dx=Math.max(...X)-x,dy=Math.max(...Y)-y,scale=Math.min((w-32)/Math.max(dx,zoom?500:1),(h-32)/Math.max(dy,zoom?500:1));
+ const project=p=>[w/2+(p[0]-x-dx/2)*scale,h/2+(p[1]-y-dy/2)*scale];
+ ctx.beginPath();ring.forEach(p=>ctx.lineTo(...project(p)));ctx.closePath();ctx.fillStyle='#203741';ctx.fill();ctx.strokeStyle='#637f8a';ctx.stroke();
+ ctx.save();
+ const [left,top]=project([0,0]);ctx.translate(left,top);ctx.scale(scale,scale);ctx.lineCap='round';
+ const visible=[];
+ for(let a=Math.floor(-left/scale/1000);a<=Math.floor((w-left)/scale/1000);a++)
+  for(let b=Math.floor(-top/scale/1000);b<=Math.floor((h-top)/scale/1000);b++){
+   const block=blocks.get(a*1000+b);if(block)visible.push(block);
+  }
+ for(let j=0;j<3;j++){
+  ctx.strokeStyle=['#293f49','#344e57','#42616c'][j];ctx.lineWidth=Math.max([.55,.85,1.25][j]/scale,[3,6,10][j]);
+  for(let block of visible)ctx.stroke(block[j]);
+ }
+ ctx.beginPath();v.path.forEach(([a,b])=>ctx.lineTo(a,b));ctx.lineWidth=4/scale;ctx.strokeStyle='#71adff';ctx.stroke();
+ ctx.restore();
+ const step=scale>.4?100:scale>.08?500:1000;
+ const line=step*scale;
+ ctx.fillStyle='#0c161cce';ctx.fillRect(0,h-24,line+18,24);ctx.fillStyle='#d2e5ea';ctx.fillRect(8,h-6,line,1);
+ ctx.font='11px system-ui';ctx.fillText(step+' m',8,h-10);
+ ctx.fillStyle='#fa9273';for(let p of masts){const [u,v]=project(p[4]);ctx.fillRect(u-2,v-2,4,4)}
+ pins=dots.map(i=>[...project(data.points[i]),i]);
+ for(let [a,b,i] of pins){
+  const riders=mean(i,t);
+  ctx.beginPath();ctx.arc(a,b,1.35+Math.min(6,Math.sqrt(riders)*.32),0,7);ctx.fillStyle=riders?'#7ee4d6bd':'#8bb0b46b';ctx.fill();
+ }
+ ctx.beginPath();ctx.arc(...project(data.points[id]),10,0,7);ctx.strokeStyle='#ffd276';ctx.lineWidth=2.5;ctx.stroke();
+}
+function stats(){
+ const index=Number(stopBox.value),p=data.points[index],t=Number(hour.value);
+ const lat=(37.574-p[1]/111320).toFixed(5),lon=(126.977+p[0]/(111320*Math.cos(37.574*Math.PI/180))).toFixed(5);
+ $('coord').textContent=lat+'° N · '+lon+'° E ↗';
+ $('coord').href='https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lon+'#map=18/'+lat+'/'+lon;
+ $('time').textContent=pad(t)+':00';$('on').textContent=mean(index,t);$('off').textContent=mean(index,t,1);
+ $('kind').textContent=(p[5]?'Median platform':'Stop')+' · '+p[3]+(p[6].length?'  /  December lines include '+p[6].join(', '):'');
+ const bars=Array.from({length:24},(_,i)=>mean(index,i)),peak=Math.max(1,...bars);
+ $('trend').replaceChildren(...bars.map((n,i)=>{
+  const b=document.createElement('button');b.title=pad(i)+':00 · '+n;b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',i===t);
+  b.style.height=(100*n/peak)+'%';b.onclick=()=>{hour.value=i;stats()};return b;
+ }));draw();
+}
+function travel(i){
+ zoom=false;$('zoom').setAttribute('aria-pressed',false);
+ gu.value=district=(i+25)%25;
+ dots=data.points.flatMap((p,j)=>p[2]===district?[j]:[]).sort((a,b)=>data.points[a][4].localeCompare(data.points[b][4],'ko'));
+ masts=data.masts.filter(p=>p[2]===district);
+ $('legend').innerHTML='<b>● '+dots.length+' stops</b> &nbsp; <span style="color:#fa9273">■ '+masts.length+' signal masts</span>';
+ stopBox.replaceChildren(...dots.map(id=>new Option(data.points[id][4]+' · '+data.points[id][3],id)));
+ stopBox.value=data.visits[district].assignedIndex;shot(scene>1?0:scene);stats();
+}
+$('zoom').onclick=()=>{zoom=!zoom;$('zoom').setAttribute('aria-pressed',zoom);draw()};
+canvas.onclick=e=>{
+ const near=p=>Math.hypot(e.offsetX-p[0],e.offsetY-p[1]),p=pins.reduce((a,b)=>near(a)<near(b)?a:b);
+ if(near(p)<18){stopBox.value=p[2];stats()}
+};
+data.regions.forEach((r,i)=>gu.add(new Option(pad(i+1)+'   '+r.name,i)));
+gu.onchange=()=>travel(+gu.value);$('prev').onclick=()=>travel(district-1);$('next').onclick=()=>travel(district+1);
+[...$('choices').children].forEach((b,k)=>b.onclick=()=>{if(k>1&&district!==15)travel(15);shot(k)});
+$('reset').onclick=()=>{hour.value=8;monthBox.value=4;travel(district)};hour.oninput=monthBox.onchange=stopBox.onchange=stats;
+travel(15);new ResizeObserver(draw).observe(canvas);
+</script></html>

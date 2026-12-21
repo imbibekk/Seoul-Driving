@@ -1,0 +1,30 @@
+{
+  "movements": 36805,
+  "source": {
+    "raw": 1024,
+    "trace": 1066,
+    "either": 1082
+  },
+  "observed": {
+    "raw": 203,
+    "trace": 303,
+    "either": 317
+  },
+  "expected": {
+    "raw": 196,
+    "trace": 304,
+    "either": 313
+  },
+  "unchanged_slab_count": 2581258,
+  "matched_regions": {
+    "upper": 691,
+    "wall": 1368
+  },
+  "raw_prior": 379923,
+  "raw_current": 376276,
+  "unmodified_channels": 119303,
+  "new_candidates": 0,
+  "covered_junctions": 363,
+  "sample_paths": 621801,
+  "after_sha256": "0e91bfcd999c9353b6a6439369dbd1e11a0a2ba7a7dcf1ef704f6b7bbead2c9f"
+}

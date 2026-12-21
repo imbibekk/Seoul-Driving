@@ -1,0 +1,39 @@
+{
+  "body_m": [
+    4.73,
+    2.15
+  ],
+  "signal_xy": [
+    -173.1510009765625,
+    9638.138671875
+  ],
+  "signal_radius_m": 0.133,
+  "signal_source": "49a2d8665716f2028e83146b9efc138508dfda52b1b4c9ccf33586aaade5a9e8",
+  "site_tiles": {
+    "-1_9": "cd55ae546ff76e6da211561eb93c4797642f815329c1b5076a9bf98e3034944b",
+    "-1_10": "a11558597be7d583d198d0acc380ed271f591d09f326c79f26f67bc4de9bc42a"
+  },
+  "frames_per_trace": 381,
+  "step_m": 0.1,
+  "tests_per_version": 72,
+  "trace_hash": "1ad743b6a00f17c221be22f81e20d825393023d89d9ef42afd11f6fad171fd32",
+  "data": "9be469da97bd08afd152208ced23d39db2af663fe17888bd843dff0a07ae7f92",
+  "review": [
+    "https://map.kakao.com/link/roadview/37.4831713,126.9744659",
+    "https://map.kakao.com/link/roadview/37.4874298,126.9750278"
+  ],
+  "imagery": "June 2026 at both intersections. Roadview informed the street review. The positions come from the project site inventory and building model.",
+  "limits": "Margins in the game, measured in plan against the local outlines and a signal post. Negative margins flag possible contact. Traffic phase means an offset in starting position. The tests do not model every steering input.",
+  "old": {
+    "min_post_m": -0.0991,
+    "min_wall_m": -0.0006,
+    "wall_contacts": 20,
+    "post_contacts": 2
+  },
+  "new": {
+    "min_post_m": 0.7214,
+    "min_wall_m": 0.4153,
+    "wall_contacts": 0,
+    "post_contacts": 0
+  }
+}

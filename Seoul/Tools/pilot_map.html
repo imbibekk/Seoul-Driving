@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>Seoul Pilot · Drives to Yonsei</title>
+<style>
+:root{--ink:#152e32;--sub:#526969;--light:#edf1eb;--line:#dbe3dc;--accent:#00654d;--aqua:#b6fcd7;--paper:#fffefa;--navy:#0d3134;--brass:#955106;--shadow:0 4px 18px #102c2c16,0 1px 3px #102c2c0c;--type:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;color:var(--ink);background:#eee;font:14px var(--type);-webkit-font-smoothing:antialiased}
+body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{padding:0;background:none;border:none}
+button:disabled{opacity:.5;cursor:default}
+a{color:var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #e88e44;outline-offset:3px}
+:where(button,input,select){touch-action:manipulation}
+.num,.kicker,small,.badge,#time,.source{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+svg{width:19px;height:19px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{display:flex;align-items:center;gap:20px;background:var(--navy);color:#f7fcf7;padding:0 28px;height:66px;flex:none;z-index:3}
+.brand{display:flex;align-items:center;gap:10px;font-weight:740;letter-spacing:-.055em;font-size:22px}
+.brand svg{color:var(--aqua);width:32px;height:34px;stroke-width:2.5}
+header>span{border-left:1px solid #ffffff3a;padding:2px 0 2px 20px;color:#deebe2;font-size:14px;font-weight:500}
+header .count{margin-left:auto;color:#c0d7cb;font-size:13px;display:flex;align-items:center;gap:12px}
+header .count strong{color:white}
+#method{font-weight:550;color:#fff;display:flex;align-items:center;gap:7px;padding:8px 0}
+#method svg{width:17px}
+main{display:grid;grid-template-columns:clamp(310px,26vw,405px) minmax(0,1fr);flex:1;min-height:0;position:relative}
+aside{display:flex;flex-direction:column;min-height:0;background:var(--paper);border-right:1px solid #cbd6cf;position:relative;z-index:2;box-shadow:2px 0 12px #15343506}
+.filters{padding:23px 22px 17px;display:grid;gap:13px;border-bottom:1px solid var(--line);position:relative}
+h1,h2,h3,p{margin:0}
+.filters>div:first-child{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:20px;font-weight:670;letter-spacing:-.04em}
+#showing{font-size:12px;font-weight:600;color:var(--sub)}
+.search{height:45px;display:flex;align-items:center;gap:10px;padding:0 13px;border:1px solid #c0d0c7;border-radius:9px;background:white}
+.search:focus-within{box-shadow:0 0 0 2px #b0dece;border-color:var(--accent)}
+.search svg{color:#61857b}.search input{border:0;outline:0;min-width:0;background:none;flex:1;width:100%;font-size:15px}
+.search input::placeholder{color:#6c7f7c}
+.filters .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+select{min-width:0;background:#f2f5ef;border:1px solid #e4e9df;min-height:34px;padding:0 7px;font-size:13px;font-weight:520;border-radius:7px}
+#results{overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:#ced8cd transparent;overscroll-behavior:contain}
+.place{text-align:left;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;width:100%;gap:12px;padding:15px 22px;border-bottom:1px solid #e8ece6;min-height:74px}
+.place .ico,.circle{border-radius:50%;display:grid;place-items:center;width:34px;height:34px;background:#eaf0e9;color:#52706b}
+.place .ico svg{width:17px;height:17px}
+.place .name,.place .line,.route-title,.overnote{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.place .name{font-size:15px;letter-spacing:-.03em;font-weight:640}
+.place .line{margin-top:5px;color:#586e6b;font-size:12px}
+.place .dist{font-size:12px;color:var(--sub);align-self:start;margin-top:2px;font-weight:540}
+.place[aria-current=true]{box-shadow:inset 4px 0 var(--accent);background:#e1f4e9;color:#005b46}
+.place[aria-current=true] .ico{background:#027758;color:white}
+.place:hover:not([aria-current=true]),#more:hover{background:#f0f5ee}
+#more,#reset{font-size:13px;font-weight:650;color:var(--accent);min-height:48px;width:100%}
+#empty{padding:40px 24px;text-align:center;color:var(--sub)}
+.scene{position:relative;display:grid;grid-template-rows:auto 1fr auto;min-height:0;min-width:0}
+.top{background:#fffefa;border-bottom:1px solid #d2ddd6;padding:19px 27px 17px}
+.titleline{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.titlewrap{flex:1;min-width:0}
+.kicker{font-size:11px;letter-spacing:.105em;font-weight:720;text-transform:uppercase;color:var(--sub)}
+#chosen{display:flex;align-items:center;gap:10px;font-size:clamp(21px,1.76vw,29px);letter-spacing:-.047em;font-weight:680;line-height:1.26;margin:6px 0 3px}
+#chosen svg{color:var(--accent);width:23px;height:23px}
+#chosen span:last-child{flex:none}
+.overnote{font-size:13px;color:var(--sub)}
+#details{color:var(--accent);display:flex;align-items:center;gap:8px;font-weight:610;border:1px solid #bacfc2;background:var(--paper);padding:9px 12px;border-radius:8px;font-size:13px}
+#details:hover{background:#f2f7f0}
+.map{position:relative;min-height:0;overflow:hidden;isolation:isolate;background:#e7ede4}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas.dragging{cursor:grabbing}
+.float{background:var(--paper);border:1px solid #17373715;border-radius:11px;box-shadow:var(--shadow)}
+.switch{position:absolute;top:19px;left:21px;padding:4px;display:flex;gap:3px}
+.switch button{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 13px;border-radius:7px;font-size:13px;font-weight:590;color:#415d5e}
+.switch button[aria-pressed=true]{color:var(--paper);background:var(--navy)}
+.switch svg{width:15px;height:15px}
+.maptools{position:absolute;right:21px;top:19px;display:flex;flex-direction:column;overflow:hidden}
+.maptools button{display:grid;place-items:center;padding:11px;color:#254645;border-radius:0}
+.maptools button+button{border-top:1px solid var(--line)}
+.maptools button:hover{background:#ebf1e8}
+#key{pointer-events:none;position:absolute;bottom:24px;left:21px;padding:10px 13px;display:flex;align-items:center;gap:14px;font-size:12px;font-weight:520}
+#key span{display:flex;gap:7px;align-items:center}
+#key i{width:16px;height:4px;border-radius:3px;background:var(--tone)}
+#scale{position:absolute;right:19px;bottom:24px;pointer-events:none;display:flex;gap:5px;flex-direction:column;align-items:end;color:#254745;font-size:11px;font-weight:650;text-shadow:0 1px 2px #fff,0 0 4px #fff}
+#ruler{border:solid currentColor;border-width:0 2px 2px;height:6px;box-shadow:0 1px #fff}
+.attribution{position:absolute;bottom:0;right:0;color:#415e5b;background:#f9fbf6df;padding:2px 7px;font-size:10px;border-radius:5px 0 0}
+.attribution a{color:inherit}
+#tip{position:absolute;max-height:calc(100% - 136px);overflow:auto;bottom:72px;left:22px;padding:14px 36px 13px 15px;width:min(336px,calc(100% - 86px));font-size:12px;line-height:1.54;overflow-wrap:anywhere}
+#tip h3{font-size:15px;margin:0 0 3px}
+#tip a{display:block;margin-top:6px}
+#tip button,.close{position:absolute;right:12px;top:12px;display:grid;place-items:center;border-radius:50%;padding:4px;background:#edf2ec}
+#tip svg{width:15px;height:15px}
+#note{color:#6b4708;margin-top:5px}
+#loading{position:absolute;inset:0;background:#f3f5ef;display:grid;place-items:center;font-size:16px;font-weight:600;padding:20px;z-index:5}
+.playback{background:var(--paper);padding:15px 26px 20px;border-top:1px solid #cdd9d1}
+.controls{display:flex;align-items:center;gap:13px}
+#play{width:39px;height:39px;flex:none;background:var(--accent);color:#fff}
+#play svg{fill:white;stroke-width:1;width:16px;height:16px}
+#play:hover{background:#008762}
+#time{font-size:13px;white-space:nowrap;min-width:108px;text-align:right;font-weight:560}
+input[type=range]{flex:1;min-width:15px;accent-color:#007a5b;height:28px;margin:0;cursor:pointer}
+#focus{font-size:12px;font-weight:640;color:#285b52;display:flex;align-items:center;gap:5px}
+#focus svg{width:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1.2fr 1.15fr;margin-top:15px}
+.stat{padding-left:20px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
+.stat:first-child{padding-left:0;border-left:none}
+.stat small{font-size:12px;color:var(--sub);font-weight:500}
+.stat strong{font-size:18px;letter-spacing:-.02em;font-weight:640;font-variant-numeric:tabular-nums}
+.caution{color:var(--brass)}
+.good{color:var(--accent)}
+#browse,#hide{display:none}
+dialog{width:min(570px,calc(100% - 26px));max-height:86dvh;background:var(--paper);border:1px solid #26484423;box-shadow:0 20px 55px #08201a2e;border-radius:17px;padding:30px;color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop{background:#10292760;backdrop-filter:blur(3px)}
+dialog h2{font-size:24px;max-width:92%;letter-spacing:-.04em}
+dialog h3{font-size:16px;margin:20px 0 8px}
+dialog p{color:#405956;margin-top:9px;font-size:14px;line-height:1.55}
+dialog p b{color:var(--ink)}
+dialog a,dialog .code{overflow-wrap:anywhere}
+.code{font:12px/1.6 ui-monospace,monospace;display:block;padding:10px;background:#e9f0ea;color:#124d43;border-radius:6px;margin-top:10px;user-select:all}
+.evidence{margin:11px 0;font-size:13px;color:#30554f}.evidence summary{cursor:pointer;padding:9px 0;font-weight:650;line-height:1.45}.evidence span{display:block;padding:5px 0;line-height:1.4}.evidence .jump{background:#edf4ef;color:#166050;text-align:left;line-height:1.42}.evidence .caution~.jump{background:#fcf2e7;color:#7c421b}.evidence .jump:hover,.jump:focus-visible{box-shadow:inset 0 0 0 1px currentColor}.jump{display:block;border-radius:6px;background:#f7ebe0;color:#7f401c;padding:7px 10px;margin-top:6px;font-size:13px;text-align:left}
+.cut{background:#f5f8f5;border-radius:8px;padding:8px 10px 10px;margin:6px 0 14px;border:1px solid var(--line)}
+.cut svg{width:100%;height:auto;display:block;max-width:360px;margin:auto;font:600 12px system-ui}
+.cut p,.cut p.source{font-size:13px;line-height:1.48;margin:6px 0 0}
+.cut p.source{font-size:12px;color:#526b66;overflow-wrap:anywhere}
+#tip{max-height:calc(100% - 149px);overflow:auto}
+.trip{padding:13px 0;border-top:1px solid var(--line);font-size:14px}
+.trip p{margin-top:5px;font-size:13px}
+.close{width:31px;height:31px;right:19px;top:19px}
+@media(max-width:1050px){
+ main{grid-template-columns:300px minmax(0,1fr)}
+ .top,.playback{padding-left:19px;padding-right:19px}
+ #focus span{display:none}.stat{padding-left:13px}.stat strong{font-size:16px}
+ .place{padding:14px 17px;gap:10px}.filters{padding:17px}
+}
+@media(max-width:820px){
+ header{height:54px;padding:0 16px;gap:12px}.brand{font-size:19px}.brand svg{width:27px}header>span,header .count{display:none}#method{margin-left:auto;font-size:12px}
+ main{grid-template-columns:100%}
+ aside{display:none;position:absolute;inset:0;z-index:4}
+ aside.open{display:flex}#browse,#hide{display:grid;place-items:center}
+ #browse{display:flex;gap:6px;font-size:13px;padding:6px 11px;background:#ffffff19;border-radius:18px}#hide{width:32px;height:32px}
+ .top{padding:13px 16px}.kicker{font-size:10px}.overnote{font-size:12px}
+ #chosen{gap:7px;font-size:20px}
+ #details span{display:none}#details{padding:8px}.titleline{gap:8px}
+ #key{left:12px;bottom:22px;font-size:11px;gap:8px;padding:8px}#key i{width:11px}
+ #tip{left:12px;bottom:65px}#scale{right:12px;bottom:23px}
+ .maptools{top:12px;right:12px}.maptools button{padding:9px}.maptools svg{width:17px;height:17px}
+ .switch{top:12px;left:12px}.switch button{padding:7px 10px;font-size:12px}
+ .playback{padding:12px 15px max(15px,env(safe-area-inset-bottom))}.controls{gap:9px}.stat{padding-left:10px}
+ .stat small{font-size:11px}.stats{gap:0;grid-template-columns:1fr .84fr 1.2fr 1fr}
+}
+@media(max-width:550px){
+ .stat small{font-size:10px}.stat strong{font-size:14px}.stat{padding-left:8px}.stats{margin-top:12px}
+ #chosen{font-size:19px}#chosen span:last-child{font-size:18px}
+ #method span{display:none}#time{min-width:80px;font-size:12px}
+ #key{font-size:10px}#key i{width:10px}#scale{bottom:65px}
+ dialog{padding:24px 20px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .top{padding-top:7px;padding-bottom:7px}.top .kicker,.overnote,.stats{display:none}
+ header{height:44px}.playback{padding-top:8px;padding-bottom:8px}#chosen{font-size:17px}
+}
+#kakao,#review,.realLink{display:inline-flex;align-items:center;text-decoration:none;gap:5px;white-space:nowrap;font-size:13px;border-radius:8px;padding:10px 12px;font-weight:670;background:#fce566;color:#352f16}
+#kakao:hover,.realLink:hover{background:#ffef97}
+#review{background:#145547;color:white}
+.districtGrid{display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:12px;gap:4px}
+.areaChoice{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:11px 6px;text-align:left;border-bottom:1px solid var(--line)}
+.areaChoice span,.none{font-size:12px;color:#497064}.none{text-align:center}
+.changes{padding:9px 7px;color:#8e4223;background:#ffeedc;border-radius:6px;font-size:12px;font-weight:600}
+.areaChoice:hover,.changes:hover{background:#e2eee6}
+#proposal[aria-pressed=true]{background:#933d67}
+@media(max-width:440px){.switch #proposal{font-size:11px;padding:6px}.areaChoice{display:grid}.switch svg{display:none}}
+#review[hidden]{display:none}
+.realLink{margin:8px 6px 2px 0}
+.realLink+.realLink{background:#e9f0ea;color:#124d43}
+.coords{font-size:13px;color:#405956;margin:10px 0 0;line-height:1.7;font-variant-numeric:tabular-nums}
+.coords b{display:inline-block;width:62px;color:#123c30}
+#tip .realSpot{margin-left:14px}
+@media(max-width:990px){#kakao span,#details span{display:none}#details{padding:8px}.titleline{gap:7px}}
+@media(max-width:650px){#kakao,#review{font-size:12px;padding:9px 8px}.titleline{flex-wrap:wrap}.titlewrap{flex-basis:100%}#details span{display:inline}#details{font-size:12px;padding:6px 9px}.top{padding:9px 12px}}
+@media(max-height:550px) and (orientation:landscape){.titlewrap{flex-basis:0}#details span{display:none}}
+@media(max-width:355px){header{gap:6px;padding:0 10px}.controls{gap:5px}.playback{padding-left:9px;padding-right:9px}.kicker{letter-spacing:.05em}.stat{padding-left:5px}.stat small{white-space:normal}.top #details span{display:none}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="width:0;height:0;position:absolute"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></symbol>
+<symbol id="i-rail" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 11h14M12 4v7M8 14.5h.1M16 14.5h.1M9 18l-3 3M15 18l3 3"/></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="2"/><path d="M5 12h14M5 7h14M8 15h.1M16 15h.1M7 18v2.5M17 18v2.5M3 8v3M21 8v3"/></symbol>
+<symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5" cy="16.5" r="3.5"/><circle cx="19" cy="16.5" r="3.5"/><path d="M19 16.5 15 5h-3M7 9h9l-5 7H5l3-7 3 7M8 9 7 6H5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22C-2 8 7 3 12 3s14 5 0 19Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="i-start" viewBox="0 0 24 24"><path d="M4 20v-9h16v9M2 11l10-7 10 7M4 16h16M8 21v-6a4 4 0 0 1 8 0v6M2 20h6M16 20h6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="i-forward" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.7"/><circle cx="19" cy="6" r="2.7"/><path d="M8 18h9c4 0 4-6 0-6H7c-4 0-4-6 0-6h9"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5h.1M4 12h.1M4 19h.1M9 5h11M9 12h11M9 19h11"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M3 15v5h5M16 20h5v-5"/></symbol>
+<symbol id="i-city" viewBox="0 0 24 24"><path d="M3 20V8h6v12h6V4h6v16M1 20h22M10 13h4M18 8v1m0 4v1M6 11v1"/></symbol>
+<symbol id="i-focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M1 12h3m16 0h3M12 1v3m0 16v3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3v18l15-9Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></symbol>
+</defs></svg>
+<header>
+<div class="brand"><svg viewBox="0 0 34 34"><circle cx="24" cy="8" r="4"/><path d="M19 8H9a5 5 0 0 0 0 10h14a4 4 0 1 1 0 8h-5M4 27l9-5v10z" /></svg>Seoul Pilot</div>
+<span>Route review · Yonsei</span><div class="count" id="summary"></div>
+<button id="browse"><svg><use href="#i-search"/></svg>Find a start</button>
+<button id="method" aria-label="Data and methods"><svg><use href="#i-info"/></svg><span>Data &amp; methods</span></button>
+</header>
+<main>
+<aside id="sidebar">
+<div class="filters">
+<div><h1>Starting points</h1><span id="showing"></span><button aria-label="Close search" id="hide"><svg><use href="#i-close"/></svg></button></div>
+<label class="search"><svg><use href="#i-search"/></svg><input autocomplete="off" id="search" type="search" aria-label="Search the starting points" placeholder="Station, address or ID"></label>
+<div class="row"><select id="type" aria-label="Type of start"><option value="">All types</option></select><select id="district" aria-label="District"><option value="">All districts</option></select></div>
+<select id="check" aria-label="Drive outcome"><option value="">All drive records</option><option value="candidate">Revised game plans</option><option value="spot">Kakao spot checks</option><option value="tested">With moving traffic</option><option value="clean">At least one clean run</option><option value="review">Any attempt flagged</option><option value="pending">No clean traffic run</option><option value="far">Pin over 150 m from start</option><option value="outer">Outside the city</option><option value="paint">Review lane offsets</option><option value="paired">Lane flag with ITS pair</option><option value="both">Left of both divider estimates</option><option value="disagree">Divider outside ITS pair</option><option value="junction">Unconfirmed movement</option><option value="overhead">Under a building</option><option value="stacked">Stacked bridges</option><option value="reversal">Check U-turns</option><option value="changed">Different return route</option></select>
+</div>
+<div id="results" role="region" aria-label="Matching starting points"><div id="list"></div>
+<div hidden id="empty"><p>No matching places.</p><button id="reset">Clear filters</button></div>
+<button hidden id="more">More places</button></div>
+</aside>
+<section class="scene">
+<div class="top"><div class="titleline"><div class="titlewrap">
+<div class="kicker" id="badge">Route record</div>
+<h2 id="chosen"><span class="route-title" id="origin">광화문</span><svg><use href="#i-forward"/></svg><span>연세대 정문</span></h2>
+<div class="overnote" id="description"></div></div>
+<a id="kakao" target="_blank" rel="noopener noreferrer">Kakao<span> Map</span> ↗</a>
+<button id="review">Review</button>
+<button id="details" aria-label="Open drive record"><svg><use href="#i-list"/></svg><span>Drive record</span></button>
+</div></div>
+<div class="map" id="frame">
+<canvas id="canvas" tabindex="0" aria-label="Recorded drive map. Drag or use arrow keys to pan. Plus and minus change zoom. Select the route to inspect roads."></canvas>
+<div class="switch float" role="group" aria-label="Map layer"><button id="path" aria-pressed="true"><svg><use href="#i-route"/></svg>Drive</button><button id="proof" aria-pressed="false"><svg><use href="#i-layers"/></svg>Build data</button><button id="proposal" aria-pressed="false" hidden>New plan</button></div>
+<div class="maptools float">
+<button id="plus" aria-label="Zoom in" title="Zoom in"><svg><use href="#i-plus"/></svg></button>
+<button id="minus" aria-label="Zoom out" title="Zoom out"><svg><use href="#i-minus"/></svg></button>
+<button id="fit" aria-label="Fit the drive" title="Fit the drive"><svg><use href="#i-fit"/></svg></button>
+<button id="city" aria-label="Show all districts" title="Show all districts"><svg><use href="#i-city"/></svg></button>
+</div>
+<div class="float" id="key"></div>
+<div id="scale"><span id="units"></span><span id="ruler"></span></div>
+<div class="attribution">Roads © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · Seoul · ITS</div>
+<div id="tip" class="float" hidden><button id="untip" aria-label="Close road details"><svg><use href="#i-close"/></svg></button>
+<h3 id="roadname"></h3><div id="roadinfo"></div><div id="note"></div><a id="way" target="_blank" rel="noopener">View the source way ↗</a><a id="kakaoPoint" class="realSpot" target="_blank" rel="noopener noreferrer">Kakao Map ↗</a></div>
+</div>
+<div class="playback">
+<div class="controls"><button id="play" class="circle" aria-label="Play recorded drive"><svg><use id="action" href="#i-play"/></svg></button>
+<input type="range" id="seek" min="0" max="10000" value="0" aria-label="Recorded drive progress">
+<span id="time"></span><button id="focus" aria-label="Zoom to the car"><svg><use href="#i-focus"/></svg><span>Locate</span></button>
+</div>
+<div class="stats">
+<div class="stat"><small>Driven</small><strong id="km"></strong></div><div class="stat"><small>Pin to start</small><strong id="gap"></strong></div>
+<div class="stat"><small>Kakao review</small><strong id="verified"></strong></div><div class="stat"><small>Clean traffic runs</small><strong id="attempts"></strong></div>
+</div>
+</div>
+</section>
+<div id="loading" role="status">Reading local records…</div>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle"><button class="close" id="dismiss" aria-label="Close"><svg><use href="#i-close"/></svg></button><h2 id="panelTitle"></h2><div id="article"></div></dialog>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), set=(key,s)=>$(key).textContent=s
+const C=$('canvas'),ctx=C.getContext('2d'),paper=document.createElement('canvas'),bg=paper.getContext('2d')
+const labels={start:'Main locations',rail:'Rail stations',platform:'Game platforms',osmrail:'OSM stations',dong:'Neighbourhoods',area:'City areas',district:'District starts',shortcut:'Shortcuts',landmark:'Landmarks',junction:'Junctions',exit:'Station exits',access:'Station access',bus:'Bus stops',pier:'Ferry piers',bike:'Bike stations',cafe:'Cafés',order:'Delivery stops',walk:'Street addresses',visit:'Buildings',heritage:'Heritage',space:'Named places'}
+const numeric=new Intl.NumberFormat('en-US'), fmt=x=>numeric.format(x), km=d=>(d/1000).toFixed(2)+' km'
+const metres=x=>(x>=1000?km(x):x.toFixed(1)+' m')
+const clock=s=>Math.floor(s/60)+'m '+Math.floor(s%60).toString().padStart(2,'0')+'s'
+const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,'')
+const join=arr=>arr.filter(Boolean).join('  ·  '), clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
+const pad=(n)=>String(n).padStart(2,'0')
+const byKM=v=>(v>=1000?(v/1000).toFixed(1)+' km':Math.round(v)+' m')
+const newItem=(tag,cls,str)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(str!=null)el.textContent=str;return el}
+function icon(key){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use')
+  use.setAttribute('href','#i-'+key);svg.append(use);return svg}
+const kindIcon=g=>['rail','osmrail','platform','exit','access'].includes(g)?'rail':(['bus','bike'].includes(g)?g:'pin')
+const paint={revised:'#a82c6d',drive:'#007b59',its:'#006855',plan:'#5b62c8',osm:'#bc6328',graph:'#597087',gate:'#112f38',pin:'#e98242'}
+let data,places,edges,tracks,streets,offsets,roadIndex,rings,waters,labelsXY
+let selected=0,pin,route=[],trail=[],sorted=[],end=0,proof=false,city=false,playing=false,portion=0,last=0,fixed=false
+let scale=1,cx=0,cy=0,width=100,height=100,ratio=1,inspected=null
+let from=0,pending=false,dirty=true
+async function unpack(name,isJson){
+  const part=$(name),s=atob(part.textContent.trim()),raw=new Uint8Array(s.length)
+  part.remove()
+  for(let i=0;i<s.length;i++)raw[i]=s.charCodeAt(i)
+  let stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate'))
+  let res=new Response(stream)
+  return isJson?res.json():res.arrayBuffer()
+}
+function world(x,y){return [(x-width/2)/scale+cx,(y-height/2)/scale+cy]}
+function screen(x,y){return [(x-cx)*scale+width/2,(y-cy)*scale+height/2]}
+function isVisible(x,y,extra=0){return x>=-extra&&x<width+extra&&y>=-extra&&y<height+extra}
+function bounds(points){let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity
+  for(const p of points){left=Math.min(p[0],left);top=Math.min(p[1],top);right=Math.max(p[0],right);bottom=Math.max(p[1],bottom)}
+  return [left,top,right,bottom]}
+function renderLater(base=false){
+  dirty=dirty||base
+  if(pending)return
+  pending=true
+  requestAnimationFrame(()=>{pending=false;if(dirty)drawBase();draw();dirty=false})
+}
+function setFocus(x,y,z){cx=x;cy=y;scale=clamp(z,.005,16);renderLater(true)}
+function zoom(f,x=width/2,y=height/2){
+  const [a,b]=world(x,y),z=clamp(scale*f,.005,16)
+  city=false;fixed=false
+  setFocus(a-(x-width/2)/z,b-(y-height/2)/z,z)
+}
+function fit(all=false){
+  city=all;fixed=false
+  const area=all?data.extent:bounds(trail.concat([pin.pin,places[1].road],pin.proposal?.plan||[]))
+  const [l,t,r,b]=area,marginX=Math.min(115,width*.19),marginY=Math.min(99,height*.27)
+  let z=Math.min((width-2*marginX)/Math.max(260,r-l),(height-2*marginY)/Math.max(235,b-t))
+  setFocus((l+r)/2,(t+b)/2-3/z,z)
+}
+function resize(){
+  const area=C.getBoundingClientRect();width=area.width;height=area.height;ratio=Math.min(2,devicePixelRatio||1)
+  if(!width||!height)return
+  C.width=paper.width=Math.round(width*ratio);C.height=paper.height=Math.round(height*ratio)
+  ctx.setTransform(ratio,0,0,ratio,0,0);bg.setTransform(ratio,0,0,ratio,0,0)
+  if(pin)fit(city)
+}
+function category(r){return r[13]?'its':r[15]?'plan':'osm'}
+function path(shape){
+  const line=new Path2D()
+  if(shape.length){line.moveTo(shape[0][0],shape[0][1]);for(let j=1;j<shape.length;j++)line.lineTo(shape[j][0],shape[j][1])}
+  return line
+}
+function region(ring){
+  let sum=0,x=0,y=0
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const a=ring[j],b=ring[i],k=a[0]*b[1]-b[0]*a[1]
+    sum+=k;x+=(a[0]+b[0])*k;y+=(a[1]+b[1])*k
+  }
+  return [x/(sum*3),y/(sum*3)]
+}
+function decode(){
+  const view=new DataView(tracks)
+  if(view.getUint32(0,true)!==0x31525053||view.getUint32(4,true)!==places.length)throw Error('Unexpected drive count')
+  offsets=new Uint32Array(places.length)
+  let p=8
+  for(let i=0;i<places.length;i++){
+    if(view.getUint32(p,true)!==i)throw Error('Out of order track')
+    offsets[i]=p+4;p+=6+view.getUint16(p+4,true)*4
+  }
+  if(p!==tracks.byteLength)throw Error('Incomplete track data')
+  let groups=new Map()
+  for(let i=0;i<streets.length;i+=5){
+    let k=Math.floor(streets[i]/10000)*1000+Math.floor(streets[i+1]/10000)
+    let g=groups.get(k)
+    if(!g){g={left:Infinity,right:-Infinity,top:Infinity,bottom:-Infinity,lines:[[],[],[]]};groups.set(k,g)}
+    g.left=Math.min(g.left,streets[i],streets[i+2]);g.right=Math.max(g.right,streets[i],streets[i+2])
+    g.top=Math.min(g.top,streets[i+1],streets[i+3]);g.bottom=Math.max(g.bottom,streets[i+1],streets[i+3])
+    g.lines[streets[i+4]&3].push(i)
+  }
+  roadIndex=Array.from(groups.values())
+  rings=data.districts.map(g=>path(g.ring));waters=data.water.map(path)
+  labelsXY=data.districts.map(g=>[g.name,region(g.ring)])
+  data.extent=bounds(data.districts.flatMap(d=>d.ring))
+  for(let p of places){
+    p.terms=[p.name,p.alias,p.id,p.line,p.district].map(normalize)
+    p.clean=p.traffic.reduce((n,t)=>n+Number(t[8]==='clean'),0)
+  }
+}
+function stroke(g,curve,color,pixels){g.lineWidth=pixels/scale;g.strokeStyle=color;g.stroke(curve)}
+function drawBase(){
+  const a=world(-35,-35),b=world(width+35,height+35)
+  bg.fillStyle='#e1e8dd';bg.fillRect(0,0,width,height)
+  bg.save();bg.translate(width/2,height/2);bg.scale(scale,scale);bg.translate(-cx,-cy)
+  for(let shape of rings){bg.fillStyle='#e8eee5';bg.fill(shape)}
+  for(let shape of waters){bg.fillStyle='#9fd4da';bg.fill(shape);stroke(bg,shape,'#94cdd3',.7)}
+  bg.setLineDash([4/scale,4/scale]);for(let d of rings)stroke(bg,d,'#afc3b8',1)
+  bg.setLineDash([]);bg.lineJoin='round';bg.lineCap='round'
+  const groups=roadIndex.filter(g=>g.right>=a[0]*10&&g.left<=b[0]*10&&g.bottom>=a[1]*10&&g.top<=b[1]*10)
+  for(let style=0;style<3;style++){
+    if(scale<.052&&style===0||scale<.025&&style===1)continue
+    const lines=new Map()
+    for(let group of groups)for(let i of group.lines[style]){
+      let size=scale<.115?1:Math.max(1,Math.round(streets[i+4]/40*scale))
+      let s=lines.get(size)
+      if(!s){s=new Path2D();lines.set(size,s)}
+      s.moveTo(streets[i]*.1,streets[i+1]*.1);s.lineTo(streets[i+2]*.1,streets[i+3]*.1)
+    }
+    let base=[.82,1.47,2.7][style]*(scale<.036?.68:1)
+    if(style||scale>.14)for(let [w,l] of lines)stroke(bg,l,style===2?'#cad4c6':'#d9e1d6',Math.max(w,base)+1.55)
+    for(let [w,l] of lines)stroke(bg,l,style===2?'#fffbef':style===1?'#fefefa':'#f9faf6',Math.max(w,base))
+  }
+  bg.restore()
+  bg.textAlign='center';bg.textBaseline='middle'
+  const used=[]
+  function space(x,y,w,h){
+    let l=x-w/2,r=x+w/2,t=y-h/2,b=y+h/2
+    if(l<6||t<10||r>width-6||b>height-5||used.some(m=>l<=m[1]&&r>=m[0]&&t<=m[3]&&b>=m[2]))return false
+    used.push([l,r,t,b]);return true
+  }
+  bg.font='650 '+(scale<.035?11:13)+'px -apple-system, sans-serif'
+  bg.fillStyle='#718a7e';bg.strokeStyle='#edf2e7';bg.lineWidth=3
+  for(const [name,at] of labelsXY){
+    const [x,y]=screen(...at),t=name.replace(/-gu$/,'').toUpperCase()
+    if(space(x,y,bg.measureText(t).width+12,22)){bg.strokeText(t,x,y);bg.fillText(t,x,y)}
+  }
+  if(scale>.043){
+    bg.font='540 12px -apple-system,sans-serif';bg.fillStyle='#596f71';bg.strokeStyle='#f6f9f2';bg.lineWidth=3
+    for(let i=2;i<places.length&&places[i].group==='rail';i++){
+      const o=places[i],pt=screen(...o.pin),w=bg.measureText(o.name).width
+      if(!space(pt[0],pt[1],w+29,32))continue
+      bg.beginPath();bg.arc(pt[0],pt[1],3.2,0,Math.PI*2);bg.stroke();bg.fill()
+      bg.strokeText(o.name,pt[0],pt[1]+13);bg.fillText(o.name,pt[0],pt[1]+13)
+    }
+  }
+  if(scale>.204){
+    let names=new Set()
+    bg.font='500 11px -apple-system,sans-serif';bg.strokeStyle='#fffefa';bg.fillStyle='#5b746e'
+    for(let i=0;i<route.length;i++){
+      const e=route[i];if(!e[3]||names.has(e[3]))continue
+      let [x,y]=screen(e[8],e[9]);y+=22
+      if(space(x,y,bg.measureText(e[3]).width+14,22)){bg.strokeText(e[3],x,y);bg.fillText(e[3],x,y);names.add(e[3])}
+    }
+  }
+  let distances=[2,5,10,20,25,50,100,200,500,1000,2000,5000,10000,20000]
+  let d=distances.filter(v=>v*scale<Math.min(118,width*.215)).pop()||2
+  $('ruler').style.width=(d*scale)+'px';set('units',d>=1000?(d/1000)+' km':d+' m')
+}
+
+function decodeRoute(i){
+  let cursor=offsets[i],v=new DataView(tracks),n=v.getUint16(cursor,true),x=0,y=0
+  end=0;trail=[[...pin.road,0]];cursor+=2
+  for(let k=0;k<n;k++,cursor+=4){
+    let dx=v.getInt16(cursor,true),dy=v.getInt16(cursor+2,true)
+    x+=dx;y+=dy;end+=Math.hypot(dx,dy)*data.unit
+    trail.push([pin.road[0]+x*data.unit,pin.road[1]+y*data.unit,end])
+  }
+  route=[]
+  let id=pin.edge,seen=new Set()
+  while(id>=0){
+    let e=edges.get(id)
+    if(!e||seen.has(id))throw Error('Invalid route '+pin.id+' at road '+id)
+    seen.add(id);route.push(e);id=e[1]
+  }
+}
+function pointAt(t){
+  if(!end)return [...pin.road,0]
+  const d=clamp(t,0,1)*end
+  let l=0,r=trail.length-1
+  while(l+1<r){let mid=(l+r)>>1;if(trail[mid][2]>d)r=mid;else l=mid}
+  const a=trail[l],b=trail[r],f=clamp((d-a[2])/(b[2]-a[2]||1),0,1)
+  return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])]
+}
+function circle(x,y,r,tone,line='#fff',w=2){
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=tone;ctx.fill()
+  if(w){ctx.strokeStyle=line;ctx.lineWidth=w;ctx.stroke()}
+}
+function tag(location,name,tone,above){
+  let [x,y]=screen(...location)
+  if(!isVisible(x,y,6))return
+  ctx.font='650 12px -apple-system,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle'
+  let s=name.length>20?name.slice(0,18)+'…':name,w=Math.min(width-16,ctx.measureText(s).width+20)
+  let pos=clamp(x,w/2+6,width-6-w/2),v=y+(above?-34:34)
+  // Keep endpoint labels clear of the legend, zoom bar and layer picker.
+  const blocked=(x,y)=>x-w/2<8||x+w/2>width-8||y<18||y>height-28||
+    (y>height-78&&x-w/2<(proof?360:288))||(y<84&&x-w/2<286)||(y<214&&x+w/2>width-72)
+  if(blocked(pos,v)){
+    const options=[[pos,y+(above?34:-34)],[x+w/2+20,y],[x-w/2-20,y],[pos,y-51],[pos,y+51]]
+    const found=options.find(([a,b])=>!blocked(a,b))
+    if(found){pos=found[0];v=found[1]}
+    else if(v<16||v>height-22)return
+  }
+  ctx.beginPath();ctx.roundRect(pos-w/2,v-13,w,26,7)
+  ctx.shadowColor='#182d3040';ctx.shadowBlur=7;ctx.shadowOffsetY=2;ctx.fillStyle=tone;ctx.fill()
+  ctx.shadowColor='transparent';ctx.fillStyle='white';ctx.fillText(s,pos,v+.3,w-14)
+}
+function draw(){
+  if(!pin)return
+  ctx.drawImage(paper,0,0,width,height)
+  ctx.save();ctx.lineJoin='round';ctx.lineCap='round'
+  let [sx,sy]=screen(...pin.road),[px,py]=screen(...pin.pin),[gx,gy]=screen(...places[1].road)
+  if(proof&&end){
+    ctx.lineWidth=9;ctx.strokeStyle='#fff';ctx.beginPath()
+    for(const r of route){ctx.moveTo(...screen(r[8],r[9]));ctx.lineTo(...screen(r[10],r[11]))}
+    ctx.stroke()
+    for(const layer of ['its','plan','osm']){
+      ctx.lineWidth=5.4;ctx.strokeStyle=paint[layer];ctx.beginPath()
+      for(const r of route)if(category(r)===layer){ctx.moveTo(...screen(r[8],r[9]));ctx.lineTo(...screen(r[10],r[11]))}
+      ctx.stroke()
+    }
+  }
+  if(end){
+    const line=new Path2D()
+    line.moveTo(sx,sy)
+    for(let j=1;j<trail.length;j++)line.lineTo(...screen(...trail[j]))
+    if(!proof){ctx.strokeStyle='#fff';ctx.lineWidth=8.2;ctx.stroke(line);ctx.strokeStyle=paint.drive;ctx.lineWidth=4.8;ctx.stroke(line)}
+    else if(scale>1.5){ctx.strokeStyle='#132d35';ctx.lineWidth=1.75;ctx.setLineDash([3,5]);ctx.stroke(line);ctx.setLineDash([])}
+    if(playing||portion>.001){
+      let dot=pointAt(portion)
+      ctx.strokeStyle='#84e5be';ctx.lineWidth=2.1;ctx.beginPath();ctx.moveTo(sx,sy)
+      for(let j=1;j<trail.length&&trail[j][2]<end*portion;j++)ctx.lineTo(...screen(...trail[j]))
+      ctx.lineTo(...screen(...dot));if(!proof)ctx.stroke()
+    }
+  }
+  if(proof&&end){
+    for(const point of routeCrossings)if(reviewGap(point)||point[7]){
+      let [x,y]=screen(point[4],point[5])
+      if(isVisible(x,y,7))circle(x,y,4.8,reviewGap(point)?'#cd542a':'#106677','#fff',1.8)
+    }
+  }
+  if(proposalVisible()){
+    const plan=pin.proposal.plan
+    ctx.save();ctx.beginPath()
+    ctx.moveTo(...screen(...plan[0]))
+    for(const p of plan.slice(1))ctx.lineTo(...screen(...p))
+    ctx.setLineDash([8,6]);ctx.strokeStyle='#a82c6d';ctx.lineWidth=3.1;ctx.stroke();ctx.restore()
+    circle(...screen(...pin.proposal.focus),6,'#a82c6d','#fff',2)
+  }
+  if(inspected){
+    let r=inspected;ctx.strokeStyle='#feac3d';ctx.lineWidth=7
+    ctx.beginPath();ctx.moveTo(...screen(r[8],r[9]));ctx.lineTo(...screen(r[10],r[11]));ctx.stroke()
+    if(intervention&&intervention.point){
+      circle(...screen(...intervention.point),9,'#b34926','#fff',3)
+      circle(...screen(...intervention.point),3,'white','white',0)
+    }else circle(...screen((r[8]+r[10])/2,(r[9]+r[11])/2),5,'#e47623')
+  }
+  const far=pin.gap*scale>17
+  if(far){
+    ctx.setLineDash([4,5]);ctx.strokeStyle='#9b571d';ctx.lineWidth=2
+    ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(px,py);ctx.stroke();ctx.setLineDash([])
+    circle(px,py,5,paint.pin)
+  }
+  if(end)circle(sx,sy,7,paint.drive)
+  circle(gx,gy,9,paint.gate);circle(gx,gy,3,'white','white',0)
+  const close=Math.abs(gx-sx)<172&&Math.abs(gy-sy)<81
+  tag(places[1].road,'연세대 정문',paint.gate,close?gy<sy:gy<=height*.52)
+  if(end)tag(far?pin.pin:pin.road,pin.name,far?'#98511c':paint.drive,close?gy>=sy:py<height*.52)
+  if(end){
+    const [wx,wy,theta]=pointAt(portion),[x,y]=screen(wx,wy)
+    if(isVisible(x,y,13)){
+      circle(x,y,11,'#fff',paint.gate,2)
+      ctx.translate(x,y);ctx.rotate(theta);ctx.fillStyle=paint.gate
+      ctx.beginPath();ctx.moveTo(8,0);ctx.lineTo(-6,6);ctx.lineTo(-3,0);ctx.lineTo(-6,-6);ctx.closePath();ctx.fill()
+    }
+  }
+  ctx.restore()
+}
+function legend(){
+  const group=$('key')
+  group.replaceChildren()
+  const fields=proof?[['its','ITS match'],['plan','City plan'],['osm','OSM only']]:[['drive','Prior drive'],['pin','Pin offset']]
+  if(proposalVisible())fields.push(['revised','New plan'])
+  for(let [tone,text] of fields){
+    const item=newItem('span');item.style.setProperty('--tone',paint[tone])
+    item.append(newItem('i'),text);group.append(item)
+  }
+  $('path').setAttribute('aria-pressed',String(!proof));$('proof').setAttribute('aria-pressed',String(proof))
+}
+
+
+function played(status){
+  playing=status
+  $('play').setAttribute('aria-label',status?'Pause replay':'Play recorded drive')
+  $('action').setAttribute('href',status?'#i-pause':'#i-play')
+  if(status){last=performance.now();if(portion>=1)portion=0;requestAnimationFrame(step)}
+}
+function move(t){
+  portion=clamp(t,0,1)
+  const d=portion*pin.driven
+  set('time',end?byKM(d)+' / '+byKM(pin.driven):'At gate')
+  $('seek').value=Math.round(portion*10000)
+  $('seek').setAttribute('aria-valuetext',byKM(d)+' of '+byKM(pin.driven))
+  if(fixed){
+    let [x,y]=pointAt(portion),[u,v]=screen(x,y)
+    if(u<width*.24||u>width*.76||v<height*.3||v>height*.76)setFocus(x,y,scale)
+  }
+  renderLater()
+}
+function step(t){
+  if(!playing)return
+  let seconds=clamp(end/550,12,55)
+  move(portion+clamp(t-last,0,95)/(1000*seconds));last=t
+  if(portion>=1)played(false)
+  else requestAnimationFrame(step)
+}
+let intervention=null
+function closeRoad(){inspected=null;intervention=null;$('tip').hidden=true;renderLater()}
+function detailsAt(r,incident=null){
+  inspected=r;intervention=incident
+  set('roadname',r[3]||'Unnamed road')
+  const body=$('roadinfo')
+  body.replaceChildren()
+  const emit=s=>body.append(newItem('div','',s))
+  if(incident)emit(incident.label)
+  emit(join([r[4],r[5]+(r[5]===1?' lane':' lanes'),r[6]+' m modeled width',r[7]+' km/h model']))
+  emit('OSM '+r[2]+' · segment '+r[0])
+  emit('Largest sampled centreline offset '+Number(r[12]).toFixed(2)+' m')
+  if(r[13])emit(join(['ITS '+r[13],r[14]+' m away',r[17]&&r[17]+' in this direction',r[18]&&Number(r[18])>0&&r[18]+' km/h']))
+  emit(join([r[24]&&'OSM lanes '+r[24],r[25]&&'ITS total '+r[25],r[29]==='1'&&'Ambiguous match']))
+  emit(data.lanes.meaning[r[23]])
+  if(r[27])emit('Adjusted from '+r[28]+' · '+r[27])
+  if(r[30])emit('Lane records · '+r[30].split(' ').join(', '))
+  if(r[15])emit('Seoul plan · '+(r[16]||r[15]).split('|').join(', '))
+  if(!r[15]&&!r[13])emit('No matching ITS link or planning corridor.')
+  if(r[20]!==''){
+    if(r[21]!=='')emit('Painted line · A058_L '+r[21]+' · '+r[22]+' m setback')
+    else if(r[31])emit('Estimated line · T-Data site '+r[31]+' · '+r[22]+' m setback from the road node')
+    else if(r[32]==='crossing')emit(join(['Estimated hold',r[33]+' m','from crosswalk '+r[36]]))
+    else if(r[32])emit(join(['Estimated hold',r[33]+' m',r[32]==='acute fork'?'turning space at fork':r[32]==='cross street'?'cross street width and angle':'road width']))
+    if(r[34]!=null&&r[34]!==r[0])emit('Survey match via road '+r[34]+' · otherwise '+r[35]+' m geometric fallback')
+  }
+  for(const note of data.audit.guides[r[0]]||[])emit(note)
+  for(const site of deckMap.get(r[0])||[]){
+    const side=site[0].includes(r[0])?'upper':'lower'
+    emit(join([site[2]||'Bridge',site[7]?side+' deck':side+' road','modeled separation '+site[3].toFixed(1)+' m',site[3]<5.75?'review height':'']))
+    if(site[10]&&side==='lower'){
+      const observed=site[10][selected]
+      emit(observed==null?'No lower-road crossing recorded on this drive.':'On this drive · '+observed.toFixed(2)+' m between modeled surfaces'+(observed<5.75?' · review height':''))
+    }
+    if(site[8])emit('Adjusted from '+site[6].toFixed(1)+' m · minimum lane sample '+site[9].toFixed(1)+' m')
+  }
+  const audit=data.audit, call=audit.stops[r[0]]
+  if(audit.splits[r[0]])emit(audit.splits[r[0]])
+  if(audit.profiles[r[0]])emit('Fitted street cross section · '+audit.profiles[r[0]])
+  if(call)emit('Bus door alignment · '+call.lines.join(', ')+' · stop '+call.stops.join(', '))
+  for(const code of pin.observed){
+    const [id,name,a,b,dir,first,last,match]=audit.sites[Math.abs(code)-1]
+    if(a!==r[0]&&b!==r[0])continue
+    emit(join([name,'T-Data '+id,dir,first+' → '+last,code<0?'Approximate match':'']))
+    emit(audit.meanings[match])
+  }
+  for(const [way,clear,via] of pin.overhead||[])if(via.includes(r[0]))
+    emit('Under structure '+way+' · modeled clearance '+clear.toFixed(2)+' m')
+  const off=(pin.offsets||[]).filter(v=>v[1]===r[0])
+  if(off.length)emit(join([fmt(off.length)+' lane samples to review','greatest offset '+Math.max(...off.map(v=>v[4])).toFixed(2)+' m']))
+  const turn=pin.turn
+  if(turn)for(const [,j,a,b] of turn[3])if(a===r[0]||b===r[0])emit('Review return turn · '+j)
+  $('tip').scrollTop=0
+  $('kakaoPoint').href=placeLink([(r[8]+r[10])*.5,(r[9]+r[11])*.5],r[3])
+  $('way').href='https://www.openstreetmap.org/way/'+r[2]
+  $('tip').hidden=false;renderLater()
+}
+function inspect(x,y){
+  let [ex,ey]=world(x,y),found=null,score=26/scale
+  for(const e of route){
+    let u=e[10]-e[8],v=e[11]-e[9],a=ex-e[8],b=ey-e[9]
+    let f=clamp((a*u+b*v)/(u*u+v*v||1),0,1)
+    let d=Math.hypot(a-f*u,b-f*v)
+    if(d<=score){found=e;score=d}
+  }
+  if(found){played(false);detailsAt(found)}
+  else closeRoad()
+}
+function passes(p,q,type,district,check){
+  if((type&&type!==p.group)||(district&&p.district!==district))return false
+  if(check==='candidate'&&!p.proposal||check==='spot'&&!p.spot)return false
+  if(check==='tested'&&!p.traffic.length||check==='clean'&&!p.clean||check==='review'&&p.clean===p.traffic.length||
+     check==='pending'&&(p.clean||p.result==='local')||check==='far'&&p.gap<=150||check==='outer'&&!p.outside)return false
+  if(check==='stacked'&&!p.stacked)return false
+  if(check==='paired'&&!p.offsets?.some(v=>v[7]))return false
+  if(check==='both'&&!p.offsets?.some(v=>v[7]?.finding==='left of both estimates'))return false
+  if(check==='disagree'&&!p.pairs?.divider_outside_pair)return false
+  if(check==='paint'&&!p.offsets||check==='overhead'&&!p.overhead||check==='reversal'&&!p.turn?.[3]?.length||check==='changed'&&!p.turn?.[1])return false
+  if(check==='junction'&&!p.observed.some(k=>['unlisted','separate','lane_note'].includes(data.audit.sites[Math.abs(k)-1][7])))return false
+  for(let s of q)if(!p.terms.some(t=>t.includes(s)))return false
+  return true
+}
+function fill(){
+  const list=$('list'),next=Math.min(from+75,sorted.length),frag=document.createDocumentFragment()
+  for(;from<next;from++){
+    const i=sorted[from],p=places[i]
+    let btn=newItem('button','place'),dot=newItem('span','ico'),body=newItem('span')
+    btn.id='place'+i
+    dot.append(icon(p.group==='start'?'start':kindIcon(p.group)))
+    body.append(newItem('span','name',p.name),newItem('span','line',join([p.line||labels[p.group],p.district])))
+    btn.append(dot,body,newItem('span','dist',p.result==='local'?'At gate':byKM(p.driven)))
+    btn.addEventListener('click',()=>pick(i))
+    btn.title=join([p.name,p.alias,p.line,p.id])
+    btn.setAttribute('aria-current',String(i===selected))
+    frag.append(btn)
+  }
+  list.append(frag)
+  $('more').hidden=from>=sorted.length
+}
+function search(){
+  const q=$('search').value.trim().split(/\s+/).map(normalize).filter(Boolean)
+  const level=$('type').value,district=$('district').value,check=$('check').value
+  from=0;sorted=[]
+  let exact=[],first=[]
+  for(let i=0;i<places.length;i++){
+    const p=places[i]
+    if(!passes(p,q,level,district,check))continue
+    if(q.length===1&&p.terms.slice(0,3).includes(q[0]))exact.push(i)
+    else if(q.length&&p.terms.slice(0,3).some(t=>t.startsWith(q[0])))first.push(i)
+    else sorted.push(i)
+  }
+  sorted=exact.concat(first,sorted)
+  set('showing',fmt(sorted.length))
+  $('list').replaceChildren();$('results').scrollTop=0
+  $('empty').hidden=sorted.length>0
+  fill()
+}
+// Use the game's driveable endpoints. Never send requests on selection or playback.
+function onEarth([x,y]){
+  if(!Number.isFinite(x)||!Number.isFinite(y)||Math.abs(x)>50000||Math.abs(y)>50000)throw Error('Outside the Seoul map')
+  return [(37.574-y/111320).toFixed(7),(126.977+x/(111320*Math.cos(37.574*Math.PI/180))).toFixed(7)]
+}
+function kakaoPin(name,xy){
+  const label=[...name.replace(/[,/?#%\\\x00-\x1f]+/g,' ').replace(/\s+/g,' ').trim()].slice(0,54).join('')||'Seoul'
+  return [encodeURIComponent(label),...onEarth(xy)].join(',')
+}
+function realRoute(start,gate){
+  if(start.id===gate.id)return 'https://map.kakao.com/link/map/'+kakaoPin('연세대학교 정문',gate.road)
+  return 'https://map.kakao.com/link/by/car/'+kakaoPin(start.name,start.road)+'/'+kakaoPin('연세대학교 정문',gate.road)
+}
+function placeLink(xy,name){return 'https://map.kakao.com/link/map/'+kakaoPin(name||'Seoul',xy)}
+function setCompare(){
+  const gate=places[1]
+  if(gate.id!=='start-yonsei')throw Error('Check the gate record')
+  const url=realRoute(pin,gate)
+  const button=$('kakao')
+  button.href=url
+  button.title=(end?'Check driving directions from the game start':'View Yonsei main gate')+' in Kakao Map'
+  button.setAttribute('aria-label',button.title)
+  $('proposal').hidden=!pin.proposal
+  $('proposal').setAttribute('aria-pressed',String(Boolean(pin.proposal)))
+}
+function compareSection(){
+  article('h3','External comparison')
+  const gate=places[1]
+  article('p',end?'Kakao Map opens driving directions from the car’s road position to the same curb outside Yonsei. Its route can change with traffic.':'This is the arrival point at Yonsei.')
+  const coords=article('div',null,'coords')
+  for(const [title,xy] of [['Car',pin.road],['Yonsei',gate.road]]){
+    const line=newItem('div')
+    line.append(newItem('b',null,title),newItem('span',null,onEarth(xy).join(', ')))
+    coords.append(line)
+  }
+  const link=(name,url)=>{
+    const el=article('a',name+' ↗','realLink')
+    el.href=url;el.target='_blank';el.rel='noopener noreferrer'
+  }
+  link(end?'Kakao directions':'Yonsei on Kakao Map',realRoute(pin,gate))
+  if(end){
+    const along=pointAt(portion)
+    link('Current replay point',placeLink(along,'Seoul · '+Math.round(portion*100)+' percent'))
+    if(pin.gap>5)link('Original place pin',placeLink(pin.pin,pin.name))
+    const streets=[]
+    for(const row of route)if(row[3]&&streets.at(-1)!==row[3])streets.push(row[3])
+    if(streets.length){
+      const list=article('details',null,'evidence')
+      list.append(newItem('summary',null,'Named roads in the game'),newItem('p',null,streets.join(' → ')))
+    }
+  }
+}
+function reviewRoutes(){
+  played(false)
+  dialog('Kakao Map review')
+  article('p','Kakao Map is the only reference for real roads. Partial checks cover selected turns only. The lines here come from the game. Opening a link sends the selected locations to Kakao.')
+  article('h3',pin.name+' → 연세대 정문')
+  compareSection()
+  if(pin.proposal){
+    const d=pin.proposal
+    article('h3','Revised drive plan')
+    article('p','The dashed line shows the new game plan. The green line follows the recorded drive. The first changed point may be a split in the same street.'+(d.shifted?' The car also starts at a different position.':'')+' Planned distance change '+(d.delta>0?'+':'')+d.delta.toFixed(1)+' m.')
+    const btn=article('button','Zoom to first difference','jump')
+    btn.id='firstChange'
+    btn.onclick=()=>{
+      $('panel').close();proof=false;city=false;fixed=false;closeRoad()
+      $('proposal').setAttribute('aria-pressed','true')
+      legend();setFocus(...d.focus,1.7)
+    }
+    const at=article('a','View this point in Kakao Map ↗','realLink')
+    at.href=placeLink(d.focus,pin.name);at.target='_blank';at.rel='noopener noreferrer'
+    if(d.shifted){
+      const next=article('a','Check revised start ↗','realLink')
+      next.href=realRoute({...pin,road:d.plan[0]},places[1]);next.target='_blank';next.rel='noopener noreferrer'
+    }
+  }
+  article('h3','Review by starting district')
+  const total=data.review.reduce((n,r)=>n+r.candidate_changes,0)
+  article('p',data.has_candidate?fmt(total)+' game plans differ between builds. Choose a district to see all its routes or only its changed plans.':'Choose a district to see its routes.')
+  const list=article('div',null,'districtGrid')
+  const select=(r,changed)=>{
+    for(const key of ['type','search'])$(key).value=''
+    $('district').value=r.district==='Outside'?'':r.district
+    $('check').value=changed?'candidate':r.district==='Outside'?'outer':''
+    $('panel').close();search()
+    const index=sorted.find(i=>places[i].spot)??sorted.find(i=>places[i].group==='district')??sorted.find(i=>places[i].result!=='local')
+    if(index!==undefined)pick(index)
+    $('place'+index)?.scrollIntoView({block:'nearest'})
+  }
+  for(const r of data.review){
+    const all=newItem('button','areaChoice')
+    all.append(newItem('strong',null,r.district),newItem('span',null,fmt(r.drives)+' drives'))
+    all.onclick=()=>select(r,false)
+    list.append(all)
+    if(r.candidate_changes){
+      const changed=newItem('button','changes',fmt(r.candidate_changes)+' changed')
+      changed.setAttribute('aria-label',r.district+' · '+changed.textContent)
+      changed.onclick=()=>select(r,true)
+      list.append(changed)
+    }else list.append(newItem('span','none','—'))
+  }
+}
+function proposalVisible(){return pin.proposal&&!proof&&$('proposal').getAttribute('aria-pressed')==='true'}
+function pick(i,push=true){
+  if(!Number.isInteger(i)||i<0||i>=places.length)i=0
+  played(false);closeRoad();fixed=false
+  $('place'+selected)?.setAttribute('aria-current','false')
+  selected=i;pin=places[i]
+  $('place'+selected)?.setAttribute('aria-current','true')
+  $('sidebar').classList.remove('open')
+  if(push&&location.hash!=='#'+pin.id)location.hash=pin.id
+  decodeRoute(i)
+  setCompare()
+  routeCrossings=[...new Set(route.flatMap(r=>deckMap.get(r[0])||[]))]
+  set('badge',join([pin.district,labels[pin.group],pin.id]))
+  set('origin',pin.name);$('origin').title=pin.name
+  set('description',join([pin.alias&&pin.alias!==pin.name?pin.alias:'',pin.line,pin.outside?'Outside the city':pin.gap>150?'Offset start':null]))
+  set('km',end?km(pin.driven):'0 m')
+  set('gap',metres(pin.gap));$('gap').className=(pin.gap>150||pin.outside)?'caution':''
+  set('verified',!end?'At gate':pin.spot?'Partial':'Pending')
+  legend()
+  set('attempts',pin.traffic.length?pin.clean+' / '+pin.traffic.length:'—')
+  $('attempts').className=pin.traffic.length?(pin.clean===pin.traffic.length?'good':'caution'):''
+  $('play').disabled=$('seek').disabled=!end
+  move(0);fit(false)
+}
+function address(){const i=places.findIndex(p=>p.id===location.hash.slice(1));if(!pin||i!==selected)pick(Math.max(i,0),false)}
+function dialog(title){
+  const panel=$('panel')
+  set('panelTitle',title);$('article').replaceChildren()
+  panel.showModal();panel.scrollTop=0
+}
+const article=(tag,text,cls)=>{let item=newItem(tag,cls,text);$('article').append(item);return item}
+function moment(h){
+  let when=new Date(Date.UTC(2025,0,1,h))
+  return when.toISOString().slice(0,10)+' · '+pad(when.getUTCHours())+':00 KST'
+}
+function sectionPlot(row,amount,side){
+  const {return_offset_m:left,forward_offset_m:right,painted_divider_m:line,painted_right_m:border,
+    national_midpoint_m:mid,car_offset_m:car}=row
+  const lo=Math.min(left,line,car)-1,hi=Math.max(right,line,border,car)+1
+  const x=m=>21+(m-lo)/(hi-lo)*286
+  const parent=newItem('div','cut')
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  svg.setAttribute('viewBox','0 0 328 114')
+  svg.setAttribute('aria-hidden','true')
+  const mark=(type,attrs,str)=>{
+    const q=document.createElementNS(svg.namespaceURI,type)
+    for(const [k,v] of Object.entries(attrs))q.setAttribute(k,v)
+    if(str)q.textContent=str
+    svg.append(q)
+  }
+  const txt=(a,y,label,fill='#385651')=>mark('text',{x:x(a),y,'text-anchor':'middle',fill},label)
+  const guide=(a,b,y,stroke,w=1)=>mark('line',{x1:x(a),x2:x(b),y1:y,y2:y,stroke,'stroke-width':w})
+  const tick=(a,from,to,stroke,w=2)=>mark('line',{x1:x(a),x2:x(a),y1:from,y2:to,stroke,'stroke-width':w})
+  const green='#12634f',blue='#28659e',amber='#934717'
+  mark('rect',{x:x(line),y:28,width:Math.max(0,x(border)-x(line)),height:38,fill:'#d8e8df',rx:3})
+  guide(lo,hi,47,'#adbfba')
+  tick(line,25,68,green);tick(border,25,68,green)
+  tick(mid,25,86,blue,1.4)
+  guide(left,right,85,blue)
+  for(const n of [left,right])mark('circle',{cx:x(n),cy:85,r:3.5,fill:blue})
+  txt(mid,105,'ITS  ·  two directions',blue)
+  txt(line,18,'Divider',green)
+  if(x(border)-x(line)>66)txt(border,18,'Right',green)
+  mark('circle',{cx:x(car),cy:47,r:7,fill:amber,stroke:'white','stroke-width':2})
+  txt(car,79,'Car',amber)
+  parent.append(svg)
+  const lhs=side==='left'
+  const gap=mid-car
+  const finding=lhs?(Math.abs(gap).toFixed(2)+' m '+(gap>0?'left':'right')+' of the national midpoint.'):
+    'The right marking may be a parking restriction.'
+  const summary='Car centre '+amount.toFixed(2)+' m '+(lhs?'left of the divider. ':'beyond the right line. ')+finding
+  parent.append(newItem('p','',summary))
+  parent.append(newItem('p','source','ITS '+row.forward+' / '+row.returning+' · '+row.forward_lanes+' + '+row.return_lanes+' lanes · '+row.modeled_lanes+' modeled. The midpoint and divider differ by '+row.divider_difference_m.toFixed(2)+' m.'+(row.divider_outside_pair?' The divider falls outside both direction lines.':'')))
+  return parent
+}
+function roadReview(){
+  const proofSet=data.audit
+  const moveTo=(r,point,label)=>{
+    if(!r)return
+    played(false);$('panel').close();proof=true;legend();fixed=false
+    const xy=point||[(r[8]+r[10])/2,(r[9]+r[11])/2]
+    setFocus(...xy,point?5.1:3.7)
+    detailsAt(r,label?{point,label}:null)
+  }
+  const find=k=>route.find(r=>r[0]===k)
+  const inspect=(label,r,at,note)=>{
+    const button=newItem(r?'button':'span',r?'jump':'',label+(r?' ↗':''))
+    if(r)button.onclick=()=>moveTo(r,at,note)
+    return button
+  }
+  const collapse=(label,warning=false)=>{
+    let box=article('details',null,'evidence')
+    box.append(newItem('summary',warning?'caution':'',label))
+    return box
+  }
+  article('h3','Intersection checks')
+  const moves=pin.observed.map(k=>[proofSet.sites[Math.abs(k)-1],k>0])
+  if(!moves.length)article('p','No measured intersection matches along this drive.')
+  else{
+    const exact=moves.filter(([s])=>s[7]==='pair').length
+    const other=moves.filter(([s])=>s[7]==='movement'||s[7]==='incoming').length
+    const gaps=moves.filter(([s])=>['unlisted','separate','lane_note'].includes(s[7])).length
+    const levels=moves.length-exact-other-gaps
+    article('p',fmt(moves.length)+' observations against Seoul T-Data. '+fmt(exact)+' link both nearest lanes and '+fmt(other)+' link the same exit on a different lane.'+(levels?' Another '+fmt(levels)+' may be at different elevations.':''))
+    if(gaps)article('p',fmt(gaps)+' movements have no confirmed connection on this approach. Check the lane records before treating these as faults.','caution')
+    const listing=(items,text,warn)=>{
+      if(!items.length)return
+      let group=collapse(join([text,fmt(items.length)]),warn)
+      for(const [[site,name,a,b,dir,first,last,match],close] of items){
+        const label=join([name,'#'+site,dir,first+' → '+last,close?'':'Approximate'])
+        const item=inspect(label,find(a)||find(b),null,'Approach and exit · road segment')
+        item.title=proofSet.meanings[match]
+        group.append(item)
+        const update=proofSet.openings[site]
+        if(update&&dir===update.movement){
+          const note=newItem('p','',update.note+' ')
+          const link=newItem('a','',update.publisher+' · '+update.reported)
+          link.href=update.source
+          link.target='_blank'
+          link.rel='noopener noreferrer'
+          note.append(link)
+          group.append(note)
+        }
+      }
+    }
+    const uncertain=([v])=>['unlisted','separate','lane_note'].includes(v[7])
+    listing(moves.filter(uncertain),'Check connections',true)
+    listing(moves.filter(v=>!uncertain(v)),'Other junction observations')
+  }
+  if(pin.turn){
+    const [delta,split,before,after]=pin.turn
+    article('h3','Return turns')
+    if(delta===null)article('p','The comparison planner did not find a route from this start.')
+    else if(!split)article('p','Both planners retain a possible U-turn on this drive.')
+    else article('p','Avoiding unconfirmed U-turns changed the planned distance by '+(delta>0?'+':'')+delta.toFixed(1)+' m. The comparison route had '+before.length+' candidate reversals and this one has '+after.length+'.')
+    if(split)$('article').append(inspect('First different turn',find(split.edge)||find(split.selected),null,'The two planned routes diverge here.'))
+    for(const [id,name,a,b] of after)$('article').append(inspect(join([name,'Site '+id,'Check U-turn']),find(a)||find(b),null,'Unconfirmed U-turn on this route'))
+  }
+  article('h3','Lane markings')
+  const misses=pin.offsets||[]
+  if(pin.inside){
+    article('p',fmt(pin.inside)+' vehicle positions could be compared with a divider and road-edge markings. '+fmt(misses.length)+' were over 0.5 m beyond the estimated lane group. These lines can be older than the road model.')
+  }else article('p','No comparable set of divider and road-edge markings for this drive.')
+  if(pin.pairs?.paired_its){
+    const n=pin.pairs
+    article('p',fmt(n.paired_its)+' also have two opposing ITS road lines. At '+fmt(n.divider_within_75cm)+' positions the midpoint falls within 0.75 m of the painted divider. At '+fmt(n.divider_outside_pair)+' positions the divider falls outside the pair.')
+  }
+  if(misses.length){
+    let byEdge=new Map()
+    for(let event of misses){
+      const group=byEdge.get(event[1])||[]
+      group.push(event);byEdge.set(event[1],group)
+    }
+    if(misses.some(v=>v[7]))article('p','Each diagram shows one cross section facing forward. Green marks show the municipal lines. Blue marks show both national road lines and their midpoint. The dot is the car centre. The midpoint is an estimate.')
+    let box=collapse('Largest offset on each affected segment',true)
+    for(const [id,events] of byEdge){
+      const [sample,,x,y,amount,side,shapes]=events.reduce((a,b)=>a[4]>b[4]?a:b)
+      const r=find(id)
+      const name=r&&r[3]||'Segment '+id
+      box.append(inspect(join([name,amount.toFixed(2)+' m '+side,events.length+(events.length===1?' sample':' samples')]),r,[x,y],
+         'Car sample '+sample+' · '+amount.toFixed(2)+' m '+(side==='left'?'left of divider':'beyond right marking')+' · A058_L '+shapes.join(', ')))
+      const paired=events.filter(v=>v[7])
+      if(paired.length){
+        const v=paired.reduce((a,b)=>a[4]>b[4]?a:b)
+        if(v[0]!==sample)box.append(inspect('Largest offset with an ITS pair · '+v[4].toFixed(2)+' m',r,[v[2],v[3]],'Car sample '+v[0]+' · paired ITS check'))
+        box.append(sectionPlot(v[7],v[4],v[5]))
+      }
+    }
+  }
+  if(pin.overhead){
+    article('h3','Passing under buildings')
+    article('p','Smallest vertical gap from the road surface to the modeled underside on this drive. The building outline comes from the map. The opening height is an estimate.')
+    for(const [way,clear,ids,n] of pin.overhead){
+      const r=ids.map(find).find(Boolean)
+      $('article').append(inspect(join(['OSM '+way,clear.toFixed(2)+' m',n?'':'Interpolated']),r,null,'Structure above the road · segment view'))
+    }
+  }
+}
+function record(){
+  played(false);dialog(pin.name+' → 연세대 정문')
+  article('p',join([pin.id,labels[pin.group],pin.district,pin.line,pin.alias]))
+  article('h3',pin.outside?'Outside-city reference':'Start location')
+  article('p','The catalog pin is '+metres(pin.gap)+' from the car. '+(pin.outside?'This drive starts at a proxy in the playable area. ':'')+(pin.note?'Nearest road assessment — '+pin.note+'.':''))
+  if(!end){article('p','This entry is already at the destination. No drive was counted.');return}
+  compareSection()
+  article('h3','Recorded drive')
+  article('p','The car traveled '+km(pin.driven)+' in '+clock(pin.seconds)+' of simulated time with moving traffic off. It finished '+metres(pin.endGap)+' from the target on the road at the gate.')
+  article('p',fmt(pin.samples)+' position samples across '+fmt(route.length)+' route segments. The largest sampled distance beyond the modeled road edge was '+pin.maxGap.toFixed(2)+' m.')
+  article('p','Peak vertical difference from the modeled surface was '+pin.peakHeight.toFixed(2)+' m. '+fmt(pin.deck)+' samples were on bridge segments and '+fmt(pin.covered)+' were in covered passages.')
+  const disputed=route.filter(r=>r[23]==='review')
+  const changes=route.filter(r=>r[27])
+  const known=route.filter(r=>r[23]==='agreed'||r[23]==='one_source')
+  article('h3','Lane counts')
+  article('p',fmt(known.length)+' of '+fmt(route.length)+' segments agree with one or both map sources without a conflicting total. '+fmt(changes.length)+' segments have a documented adjustment. '+fmt(disputed.length)+' need review because both sources agree on a different count.')
+  const locate=r=>{played(false);$('panel').close();proof=true;legend();fixed=false;setFocus((r[8]+r[10])/2,(r[9]+r[11])/2,3.6);detailsAt(r)}
+  const seen=new Set()
+  for(const r of [...disputed,...changes]){
+    if(seen.has(r[2]))continue
+    seen.add(r[2])
+    article('button',join([r[3]||'OSM '+r[2],r[27]?'Adjusted':'Review','Locate ↗']),'jump').onclick=()=>locate(r)
+  }
+  const crossings=routeCrossings
+  if(crossings.length){
+    const review=crossings.filter(reviewGap)
+    const passed=crossings.flatMap(s=>s[10]?.[selected] == null ? [] : [s[10][selected]])
+    article('p',fmt(crossings.length)+' mapped bridge crossings along these links. '+(review.length?fmt(review.length)+' below the 5.75 m review threshold.':'All meet the modeled target of at least 5.75 m between surfaces.'),review.length?'caution':'')
+    if(passed.length)article('p',fmt(passed.length)+' bridge sites passed underneath on this drive. Smallest modeled road separation was '+Math.min(...passed).toFixed(2)+' m.')
+    const stacked=crossings.filter(s=>s[7]==='stacked')
+    if(stacked.length)article('p',fmt(stacked.length)+' sites have a bridge on both roads. Teal dots locate them. Heights are modeled from road order and slopes.')
+    for(const c of new Set([...review,...stacked])){
+
+      let b=article('button',join([c[2]||'Bridge',c[10]?.[selected]!=null?c[10][selected].toFixed(2)+' m driven':c[3].toFixed(1)+' m center','Locate ↗']),'jump')
+      b.onclick=()=>{$('panel').close();proof=true;legend();fixed=false;setFocus(c[4],c[5],4.2);detailsAt(route.find(r=>c[0].includes(r[0])||c[1].includes(r[0])))}
+    }
+  }
+  roadReview()
+  article('h3','Moving traffic')
+  if(!pin.traffic.length)article('p','No traffic test in this edition.')
+  for(const t of pin.traffic){
+    const [h,out,d,seconds,lights,yields,red,wait,mark,events=[]]=t
+    let trip=article('div',null,'trip')
+    trip.append(newItem('b',mark==='clean'?'good':'caution',join([moment(h),out,mark!==out?mark.replaceAll('_',' '):''])))
+    trip.append(newItem('p','',join([km(d),clock(seconds),lights+' light stops',yields+' yields','Longest wait '+Math.round(wait)+' s',red?red+' red entries':''])))
+    for(const [kind,edge,t,x,y,reason,signal,count] of events){
+      const r=route.find(v=>v[0]===edge)
+      const label=join([kind==='guard'?'Collision guard':kind==='red'?'Red entry':'Trip ended',
+        reason.replaceAll('_',' '),signal?'Signal '+signal:'',count>1?count+' ticks':'',t===null?'':clock(t)])
+      if(!r){trip.append(newItem('p','',label));continue}
+      const point=x===null||y===null?null:[x,y]
+      const btn=newItem('button','jump',label+(point?' · Locate ↗':' · See road ↗'))
+      btn.onclick=()=>{
+        $('panel').close();proof=true;legend();fixed=false
+        const focus=point||[(r[8]+r[10])/2,(r[9]+r[11])/2]
+        setFocus(...focus,5.2)
+        detailsAt(r,{point,label:join([moment(h),label,point?'Car position':'Road segment only'])})
+      }
+      trip.append(btn)
+    }
+  }
+  article('h3','Try this route in Seoul')
+  article('p','From the Seoul folder, use the local driving tool with this starting point.')
+  const cmd=article('code','python3 Tools/seoul_agent.py drive '+pin.id,'code')
+  const copy=article('button','Copy drive command','jump')
+  copy.onclick=async()=>{
+    try{await navigator.clipboard.writeText(cmd.textContent);copy.textContent='Copied'}
+    catch{
+      const text=document.createRange()
+      text.selectNodeContents(cmd);getSelection().removeAllRanges();getSelection().addRange(text)
+      copy.textContent='Selected · Press ⌘C or Ctrl+C'
+    }
+  }
+}
+
+
+function methods(){
+  played(false);dialog('Data & methods')
+  const a=data.summary,s=a.static_world,f=a.traffic,b=a.by_type.rail
+  article('p',fmt(s.arrived)+' separate drives reached the public road at Yonsei’s main gate. The gate itself is the one local entry. This edition includes '+fmt(b.total)+' rail station records and '+fmt(a.by_type.dong.total)+' neighbourhood centres across 25 districts. Transfers, entrances and nearby stops can share a name, a start or a route.')
+  article('h3','How to read the map')
+  article('p','Drive shows the controlled car in a static Unreal world. It includes the road surface, streamed tiles and collision checks. The slider follows distance along the recorded track. Playback speed is illustrative. Moving traffic has separate outcomes in each drive record.')
+  article('p','A pin identifies the catalog place. The car starts on an eligible road. Any orange dashed gap is excluded from the driven distance. '+fmt(s.starts_over_150m)+' pins are over 150 m from the car. '+fmt(s.proxies)+' entries lie beyond the playable boundary and use a nearby proxy.')
+  article('p','Vehicle positions were sampled about every '+data.step+' m and on arrival. The display simplifies each line to a tolerance of '+data.tolerance+' m, then stores points to '+data.unit+' m. The road-edge check uses the original sample positions and the modeled half-width. It measures the centre of the car.')
+  article('h3','Build data')
+  article('p','Kakao Map is the sole external road reference. The base map, lane records and traffic results describe the earlier game build. Playback follows that build. A dashed line shows the revised plan where its vertices changed. Differences between traffic recommendations alone do not establish road errors.')
+  article('p','Select Build data and click a colored road to inspect it. The lines show full directed road segments. These can extend past the start or the gate. At street scale the dashed line shows the actual trajectory.')
+  article('p','Green indicates a National ITS link matching road name, orientation and position. Violet indicates coverage by a Seoul planning polygon without an ITS match. Orange indicates an OSM road with neither match. A planning boundary alone cannot establish lane markings, access or current construction. These layers describe how the game was built.')
+  article('p','Orange circles mark reviewed bridge crossings on this route with less than 5.75 m of modeled surface separation. That check allows for a 1.25 m structure and a nominal 4.5 m clearance. Heights and approach profiles are estimates. The inventory covers a subset of crossings.')
+  article('p','Lane counts use explicit OSM tags and national ITS links matched at four or more of five points in each required direction. '+fmt(data.lanes.by_status.unmarked)+' segments lack a comparable total. '+fmt(data.lanes.by_status.conflict)+' have conflicting sources. A missing match does not imply a missing road.')
+  if(data.audit.surveyed)article('p','The bend survey moved '+fmt(data.audit.surveyed)+' road vertices. The width review uses paired municipal markings and an aerial check to separate through lanes from local parking or turning space. Select a road to see the evidence. The measurements can predate the national link records.')
+  const n=data.barCounts
+  article('p',fmt(n.paint)+' signal approaches use registered paint, '+fmt(n['lane end'])+' use Seoul lane ends, '+fmt(n.crossing)+' use crosswalks, '+fmt(n['cross street'])+' allow for the width and angle of the cross street and '+fmt(n.width)+' use approach width. '+n['acute fork']+' more use turning geometry without matching paint.')
+  article('p','For '+fmt(data.pairCount)+' bridge pairs, the layer tags establish which road is above the other. '+fmt(data.fittedPairs)+' pairs required height adjustments. Teal markers show these layered crossings. Never use these estimates for vehicle clearance.')
+  article('p','Vertical checks compare the car with the game road profile. Bridge heights and tunnel depths are estimates. The largest height difference in this edition is '+data.peakHeight.toFixed(2)+' m.')
+  article('h3','Simulated traffic')
+  article('p',fmt(f.attempts)+' attempts covered '+fmt(f.unique)+' starts with traffic. '+fmt(s.traffic_clean)+' starts had at least one clean arrival. Clean means arrival with no logged red entry or collision guard intervention. Flags preserve the original attempt, even when another run succeeds. Stopping for lights or yielding is normal.')
+  article('p','The times are scenarios on the game’s 2025 clock in Korea. The traffic, pedestrians and lights are simulated. The historical markings and model estimates can differ from present conditions. This map is for game testing.')
+  const audit=data.audit
+  article('h3','What the road checks cover')
+  article('p',fmt(audit.observations)+' intersections observed on drives through '+fmt(audit.seen)+' distinct Seoul T-Data sites. A pair means a listed link joins the nearest approach and exit lanes. A missing connection can reflect incomplete records, a neighbouring approach or a different elevation.')
+  article('p',fmt(audit.checked)+' positions on two-way sections had usable divider and side markings. Of these, '+fmt(audit.flagged)+' were more than 0.5 m left of the divider or beyond the right-side line across '+fmt(audit.affected)+' drives. The measurements use the centre of the car. Parking restrictions can stand in for road edges.')
+  article('p','The lane checks use older A058_L geometry matched to Seoul’s road marking register. Visual spot checks used VWorld imagery of unknown capture dates. Road paint, buildings and traffic rules can change.')
+  if(audit.pairs){
+    const n=audit.pairs
+    article('p',fmt(n.paired_its)+' vehicle positions match a unique, nearly parallel pair of opposing national road links of the same name. '+fmt(n.related_flags)+' flagged samples have this second comparison. The geometric midpoint and painted divider differ by at most 0.75 m at '+fmt(n.divider_within_75cm)+' positions. The divider is outside the pair at '+fmt(n.divider_outside_pair)+' positions. These counts include repeat passes. Neither source settles the legal position of a lane.')
+  }
+  article('p',fmt(audit.spans.passes)+' passes beneath '+fmt(audit.spans.structures)+' modeled structures. The smallest estimated road-to-underside gap was '+audit.spans.minimum_m.toFixed(2)+' m. Bus alignment checks cover '+fmt(audit.legs)+' service legs beside fitted stops.')
+  article('p','Junction and marking checks use the recorded no-traffic drive. Traffic trials are separate runs on the same planned road sequence. Only the selected route is driven in a turnaround comparison.')
+  article('h3','Source references')
+  for(let [text,url] of [
+    ['OpenStreetMap contributors · ODbL','https://www.openstreetmap.org/copyright'],
+    ['Korea ITS · National standard nodes and links','https://www.its.go.kr/opendata/opendataList?service=nodelink'],
+    ['Seoul · Rail stations','https://data.seoul.go.kr/dataList/OA-21232/S/1/datasetView.do'],
+    ['Seoul · Neighbourhood centres','https://data.seoul.go.kr/dataList/OA-22160/S/1/datasetView.do'],
+    ['Seoul · Bus stops','https://data.seoul.go.kr/dataList/OA-15067/A/1/datasetView.do'],
+    ['Seoul · Public bicycle stations','https://data.seoul.go.kr/dataList/OA-13252/F/1/datasetView.do?tab=F'],
+    ['Seoul · Road planning polygons','https://data.seoul.go.kr/dataList/OA-21134/S/1/datasetView.do'],
+    ['Seoul T-Data · Intersection lanes','https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=10145'],
+    ['Seoul T-Data · Connections','https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=10146'],
+    ['VWorld · Satellite reference','https://www.vworld.kr/'],
+    ['Seoul · Arrows and symbols','https://data.seoul.go.kr/dataList/OA-15536/S/1/datasetView.do'],
+    ['Seoul · Lane markings and stop lines','https://data.seoul.go.kr/dataList/OA-15537/S/1/datasetView.do']]){
+    let l=newItem('a','',text+' ↗');l.href=url;l.target='_blank';l.rel='noopener noreferrer';article('p').append(l)
+  }
+}
+const deckMap=new Map()
+let routeCrossings=[]
+function reviewGap(c){return c[3]<5.75 || (c[10]?.[selected]??Infinity)<5.75}
+function bind(){
+  const switchTo=state=>{proof=state;legend();closeRoad();renderLater()}
+  $('path').onclick=()=>switchTo(false);$('proof').onclick=()=>switchTo(true)
+  $('plus').onclick=()=>zoom(1.65);$('minus').onclick=()=>zoom(1/1.65)
+  $('fit').onclick=()=>{closeRoad();fit()};$('city').onclick=()=>{closeRoad();fit(true)}
+  $('untip').onclick=closeRoad
+  $('focus').onclick=()=>{fixed=true;city=false;let [x,y]=pointAt(portion);setFocus(x,y,Math.max(2.8,scale))}
+  $('play').onclick=()=>played(!playing)
+  $('seek').oninput=()=>{played(false);move(Number($('seek').value)/10000)}
+  $('review').onclick=reviewRoutes
+  $('proposal').onclick=()=>{
+    proof=false
+    $('proposal').setAttribute('aria-pressed',String($('proposal').getAttribute('aria-pressed')!=='true'))
+    legend();renderLater()
+  }
+  $('details').onclick=record;$('method').onclick=methods
+  $('dismiss').onclick=()=>$('panel').close()
+  $('panel').onclick=e=>{if(e.target===$('panel')){
+    const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()
+  }}
+  $('more').onclick=fill
+  $('reset').onclick=()=>{for(let k of ['type','district','check','search'])$(k).value='';search()}
+  $('browse').onclick=()=>{$('sidebar').classList.add('open');$('search').focus()}
+  $('hide').onclick=()=>$('sidebar').classList.remove('open')
+  $('search').oninput=search
+  $('search').onkeydown=e=>{if(e.key==='Enter'&&sorted.length&&!e.isComposing)pick(sorted[0])}
+  for(let k of ['type','district','check'])$(k).onchange=search
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!$('panel').open){$('sidebar').classList.remove('open');closeRoad()}
+    if(e.key==='/'&&!$('panel').open&&!['INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();$('browse').click()}
+  })
+  window.addEventListener('hashchange',address)
+  C.addEventListener('keydown',e=>{
+    if(e.key==='+'||e.key==='=')zoom(1.55)
+    else if(e.key==='-')zoom(1/1.55)
+    else if(e.key===' '&&end)played(!playing)
+    else if(e.key==='Home')fit()
+    else if(e.key==='Enter')inspect(width/2,height/2)
+    else if(e.key.startsWith('Arrow')){
+      fixed=false;city=false
+      const dx=Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft'),dy=Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp')
+      setFocus(cx+dx*48/scale,cy+dy*48/scale,scale)
+    }else return
+    e.preventDefault()
+  })
+  C.addEventListener('wheel',e=>{
+    e.preventDefault();zoom(Math.exp(clamp(-.0027*e.deltaY,-.75,.75)),e.offsetX,e.offsetY)
+  },{passive:false})
+  const held=new Map()
+  let dragged=0
+  C.onpointerdown=e=>{
+    if(e.button)return
+    C.setPointerCapture(e.pointerId)
+    held.set(e.pointerId,[e.clientX,e.clientY]);dragged=held.size>1?10:0
+    C.classList.add('dragging')
+  }
+  C.onpointermove=e=>{
+    const prior=held.get(e.pointerId)
+    if(!prior)return
+    let dx=e.clientX-prior[0],dy=e.clientY-prior[1]
+    dragged+=Math.hypot(dx,dy)
+    held.set(e.pointerId,[e.clientX,e.clientY])
+    if(held.size===2){
+      let other=Array.from(held).find(([id])=>id!==e.pointerId)[1]
+      const before=Math.hypot(other[0]-prior[0],other[1]-prior[1])
+      const after=Math.hypot(other[0]-e.clientX,other[1]-e.clientY)
+      const r=C.getBoundingClientRect()
+      if(before>1&&after>1)zoom(after/before,other[0]-r.left,other[1]-r.top)
+    }else{
+      city=false;fixed=false;setFocus(cx-dx/scale,cy-dy/scale,scale)
+    }
+  }
+  C.onpointerup=C.onpointercancel=e=>{
+    let live=held.delete(e.pointerId)
+    if(!held.size)C.classList.remove('dragging')
+    if(e.type==='pointerup'&&dragged<=4&&live)inspect(e.offsetX,e.offsetY)
+  }
+  const resizeCanvas=new ResizeObserver(resize)
+  resizeCanvas.observe($('frame'))
+}
+window.addEventListener('DOMContentLoaded',async()=>{
+  try{
+    data=await unpack('records',true);places=data.origins
+    edges=new Map((await unpack('network',true)).map(e=>[e[0],e]))
+    streets=new Int32Array(await unpack('streets',false));tracks=await unpack('tracks',false)
+    decode()
+    for(const c of data.crossings){
+      for(const k of [...c[0],...c[1]]){
+        if(!deckMap.has(k))deckMap.set(k,[])
+        deckMap.get(k).push(c)
+      }
+    }
+    for(let group of new Set(places.map(p=>p.group)))$('type').add(new Option(labels[group]||group,group))
+    for(let name of Array.from(new Set(places.map(p=>p.district).filter(Boolean))).sort())$('district').add(new Option(name,name))
+    set('summary',fmt(data.summary.static_world.arrived)+' drives · 25 districts')
+    resize();address();bind();legend();search()
+    $('place'+selected)?.scrollIntoView({block:'nearest'})
+    $('loading').hidden=true
+  }catch(err){
+    set('loading','Unable to read the local drive records. '+err.message+'. Use a recent version of Safari, Chrome or Firefox.')
+    console.error(err)
+  }
+})
+</script>
+<script type="application/octet-stream" id="records">@@RECORDS@@</script>
+<script type="application/octet-stream" id="network">@@NETWORK@@</script>
+<script type="application/octet-stream" id="streets">@@STREETS@@</script>
+<script type="application/octet-stream" id="tracks">@@TRACKS@@</script>
+</body>
+</html>

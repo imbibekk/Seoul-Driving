@@ -1,0 +1,4 @@
+﻿start,id,from_no,end,westbound_samples,status,hash,edges,planned_m,driven_m,endpoint_m,simulation_s,static_guard,vehicle_guard,walker_guard,red
+COEX west gate,3214,5,사당문화회관,4,arrived,8141127198919912827,337,9051.84,9047.74,1.158,2136.6,0,0,0,0
+Gangnam Station,2019,6,사당문화회관,3,arrived,4860462482687368249,300,7101.32,7097.02,1.151,1481.78,0,0,0,0
+Olympic Park N2,2305,10,사당문화회관,3,arrived,11468486085054998580,535,15479.45,15473.86,1.194,3444.22,0,0,0,0

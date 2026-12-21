@@ -1,28 +1,111 @@
 // A site belongs to the immutable sidewalk database. Only nearby pairs have
 // meshes, walking state and a demand-actuated signal phase.
  struct Stripe {
-  P p,u,v;double half,depth,exits[2];bool signal;int siteIndex=-1;
+  P p,u,v;double half,depth,exits[2];bool signal;int siteIndex=-1,siteRecord=-1;
+  bool actors=true,registered=false;
+  SeoulFlow::WalkClock paired;
+  double width=3.12;
+  double extra()const{return FMath::Max(0.,(width-3.12)*.5);}
  };
  TMap<FIntPoint,TArray<Stripe>> stripes;
  struct Junction {
   const Stripe* lane=nullptr;
   SeoulWalk::Crossing phase;
   SeoulWalk::Commuter legs[2];
-  int lamp=-1;
+  int lamp=-1;bool actors=false;
+  double nextRequest=0.;
+  SeoulFlow::WalkClock clock;
  };
  Junction junctions[6]{};
  int traversals=0,yieldTicks=0,occupiedFrames=0,walkCycles=0;
  P lastSearch{1.e8,1.e8};
  UProceduralMeshComponent* walkHeads=nullptr;
  bool loadZebras(){
+  if(readZebras())return true;
+  // Refuse a mixed snapshot at startup. Never run with a half-applied
+  // set of crossings, and identify the failed layer to the packager.
+  UE_LOG(LogTemp,Error,TEXT("Invalid Seoul crossing data. Check Banks, PilotWalkSites, PilotWalkLinks and the corresponding road survey."));
+  return false;
+ }
+ bool readZebras(){
   Bytes f;if(!f.load(TEXT("crossings.bin"))||f.i()!=0x53435731)return false;
-  int n=f.i();if(n<1||n>40281||f.b.Num()!=8+n*36)return false;
-  for(int i=0;i<n;i++){
-   Stripe z;z.siteIndex=i;z.p=f.point();z.u=f.point();z.v=P(-z.u.Y,z.u.X);z.half=f.f();z.depth=f.f();
-   z.exits[0]=f.f();z.exits[1]=f.f();z.signal=f.f()>1.5f;
-   if(z.p.ContainsNaN()||z.u.ContainsNaN()||FMath::Abs(z.u.SizeSquared()-1.)>.001||z.half<2.4||z.depth>13.||z.depth<=z.half)return false;
+  int n=f.i();if(n<1||n>SeoulRoads::Network::crossingRecordCount||f.b.Num()!=8+n*36)return false;
+  Bytes banks;
+  if(!banks.load(TEXT("Footways/Banks.bin"))||banks.i()!=0x46424B31||banks.i()!=n)return false;
+  int extra=banks.i();
+  if(extra<0||extra>20000||banks.b.Num()!=12+n*12+extra*40)return false;
+  Bytes walkPairs;SeoulFlow::WalkAssignment binding;
+  int linksLeft=0;
+  if(!originalRoutes&&!priorSurvey){
+   if(!walkPairs.load(TEXT("PilotWalkLinks.bin"))||walkPairs.i()!=0x314c5750)return false;
+   linksLeft=walkPairs.i();
+   if(linksLeft<1||linksLeft>n+extra||walkPairs.b.Num()!=8+40*linksLeft||
+      !binding.read(walkPairs,0,n+extra))return false;
+  }
+  Bytes records;
+  if(!records.load(TEXT("PilotWalkSites.bin"))||records.i()!=0x31575150)return false;
+  int remainingRecords=records.i();
+  if(remainingRecords<1||remainingRecords>n||records.b.Num()!=8+remainingRecords*32)return false;
+  int nextRecord=records.i();
+  groundMarks.Empty();adjustedCrossings=0;
+  int bindings=0,enabled=0;
+  for(int i=0;i<n+extra;i++){
+   auto& source=i<n?f:banks;
+   Stripe z;z.siteIndex=i;z.p=source.point();z.u=source.point();z.v=P(-z.u.Y,z.u.X);z.half=source.f();z.depth=source.f();
+   z.exits[0]=source.f();z.exits[1]=source.f();z.signal=source.f()>1.5f;
+   if(i<n){
+    int use=banks.i();if(use<0||use>1)return false;
+    z.actors=use==1;z.exits[0]=banks.f();z.exits[1]=banks.f();
+    if(i==nextRecord){
+     z.siteRecord=records.i();
+     P centre=records.point(),axis=records.point();
+     double half=records.f(),width=records.f();
+     if(!z.actors||!z.signal||z.siteRecord<0||z.siteRecord>=SeoulRoads::Network::crossingRecordCount||
+        centre.ContainsNaN()||axis.ContainsNaN()||(centre-z.p).SizeSquared()>.001*.001||
+        (axis-z.u).SizeSquared()>.0001*.0001||!(FMath::Abs(z.half-half)<.001&&FMath::Abs(width-z.width)<.001))return false;
+     if(!originalRoutes&&!priorSurvey)
+      SeoulFlow::WalkClock::fitBanks(network,z.siteRecord,z.half,z.depth);
+     nextRecord=--remainingRecords?records.i():n;
+     if(nextRecord<=i||nextRecord>n)return false;
+    }
+   }else{
+    z.registered=true;z.width=banks.f();
+   }
+   if(linksLeft&&i==binding.site){
+    z.paired=binding.bind(network,i,xy(z.p),xy(z.u),z.half,z.width);
+    if(!z.signal||!z.actors||z.paired.group<0||z.siteRecord>=0)return false;
+    if(--linksLeft&&!binding.read(walkPairs,0,n+extra))return false;
+   }
+   if(!applyCrossingFit(z))return false;
+   if(namsanActive&&i==479){
+    // One signalized crossing at the former CJ gate. The retired district
+    // marker was projected across the entire road beyond the intersection.
+    // Replace its two commuters before the active junction list is built.
+    if(!z.actors||z.signal||z.registered||z.paired.group>=0||z.siteRecord>=0||
+       (z.p-P(-11702.576,802.530)).Size()>.02||FMath::Abs(z.half-10.1)>.01)return false;
+    if(network.links.size()<=19564||network.links[19560].way!=517278694||
+       network.links[19564].way!=517278694||network.nodes[network.links[19560].b].signal!=7029||
+       network.nodes[network.links[19564].b].signal!=7029)return false;
+    int aspect=network.phase(7029,network.dir(19560));
+    if(aspect!=network.phase(7029,network.dir(19564)))return false;
+    z.p=P(SeoulReturns::gx,SeoulReturns::gy);
+    z.u=P(SeoulReturns::ux,SeoulReturns::uy);z.v=P(-z.u.Y,z.u.X);
+    z.signal=true;z.paired={7029,aspect};z.depth=11.50;z.width=SeoulReturns::width;
+   }
+   if(z.actors)enabled++;
+   if(z.p.ContainsNaN()||z.u.ContainsNaN()||FMath::Abs(z.u.SizeSquared()-1.)>.001||
+      !(z.half>=2.4&&z.depth>z.half&&z.depth<=(z.registered?28.:13.)&&z.width>=(surveyedCrossings()&&crossingFit(i)?2.4:3.1)&&z.width<60.)||
+      !FMath::IsFinite(z.exits[0]+z.exits[1]))return false;
+   if(auto* key=walkSignals.Find(i)){
+    if(!z.signal||!monitored.IsValidIndex(key->X)||(z.p-monitored[key->X].centre).Size()>54.)return false;
+    ++bindings;
+   }
    stripes.FindOrAdd(cell(z.p)).Add(z);
   }
+  if(remainingRecords||records.n!=records.b.Num()||bindings!=walkSignals.Num()||banks.n!=banks.b.Num()||f.n!=f.b.Num())return false;
+  if(linksLeft||adjustedCrossings!=(surveyedCrossings()?SeoulCrossings::count:0))return false;
+  UE_LOG(LogTemp,Display,TEXT("CROSSING_GROUND_LOADED %d"),adjustedCrossings);
+  UE_LOG(LogTemp,Display,TEXT("FOOTWAY_CROSSINGS %d active, %d registered additions"),enabled,extra);
   if(checking)UE_LOG(LogTemp,Display,TEXT("WALK_DATABASE %d tiles %d"),n,stripes.Num());
   return true;
  }
@@ -49,26 +132,36 @@
  bool openForSpawn(P p)const{
   for(auto& j:junctions)if(j.lane){
    auto& z=*j.lane;P d=p-z.p;
-   if(FMath::Abs(d|z.u)<6.4&&FMath::Abs(d|z.v)<z.depth)return false;
+   if(FMath::Abs(d|z.u)<6.4+z.extra()&&FMath::Abs(d|z.v)<z.depth)return false;
   }
   return true;
  }
- double stopBeforeStripes(P p,P dir,double ground,double speed)const{
-  double limit=1.e6;
+ double stopBeforeStripes(P p,P dir,double ground,double speed,SeoulFlow::StripeHold::Limit* stripeResult=nullptr)const{
+  SeoulFlow::StripeHold::Limit nearestStripe;
   for(auto& j:junctions)if(j.lane&&j.phase.hold()){
    auto& z=*j.lane;P d=p-z.p;
    if(d.SizeSquared()>71.*71.||FMath::Abs(ground-terrain(z.p))>4.8)continue;
-   limit=FMath::Min(limit,SeoulWalk::Crossing::gap(d|z.u,d|z.v,dir|z.u,dir|z.v,z.depth,speed,j.phase.permit()));
+   double extra=z.extra();
+   if(z.registered&&(z.p-measuredZebra).SizeSquared()<.25&&FMath::Abs(dir.X)>.82){
+    // The two incoming bars are located independently in the lane survey.
+    // Project to the actual bar on this approach and leave bumper clearance.
+    double centre=-(d|z.u)/(dir|z.u);
+    double bar=(paintLimits[dir.X>0.?1:2]-p.X)/dir.X;
+    extra=FMath::Max(extra,centre-bar+3.18-5.48);
+   }
+   const double gap=SeoulWalk::Crossing::gap(d|z.u,d|z.v,dir|z.u,dir|z.v,z.depth,speed,j.phase.permit(),extra);
+   nearestStripe.consider(gap,j.clock,z.signal,d|z.u,d|z.v,dir|z.u,dir|z.v,z.half,z.width);
   }
-  return limit;
+  if(stripeResult)*stripeResult=nearestStripe;
+  return nearestStripe.gap;
  }
  bool unoccupied(const Stripe& z)const{
   auto blocks=[&](P p,double h,double margin){
    P d=p-z.p;
-   return FMath::Abs(d|z.u)<margin&&FMath::Abs(d|z.v)<z.depth+1.&&FMath::Abs(h-terrain(z.p))<2.8;
+   return FMath::Abs(d|z.u)<margin+z.extra()&&FMath::Abs(d|z.v)<z.depth+1.&&FMath::Abs(h-terrain(z.p))<2.8;
   };
   if(service>=0)for(double x:{-3.,0.,3.})if(blocks(busP+busU*x,busZ,3.25))return false;
-  if(!car.walking&&blocks(here(),lastZ,3.82))return false;
+  if((!car.walking||runPhase==RunPhase::Ride)&&blocks(here(),lastZ,3.82))return false;
   if(car.walking&&blocks(parked,owner->CarBody->GetComponentLocation().Z*.01,3.82))return false;
   for(const auto& m:traffic)if(m.live&&blocks(m.point,m.z,3.82))return false;
   return true;
@@ -83,14 +176,14 @@
    auto* list=stripes.Find(centre+FIntPoint(i,l));if(!list)continue;
    for(const auto& z:*list){
     P d=z.p-here();
-    if(!jobStripe(z.p)&&(d.SizeSquared()>122.*122.||!free(z.p,.41)))continue;
+    if(!jobStripe(z.p)&&(!z.actors||d.SizeSquared()>122.*122.||!free(z.p,.41)))continue;
     near.Add({&z,d.Size()-.57*(d|facing)-(jobStripe(z.p)?900.:0.)});
    }
   }
   near.Sort([](const Candidate& a,const Candidate& b){return a.score<b.score;});
   for(int k=0;k<6;k++){
    auto& j=junctions[k];
-   if(j.lane&&(jobStripe(j.lane->p)||(j.lane->p-here()).SizeSquared()<151.*151.))continue;
+   if(j.lane&&(jobStripe(j.lane->p)||(j.actors&&(j.lane->p-here()).SizeSquared()<151.*151.)))continue;
    if(j.lane){
     for(int n=0;n<2;n++){auto& q=commuters[k*2+n];q.live=false;q.visible(false);}
     j=Junction{};removed=true;
@@ -100,18 +193,31 @@
     bool taken=false;
     for(auto& o:junctions)if(o.lane&&(o.lane->p-z.p).SizeSquared()<(jobStripe(z.p)?.25:23.*23.))taken=true;
     if(taken)continue;
-    for(int bank=0;bank<2;bank++){
+    bool usable=z.actors;
+    for(int bank=0;bank<2&&usable;bank++){
      P edge=z.p+z.v*(2*bank-1)*z.depth;
-     if(!jobStripe(z.p)&&(!free(edge,.46)||!free(edge+z.u*z.exits[bank],.47)))taken=true;
+     double a=FMath::Min(-.72,z.exits[bank]),h=FMath::Max(.72,z.exits[bank]);
+     int steps=FMath::CeilToInt((h-a)*2.);
+     for(int sampleIndex=0;sampleIndex<=steps;sampleIndex++){
+      P bankPoint=edge+z.u*FMath::Lerp(a,h,double(sampleIndex)/steps);
+      // A waiting person needs room beside the outer corner of a
+      // turning vehicle, even when the lane centre stops at the junction.
+      if(!clearOfTraffic(bankPoint,.67)||inReservation(bankPoint)||!free(bankPoint,.41)){usable=false;break;}
+     }
     }
-    if(taken)continue;
-    j.lane=&z;j.phase.controlled=z.signal;
+    // Retain the mission's right of way if the waiting area is obstructed.
+    // No actor can be created on an unverified landing, even during a job.
+    if(!usable&&!jobStripe(z.p))continue;
+    j.lane=&z;j.phase.controlled=z.signal;j.actors=usable;
+    j.clock=usable&&z.paired.group>=0?z.paired:usable&&(z.registered||z.siteRecord>=0)&&z.signal?
+     SeoulFlow::WalkClock::match(network,xy(z.p),xy(z.u),z.half,z.width,z.siteRecord):SeoulFlow::WalkClock{};
+    if(!usable)break;
     for(int n=0;n<2;n++){
      auto& q=commuters[2*k+n];auto& leg=j.legs[n];
      leg.start(2*n-1,z.depth,z.exits[n],1.24+.067*((k*2+n*3)%7),3.4+.61*((k+n*2)%6));
      q.p=z.p+z.u*leg.x+z.v*leg.y;
      q.u=z.u*leg.ux;q.yaw=atan2(q.u.Y,q.u.X);
-     q.blend=1.;q.pause=0.;q.delay=0.;q.live=true;
+     q.blend=1.;q.pause=0.;q.delay=0.;q.velocity=0.;q.live=true;
      q.visible(true);
     }
     break;
@@ -125,29 +231,58 @@
   for(int k=0;k<6;k++){
    auto& j=junctions[k];if(!j.lane)continue;
    active=true;auto& z=*j.lane;
-   bool pending=j.legs[0].waiting()&&j.legs[1].waiting();
-   bool complete=j.legs[0].clear()&&j.legs[1].clear();
+   bool pending=j.actors?(j.legs[0].waiting()&&j.legs[1].waiting()):jobStripe(z.p);
+   bool complete=j.actors?(j.legs[0].clear()&&j.legs[1].clear()):j.phase.elapsed>5.;
    bool empty=unoccupied(z);auto previous=j.phase.phase;
    // If queued traffic occupies the stripes throughout clearance, reopen for vehicles,
    // then retry the pending request. Never move queued walkers onto an occupied lane.
-   if((service>=0||jobStripe(z.p))&&j.phase.phase==Phase::Clear&&!empty&&j.phase.elapsed>7.){
+   if(j.phase.phase==Phase::Clear&&!empty&&j.phase.elapsed>7.){
     j.phase.phase=Phase::Drive;j.phase.elapsed=j.phase.quiet=0.;
    }
-   j.phase.step(dt,pending,empty,complete&&!keepLaneClosed(z.p));
+   if(previous!=Phase::Drive&&j.phase.phase==Phase::Drive)
+    j.nextRequest=signalClock+(z.signal?15.:8.);
+   int gate=-1;
+   if(j.actors&&fieldNow>0&&z.signal&&!jobStripe(z.p)){
+    if(auto* key=walkSignals.Find(z.siteIndex)){
+     const auto& site=monitored[key->X];
+     double delay=previous==Phase::Drive?3.6:previous==Phase::Slow?3.6-j.phase.elapsed:
+        previous==Phase::Clear?.7-j.phase.quiet:0.;
+     double needed=FMath::Max(0.,delay)+2.*z.depth/FMath::Min(j.legs[0].rate,j.legs[1].rate)+.35;
+     gate=site.packet.walking(key->Y,fieldNow,needed);
+     if(gate>=0)++governedWalks;
+     if(gate==0&&pending)++governedHolds;
+    }
+   }
+   // A simulated pedestrian call must leave a usable vehicle interval.
+   // Real controller windows and task crossings retain their own timing.
+   bool paced=!jobStripe(z.p)&&gate<0;
+   if(paced&&pending&&j.phase.phase==Phase::Drive){
+    const auto* live=j.clock.group>=0?byGroup.Find(j.clock.group):nullptr;
+    pending=j.clock.due(signalClock,j.nextRequest,live&&monitored[*live].blending,junctionClock);
+   }
+   j.phase.step(dt,pending,empty,complete&&!keepLaneClosed(z.p),gate!=0);
+   if(paced&&previous==Phase::Release&&j.phase.phase==Phase::Drive)
+    j.nextRequest=signalClock+(z.signal?15.:8.);
+   if(gate==2&&previous!=j.phase.phase&&j.phase.permit())++governedStarts;
    if(previous!=j.phase.phase&&j.phase.permit()){walkCycles++;if(!empty)occupiedFrames++;}
-   for(int n=0;n<2;n++){
+   if(j.actors)for(int n=0;n<2;n++){
     auto& leg=j.legs[n];auto& q=commuters[2*k+n];
     auto old=leg.state;
     leg.step(dt,z.depth,z.exits[0],z.exits[1],j.phase.permit());
     if(old==Stage::Traverse&&leg.state==Stage::Depart)traversals++;
     q.p=z.p+z.u*leg.x+z.v*leg.y;
     q.u=z.u*leg.ux+z.v*leg.uy;
+    // Forecast the actual move, including a short final step. Never
+    // report a resting pedestrian as walking into the next traffic lane.
+    q.velocity=dt>1.e-6?leg.metres/dt:0.;
     double goal=atan2(q.u.Y,q.u.X);
     q.yaw+=FMath::Clamp(std::remainder(goal-q.yaw,2.*PI),-dt*6.,dt*6.);
     q.phase+=leg.metres/people.clips[people.people[q.outfit].cycle].stride;
     q.blend+=(double(leg.metres>.0001)-q.blend)*(1.-exp(-dt*11.));
-    double clearance=FMath::SmoothStep(z.half-.55,z.half,FMath::Abs(leg.y));
-    q.mesh->SetWorldLocationAndRotation(pos(q.p,terrain(q.p)+.197-.086*clearance)*100.,FRotator(0,FMath::RadiansToDegrees(q.yaw),0));
+    if(pilotFleet)continue; // Only pose and mesh placement remain.
+    double clearance=FMath::SmoothStep(z.half-.07,z.depth,FMath::Abs(leg.y));
+    double floorZ=FMath::Lerp(terrain(q.p)+.197,pavementLevel(q.p)+.012,clearance);
+    q.mesh->SetWorldLocationAndRotation(pos(q.p,floorZ)*100.,FRotator(0,FMath::RadiansToDegrees(q.yaw),0));
     double d=(q.p-here()).Size();
     q.delay-=dt;
     if(!parade&&q.delay<=0&&!aerial&&(d<51.||q.mesh->WasRecentlyRendered(.2f))){
@@ -158,9 +293,10 @@
    if(j.phase.permit())code+=remainingBars(j);
    if(j.lamp!=code){changed=true;j.lamp=code;}
   }
-  if(changed||(!active&&walkHeads)){poleTimer=0.;renderCrossings();}
+  if(changed||(!active&&walkHeads)){poleTimer=0.;if(!pilotFleet)renderCrossings();}
  }
  int remainingBars(const Junction& j)const{
+  if(!j.actors)return j.phase.permit()?1:0;
   double remaining=0;
   for(const auto& q:j.legs)if(!q.clear())remaining=FMath::Max(remaining,j.lane->depth-q.y*(-q.side));
   if(keepLaneClosed(j.lane->p))remaining=FMath::Max(remaining,1.);return FMath::Clamp(FMath::CeilToInt(remaining*4./j.lane->depth),0,8);
@@ -181,7 +317,8 @@
       b.beam(Gold,p+forward*a+axis*c,forward,h+.012,.044,.044,.008);
     }
     if(!z.signal)continue;
-    P post=kerb+forward*2.52;
+    P post=kerb+forward*(2.52+z.extra());
+    if(z.registered&&!free(post,.38))continue;
     if(nativeSites)if(const auto* fixed=bankSites.Find(2*z.siteIndex+(side>0.?1:0)))post=*fixed;
     double base=terrain(post);
     b.beam(Metal,post,forward,base-.15,.145,.145,5.78);

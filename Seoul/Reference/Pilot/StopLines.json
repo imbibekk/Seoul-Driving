@@ -1,0 +1,33 @@
+{
+ "source": "Seoul OA-15537. Historical A058_L shape starts confirmed in the July 2023 inventory.",
+ "url": "https://data.seoul.go.kr/dataList/OA-15537/S/1/datasetView.do",
+ "note": "A058_L stop lines take precedence, followed by T-Data lane-end estimates and then the width model.",
+ "marks": 20409,
+ "source_stripes": 13167,
+ "approaches": 25445,
+ "matched": 3011,
+ "signals": 2209,
+ "differences_over_m": 2883,
+ "rejected": {
+  "different_road": 222,
+  "skew": 111,
+  "ambiguous": 14
+ },
+ "inventory": {
+  "OA-15537-11.xlsx": "d3056d40a251ca3c51eb8a8656a863a6c8b54f39fd3411877ff39a31bbc83792",
+  "OA-12871-5.pdf": "ca1a84cb04f9d2926f594503f6badd67399ac71c77fea01ad94a1da14cb9c010",
+  "OA-15537-9.zip": "6a930a8b70b76f6fd0e2ee5576f2ca666620396ac3653e9a7ca28bdec8a00120",
+  "Roads.json": "ea8aebbc54bd297974d8187f070da2bb9b1721c4fd4f55566bd344cd307a87a3",
+  "Shopfronts.json": "b983dcabbe28f6cd10cd123c81e2b77cbe243394c8824cc7f9e58d7ff266d855",
+  "OA-15537.csv": "b013278e1882b107f8c01ccabc28b3576534404fd5db65ea8553a5bf6df1526a",
+  "PilotStripes.bin": "db5938dbc411743132b669ad8a4b0f4d160035d826fb0d983b69ba3027c22ce4"
+ },
+ "street_archive": "2810b21b286dfa533b080d09bd1559025b87768c17c73970e3c7c0c94c870329",
+ "graph_sha256": "c56bea2fa7950b3e729c14ef7217a04e2fe092eac3585a11b23c1319d8454ae9",
+ "csv_sha256": "f333647a70da79bae404c3c2233a15ba845cfbc7d283eef42e3929d58917c45f",
+ "sha256": "99eb235a11851af507a9a0d12a3ddf070bf76f104cc5c689fbbbb32e0f8b3d66",
+ "painted_sha256": "93be345d835d00c96cdadb9b3ad36f72a81aa362b569c5a0f7991439144e1c54",
+ "lane_ends": 1520,
+ "supplemental_paint": 91,
+ "lane_ends_sha256": "2c277be4dcd91957be5701095d492854000fb62998600b566a2c88a8e2c86bad"
+}

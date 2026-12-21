@@ -1,0 +1,19 @@
+{
+  "revision": "9eba4c7b370fa43f542f35eeb05b436834c109d1",
+  "source": "NGII B2 kind 501 type 112, Seoul Metropolitan Government OA-15537 and active ID registry",
+  "note": "B2 and A058 set the pattern. Existing measured paint takes precedence. Coordinates follow the two-lane mesh. Dashes use the same 9 m repeat as other surveyed lines. Row 15613 uses a visual check of the road and the NGII survey in place of A058. No line is taken from an image.",
+  "inputs": {
+    "roads.npz": "af87f13751159ecaf97cbd6e36fce278772c18bb3cfdb0281ca1d0920066d521",
+    "marking.npz": "465829aa71299662fa724db2b09f201cfdc6a4a20c446587c293fdb11aaea670",
+    "PilotStripes.bin": "db5938dbc411743132b669ad8a4b0f4d160035d826fb0d983b69ba3027c22ce4",
+    "CurrentLines.csv": "d09de6407b406b7aa788c464ad90c8852d09eba0508ac9c30f20f9061b202ea8",
+    "Source checks.json": "3d09328be6a3f19565567b1270a02ef0514a7b526b677e77089f970de8a921e6",
+    "graph.bin": "c56bea2fa7950b3e729c14ef7217a04e2fe092eac3585a11b23c1319d8454ae9",
+    "HumpFits.csv": "4ab4f2b11ce9abc7837600854234332d6c918523831a438a005eb21e9dbfb9ef",
+    "CrosswalkPaint.csv": "e4fb70440a7fface181179a7091ac3a134d23cc375bb818f089fbdb1251e6156"
+  },
+  "segments": 84,
+  "ways": 38,
+  "districts": 14,
+  "samples": 3829
+}

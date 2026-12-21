@@ -1,0 +1,24 @@
+{
+  "b:-11_9:57": {
+    "name": "개봉로3길",
+    "type": "open street"
+  },
+  "b:-7_4:677": {
+    "name": "당산역",
+    "type": "elevated station",
+    "floor": 6.4,
+    "top": 11
+  },
+  "b:5_0:1072": {
+    "name": "마장동 축산물시장",
+    "type": "market canopy",
+    "floor": 5.4,
+    "top": 5.64
+  },
+  "b:5_-1:2411": {
+    "name": "경동시장",
+    "type": "market canopy",
+    "floor": 5.4,
+    "top": 5.64
+  }
+}

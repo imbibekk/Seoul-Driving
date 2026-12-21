@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Seoul Delivery · The Yonsei drive</title>
+<style>
+:root{--bg:#0a151b;--panel:#10222c;--muted:#a2b8c1;--ink:#f4f6f1;--line:#29404b;--sea:#72e7c8;--old:#f7a886;--blue:#95bcff;--gold:#ffda77}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{margin:auto;width:min(1450px,93vw);padding-bottom:20px}button,a{color:inherit;font:inherit}button{background:none;border:0;cursor:pointer}
+a{text-decoration:none;color:var(--sea)}a:hover{text-decoration:underline;text-underline-offset:4px}
+header,.row,.head,.foot,nav,.steps,.controls,.legend,.metrics,.stat{display:flex;align-items:center}
+header,.head,.row,.foot{justify-content:space-between;gap:16px}
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+header b{letter-spacing:-.04em;font-size:17px}header b:before{content:"";display:inline-block;transform:rotate(45deg);width:12px;height:12px;background:var(--sea);margin:0 13px 0 3px}
+header a{font-size:14px;color:#cee0e6}nav{gap:24px}h1,h2,p,figure{margin:0}
+h1{font-size:clamp(32px,3.65vw,55px);line-height:1.12;letter-spacing:-.055em;font-weight:640}
+h1 span{color:var(--sea);font-weight:400}h2{font-size:clamp(22px,2vw,30px);letter-spacing:-.04em;line-height:1.2}
+.head{padding:24px 0;align-items:flex-end}.caps{font:bold 11px/1.4 -apple-system,sans-serif;color:var(--sea);text-transform:uppercase;letter-spacing:.16em}
+.head .caps{margin-bottom:9px}.metrics{gap:clamp(15px,2.55vw,38px)}
+.stat{gap:2px;flex-direction:column;align-items:flex-start;color:var(--muted);font-size:13px}
+.stat strong{font:600 clamp(19px,2.3vw,34px)/1.1 -apple-system,sans-serif;color:var(--ink);letter-spacing:-.04em;white-space:nowrap}
+.stat:first-child strong{color:var(--sea)}
+.controls{justify-content:space-between;margin-bottom:16px;gap:16px}.switch{border:1px solid var(--line);border-radius:9px;padding:4px;display:flex;background:var(--panel)}
+.switch button{padding:8px clamp(10px,1.4vw,22px);color:#c0cfd5;font-weight:550;border-radius:5px;font-size:14px}
+.switch button[aria-pressed=true]{background:#29534f;color:#dcfff4}.switch button:hover{color:white;background:#1b3542}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#launch{background:var(--sea);color:#092b2a;font-weight:bold;padding:12px 22px;border-radius:7px}
+#launch:hover{filter:brightness(1.09)}[hidden]{display:none!important}#manual{color:var(--muted);font-size:14px}
+kbd{display:inline-block;font:500 12px/1.45 ui-monospace,monospace;color:var(--ink);border:1px solid #405761;background:#1a2b35;padding:3px 6px;border-radius:4px}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(340px,1fr);gap:16px;align-items:stretch}
+section,aside{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+section{display:flex;flex-direction:column}
+#map{flex:1 1 auto;position:relative;background:#102631;min-height:100px;aspect-ratio:1000/590;overflow:hidden}
+#map svg,#map canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+svg{user-select:none;touch-action:manipulation}svg text{fill:var(--ink);font:bold 19px -apple-system,BlinkMacSystemFont,sans-serif;paint-order:stroke;stroke:#0e202a;stroke-width:5px;stroke-linejoin:round}
+svg .town{font:500 15px -apple-system,sans-serif;letter-spacing:.13em;fill:#a5bfc8}
+svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#marks g{cursor:pointer}#marks .pin{fill:var(--bg);stroke:var(--ink);stroke-width:3}
+#marks .number{font:bold 16px -apple-system,sans-serif;stroke:none}
+#marks .active .pin,#marks g:hover .pin{fill:var(--sea);stroke:#092128}
+#marks .active .number,#marks g:hover .number{fill:#092128}
+#marks .active .label{fill:var(--sea)}
+#marks g:focus-visible .pin{stroke:var(--gold)}
+.legend{gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);font-size:13px;color:#d8e3e7;padding:15px 18px}
+.legend span,.legend label{display:flex;align-items:center;gap:7px}
+.legend b{width:20px;height:0;border-top:3px solid var(--sea)}
+.legend .tunnel{border-top:3px dashed var(--blue)}.legend .fly{border-color:var(--gold)}.legend .former{border-top:2px dashed var(--old)}
+.legend label{margin-left:auto;cursor:pointer}input{accent-color:var(--old);width:16px;height:16px;margin:0}
+aside{display:flex;flex-direction:column}#photo{width:100%;aspect-ratio:16/9;display:block;overflow:hidden;background:#0b1b23;position:relative}
+#photo img{display:block;width:100%;height:100%;object-fit:cover}
+.copy{padding:18px 20px;display:flex;flex-direction:column;flex-grow:1}
+p{color:var(--muted)}.copy h2{margin:8px 0}.copy p{color:#c2d1d7;font-size:14px;max-width:60ch}
+.steps{gap:6px;margin-top:auto;padding-top:18px}
+.steps button{background:#1e3542;color:#ccdae0;border:1px solid #334e59;min-width:30px;flex:1;height:35px;border-radius:5px;font-size:14px}
+.steps button[aria-pressed=true]{background:var(--sea);color:#082621;border-color:var(--sea);font-weight:650}
+.steps button:hover{border-color:var(--ink)}
+.foot{color:var(--muted);font-size:13px;flex-wrap:wrap;padding:18px 0}.foot p{line-height:2.3}
+details{border-top:1px solid var(--line);padding:15px 0;font-size:14px;color:var(--muted)}
+summary{cursor:pointer;color:#d9e6e8}details p{max-width:88ch;margin:10px 0}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;align-items:center}.head{gap:20px}.stat{font-size:12px}.legend{gap:15px}.head,.controls{flex-wrap:wrap}#map{flex:none}.copy{padding:14px}.steps button{min-width:23px}}
+@media(max-width:690px){header b span,nav a:last-child{display:none}header b{font-size:15px}.head{padding:20px 0 15px;gap:14px}aside{display:flex;align-items:stretch}.stat strong{font-size:22px}.metrics{gap:8vw}.legend{padding:10px;gap:9px;font-size:12px}.legend label{margin-left:0}.switch{width:100%}.switch button{flex:1;padding:8px 4px;font-size:13px}.controls{gap:10px}#launch{width:100%}#manual{font-size:13px}svg .town{display:none}svg .label{font-size:25px}svg .pin{r:19px}svg .number{font-size:23px!important}#marks .label{stroke-width:7px}.foot{gap:10px}.grid{gap:12px}.copy{padding:16px}#map{min-height:215px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<b>Seoul Delivery <span lang="ko">서울 배달</span></b>
+<nav><a href="index.html">All maps</a><a href="Footways.html">Sidewalks</a></nav>
+</header>
+<div class="head">
+<div><div class="caps" id="tripTitle"></div><h1 id="title" lang="ko"></h1></div>
+<div class="metrics" aria-live="polite">
+<div class="stat">Current GPS<strong id="current"></strong></div>
+<div class="stat">Previous GPS<strong id="prior"></strong></div>
+<div class="stat">Shorter by<strong id="saved"></strong></div>
+</div>
+</div>
+<div class="controls">
+<div class="switch" role="group" aria-label="Choose a drive">
+<button data-trip="0">To Yonsei</button><button data-trip="1">To Gwanghwamun</button><button data-trip="2">From Sajik-ro</button>
+</div>
+<button id="launch" hidden>Start this drive &nbsp; ↗</button>
+<span id="manual" hidden>To play, open <kbd id="script"></kbd> in Finder.</span>
+</div>
+<div class="grid">
+<section aria-label="Route comparison">
+<div id="map">
+<canvas width="1000" height="590" aria-hidden="true"></canvas>
+<svg viewBox="0 0 1000 590" aria-label="Six stops on the in-game route. North is up.">
+<g id="streets"></g>
+<g text-anchor="middle">
+@@SITE_3458@@
+@@SITE_3665@@
+<text class="town" x="346" y="155">서대문구</text>
+<text class="town" x="813" y="210">종로구</text>
+</g>
+<g id="paths"></g>
+<g id="marks"></g>
+<g transform="translate(46,48)" text-anchor="middle">
+<text y="-3" style="font-size:15px">N</text>
+<polygon points="0,5 9,30 0,25 -9,30" fill="#c9dbe1"/>
+</g>
+<g transform="translate(37,544)"><path d="M0,0V8H94.34V0" stroke="#c9dbe1" stroke-width="2.5"/><text x="47" y="-6" style="font-size:16px" text-anchor="middle">500 m</text></g>
+</svg>
+</div>
+<div class="legend">
+<span><b></b>Road</span><span><b class="tunnel"></b>Tunnel</span><span><b class="fly"></b>Flyover</span>
+<label><input type="checkbox" id="priorToggle" checked><b class="former"></b>Previous GPS</label>
+</div>
+</section>
+<aside aria-label="Game views">
+<a id="photo" title="Open the full game view"><img id="scene" alt=""></a>
+<div class="copy">
+<div aria-live="polite">
+<div class="row"><div id="step" class="caps"></div><div id="distance" class="caps"></div></div>
+<h2 id="street"></h2>
+<p id="tip"></p>
+</div>
+<div class="steps" role="group" aria-label="View another stop"></div>
+</div>
+</aside>
+</div>
+<div class="foot">
+<p><kbd>W A S D</kbd> Drive &nbsp; <kbd>F7</kbd> Yonsei &nbsp; <kbd>⇧ F7</kbd> Gwanghwamun &nbsp; <kbd>T</kbd> Cancel GPS</p>
+<p>In-game distances · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
+</div>
+<details>
+<summary>Where the routes come from</summary>
+<p>These lines follow the game’s GPS on the earlier and current road maps. The older map skipped the tunnel links. Restoring their entrances and exits lets you stay on the same route over the two flyovers. The numbered points mark the ends of the trip and the centres of the four structures. Each preview is a nearby view from the Mac game.</p>
+<p>The route ends on the public road by Yonsei’s main gate. The university walk is closed to through traffic in the game. Road heights are fitted to the terrain. These previews and GPS lines are for play only.</p>
+<p><a href="Yonsei.geojson" download>Six GPS paths in GeoJSON</a> &nbsp; · &nbsp; <a href="../Seoul/Connections.md">Source records and tests</a> &nbsp; · &nbsp; <a href="https://www.its.go.kr/opendata/opendataList?service=nodelink">National road network</a> &nbsp; · &nbsp; <a href="https://www.data.go.kr/data/15081955/fileData.do">Tunnel inventory</a> &nbsp; · &nbsp; <a href="https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=10144">Seoul junctions</a></p>
+</details>
+</main>
+<script>
+'use strict';
+const data=@@DATA@@;
+const $=id=>document.getElementById(id);
+const buttons=[...document.querySelectorAll('[data-trip]')];
+const app=window.webkit?.messageHandlers?.seoul;
+const trips=[
+ ['광화문','연세대 정문','Gwanghwamun to Yonsei','yonsei','Yonsei.command'],
+ ['연세대 정문','광화문','Yonsei to Gwanghwamun','return','Return.command'],
+ ['사직로','연세대 정문','Sajik-ro to Yonsei','sajik-gate','Sajik to Yonsei.command']
+];
+const names=['광화문','사직터널','현저고가도로','금화터널','봉원고가도로','연세대 정문'];
+const captions=[
+ ['Start facing the palace. At the junction in about 70 m, turn left onto Sajik-ro and follow the mint GPS line.',
+  'Follow the westbound bore through the hillside. Stay on the marked carriageway as the lanes split.',
+  'Stay on the elevated road over Tongil-ro. The street underneath crosses on a different level.',
+  'Keep following the tunnel through the hill. The two directions have separate road surfaces.',
+  'Follow the elevated lanes toward Sinchon. The surface streets run alongside the deck before it comes back down.',
+  'Follow Seongsan-ro to the marked junction. The destination is on the public road beside the gate.'],
+ ['Start on the eastbound side of Seongsan-ro. Follow the GPS toward the raised lanes ahead.',
+  'Follow the ramp across the junction and stay on the elevated carriageway toward Geumhwa Tunnel.',
+  'Use the eastbound bore. The route continues through the hill toward Dongnimmun.',
+  'Stay on the deck above Tongil-ro and follow the bend toward Sajik Tunnel.',
+  'Continue through the eastbound passage. Follow Sajik-ro past Gyeongbokgung Station.',
+  'The route finishes near the palace at the Gwanghwamun junction.']
+];
+const moves=[[0,-38,'middle'],[25,34,'start'],[-16,-37,'middle'],[-5,-36,'middle'],[30,12,'start'],[-14,-34,'middle']];
+const mode=location.hash.slice(1);
+let selected=0,stop=0;
+function drawBase(){
+ const ctx=document.querySelector('canvas').getContext('2d'), relief=data.relief;
+ const layer=document.createElement('canvas');
+ layer.width=relief[0].length;layer.height=relief.length;
+ const pen=layer.getContext('2d');
+ relief.forEach((row,y)=>row.forEach((e,x)=>{
+  const rise=Math.min(Math.max(e-6,0)/175,1);
+  const lit=Math.max(-7,Math.min(12,(row[Math.max(x-1,0)]-row[Math.min(x+1,row.length-1)]+relief[Math.max(y-1,0)][x]-relief[Math.min(y+1,relief.length-1)][x])*.8));
+  pen.fillStyle='rgb('+[15+lit+rise*7,35+lit+rise*31,45+lit+rise*11].join(',')+')';
+  pen.fillRect(x,y,1,1);
+ }));
+ ctx.drawImage(layer,0,0,1000,590);
+ $('streets').innerHTML=data.roads.map((d,i)=>'<path d="'+d+'" stroke="'+['#253c46','#314955','#465e67'][i]+'" stroke-width="'+[.9,1.6,2.8][i]+'"/>').join('');
+}
+function chooseTrip(i){
+ selected=i;
+ const item=trips[i],r=data.routes[i], km=m=>(m/1000).toFixed(2)+' km';
+ buttons.forEach((el,n)=>el.setAttribute('aria-pressed',String(n===i)));
+ $('tripTitle').textContent=item[2];
+ $('title').innerHTML=item[0]+' <span>→</span> '+item[1];
+ $('script').textContent=item[4];
+ $('current').textContent=km(r.metres);
+ $('prior').textContent=km(r.earlier);
+ $('saved').textContent=km(r.earlier-r.metres);
+ $('paths').innerHTML='<path id="former" d="'+r.former+'" stroke="var(--old)" stroke-width="4" stroke-dasharray="8 8"/>'+
+ '<path d="'+r.path+'" stroke="#091a21" stroke-width="11"/><path d="'+r.path+'" stroke="var(--sea)" stroke-width="6"/>'+
+ r.spans.map(([kind,d])=>kind===2?'<path d="'+d+'" stroke="var(--gold)" stroke-width="6"/>':
+ '<path d="'+d+'" stroke="#192b42" stroke-width="7"/><path d="'+d+'" stroke="var(--blue)" stroke-width="6" stroke-dasharray="5 8"/>').join('');
+ toggle();
+ $('marks').innerHTML=r.where.map(([x,y],n)=>{
+  const j=i===1?5-n:n, [dx,dy,anchor]=moves[j], label=nameAt(n);
+  return '<g role="button" tabindex="0" transform="translate('+x+','+y+')" aria-label="'+label+'"><circle r="27" fill="transparent"/>'+
+  '<circle r="15" class="pin"/><text class="number" y="5.5" text-anchor="middle">'+(n+1)+'</text>'+
+  '<text class="label" x="'+dx+'" y="'+dy+'" text-anchor="'+anchor+'">'+label+'</text></g>';
+ }).join('');
+ [...$('marks').children].forEach((el,n)=>{
+  el.onclick=()=>showStop(n);
+  el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();showStop(n)}};
+ });
+ document.querySelector('.steps').innerHTML='<button aria-label="Previous view">←</button>'+
+ r.shots.map((_,n)=>'<button aria-label="'+nameAt(n)+'">'+(n+1)+'</button>').join('')+'<button aria-label="Next view">→</button>';
+ [...document.querySelector('.steps').children].forEach((el,n)=>el.onclick=()=>showStop(n===0?(stop+5)%6:n===7?(stop+1)%6:n-1));
+ showStop(0);
+}
+function nameAt(n){return selected===2&&n===0?'사직로':names[selected===1?5-n:n]}
+function showStop(n){
+ stop=n;
+ const r=data.routes[selected],file='Drive_'+String(r.shots[n]).padStart(2,'0')+'.png';
+ $('photo').href=file;
+ $('scene').src=file;
+ $('scene').alt='In-game view near '+nameAt(n);
+ $('step').textContent='Game view 0'+(n+1)+' / 06';
+ $('distance').textContent=n===0?'Start':n===5?'Finish':(r.stations[n]/1000).toFixed(2)+' km';
+ $('street').textContent=nameAt(n);
+ $('tip').textContent=selected===2&&n===0?'Start just west of Gwanghwamun at the junction with Hyoja-ro. Follow Sajik-ro toward the tunnel.':captions[selected===1?1:0][n];
+ [...$('marks').children].forEach((el,i)=>{el.setAttribute('aria-pressed',String(i===n));el.classList.toggle('active',i===n)});
+ [...document.querySelector('.steps').children].slice(1,-1).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n)));
+}
+function toggle(){$('former').style.display=$('priorToggle').checked?'':'none'}
+$('priorToggle').onchange=toggle;
+buttons.forEach((el,n)=>el.onclick=()=>chooseTrip(n));
+$('launch').hidden=!app;$('manual').hidden=!!app;
+$('launch').onclick=()=>app?.postMessage([trips[selected][3]]);
+drawBase();
+chooseTrip(Math.max(0,trips.findIndex(t=>t[3]===mode)));
+</script>
+</body>
+</html>

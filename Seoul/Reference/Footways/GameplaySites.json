@@ -1,0 +1,1427 @@
+[
+  {
+    "name": "Dobong-gu",
+    "cases": [
+      {
+        "legacy": 91437,
+        "road": "도봉로",
+        "point": [
+          5027.31,
+          -8162.31
+        ],
+        "heading": 2.0152086866871146,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 10,
+        "score": 10.85
+      },
+      {
+        "legacy": 103101,
+        "road": "마들로",
+        "point": [
+          6720.75,
+          -9067.5
+        ],
+        "heading": -1.836517143062991,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 8,
+        "score": 10.066666666666666
+      },
+      {
+        "legacy": 95624,
+        "road": "도봉로",
+        "point": [
+          5744.3,
+          -9705.77
+        ],
+        "heading": -1.3436444686156128,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 10,
+        "score": 7.25
+      },
+      {
+        "legacy": 105407,
+        "road": "마들로",
+        "point": [
+          6791.01,
+          -7523.71
+        ],
+        "heading": 1.5290098343041603,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 4,
+        "score": 7.033333333333333
+      }
+    ]
+  },
+  {
+    "name": "Dongdaemun-gu",
+    "cases": [
+      {
+        "legacy": 95193,
+        "road": "천호대로",
+        "point": [
+          5220.13,
+          -5.45
+        ],
+        "heading": 3.1122851056549985,
+        "painted": true,
+        "no_sidewalk": true,
+        "nearby_routes": 25,
+        "score": 15.725
+      },
+      {
+        "legacy": 87852,
+        "road": "천호대로",
+        "point": [
+          4794.95,
+          3.97
+        ],
+        "heading": 3.127075876832134,
+        "painted": false,
+        "no_sidewalk": true,
+        "nearby_routes": 28,
+        "score": 11.1
+      },
+      {
+        "legacy": 95185,
+        "road": "천호대로",
+        "point": [
+          5040.0,
+          0.42
+        ],
+        "heading": 3.1361411707725226,
+        "painted": false,
+        "no_sidewalk": true,
+        "nearby_routes": 18,
+        "score": 9.85
+      },
+      {
+        "legacy": 95178,
+        "road": "천호대로",
+        "point": [
+          5116.1,
+          -2.33
+        ],
+        "heading": 3.101223462317032,
+        "painted": false,
+        "no_sidewalk": true,
+        "nearby_routes": 24,
+        "score": 9.6
+      }
+    ]
+  },
+  {
+    "name": "Dongjak-gu",
+    "cases": [
+      {
+        "legacy": 20426,
+        "road": "상도로",
+        "point": [
+          -1806.16,
+          9039.07
+        ],
+        "heading": 1.4857204106477613,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 17,
+        "score": 13.125
+      },
+      {
+        "legacy": 34709,
+        "road": "봉천로",
+        "point": [
+          -4780.83,
+          9356.18
+        ],
+        "heading": 0.12381497524691712,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 14,
+        "score": 12.75
+      },
+      {
+        "legacy": 54901,
+        "road": "동작대로",
+        "point": [
+          516.19,
+          8669.95
+        ],
+        "heading": 1.6944262036031557,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 7,
+        "score": 11.875
+      },
+      {
+        "legacy": 19981,
+        "road": "양녕로",
+        "point": [
+          -1865.95,
+          6744.56
+        ],
+        "heading": -0.7436600091878195,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 14,
+        "score": 8.75
+      }
+    ]
+  },
+  {
+    "name": "Eunpyeong-gu",
+    "cases": [
+      {
+        "legacy": 38056,
+        "road": "통일로",
+        "point": [
+          -5407.58,
+          -7510.59
+        ],
+        "heading": 1.2430944413693923,
+        "painted": false,
+        "no_sidewalk": true,
+        "nearby_routes": 4,
+        "score": 8.1
+      },
+      {
+        "legacy": 30608,
+        "road": "통일로",
+        "point": [
+          -4481.63,
+          -4541.91
+        ],
+        "heading": -2.253312528424859,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 2,
+        "score": 7.85
+      },
+      {
+        "legacy": 47617,
+        "road": "수색로",
+        "point": [
+          -7876.46,
+          -1401.55
+        ],
+        "heading": -2.3371792263857474,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 12,
+        "score": 7.5
+      },
+      {
+        "legacy": 47619,
+        "road": "수색로",
+        "point": [
+          -7743.39,
+          -1260.69
+        ],
+        "heading": -2.362623379946761,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 10,
+        "score": 7.25
+      }
+    ]
+  },
+  {
+    "name": "Gangbuk-gu",
+    "cases": [
+      {
+        "legacy": 83116,
+        "road": "덕릉로",
+        "point": [
+          4008.87,
+          -6750.51
+        ],
+        "heading": 3.0563041762322514,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 10,
+        "score": 4.316666666666666
+      },
+      {
+        "legacy": 97755,
+        "road": "오현로",
+        "point": [
+          5084.34,
+          -4750.74
+        ],
+        "heading": -0.5001456324848198,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 2,
+        "score": 4.316666666666666
+      },
+      {
+        "legacy": 89104,
+        "road": "도봉로",
+        "point": [
+          4694.37,
+          -3992.68
+        ],
+        "heading": -1.6221606272285556,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 12,
+        "score": 4.1
+      },
+      {
+        "legacy": 90470,
+        "road": "도봉로",
+        "point": [
+          4102.4,
+          -6886.32
+        ],
+        "heading": -1.1828014287541493,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 15,
+        "score": 3.4749999999999996
+      }
+    ]
+  },
+  {
+    "name": "Gangdong-gu",
+    "cases": [
+      {
+        "legacy": 62659,
+        "road": "강동대로",
+        "point": [
+          12643.44,
+          5183.47
+        ],
+        "heading": -2.6717733309308573,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 4,
+        "score": 11.5
+      },
+      {
+        "legacy": 68158,
+        "road": "천호대로",
+        "point": [
+          14276.57,
+          4462.91
+        ],
+        "heading": -2.8720598709449785,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 22,
+        "score": 6.75
+      },
+      {
+        "legacy": 68360,
+        "road": "강동대로",
+        "point": [
+          14386.69,
+          6154.55
+        ],
+        "heading": -2.633939840260998,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 4,
+        "score": 6.5
+      },
+      {
+        "legacy": 69633,
+        "road": "천호대로",
+        "point": [
+          15445.63,
+          4000.12
+        ],
+        "heading": 2.6578425048040453,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 20,
+        "score": 6.5
+      }
+    ]
+  },
+  {
+    "name": "Gangnam-gu",
+    "cases": [
+      {
+        "legacy": 93521,
+        "road": "학동로",
+        "point": [
+          4529.88,
+          6764.25
+        ],
+        "heading": 2.759415181345572,
+        "painted": true,
+        "no_sidewalk": true,
+        "nearby_routes": 9,
+        "score": 14.725
+      },
+      {
+        "legacy": 107765,
+        "road": "영동대로",
+        "point": [
+          6858.72,
+          5535.89
+        ],
+        "heading": 1.2406117421391953,
+        "painted": true,
+        "no_sidewalk": true,
+        "nearby_routes": 5,
+        "score": 14.625
+      },
+      {
+        "legacy": 93730,
+        "road": "학동로",
+        "point": [
+          4385.24,
+          6818.42
+        ],
+        "heading": -0.3616382782581849,
+        "painted": true,
+        "no_sidewalk": true,
+        "nearby_routes": 8,
+        "score": 14.6
+      },
+      {
+        "legacy": 93514,
+        "road": "학동로",
+        "point": [
+          4123.83,
+          6922.25
+        ],
+        "heading": 2.7772662059357196,
+        "painted": true,
+        "no_sidewalk": true,
+        "nearby_routes": 7,
+        "score": 14.475
+      }
+    ]
+  },
+  {
+    "name": "Gangseo-gu",
+    "cases": [
+      {
+        "legacy": 12883,
+        "road": "남부순환로",
+        "point": [
+          -14602.39,
+          2030.64
+        ],
+        "heading": -2.384002693844315,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 7,
+        "score": 12.875
+      },
+      {
+        "legacy": 13581,
+        "road": "개화동로",
+        "point": [
+          -15158.56,
+          704.88
+        ],
+        "heading": -1.844934612418334,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 6,
+        "score": 12.816666666666666
+      },
+      {
+        "legacy": 5416,
+        "road": "강서로",
+        "point": [
+          -11838.8,
+          3986.95
+        ],
+        "heading": 1.2203702071577005,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 12,
+        "score": 12.566666666666666
+      },
+      {
+        "legacy": 13185,
+        "road": "개화동로",
+        "point": [
+          -15367.61,
+          -57.76
+        ],
+        "heading": -1.990183312934963,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 12,
+        "score": 12.5
+      }
+    ]
+  },
+  {
+    "name": "Geumcheon-gu",
+    "cases": [
+      {
+        "legacy": 33177,
+        "road": "호암로",
+        "point": [
+          -4960.68,
+          13546.54
+        ],
+        "heading": -1.3782107057009285,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 12,
+        "score": 11.566666666666666
+      },
+      {
+        "legacy": 48115,
+        "road": "남부순환로",
+        "point": [
+          -7929.55,
+          10329.36
+        ],
+        "heading": -2.1665045747726284,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 9,
+        "score": 11.125
+      },
+      {
+        "legacy": 45139,
+        "road": "시흥대로",
+        "point": [
+          -6450.65,
+          14311.88
+        ],
+        "heading": -1.6283985562668861,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 19,
+        "score": 6.375
+      },
+      {
+        "legacy": 48458,
+        "road": "안양천로",
+        "point": [
+          -7469.79,
+          13430.1
+        ],
+        "heading": 1.0867770221954889,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 9,
+        "score": 6.191666666666666
+      }
+    ]
+  },
+  {
+    "name": "Guro-gu",
+    "cases": [
+      {
+        "legacy": 1927,
+        "road": "경인로",
+        "point": [
+          -9321.45,
+          8354.31
+        ],
+        "heading": 0.2245007475388747,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 12,
+        "score": 13.5
+      },
+      {
+        "legacy": 1940,
+        "road": "경인로",
+        "point": [
+          -9150.87,
+          8333.61
+        ],
+        "heading": -0.5778350696939047,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 9,
+        "score": 7.725
+      },
+      {
+        "legacy": 2012,
+        "road": "남부순환로",
+        "point": [
+          -9224.7,
+          9130.36
+        ],
+        "heading": -2.850809325854471,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 7,
+        "score": 6.941666666666666
+      },
+      {
+        "legacy": 2019,
+        "road": "구일로",
+        "point": [
+          -9069.77,
+          9175.41
+        ],
+        "heading": 1.13802992077628,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 15,
+        "score": 6.941666666666666
+      }
+    ]
+  },
+  {
+    "name": "Gwanak-gu",
+    "cases": [
+      {
+        "legacy": 22179,
+        "road": "관악로",
+        "point": [
+          -2392.69,
+          11840.49
+        ],
+        "heading": -0.6070411121959574,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 7,
+        "score": 14.475
+      },
+      {
+        "legacy": 34680,
+        "road": "봉천로",
+        "point": [
+          -4157.42,
+          9516.85
+        ],
+        "heading": -2.6138790519014687,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 9,
+        "score": 13.125
+      },
+      {
+        "legacy": 22203,
+        "road": "관악로",
+        "point": [
+          -2223.59,
+          11672.66
+        ],
+        "heading": 1.963885891198662,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 6,
+        "score": 12.35
+      },
+      {
+        "legacy": 22101,
+        "road": "관악로",
+        "point": [
+          -2161.54,
+          10833.12
+        ],
+        "heading": 1.412985526532832,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 10,
+        "score": 10.85
+      }
+    ]
+  },
+  {
+    "name": "Gwangjin-gu",
+    "cases": [
+      {
+        "legacy": 123478,
+        "road": "아차산로",
+        "point": [
+          9889.18,
+          4019.05
+        ],
+        "heading": -0.2798231419885983,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 19,
+        "score": 13.441666666666666
+      },
+      {
+        "legacy": 117318,
+        "road": "천호대로",
+        "point": [
+          8753.03,
+          1732.48
+        ],
+        "heading": -2.676330195205845,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 14,
+        "score": 11.75
+      },
+      {
+        "legacy": 123490,
+        "road": "자양로",
+        "point": [
+          9491.9,
+          4464.91
+        ],
+        "heading": -1.9008469432029358,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 13,
+        "score": 11.225
+      },
+      {
+        "legacy": 117325,
+        "road": "동일로",
+        "point": [
+          8459.6,
+          1795.81
+        ],
+        "heading": 1.9849042967776538,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 11,
+        "score": 10.975
+      }
+    ]
+  },
+  {
+    "name": "Jongno-gu",
+    "cases": [
+      {
+        "legacy": 14043,
+        "road": "사직로",
+        "point": [
+          -273.0,
+          -199.0
+        ],
+        "heading": -3.018,
+        "painted": false,
+        "no_sidewalk": true,
+        "nearby_routes": 13,
+        "score": 11.225
+      },
+      {
+        "legacy": 52408,
+        "road": "율곡로",
+        "point": [
+          402.36,
+          -194.3
+        ],
+        "heading": -2.972576356060392,
+        "painted": true,
+        "no_sidewalk": true,
+        "nearby_routes": 19,
+        "score": 15.975
+      },
+      {
+        "legacy": 52384,
+        "road": "사직로",
+        "point": [
+          192.88,
+          -200.9
+        ],
+        "heading": 2.9902903796526865,
+        "painted": false,
+        "no_sidewalk": true,
+        "nearby_routes": 19,
+        "score": 13.975
+      },
+      {
+        "legacy": 18056,
+        "road": "통일로",
+        "point": [
+          -1139.42,
+          602.28
+        ],
+        "heading": -2.1013039957614015,
+        "painted": true,
+        "no_sidewalk": true,
+        "nearby_routes": 10,
+        "score": 13.316666666666666
+      }
+    ]
+  },
+  {
+    "name": "Jung-gu",
+    "cases": [
+      {
+        "legacy": 73453,
+        "road": "퇴계로",
+        "point": [
+          1229.06,
+          1438.53
+        ],
+        "heading": 0.16140605028718966,
+        "painted": true,
+        "no_sidewalk": true,
+        "nearby_routes": 26,
+        "score": 16.85
+      },
+      {
+        "legacy": 77250,
+        "road": "장충단로",
+        "point": [
+          2875.55,
+          605.03
+        ],
+        "heading": 2.047073377356332,
+        "painted": true,
+        "no_sidewalk": true,
+        "nearby_routes": 18,
+        "score": 16.25
+      },
+      {
+        "legacy": 53061,
+        "road": "을지로",
+        "point": [
+          997.24,
+          872.67
+        ],
+        "heading": 3.104799143559984,
+        "painted": true,
+        "no_sidewalk": true,
+        "nearby_routes": 5,
+        "score": 16.225
+      },
+      {
+        "legacy": 15001,
+        "road": "통일로",
+        "point": [
+          -504.34,
+          1586.27
+        ],
+        "heading": 1.0793906451789723,
+        "painted": true,
+        "no_sidewalk": true,
+        "nearby_routes": 8,
+        "score": 15.0
+      }
+    ]
+  },
+  {
+    "name": "Jungnang-gu",
+    "cases": [
+      {
+        "legacy": 119401,
+        "road": "사가정로",
+        "point": [
+          9026.78,
+          -819.14
+        ],
+        "heading": -0.25066162241199946,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 31,
+        "score": 13.35
+      },
+      {
+        "legacy": 56324,
+        "road": "상봉로",
+        "point": [
+          10223.79,
+          -2574.34
+        ],
+        "heading": -1.669284374333137,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 16,
+        "score": 11.066666666666666
+      },
+      {
+        "legacy": 56739,
+        "road": "용마산로",
+        "point": [
+          10899.62,
+          -3030.05
+        ],
+        "heading": -1.5694646465195157,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 12,
+        "score": 10.566666666666666
+      },
+      {
+        "legacy": 115097,
+        "road": "망우로",
+        "point": [
+          8909.54,
+          -2272.5
+        ],
+        "heading": -0.3203087051348607,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 22,
+        "score": 6.35
+      }
+    ]
+  },
+  {
+    "name": "Mapo-gu",
+    "cases": [
+      {
+        "legacy": 19021,
+        "road": "마포대로",
+        "point": [
+          -1942.7,
+          2668.83
+        ],
+        "heading": 1.9711239879951108,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 12,
+        "score": 13.5
+      },
+      {
+        "legacy": 27176,
+        "road": "서강로",
+        "point": [
+          -3745.16,
+          2263.17
+        ],
+        "heading": 2.4751798615296043,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 16,
+        "score": 12.0
+      },
+      {
+        "legacy": 27168,
+        "road": "서강로",
+        "point": [
+          -3994.62,
+          2841.57
+        ],
+        "heading": -1.313386978116811,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 12,
+        "score": 11.5
+      },
+      {
+        "legacy": 18339,
+        "road": "신촌로",
+        "point": [
+          -1829.39,
+          1848.82
+        ],
+        "heading": -3.0599695555070032,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 9,
+        "score": 11.125
+      }
+    ]
+  },
+  {
+    "name": "Nowon-gu",
+    "cases": [
+      {
+        "legacy": 116424,
+        "road": "동일로",
+        "point": [
+          8050.9,
+          -6883.73
+        ],
+        "heading": -1.9397810417156978,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 18,
+        "score": 13.85
+      },
+      {
+        "legacy": 111298,
+        "road": "동일로",
+        "point": [
+          7747.08,
+          -7740.43
+        ],
+        "heading": -1.8907907687207752,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 17,
+        "score": 11.725
+      },
+      {
+        "legacy": 116354,
+        "road": "동일로",
+        "point": [
+          8359.4,
+          -6030.54
+        ],
+        "heading": -1.965120320984575,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 15,
+        "score": 11.475
+      },
+      {
+        "legacy": 121282,
+        "road": "화랑로",
+        "point": [
+          10000.75,
+          -5493.34
+        ],
+        "heading": 1.9705941672009468,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 19,
+        "score": 8.975
+      }
+    ]
+  },
+  {
+    "name": "Seocho-gu",
+    "cases": [
+      {
+        "legacy": 106641,
+        "road": "헌릉로",
+        "point": [
+          6093.24,
+          12342.67
+        ],
+        "heading": -2.49255464541726,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 10,
+        "score": 13.25
+      },
+      {
+        "legacy": 86988,
+        "road": "서초대로",
+        "point": [
+          3362.34,
+          8892.72
+        ],
+        "heading": -0.37234867690407025,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 9,
+        "score": 11.725
+      },
+      {
+        "legacy": 74640,
+        "road": "신반포로",
+        "point": [
+          1214.92,
+          8000.53
+        ],
+        "heading": 2.882945870626691,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 13,
+        "score": 11.225
+      },
+      {
+        "legacy": 78218,
+        "road": "남부순환로",
+        "point": [
+          2204.55,
+          11000.25
+        ],
+        "heading": 2.607263865208107,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 13,
+        "score": 10.625
+      }
+    ]
+  },
+  {
+    "name": "Seodaemun-gu",
+    "cases": [
+      {
+        "legacy": 18013,
+        "road": "통일로",
+        "point": [
+          -1487.71,
+          192.02
+        ],
+        "heading": 0.9519867123213319,
+        "painted": false,
+        "no_sidewalk": true,
+        "nearby_routes": 21,
+        "score": 13.691666666666666
+      },
+      {
+        "legacy": 31833,
+        "road": "연희로",
+        "point": [
+          -4075.59,
+          807.56
+        ],
+        "heading": -0.9974769073683908,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 14,
+        "score": 10.816666666666666
+      },
+      {
+        "legacy": 18408,
+        "road": "신촌로",
+        "point": [
+          -1830.31,
+          1845.98
+        ],
+        "heading": -0.008310990995844515,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 9,
+        "score": 10.725
+      },
+      {
+        "legacy": 18397,
+        "road": "서소문로",
+        "point": [
+          -1320.67,
+          1652.62
+        ],
+        "heading": -0.28868785378961825,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 16,
+        "score": 9.6
+      }
+    ]
+  },
+  {
+    "name": "Seongbuk-gu",
+    "cases": [
+      {
+        "legacy": 89049,
+        "road": "종암로",
+        "point": [
+          4729.1,
+          -3820.38
+        ],
+        "heading": 1.3299210627186464,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 8,
+        "score": 14.0
+      },
+      {
+        "legacy": 76086,
+        "road": "성북로",
+        "point": [
+          2104.46,
+          -2156.02
+        ],
+        "heading": -2.9291855474497512,
+        "painted": false,
+        "no_sidewalk": true,
+        "nearby_routes": 10,
+        "score": 11.85
+      },
+      {
+        "legacy": 76361,
+        "road": "정릉로",
+        "point": [
+          2509.63,
+          -3715.08
+        ],
+        "heading": -2.688156406719731,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 12,
+        "score": 8.1
+      },
+      {
+        "legacy": 89134,
+        "road": "월계로",
+        "point": [
+          4733.22,
+          -3920.04
+        ],
+        "heading": 2.460138808241592,
+        "painted": false,
+        "no_sidewalk": false,
+        "nearby_routes": 10,
+        "score": 7.25
+      }
+    ]
+  },
+  {
+    "name": "Seongdong-gu",
+    "cases": [
+      {
+        "legacy": 100672,
+        "road": "왕십리로",
+        "point": [
+          5967.92,
+          3414.01
+        ],
+        "heading": -1.3439251262784881,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 12,
+        "score": 12.1
+      },
+      {
+        "legacy": 112743,
+        "road": "아차산로",
+        "point": [
+          7090.2,
+          3319.41
+        ],
+        "heading": 0.36168035584264896,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 18,
+        "score": 11.85
+      },
+      {
+        "legacy": 117328,
+        "road": "동일로",
+        "point": [
+          8457.46,
+          1795.41
+        ],
+        "heading": -1.1799550687120093,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 12,
+        "score": 11.1
+      },
+      {
+        "legacy": 107366,
+        "road": "아차산로",
+        "point": [
+          6566.66,
+          3121.5
+        ],
+        "heading": -2.779974705593099,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 8,
+        "score": 10.6
+      }
+    ]
+  },
+  {
+    "name": "Songpa-gu",
+    "cases": [
+      {
+        "legacy": 123982,
+        "road": "백제고분로",
+        "point": [
+          9125.58,
+          7514.26
+        ],
+        "heading": -2.798132957205437,
+        "painted": true,
+        "no_sidewalk": true,
+        "nearby_routes": 17,
+        "score": 15.725
+      },
+      {
+        "legacy": 61203,
+        "road": "양재대로",
+        "point": [
+          11365.98,
+          8814.36
+        ],
+        "heading": -0.34573285049336605,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 5,
+        "score": 13.625
+      },
+      {
+        "legacy": 60678,
+        "road": "올림픽로",
+        "point": [
+          11553.37,
+          6468.47
+        ],
+        "heading": -0.4092768639967476,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 11,
+        "score": 13.375
+      },
+      {
+        "legacy": 58163,
+        "road": "올림픽로",
+        "point": [
+          10959.39,
+          6723.16
+        ],
+        "heading": -0.4157283856396176,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 13,
+        "score": 12.625
+      }
+    ]
+  },
+  {
+    "name": "Yangcheon-gu",
+    "cases": [
+      {
+        "legacy": 11433,
+        "road": "신월로",
+        "point": [
+          -13152.35,
+          6695.32
+        ],
+        "heading": 2.939902771820212,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 10,
+        "score": 11.85
+      },
+      {
+        "legacy": 9870,
+        "road": "남부순환로",
+        "point": [
+          -12017.9,
+          6688.84
+        ],
+        "heading": 1.2414587417234553,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 14,
+        "score": 11.816666666666666
+      },
+      {
+        "legacy": 51352,
+        "road": "안양천로",
+        "point": [
+          -8742.21,
+          5952.47
+        ],
+        "heading": 1.930752947695438,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 18,
+        "score": 11.316666666666666
+      },
+      {
+        "legacy": 51254,
+        "road": "국회대로",
+        "point": [
+          -8077.76,
+          4741.09
+        ],
+        "heading": -2.89528084892838,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 9,
+        "score": 11.191666666666666
+      }
+    ]
+  },
+  {
+    "name": "Yeongdeungpo-gu",
+    "cases": [
+      {
+        "legacy": 40548,
+        "road": "여의대로",
+        "point": [
+          -5225.8,
+          5829.88
+        ],
+        "heading": -0.24903909648512312,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 16,
+        "score": 14.6
+      },
+      {
+        "legacy": 40901,
+        "road": "신길로",
+        "point": [
+          -5714.08,
+          6551.19
+        ],
+        "heading": 2.103466494027321,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 14,
+        "score": 10.816666666666666
+      },
+      {
+        "legacy": 41140,
+        "road": "신길로",
+        "point": [
+          -5875.3,
+          7075.48
+        ],
+        "heading": -1.8155123300587273,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 14,
+        "score": 10.816666666666666
+      },
+      {
+        "legacy": 41154,
+        "road": "신길로",
+        "point": [
+          -5822.3,
+          7504.67
+        ],
+        "heading": -1.6226644665830463,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 13,
+        "score": 10.691666666666666
+      }
+    ]
+  },
+  {
+    "name": "Yongsan-gu",
+    "cases": [
+      {
+        "legacy": 19529,
+        "road": "청파로",
+        "point": [
+          -1971.97,
+          4715.06
+        ],
+        "heading": 2.9890665641941445,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 8,
+        "score": 12.066666666666666
+      },
+      {
+        "legacy": 78573,
+        "road": "소월로",
+        "point": [
+          2222.49,
+          3312.15
+        ],
+        "heading": 1.9194744066684342,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 6,
+        "score": 11.35
+      },
+      {
+        "legacy": 78950,
+        "road": "한남대로",
+        "point": [
+          2483.84,
+          4140.33
+        ],
+        "heading": 1.1996927756592985,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 10,
+        "score": 11.25
+      },
+      {
+        "legacy": 54383,
+        "road": "녹사평대로",
+        "point": [
+          1005.72,
+          3426.76
+        ],
+        "heading": 1.701116940338713,
+        "painted": true,
+        "no_sidewalk": false,
+        "nearby_routes": 6,
+        "score": 10.35
+      }
+    ]
+  }
+]

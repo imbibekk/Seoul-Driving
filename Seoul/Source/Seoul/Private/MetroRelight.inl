@@ -7,6 +7,11 @@
   const double sunUp=dateIndex>=0?FMath::Clamp(archive[dateIndex].altitude*.099,0.,1.):(mood==0?1.:0.);
   const double sunGain=sunUp*(dateIndex>=0?1.-archive[dateIndex].cloud*.009:1.);
   mat->SetVectorParameterValue(TEXT("Solar"),FLinearColor(sin(angle)*sunGain,-cos(angle)*sunGain,sunGain,1.));
+  double rad=FMath::DegreesToRadians(dateIndex>=0?double(archive[dateIndex].altitude):mood==0?22.:mood==1?12.:0.);
+  mat->SetVectorParameterValue(TEXT("SunDir"),FLinearColor(sin(angle)*cos(rad),-cos(angle)*cos(rad),sin(rad),1.));
+  mat->SetScalarParameterValue(TEXT("SunGain"),sunGain);
+  mat->SetScalarParameterValue(TEXT("UseTime"),dateIndex>=0?(dateIndex%24)/24.:mood?.84:.57);
+  mat->SetScalarParameterValue(TEXT("Demand"),year25?FMath::Clamp(demand.people/42.,0.,1.):.38);
   mat->SetScalarParameterValue(TEXT("LightPass"),baselineLight?0.f:1.f);
   mat->SetScalarParameterValue(TEXT("Rain"),dateIndex>=0?archive[dateIndex].strength():0.);
  }
@@ -29,7 +34,7 @@
   assign(field);t.wetMaterials.Add(field);++litTiles;
   for(int slot=0;slot<t.mesh->GetNumMaterials();++slot){
    auto* parent=t.mesh->GetMaterial(slot);
-   if(parent!=owner->Palette[Boulevard].Get()&&parent!=owner->Palette[SeoulFront].Get()&&parent!=owner->Palette[CivicStone].Get())continue;
+   if(parent!=owner->Palette[Boulevard].Get()&&parent!=owner->Palette[FieldPaint].Get()&&parent!=owner->Palette[SeoulFront].Get()&&parent!=owner->Palette[CivicStone].Get())continue;
    auto* material=UMaterialInstanceDynamic::Create(parent->GetMaterial(),owner);
    if(parent!=owner->Palette[SeoulFront].Get())t.wetMaterials.Add(material);
    assign(material);shadeGround(material);groundLights.Add(material);
@@ -52,12 +57,11 @@
    hue[used]=lamp->GetLightColor()*float(FMath::Clamp(.85+sqrt(lamp->Intensity)*.13,1.,4.));
    if(++used==2)break;
   }
-  const FLinearColor tints[]={FLinearColor(1.,.744,.478),FLinearColor(1.,.55,.32),FLinearColor(.61,.85,1.),FLinearColor(1.,.825,.635)};
   used=2;
   for(const auto& source:pools){
    const auto q=source.p;
    from[used]=FLinearColor(q.X,q.Y,q.Z,1.f);
-   hue[used]=tints[source.kind]*(source.kind?2.6f:1.7f);
+   hue[used]=streetTint(source.kind)*(source.kind?2.6f:1.7f);
    if(++used==8)break;
   }
   static const FName glows[]={"Glow0","Glow1","Glow2","Glow3","Glow4","Glow5","Glow6","Glow7"};

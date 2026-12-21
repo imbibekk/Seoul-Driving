@@ -24,11 +24,28 @@
   box(x0,y0,panel,mapHeight,glass);
   for(auto& item:s.tiles){
    auto& tile=item.Value;if((tile.origin+P(500,500)-s.here()).GetAbsMax()>737.)continue;
+   // Footprints come from the same resident blocks as vehicle collision.
+   for(const Block& b:tile.blocks){
+    if(b.poly.IsEmpty()||b.overStreet||b.underGarage)continue;
+    const P extent=(b.hi-b.lo)*.5;
+    if(((b.lo+extent)-s.here()).GetAbsMax()>210.+extent.GetMax())continue;
+    int first=0;
+    for(int end:b.ends){
+     for(int j=first,z=end-1;j<end;z=j++)
+      draw(pixel(b.poly[z]),pixel(b.poly[j]),b.districtModel>=0?mint:FLinearColor(.063,.105,.132),.84*f);
+     first=end;
+    }
+   }
    for(const auto& road:tile.roads){
     if(road.foot&&!s.car.walking)continue;
     if((road.a-s.here()).GetAbsMax()>225&&(road.b-s.here()).GetAbsMax()>225&&(road.a-road.b).SizeSquared()<2500)continue;
     auto a=pixel(road.a),b=pixel(road.b);
     if(road.bridge)draw(a,b,wet,scale*(road.w*2.+5));
+    if(road.grade>=3){
+     draw(a,b,FLinearColor(.093,.214,.258),FMath::Clamp(road.w*scale*1.19,1.*f,11.*f));
+     draw(a,a+(b-a)*.56,FLinearColor(.29,.52,.58),1.07*f);
+     continue;
+    }
     draw(a,b,road.foot?FLinearColor(.063,.091,.117):road.w<4.5?FLinearColor(.106,.167,.188):FLinearColor(.17,.252,.293),FMath::Clamp(road.w*scale*1.17,1.*f,11.*f));
    }
   }
@@ -59,16 +76,30 @@
    P pin=pixel(s.busP);
    if(pin.X>x0+5*f&&pin.X<x0+panel-5*f&&pin.Y>y0+5*f&&pin.Y<y0+mapHeight-5*f)box(pin.X-4*f,pin.Y-4*f,8*f,8*f,hot);
   }
-  for(auto& item:s.traffic)if(item.live){
+  for(auto& item:s.traffic)if(item.live&&
+    (FMath::Abs(item.z-s.lastZ)<3.||!s.layerAt(s.here(),s.lastZ).road)){
    P q=pixel(item.point);if(q.X>x0+1.4*f&&q.X<x0+panel-1.4*f&&q.Y>y0+1.4*f&&q.Y<y0+mapHeight-1.4*f)box(q.X-1.4*f,q.Y-1.4*f,2.8*f,2.8*f,item.braking?hot:white);
+  }
+  for(const auto& landmark:GeoChecks::sites){
+   P q=pixel(P(landmark.x,landmark.y));
+   if(q.X<x0+5*f||q.X>x0+panel-5*f||q.Y<y0+5*f||q.Y>y0+mapHeight-5*f)continue;
+   box(q.X-4*f,q.Y-4*f,8*f,8*f,dark);
+   box(q.X-2.5*f,q.Y-2.5*f,5*f,5*f,mint);
+   if(q.Y>y0+23*f&&(q-centre).Size()>21*f){
+    const double sx=FMath::Clamp(q.X-57*f,x0+3*f,x0+panel-168*f);
+    line(landmark.name,sx,q.Y-20*f,mint,.79*f);
+   }
   }
   auto arrow=[&](double width,FLinearColor c){
    P q=centre-P(0,9)*f;
    stroke(q,centre+P(6,6)*f,c,width*f);stroke(q,centre+P(-6,6)*f,c,width*f);
   };
   arrow(7,dark);arrow(4.2,white);
-  box(x0,y0+mapHeight,panel,39*f,dark);
-  line(s.current>=0?s.stops[s.current].name:FString(TEXT("Seoul")),x0+10*f,y0+mapHeight+11*f,white,1.04*f);
+  const auto* hood=s.nearestDong<0?nullptr:&SeoulDongs::list[s.nearestDong];
+  int radarDistrict=hood?hood->gu:s.current;
+  box(x0,y0+mapHeight,panel,(hood?51.:39.)*f,dark);
+  line(radarDistrict>=0?s.stops[radarDistrict].name:FString(TEXT("Seoul")),x0+10*f,y0+mapHeight+(hood?4.:11.)*f,white,1.04*f);
+  if(hood)line(hood->label,x0+10*f,y0+mapHeight+25*f,mint,.9*f);
   line(FString::Printf(TEXT("%02d km/h"),FMath::RoundToInt(FMath::Abs(s.car.speed)*3.6)),x0+158*f,y0+mapHeight+11*f,mint,1.04*f);
   if(!s.car.walking&&!s.riding&&!s.job.live()&&!s.oldPaint&&(s.roadLimit||s.assistLimit)){
    bool over=s.roadLimit&&s.car.speed*3.6>s.roadLimit+1.;
@@ -99,11 +130,34 @@
    next=turn.s-s.gpsS;
    cue=FMath::Abs(turn.angle)>2.45?TEXT("Turn around"):turn.angle>0?TEXT("Turn right"):TEXT("Turn left");break;
   }
+  if(!s.race){
+   using Action=SeoulRoads::Direction;using Name=SeoulRoads::SectionName;
+   for(auto& hint:s.hints){
+    double gap=hint.s-s.gpsS;
+    if(gap<=2.)continue;
+    if(gap>=next-4.)break;
+    if(hint.action==Action::Left)cue=TEXT("Keep left");
+    else if(hint.action==Action::Right)cue=TEXT("Keep right");
+    else if(hint.action==Action::Leave){
+     if(hint.section==Name::Hyeonjeo||hint.section==Name::Bongwon)cue=TEXT("End of flyover");
+     else cue=TEXT("Tunnel exit");
+    }else switch(hint.section){
+     case Name::Sajik:cue=TEXT("Sajik Tunnel");break;
+     case Name::Geumhwa:cue=TEXT("Geumhwa Tunnel");break;
+     case Name::Hyeonjeo:cue=TEXT("Hyeonjeo flyover");break;
+     case Name::Bongwon:cue=TEXT("Bongwon flyover");break;
+     case Name::Jungang:cue=TEXT("Jungang underpass");break;
+     case Name::Sinchon:cue=TEXT("Sinchon underpass");break;
+     default:continue;
+    }
+    next=gap;break;
+   }
+  }
   if(s.offRoute>.5)cue=TEXT("Return to route");
   double left=w-342*f;
   box(left,24*f,317*f,108*f,dark);box(left,24*f,4*f,108*f,s.race?hot:mint);
   line(s.destination,left+17*f,35*f,mint,1.11*f);
-  line(cue+TEXT("    ")+measure(next),left+17*f,58*f,white,1.42*f);
+  line(cue+TEXT("    ")+measure(next),left+17*f,58*f,white,(cue.Len()>13?1.23:1.42)*f);
   FString stat=s.race?FString::Printf(TEXT("%.1f s left"),FMath::Max(0.,s.finishTime-s.journeyTime)):measure(distance)+TEXT(" remaining");
   line(stat+(s.taxi.state==SeoulTaxi::Free?TEXT("      /      T    Cancel"):TEXT("      /      Esc    Exit")),left+17*f,94*f,gray,1.04*f);
   box(left+4*f,128*f,313*f*FMath::Clamp(s.gpsS/s.gps.length(),0.,1.),4*f,mint);

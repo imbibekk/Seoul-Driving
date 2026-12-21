@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Seoul Delivery · Sidewalks and crossings</title>
+<style>
+:root{--base:#0b151b;--paper:#f3f7f5;--soft:#acc0c7;--sea:#7ae8ce;--line:#2a404a;--panel:#12232b;--gold:#ffce75;--red:#ff8569}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",sans-serif;color:var(--paper);font-variant-numeric:tabular-nums}
+main{max-width:1510px;margin:auto;padding:0 clamp(16px,3vw,46px) 32px}
+header,nav,.split,.views,.controls,.numbers,.legend,.side,.row,.ready{display:flex;align-items:center}
+header,.split,.row{justify-content:space-between;gap:12px}
+header{height:66px;border-bottom:1px solid var(--line)}
+header b{font-size:18px;letter-spacing:-.3px}
+header b span{color:var(--sea);font-size:13px;margin-left:10px}
+a{color:var(--sea);text-decoration:none}
+a:hover{text-decoration:underline}
+header a{color:var(--soft);font-size:13px}
+h1,h2,p,figure,dl,dd{margin:0}
+h1{font-size:clamp(26px,3vw,40px);letter-spacing:-1.5px;line-height:1.18;font-weight:680;word-break:keep-all}
+h2{font-size:18px;letter-spacing:-.35px;line-height:1.25}
+.sub,p{color:var(--soft)}
+button,select{font:inherit;color:inherit;cursor:pointer;background:#14252f;border:1px solid #38505b;border-radius:7px;padding:9px 13px}
+button:hover,select:hover{border-color:var(--sea)}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,.image:focus-within{outline:2px solid var(--sea);outline-offset:3px}
+[hidden]{display:none!important}
+.title{padding:23px 0 19px;flex-wrap:wrap}
+.kicker{color:var(--sea);font-size:11px;letter-spacing:1.55px;font-weight:680;text-transform:uppercase;margin-bottom:7px}
+nav{gap:8px}
+select{min-width:198px;font-weight:600;font-size:14px;padding-right:10px}
+nav button{width:41px;font-size:20px;padding:5px;line-height:1.46}
+.content{display:grid;grid-template-columns:minmax(0,1fr) clamp(286px,24vw,346px);gap:clamp(16px,2vw,28px);align-items:start}
+.scene{min-width:0}
+.views{gap:6px;flex-wrap:wrap;margin-bottom:13px}
+.views button,.controls button{font-size:13px;padding:7px 12px;border-radius:6px}
+.views button{background:transparent;border-color:transparent;color:var(--soft)}
+.views button[aria-pressed=true]{background:#203c45;color:#edf8f4;border-color:#345962}
+.views button:hover{color:var(--sea)}
+.views .full{margin-left:auto}
+.image,.map{border:1px solid var(--line);position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:11px;background:#101f28;line-height:1}
+.image img,.image input,.tag,.rule,.map svg{position:absolute}
+.image img,.image input,.map svg{inset:0;display:block;object-fit:cover;width:100%;height:100%;margin:0}
+.image input{z-index:5;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#old{clip-path:inset(0 calc(100% - var(--slice)) 0 0)}
+.rule{top:0;bottom:0;width:2px;left:var(--slice);transform:translateX(-50%);background:#f4f9f8;box-shadow:0 1px 10px #0008;pointer-events:none}
+.rule span{position:absolute;top:60%;left:1px;transform:translate(-50%,-50%);font-size:19px;background:#fff;color:#0b161b;border-radius:28px;padding:8px 9px;box-shadow:0 1px 12px #0007}
+.tag{top:13px;background:#0c171fdf;padding:8px 10px;border-radius:6px;line-height:1.1;letter-spacing:.2px;font-size:12px;left:13px}
+.tag.right{left:auto;right:13px;color:var(--sea)}
+.controls,.legend{gap:7px;flex-wrap:wrap;padding-top:12px}
+.controls .sub{font-size:13px;margin-left:auto}
+.controls button[aria-pressed=true]{border-color:#579988;color:var(--sea)}
+aside{border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:20px}
+aside p{margin:12px 0 17px;font-size:14px}
+.side{gap:10px}
+.side span{color:var(--soft);font-size:13px;font-weight:560}
+.district-label{color:var(--sea);font-weight:600;letter-spacing:.12em;font-size:11px;text-transform:uppercase}
+dl{margin:19px 0 16px;border-top:1px solid var(--line)}
+.row{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+dt{color:var(--soft)}
+dd{font-size:15px;font-weight:600}
+.ready{padding:11px 13px;background:var(--sea);color:#072621;font-weight:670;gap:8px;width:100%;justify-content:center;font-size:14px}
+.ready:hover{background:#94fadf}
+.cmd{padding:10px 12px;border:1px solid #3c5c65;color:var(--sea);border-radius:7px;font-size:13px;overflow-wrap:anywhere}
+small{display:block;color:var(--soft);font-size:12px;margin-top:8px}
+#coord{color:var(--soft);font-size:12px;margin-top:14px}
+#coord a{margin-left:5px}
+.numbers{margin-top:26px;padding:16px 0;border-block:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.numbers b{display:block;font-size:22px;letter-spacing:-.45px;font-weight:620;color:var(--paper)}
+.numbers span{font-size:13px;color:var(--soft)}
+.map{background:#16262f}
+.map svg{width:100%;height:100%}
+.map .path{cursor:pointer;stroke:var(--sea);fill:none;stroke-width:1.04;stroke-linecap:round;stroke-linejoin:round}
+.path:hover,.path:focus,.path.sel{stroke:white;stroke-width:1.6;outline:none}
+.legend label{color:var(--soft);font-size:13px;padding-right:7px;cursor:pointer}
+input[type=checkbox]{accent-color:var(--sea);vertical-align:middle;margin:0 4px 2px 0}
+#priorToggle{accent-color:var(--red)}
+#zebraToggle{accent-color:var(--gold)}
+#ptsToggle{accent-color:white}
+#pathInfo{font-size:13px;color:var(--soft);margin-top:10px;min-height:20px}
+details{padding:15px 0;color:var(--soft);font-size:13px}
+details a{white-space:nowrap}
+details p{margin:8px 0;max-width:1050px}
+summary{color:var(--paper);cursor:pointer}
+code{font-size:12px}
+@media(max-width:1040px){aside{padding:16px}.views button{padding:6px 7px}.views{gap:3px}.controls .sub{display:none}.views .full{font-size:12px}}
+@media(max-width:910px){.content{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:18px}dl{margin-top:0}aside p{margin-bottom:9px}}
+@media(max-width:670px){header{height:55px}header b{font-size:16px}header b span{display:none}h1{font-size:29px}.title{padding:16px 0 12px;display:block}nav{margin-top:14px}nav select{flex:1;min-width:0;width:60%}.views{margin-bottom:9px}.views button,.controls button{font-size:12px;padding:6px 8px}.numbers{grid-template-columns:1fr 1fr;margin-top:16px}.numbers b{font-size:20px}aside{display:block}dl{margin-top:15px}.views .full{padding:4px 0 4px 4px}.tag{padding:5px 7px;top:6px;left:6px;font-size:10px}.tag.right{right:6px}.rule span{font-size:15px;padding:6px}.controls{padding-top:8px}.legend{gap:9px 4px}}
+#timeline{display:flex;gap:14px;align-items:center;margin:14px 0}
+#timeline input{width:100%;accent-color:var(--sea);margin:0;cursor:pointer}
+#timeline output{white-space:nowrap;font-size:13px;color:var(--soft)}
+.pairLegend{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+.pairLegend i{display:inline-block;width:9px;height:9px;background:var(--sea);border-radius:50%;margin-right:6px}
+.pairLegend span:nth-child(2) i{background:var(--gold)}
+.pairLegend span:last-child i{background:#92a9b4;height:3px;border-radius:1px;vertical-align:middle}
+#walkRef{margin:-5px 0 15px;overflow-wrap:anywhere;font-size:13px;color:var(--soft)}
+#walkRef a{white-space:nowrap}
+#motion{background:#14252d}
+#traces{pointer-events:none}
+@media(max-width:440px){.pairLegend{font-size:11px;gap:5px 9px}#passing .controls{gap:4px}#passing .controls button{padding:6px;font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Seoul Delivery <span lang="ko">서울 배달</span></b><a href="@@MAIN@@">All routes ↗</a></header>
+<div class="split title">
+<div><div class="kicker" id="label">Sidewalks and crossings</div><h1 id="title" lang="ko"></h1></div>
+<nav aria-label="District">
+<button id="back" aria-label="Previous district">‹</button>
+<select id="place" aria-label="Choose a Seoul district"></select>
+<button id="next" aria-label="Next district">›</button>
+</nav>
+</div>
+<div class="content">
+<section class="scene" aria-label="Game comparison">
+<div class="views" role="group" aria-label="Scene">
+<button data-view="drive">Driver</button><button data-view="above">Overhead</button><button data-view="walk">Green light</button><button data-view="plan">Path map</button><button data-view="people" hidden>On foot</button>
+<a class="full" id="full" href="@@PRE@@After.png">Full size ↗</a></div>
+<figure class="image" id="scene" style="--slice:38%">
+<img id="now" alt="Corrected street in the game">
+<img id="old" alt="Previous street in the game">
+<span class="tag" id="oldTag">Before</span><span class="tag right" id="newTag">After</span>
+<div class="rule" id="rule"><span>↔</span></div>
+<input id="reveal" type="range" min="0" max="100" value="38" aria-label="Amount of the previous version shown">
+</figure>
+<div class="controls" id="compare">
+<button id="toOld">Before</button><button id="both">Compare</button><button id="toNew">After</button><span class="sub">Drag the divider to compare the same camera.</span>
+</div>
+<div id="passing" hidden>
+<div id="motion" class="map" hidden><svg id="traces" role="img" aria-label="Recorded pedestrian positions on the mapped path, north up"></svg></div>
+<div class="controls">
+<button id="portrait" aria-pressed="true">Street view</button>
+<button id="track" aria-pressed="false">Movement</button>
+<button id="toggleTrack">▶ Replay 9 s</button>
+<span class="sub" id="pairStat"></span>
+</div>
+<div id="timeline" hidden>
+<input id="seek" type="range" min="0" max="54" step="1" aria-label="Recorded position" value="27">
+<output id="traceTime" for="seek"></output>
+</div>
+<div class="pairLegend" id="traceLegend" hidden>
+<span><i></i>Walker 1</span><span><i></i>Walker 2</span><span><i></i>Mapped path</span>
+</div>
+</div>
+<div id="plan" hidden>
+<div class="map"><svg id="map" viewBox="-140 -78.75 280 157.5" role="group" aria-label="Street plan of the selected intersection, north up"></svg></div>
+<div class="legend">
+<label><input id="nowToggle" type="checkbox" checked>Active walks</label>
+<label><input id="priorToggle" type="checkbox" checked>Old paths flagged</label>
+<label><input id="zebraToggle" type="checkbox" checked>Active crossings</label>
+<label><input id="ptsToggle" type="checkbox" checked>Game samples</label>
+</div>
+<div id="pathInfo" aria-live="polite"></div>
+</div>
+</section>
+<aside>
+<div><div class="kicker" id="which"></div>
+<h2 id="headline"></h2>
+<p id="caption"></p>
+<div id="walkRef" hidden></div>
+<button class="ready" id="launch" hidden>▶ &nbsp; Drive this street</button>
+<div id="browser"><div class="cmd" id="file"></div><small>Double-click this shortcut in the release folder on your Mac, or choose Sidewalks in Seoul Routes.</small></div>
+<div id="coord"></div>
+</div>
+<div>
+<dl>
+<div class="row"><dt>Old paths flagged</dt><dd id="former"></dd></div>
+<div class="row"><dt>Current walking routes</dt><dd id="active"></dd></div>
+<div class="row"><dt>Crossing markings fitted</dt><dd id="marked"></dd></div>
+<div class="row"><dt>Uncertain placements omitted</dt><dd id="omitted"></dd></div>
+</dl>
+<a href="Locations.html" id="areas">Explore flagged paths ↗</a>
+<small id="notice"></small>
+</div>
+</aside>
+</div>
+<div class="numbers" id="totals"></div>
+<details><summary>How to read these checks and where the data comes from</summary>
+<p>On foot uses a separate corner in each district. Its two dots follow nine seconds of simulated motion, sampled every four frames after the initial position. The dashed line follows the walking route used by the game. The route may be a shared-access link with no surveyed sidewalk width or paving. The two-walker test adds 2,750 recorded positions across 25 locations. The closest approach uses all 216 simulation ticks. Normal gameplay can vary with other pedestrians.</p>
+<p>The comparison uses two Unreal builds at the same location. Changes in traffic and people between frames are normal. The district list has one former divider conflict per district. The counts cover each whole district. Flagged cases are candidates from the old route network and can include real refuge islands.</p>
+<p>The plan shows the ground-level road and building checks used by the game. Bridges and elevated rail can obscure the ground in the overhead image. The white points are samples from simulated people. Select a mint line to inspect its source. Where a city walking link permits mixed traffic, the game keeps only segments with adequate clearance from vehicles. An explicit sidewalk side can place a parallel path where its precise surveyed width is unknown.</p>
+<p>The game fits crossings from surveyed shapes and mapped links. Remaining point-based markings use the game’s road width. The guide highlights crossings that have passed checks for both walkers. A point with no credible fit can be left unpainted. These snapshots and simulated phases are for gameplay only.</p>
+<p>Seoul Metropolitan Government · <a href="https://data.seoul.go.kr/dataList/OA-21208/S/1/datasetView.do">Walking network</a> · <a href="https://data.seoul.go.kr/dataList/OA-22240/F/1/datasetView.do">Sidewalk inventory</a> · <a href="https://data.seoul.go.kr/dataList/OA-22906/S/1/datasetView.do">District crossings</a> · <a href="https://data.seoul.go.kr/dataList/OA-23081/F/1/datasetView.do">T-GIS register</a> · <a href="https://data.seoul.go.kr/dataList/OA-15554/S/1/datasetView.do">Crossing outlines</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, ODbL</a>.</p>
+<p><a href="../Seoul/Footways.md">Methods and checks</a> · <a href="../Seoul/CREDITS.md">Credits</a></p>
+</details>
+</main>
+<script>
+'use strict'
+const data=@@GEOMETRY@@
+const el=id=>document.getElementById(id), n=v=>Number(v).toLocaleString('en-US'), series=s=>Array.from(document.querySelectorAll(s))
+const prefix="@@PRE@@", bridge=window.webkit?.messageHandlers?.seoul
+const choices=el('place'), tabs=series('[data-view]')
+let spot,mode
+function useSlice(x){
+  el('reveal').value=x
+  el('scene').style.setProperty('--slice',x+'%')
+  el('newTag').hidden=x>84
+  el('oldTag').hidden=x<16
+  el('rule').hidden=x===100||x===0
+  el('toOld').setAttribute('aria-pressed',x===100)
+  el('toNew').setAttribute('aria-pressed',x===0)
+  el('both').setAttribute('aria-pressed',x!==100&&x!==0)
+  el('full').href=x===100?el('old').src:el('now').src
+}
+function layer(){
+  for(const [box,id] of [['nowToggle','current'],['priorToggle','previous'],['zebraToggle','zebras'],['ptsToggle','samples']]){
+    if(el(id))el(id).style.display=el(box).checked?'':'none'
+  }
+}
+function plan(){
+  const scene=el('map')
+  scene.innerHTML=''+
+    '<path fill="#283b45" fill-rule="evenodd" stroke="#354952" stroke-width=".25" d="'+spot.houses+'"/>'+
+    '<path fill="#435865" fill-rule="evenodd" d="'+spot.roads+'"/>'+
+    '<g id="zebras" fill="#ffce75" fill-opacity=".79">'+spot.active.map(([k,path])=>'<path d="'+path+'"><title>Crossing '+k+'</title></path>').join('')+'</g>'+
+    '<g id="previous" fill="none" stroke="#ff8569" stroke-dasharray="2.6 1.7" stroke-width="1.1">'+spot.previous.map(([k,path])=>'<path d="'+path+'"><title>Flagged path '+k+'</title></path>').join('')+'</g>'+
+    '<g id="current">'+spot.now.map(([k,type,ref,path],i)=>'<path class="path" role="button" tabindex="0" aria-label="Inspect path '+k+'" data-pos="'+i+'" d="'+path+'"><title>'+type+' · '+k+'</title></path>').join('')+'</g>'+
+    '<g id="samples" fill="#fff" stroke="#09252d" stroke-width=".19" pointer-events="none">'+spot.samples.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r=".51"/>').join('')+'</g>'+
+    '<g fill="#f6fafc" stroke="#10222c" stroke-width=".6" paint-order="stroke" font-family="sans-serif" font-size="4.2" pointer-events="none"><text x="129" y="-69" text-anchor="middle">N</text><path d="M129 -67L132 -57L129 -59L126 -57Z"/><text x="-132" y="67">25 m</text><path d="M-132 69V71H-107V69" fill="none" stroke="#fff" stroke-width=".65"/></g>'
+  layer()
+  el('pathInfo').textContent='Select a mint line to see the route and source records. White dots show simulated pedestrians.'
+  const focus=target=>{
+    if(!target.classList.contains('path'))return
+    const [id,type,ref]=spot.now[Number(target.dataset.pos)]
+    for(const path of series('.path.sel'))path.classList.remove('sel')
+    target.classList.add('sel')
+    const line=el('pathInfo')
+    line.textContent='Route '+id+' · '+type+' · '
+    if(type.startsWith('OSM')){
+      for(const k of ref.split(' ')){
+        const link=document.createElement('a')
+        link.href='https://www.openstreetmap.org/way/'+k
+        link.textContent=k
+        line.append(link,' ')
+      }
+    }else line.append(ref)
+  }
+  scene.onclick=e=>focus(e.target)
+  for(const item of scene.querySelectorAll('.path'))item.addEventListener('focus',()=>focus(item))
+  scene.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();focus(e.target)}}
+}
+let frame=null
+function stopTrack(){
+ if(frame!==null)cancelAnimationFrame(frame)
+ frame=null
+ el('toggleTrack').textContent='▶ Replay 9 s'
+}
+function trackFrame(i){
+ const [tick,x1,y1,x2,y2]=spot.pair.positions[i]
+ el('seek').value=i
+ el('traceTime').textContent=(tick/24).toFixed(2)+' / 9 s'
+ el('seek').setAttribute('aria-valuetext',(tick/24).toFixed(2)+' seconds')
+ el('pairStat').textContent=Math.hypot(x1-x2,y1-y2).toFixed(2)+' m apart'
+ for(const [key,idx,x,y] of [['one',1,x1,y1],['two',3,x2,y2]]){
+  el('dot-'+key).setAttribute('transform','translate('+x+' '+y+')')
+  el('path-'+key).setAttribute('points',spot.pair.positions.slice(0,i+1).map(row=>row[idx]+','+row[idx+1]).join(' '))
+ }
+}
+function trackMap(){
+ const p=spot.pair, h=p.half, w=h*16/9
+ const unit=h/8
+ const start=-w+1.1*unit,y=h-1.1*unit
+ const line=(key,col)=>'<g stroke="'+col+'" fill="none"><polyline id="path-'+key+'" stroke-width=".105" stroke-linejoin="round" stroke-linecap="round"/><g id="dot-'+key+'"><circle r=".43" fill="'+col+'" stroke="none" opacity=".22"/><circle r=".245" fill="'+col+'" stroke="#0b151b" stroke-width=".06"/></g></g>'
+ const svg=el('traces')
+ svg.setAttribute('viewBox',[-w,-h,w*2,h*2].join(' '))
+ svg.innerHTML='<defs><pattern id="grid" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M0 1V0H1" stroke="#344852" stroke-width=".025" fill="none"/></pattern></defs>'+
+  '<path d="'+p.roads+'" fill="#374e59" fill-rule="evenodd"/><path d="'+p.houses+'" fill="#273c45" stroke="#405762" stroke-width=".05" fill-rule="evenodd"/>'+
+  '<rect x="'+(-w)+'" y="'+(-h)+'" width="'+(2*w)+'" height="'+(2*h)+'" fill="url(#grid)"/>'+
+  '<path d="'+p.line+'" stroke="#92a9b4" stroke-width=".115" fill="none" stroke-linejoin="round" stroke-dasharray=".34 .19"/>'+
+  line('one','#7ae8ce')+line('two','#ffce75')+
+  '<g font-size="'+(.55*unit)+'" stroke="#0b151b" fill="#e9f5f1" paint-order="stroke" stroke-width=".09">'+
+  '<text x="'+start+'" y="'+(y-.37*unit)+'">2 m</text><path d="M'+start+' '+y+'v.2h2v-.2" stroke="#e9f5f1" fill="none"/>'+
+  '<g transform="translate('+(w-unit)+' '+(-h+unit)+') scale('+unit+')"><text y=".15" text-anchor="middle" font-size=".5">N</text><path d="M0 .35L.34 1.29L0 1.1L-.34 1.29Z"/></g></g>'
+}
+function toggleMap(yes){
+ stopTrack()
+ el('scene').hidden=yes
+ el('full').hidden=yes
+ for(const id of ['motion','timeline','traceLegend'])el(id).hidden=!yes
+ el('portrait').setAttribute('aria-pressed',String(!yes))
+ el('track').setAttribute('aria-pressed',String(yes))
+ if(yes){
+  trackMap()
+  trackFrame(27)
+ }else el('pairStat').textContent='Recorded at 4.50 seconds'
+}
+el('portrait').onclick=()=>toggleMap(false)
+el('track').onclick=()=>toggleMap(true)
+el('seek').oninput=e=>{
+ stopTrack()
+ trackFrame(+e.target.value)
+ if(+e.target.value<54)el('toggleTrack').textContent='▶ Resume'
+}
+el('toggleTrack').onclick=()=>{
+ if(frame!==null){stopTrack();el('toggleTrack').textContent='▶ Resume';return}
+ const fresh=el('motion').hidden||+el('seek').value>=54||el('toggleTrack').textContent.includes('Replay')
+ if(el('motion').hidden)toggleMap(true)
+ const row=spot.pair.positions
+ let index=fresh?0:+el('seek').value
+ const start=performance.now()-row[index][0]*1000/24
+ el('toggleTrack').textContent='Ⅱ Pause'
+ trackFrame(index)
+ const next=now=>{
+  const tick=(now-start)*24/1000
+  if(index<row.length-1&&row[index+1][0]<=tick){
+   while(index<row.length-1&&row[index+1][0]<=tick)++index
+   trackFrame(index)
+  }
+  if(index>=row.length-1){stopTrack();return}
+  frame=requestAnimationFrame(next)
+ }
+ frame=requestAnimationFrame(next)
+}
+function locationText(coords){
+ const [lat,lon]=coords
+ el('coord').innerHTML=lat.toFixed(5)+'° N &nbsp; '+lon.toFixed(5)+'° E <a href="https://www.openstreetmap.org/?mlat='+lat+'&amp;mlon='+lon+'#map=19/'+lat+'/'+lon+'">OSM ↗</a>'
+}
+function pairInfo(){
+ const p=spot.pair
+ el('title').textContent=spot.district+' · On foot'
+ el('now').src=prefix+p.photo
+ el('now').alt='Two simulated pedestrians passing at the mapped corner in '+spot.district
+ el('full').href=el('now').src
+ el('newTag').textContent='In game'
+ el('newTag').hidden=false
+ el('headline').textContent='Walking route '+p.route
+ el('caption').textContent='A separate corner in this district. The two walkers passed '+p.min_separation_m.toFixed(2)+' m apart at their closest. Replay their recorded positions or start here on foot.'
+ const src=p.source.startsWith('OSM')?p.links.map(id=>'<a href="https://www.openstreetmap.org/way/'+id+'">'+id+' ↗</a>').join(' '):p.links.join(', ')
+ el('walkRef').innerHTML=p.source+' · '+src+'<br>Closest approach to traffic lanes · '+p.closest_road_m.toFixed(2)+' m'
+ locationText(p.coords)
+ toggleMap(false)
+}
+function show(view){
+  stopTrack()
+  const people=view==='people'&&!!spot.pair
+  el('passing').hidden=!people
+  el('walkRef').hidden=!people
+  el('launch').textContent=people?'▶   Start on foot':'▶   Drive this street'
+  el('file').textContent=(people?'On Foot': 'Launch')+' / '+spot.id.padStart(2,'0')+' '+spot.district+'.command'
+  if(!people){
+    el('title').textContent=spot.road+(spot.id==='13'?' × 효자로':'')
+    locationText(spot.coords)
+    if(spot.id==='13')el('file').textContent='Sajik.command'
+  }
+  const sajik=spot.id==='13',compare=sajik&&['drive','above'].includes(view)
+  mode=view
+  el('scene').hidden=view==='plan'
+  el('plan').hidden=view!=='plan'
+  el('full').hidden=view==='plan'
+  el('compare').hidden=!compare
+  for(const b of tabs){
+    b.hidden=b.dataset.view==='people'?!spot.pair:!sajik&&!['above','plan'].includes(b.dataset.view)
+    b.setAttribute('aria-pressed',b.dataset.view===view)
+  }
+  if(view==='plan'){
+    plan()
+    el('headline').textContent='Which paths changed?'
+    el('caption').textContent='The dashed orange lines show old routes that entered road dividers. Mint lines mark current walks. Gold shapes mark active crossings.'
+  }else{
+    for(const k of ['rule','old','oldTag','reveal'])el(k).hidden=!compare
+    if(people){pairInfo();return}
+    const current=sajik?{drive:'After.png',above:'After-Overhead.png',walk:'Crossing.png'}[view]:'District_'+spot.id.padStart(2,'0')+'.png'
+    el('now').src=prefix+current
+    el('now').alt=spot.district+' · '+spot.road+' in the updated game'
+    el('full').href=el('now').src
+    el('newTag').hidden=false
+    el('newTag').textContent=compare?'After':'In game'
+    if(compare){
+      el('old').src=prefix+(view==='drive'?'Before.png':'Before-Overhead.png')
+      useSlice(38)
+    }
+    if(sajik){
+      el('headline').textContent=view==='walk'?'Crossing on green':'The false median is gone'
+      el('caption').textContent=view==='walk'?'The signal holds traffic behind the stop bars while two pedestrians use the registered crossing. This is an in-game signal cycle.':'The old layout put a brick path between opposing lanes. The corrected street has a painted centre line, sidewalks on the outside and one continuous crossing ahead.'
+    }else{
+      el('headline').textContent='A former divider route'
+      el('caption').textContent=spot.id==='12'?'An elevated rail line obscures the street in this view. Open the path map to see the walking routes below.':(spot.inside?'This road has an explicit no-sidewalk restriction on the inside. ':'The old walk passed between two carriageways. ')+'Use the path map to compare the flagged route with the walking paths around it.'
+    }
+  }
+}
+function selectSite(id){
+  const keepMap=mode==='plan',keepPair=mode==='people'
+  spot=data.sites[id-1]
+  choices.value=spot.id
+  const sajik=spot.id==='13'
+  el('label').textContent='Sidewalks  /  '+spot.district
+  el('which').textContent='District '+spot.id.padStart(2,'0')+'  /  25'
+  for(const [key,field] of [['active','active_paths'],['former','old_candidates'],['marked','mapped_crossing_marks'],['omitted','withheld_projections']])el(key).textContent=n(spot[field])
+  el('areas').href='Locations.html#'+spot.legacy
+  el('areas').textContent='Explore all '+n(spot.old_candidates)+' flagged paths ↗'
+  el('notice').textContent='Counts cover '+spot.district+'. Walks and signal timing are simulated. This view uses a recorded game session.'
+  show(keepMap?'plan':keepPair&&spot.pair?'people':sajik?'drive':'above')
+}
+for(const v of data.sites)choices.add(new Option(v.id.padStart(2,'0')+'   '+v.district,v.id))
+choices.onchange=()=>selectSite(+choices.value)
+el('next').onclick=()=>selectSite(+spot.id%25+1)
+el('back').onclick=()=>selectSite((+spot.id+23)%25+1)
+el('reveal').oninput=e=>useSlice(Number(e.target.value))
+el('toOld').onclick=()=>useSlice(100)
+el('both').onclick=()=>useSlice(50)
+el('toNew').onclick=()=>useSlice(0)
+el('launch').hidden=!bridge
+el('browser').hidden=!!bridge
+el('launch').onclick=()=>bridge?.postMessage(mode==='people'?['stroll',spot.id]:spot.id==='13'?['sajik']:['walk',spot.id])
+for(const b of tabs)b.onclick=()=>show(b.dataset.view)
+for(const box of series('.legend input'))box.onchange=layer
+el('totals').innerHTML=[[data.before,'old paths flagged in Seoul'],[data.walks,'walking routes in use'],[data.crossings,'active crossings'],[data.hits,'divider samples checked']].map(([total,text])=>'<span><b>'+n(total)+'</b>'+text+'</span>').join('')
+const hash=Number(location.hash.slice(1))
+selectSite(Number.isInteger(hash)&&hash>=1&&hash<=25?hash:13)
+</script>
+</body>
+</html>

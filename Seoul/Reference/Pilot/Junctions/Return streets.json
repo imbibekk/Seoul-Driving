@@ -1,0 +1,327 @@
+{
+  "mokdong": {
+    "links": {
+      "1140279201": {
+        "lanes": 2,
+        "speed": 50,
+        "updated": "20250512"
+      },
+      "1140279301": {
+        "lanes": 1,
+        "speed": 50,
+        "updated": "20250512"
+      },
+      "1140279501": {
+        "lanes": 2,
+        "speed": 50,
+        "updated": "20250512"
+      },
+      "1140279802": {
+        "lanes": 2,
+        "speed": 50,
+        "updated": "20250512"
+      }
+    },
+    "node": 136652,
+    "outer_west": [
+      -1.6440785377587983,
+      -3.324685065146051
+    ],
+    "outer_ramp": [
+      -0.9708855550992332,
+      3.3058055916861098
+    ],
+    "parking_way": 664565816,
+    "turn_way": 1133042770,
+    "parking_pin": 6218236534,
+    "reference_views": [
+      "https://map.kakao.com/link/roadview/37.5387859,126.8848512",
+      "https://map.kakao.com/link/roadview/37.5388247,126.8848687",
+      "https://map.kakao.com/link/roadview/37.5390078,126.8853557",
+      "https://map.kakao.com/link/roadview/37.5389232,126.8851263",
+      "https://map.kakao.com/link/roadview/37.5388491,126.8851704"
+    ],
+    "notes": "The two outside edges tie into the true width of the approach. The taper, curve in plan, divider paint, attenuation device and rails are reconstructed. No branch at grade connects to the deck.",
+    "centre": [
+      -8091.35009765625,
+      3899.77001953125
+    ],
+    "z": -29.364240646362305,
+    "ways": [
+      219812223,
+      474529132,
+      1432508676
+    ],
+    "tip": [
+      -8104.136129999474,
+      3907.9541745761812
+    ],
+    "open_until": 14.839944127044536,
+    "open_from": 15.762713268584786,
+    "view": "https://map.kakao.com/link/roadview/37.5389679,126.885291",
+    "month": "2026-07",
+    "columns": [
+      {
+        "station": 27.0,
+        "offset": -2.2,
+        "bearing": [
+          -0.9369531832453504,
+          0.3494549075458053
+        ],
+        "centre": [
+          -8115.879012498156,
+          3911.2666534900836
+        ],
+        "min_edge_m": 2.24,
+        "model_radius_m": 1.06
+      },
+      {
+        "station": 47.25,
+        "offset": 0.0,
+        "bearing": [
+          -0.9369511477989363,
+          0.34946036490282495
+        ],
+        "centre": [
+          -8135.621100313738,
+          3916.281858425908
+        ],
+        "min_edge_m": 3.203,
+        "model_radius_m": 1.06
+      }
+    ]
+  },
+  "side_crossings": [
+    {
+      "tile": "-4_-1",
+      "pin": 52,
+      "register": "06-0000049728",
+      "xy": [
+        -3530.9313679,
+        -949.7511794
+      ],
+      "axis": [
+        -0.9205668,
+        0.3905851
+      ],
+      "source": "district pin",
+      "old": 19.2,
+      "new": 0.0,
+      "closest_m": 41.403,
+      "date": "2015-05",
+      "note": "A legacy strip spans the underpass. The old stream view does not show a road crossing. No current city point within 40 m.",
+      "views": [
+        "https://map.kakao.com/link/roadview/37.5825317,126.9369797",
+        "https://map.kakao.com/link/roadview/37.5829374,126.9367265"
+      ]
+    },
+    {
+      "tile": "-9_7",
+      "pin": 45,
+      "register": "06-0000050581",
+      "xy": [
+        -8971.5054848,
+        7497.7251505
+      ],
+      "axis": [
+        -0.6869427,
+        0.7267115
+      ],
+      "source": "district pin",
+      "old": 19.2,
+      "new": 0.0,
+      "closest_m": 51.64,
+      "date": "2026-07",
+      "note": "The obsolete district pin led into the wall of the elevated structure. The narrow street has an edge line and no spanning zebra.",
+      "views": [
+        "https://map.kakao.com/link/roadview/37.5066806,126.8752642",
+        "https://map.kakao.com/link/roadview/37.5066471,126.8753151"
+      ]
+    },
+    {
+      "tile": "-9_3",
+      "pin": 57,
+      "register": "06-0000030996",
+      "xy": [
+        -8136.222,
+        3932.173
+      ],
+      "axis": [
+        0.9433725,
+        0.3317354
+      ],
+      "source": "city pin",
+      "old": 9.6,
+      "new": 6.4,
+      "closest_m": 0.296,
+      "date": "2026-07",
+      "note": "Current two-part city record. Keep its crossing axis and centre on the two-lane turn.",
+      "views": [
+        "https://map.kakao.com/link/roadview/37.5386769,126.8847824",
+        "https://map.kakao.com/link/roadview/37.5387858,126.8848579"
+      ]
+    },
+    {
+      "tile": "8_7",
+      "pin": 2,
+      "register": "06-0000034521",
+      "xy": [
+        8011.0928666,
+        7407.0224449
+      ],
+      "axis": [
+        0.9998582,
+        -0.016842
+      ],
+      "source": "A004_A",
+      "old": 17.772052,
+      "new": 0.0,
+      "closest_m": 41.421,
+      "date": "2026-06",
+      "note": "The older polygon crossed the through road. Views in both directions show a shorter crossing confined to a separate entrance. Keep that entrance unguessed.",
+      "views": [
+        "https://map.kakao.com/link/roadview/37.5073723,127.0678210",
+        "https://map.kakao.com/link/roadview/37.5075250,127.0676850",
+        "https://map.kakao.com/link/roadview/37.5075968,127.0678663"
+      ]
+    },
+    {
+      "tile": "-10_5",
+      "pin": 102,
+      "register": "06-0000030072",
+      "xy": [
+        -9299.359375,
+        5384.3881836
+      ],
+      "axis": [
+        -0.6109671,
+        0.791656
+      ],
+      "source": "A004_A",
+      "old": 7.3385187,
+      "new": 0.0,
+      "closest_m": 34.17,
+      "date": "2026-07",
+      "note": "The older polygon leads into trees at a car park. The current frontage shows an access street and pavers without this crossing.",
+      "views": [
+        "https://map.kakao.com/link/roadview/37.5256080,126.8718072",
+        "https://map.kakao.com/link/roadview/37.5255002,126.8717392"
+      ]
+    }
+  ],
+  "gayang": {
+    "workbook": "1a5db9ea7a1cd58e2d7f2b4246baf099a3e4d5278f2867a1b87f3d50d21541be",
+    "retired": "06-0000045337",
+    "signalized": "06-0000012865",
+    "location": "제일제당정문",
+    "district": "강서구",
+    "old": [
+      -11702.5758711,
+      802.5300846
+    ],
+    "centre": [
+      -11716.381,
+      793.265
+    ],
+    "register": [
+      -11715.969105201604,
+      792.6511795106805
+    ],
+    "move_m": 16.626,
+    "east_axis": [
+      0.8302847767921293,
+      0.557339384421417
+    ],
+    "half": 10.1,
+    "depth": 11.5,
+    "model_width": 7.2,
+    "lanes": 6,
+    "direction_refs": 6,
+    "station": 315.3412012401229,
+    "fragment": 686.3256851027194,
+    "landings": [
+      [
+        [
+          -11710.835093247017,
+          783.1370921070923
+        ],
+        [
+          -11709.373792039863,
+          784.1180094236739
+        ]
+      ],
+      [
+        [
+          -11723.388207960135,
+          802.411990576326
+        ],
+        [
+          -11721.926906752982,
+          803.3929078929077
+        ]
+      ]
+    ],
+    "old_view": "https://map.kakao.com/link/roadview/37.5667908,126.8443606",
+    "view": "https://map.kakao.com/link/roadview/37.566874,126.8442041",
+    "month": "2026-07"
+  },
+  "corners": {
+    "source": "63f50ed4a176399f0f2ce6384502c9484f01eb11e1ed4bffa14b68b1ea6eda01",
+    "sites": [
+      {
+        "street": "강남대로96길",
+        "edge": 508831,
+        "way": 129733412,
+        "tile": [
+          4,
+          8
+        ],
+        "slot": 73,
+        "seed": 9708,
+        "pole": [
+          4468.47119140625,
+          8269.734375
+        ],
+        "taps": 2,
+        "car": [
+          4467.136,
+          8268.306
+        ],
+        "heading": 0.292,
+        "last_bumper_m": 1.0037,
+        "month": "2026-06",
+        "view": "https://map.kakao.com/link/roadview/37.4997249,127.0276314"
+      },
+      {
+        "street": "성산로6길",
+        "edge": 214413,
+        "way": 266954986,
+        "tile": [
+          -6,
+          1
+        ],
+        "slot": 96,
+        "seed": 9200,
+        "pole": [
+          -5840.037109375,
+          1071.109619140625
+        ],
+        "taps": 1,
+        "car": [
+          -5838.736,
+          1068.97
+        ],
+        "heading": 1.957,
+        "last_bumper_m": 1.0602,
+        "month": "2026-07",
+        "view": "https://map.kakao.com/link/roadview/37.5643973,126.9108226"
+      }
+    ],
+    "wires": 3,
+    "taps": 3,
+    "lights": 1
+  },
+  "graph": "1fc033eeb915b3afc1b0572cacaa47344489679ca316301b61e41aa28a548f30",
+  "hd": "3d09328be6a3f19565567b1270a02ef0514a7b526b677e77089f970de8a921e6",
+  "limitations": "The fork profile and zebra width are modelled. The curb objects were generated. No guessed new turn or crossing ID."
+}

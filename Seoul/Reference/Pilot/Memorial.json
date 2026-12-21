@@ -1,0 +1,112 @@
+{
+ "road": "서울추모공원 진입도로 · 헌화터널",
+ "city": "https://news.seoul.go.kr/citybuild/archives/200725",
+ "design_m": 360,
+ "osm_length_m": 355.35,
+ "lanes": 2,
+ "method": "OSM centreline and shared nodes. 6.4 m carriageway from adjoining tile roads. Inferred grade, lining and portal geometry.",
+ "portal_nodes": [
+  3790603591,
+  3790603592
+ ],
+ "elevation_m": [
+  5.4,
+  14.15,
+  15.05,
+  15.964
+ ],
+ "min_surface_to_lane_m": 6.121,
+ "national": [
+  {
+   "id": "1210174900",
+   "way": 375713525,
+   "reverse": true,
+   "class_code": "000",
+   "lanes": 1,
+   "speed_kmh": 40,
+   "updated": "20250512",
+   "length_m": 109.12,
+   "max_endpoint_gap_m": 27.26,
+   "vertices": 7,
+   "hausdorff_m": 27.26
+  },
+  {
+   "id": "1210175000",
+   "way": 375713525,
+   "reverse": false,
+   "class_code": "000",
+   "lanes": 1,
+   "speed_kmh": 40,
+   "updated": "20250512",
+   "length_m": 115.94,
+   "max_endpoint_gap_m": 29.43,
+   "vertices": 7,
+   "hausdorff_m": 29.43
+  },
+  {
+   "id": "1210175100",
+   "way": 375713526,
+   "reverse": true,
+   "class_code": "004",
+   "lanes": 1,
+   "speed_kmh": 40,
+   "updated": "20250512",
+   "length_m": 360.61,
+   "max_endpoint_gap_m": 12.03,
+   "vertices": 2,
+   "hausdorff_m": 24.85
+  },
+  {
+   "id": "1210175200",
+   "way": 375713526,
+   "reverse": false,
+   "class_code": "004",
+   "lanes": 1,
+   "speed_kmh": 40,
+   "updated": "20250512",
+   "length_m": 362.09,
+   "max_endpoint_gap_m": 11.49,
+   "vertices": 2,
+   "hausdorff_m": 12.9
+  },
+  {
+   "id": "1210175300",
+   "way": 375713527,
+   "reverse": false,
+   "class_code": "000",
+   "lanes": 1,
+   "speed_kmh": 40,
+   "updated": "20250512",
+   "length_m": 72.61,
+   "max_endpoint_gap_m": 30.6,
+   "vertices": 2,
+   "hausdorff_m": 30.6
+  },
+  {
+   "id": "1210175400",
+   "way": 375713527,
+   "reverse": true,
+   "class_code": "000",
+   "lanes": 1,
+   "speed_kmh": 40,
+   "updated": "20250512",
+   "length_m": 71.84,
+   "max_endpoint_gap_m": 33.0,
+   "vertices": 2,
+   "hausdorff_m": 33.0
+  }
+ ],
+ "model_headroom_m": 4.67,
+ "new_nodes": 152,
+ "directed_edges": 304,
+ "cut_cells": 35,
+ "input_sha256": {
+  "graph": "2ba384fc90c406c46630855397dcea7f19071fccb82c3e3b7108fad66c010d16",
+  "its": "e636aa6a57871ffbe6eae33ff7d4edaf8a52d4b16391217333ec0d39b344e1d7",
+  "nodes": "d095ac0262194b63a9b77df0212809225786bbde07e52fc0fda599404464af3f"
+ },
+ "files": {
+  "PilotMemorial.bin": "58110ffe0bf701fe766dd57b99aa7fa30951edb0a07dc622ea0b5c02545c0efe",
+  "PilotBore.bin": "0a77984ea9bae69694c907a1639a4a97e23d4d4584d71dd3f3ffddfe797896f0"
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "revision": "9eba4c7b370fa43f542f35eeb05b436834c109d1",
+  "candidates": 48,
+  "screened": 3630,
+  "fragments": 2599,
+  "installed": 43,
+  "actions": {
+    "paint and rail": 1,
+    "held": 5,
+    "paint and posts": 1,
+    "paint": 41
+  },
+  "district_count": 18,
+  "plans_sha256": "8d9d147f50cc55367e9cce4d6323709abc0302693630cf511e707f799c3a65c8",
+  "registry_count": 41,
+  "total_road_m": 1255.99,
+  "stroke_segments": 2152,
+  "source": "OA-15537 A058, NGII B2 pair kind 501 type 111, visual review at the midpoints. Centre-line paint clipped to existing game triangles.",
+  "limits": "Partial lengths only. A physical divider additionally requires a visible barrier and clearance to both the surveyed A2 travel paths and the innermost game lane. Post spacing and dimensions are estimated. No direction or turn rules are inferred."
+}

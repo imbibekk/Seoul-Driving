@@ -22,7 +22,7 @@ if(s.railMenu||s.onTrain){
   auto& from=r.stations[selected.from];auto& to=r.stations[selected.from+selected.way];
   P p=screen(r.groundAt(from.s));DrawRect(white,p.X-5*z,p.Y-5*z,10*z,10*z);
   kr(from.name,80,538,23);kr(to.name,293,538,23);put(TEXT(">"),256,540,mint,1.3);
-  put(FString::Printf(TEXT("%.2f km   /   %.0f s to next stop"),r.leg(selected.from,selected.way)/1000.,ElevatedRail::Run(r.leg(selected.from,selected.way)).duration+5.),82,580,gray);
+  put(FString::Printf(TEXT("Metro  %.1f km   /   Ride  %.0f s"),r.sectionMetres[FMath::Min(selected.from,selected.from+selected.way)]/1000.,r.run(selected.from,selected.way).duration),82,580,gray);
   for(int i=0;i<10;i++){
    int k=i*2+s.railSelection%2;auto& d=s.departures[k];auto& tr=s.tracks[d.line];
    int y=114+48*i;

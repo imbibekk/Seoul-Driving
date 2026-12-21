@@ -37,17 +37,45 @@ bool kerbData(){
  }
  return true;
 }
+bool upperParking(P p)const{
+ return network.separatedDecks&&SeoulCrests::parking(p.X,p.Y);
+}
+double kerbLevel(P p)const{
+ double raw=terrain(p);
+ return upperParking(p)?levels.roofAt(425,{p.X,p.Y},raw).level:raw;
+}
+void dongbuLot(Builder& b){
+ // The parking apron spans the lower carriageway. Sample the same longitudinal
+ // profile as the bays, road supports and parked bodies. Skirt the exposed
+ // edges only down to the outside bank or the top of the protective slab.
+ const auto& bounds=SeoulCrests::lot;
+ auto at=[&](int x,int y,bool low=false){
+  P p(FMath::Lerp(bounds[0],bounds[2],x/30.),FMath::Lerp(bounds[1],bounds[3],y/18.));
+  auto cap=levels.roofAt(425,{p.X,p.Y},terrain(p));
+  return pos(p,low?cap.base:cap.level+.083);
+ };
+ for(int x=0;x<30;x++)for(int y=0;y<18;y++)
+  b.face(Road,at(x,y),at(x+1,y),at(x+1,y+1),at(x,y+1),P(x*.22,y*.22),P((x+1)*.22,(y+1)*.22));
+ for(int x=0;x<30;x++)for(int y:{0,18}){
+  int a=y?x+1:x,c=y?x:x+1;
+  b.face(Cement,at(a,y,true),at(c,y,true),at(c,y),at(a,y));
+ }
+ for(int y=0;y<18;y++)for(int x:{0,30}){
+  int a=x?y:y+1,c=x?y+1:y;
+  b.face(Cement,at(x,a,true),at(x,c,true),at(x,c),at(x,a));
+ }
+}
 void kerbMarks(Builder& b,P at,P axis,bool target){
  P side(-axis.Y,axis.X);
  auto quad=[&](double x,double y,double w,double d,uint32 colour,double lift){
-  auto point=[&](double u,double v){P p=at+axis*u+side*v;return pos(p,terrain(p)+lift);};
+  auto point=[&](double u,double v){P p=at+axis*u+side*v;return pos(p,kerbLevel(p)+lift);};
   b.ink(colour);b.face(Heritage,point(x,y),point(x+w,y),point(x+w,y+d),point(x,y+d));
  };
  double length=target?3.52:2.83,half=target?1.37:1.19;
  uint32 colour=target?0x79daba:0xe4e1cf;
  for(int j=-4;j<4;j++){
   double d=length*.25;
-  auto paving=[&](double x,double y){P p=at+axis*x+side*y;return pos(p,terrain(p)+.112);};
+  auto paving=[&](double x,double y){P p=at+axis*x+side*y;return pos(p,kerbLevel(p)+.112);};
   b.color=FColor::White;
   b.face(Road,paving(j*d,-half),paving((j+1)*d,-half),paving((j+1)*d,half),paving(j*d,half),P(j*d*.238,0.),P((j+1)*d*.238,half*.476));
  }
@@ -78,10 +106,19 @@ bool kerbTile(Tile& tile,FIntPoint key,Builder& b){
  if(earlierKerb)return true;
  Bytes f;if(!f.load(FString::Printf(TEXT("Kerb/%d_%d.bin"),key.X,key.Y))||f.i()!=0x4b524231)return false;
  int n=f.i();if(n<0||n>5000||8+n*28!=f.b.Num())return false;
+ const bool upper=network.separatedDecks&&key==FIntPoint(8,-4);
+ if(upper){
+  if(levels.strips.size()<=425||levels.strips[425].way!=414842971ULL||n<=77)return false;
+  dongbuLot(b);
+ }
  for(int k=0;k<n;k++){
   KerbCar& q=tile.stationary.AddDefaulted_GetRef();
   q.at=f.point();q.axis=f.point();q.colour=f.i();q.plate=f.i();q.special=f.i();
   if(cell(q.at)!=key||FMath::Abs(1.-q.axis.SizeSquared())>.001||q.colour<0||q.colour>7||q.plate<0||q.plate>18||q.special<0||q.special>2)return false;
+  if(upper)for(const auto& bay:SeoulCrests::bays)if(k==bay.id){
+   if((q.at-P(bay.x,bay.y)).GetAbsMax()>.015)return false;
+   q.at=P(bay.east,bay.south);q.axis=P(0.,bay.sign);
+  }
   tile.stationaryGrid.FindOrAdd(tile.bin(q.at)).Add(k);
   kerbMarks(b,q.at,q.axis,false);
  }
@@ -139,8 +176,8 @@ void showKerb(P posn){
   FString tag=FString::Printf(TEXT("/Game/Seoul/Materials/M_Plate%02d.M_Plate%02d"),n,n);
   if(auto* reg=LoadObject<UMaterialInterface>(nullptr,*tag))m->SetMaterial(carSlot.plate,reg);
   P v(-q.axis.Y,q.axis.X);
-  auto angle=[&](P direction){return FMath::RadiansToDegrees(atan((terrain(q.at+direction)-terrain(q.at-direction))*.5));};
-  m->SetWorldLocationAndRotation(pos(q.at,terrain(q.at)+.132)*100.,FRotator(angle(q.axis),FMath::RadiansToDegrees(atan2(q.axis.Y,q.axis.X)),-angle(v)));
+  auto angle=[&](P direction){return FMath::RadiansToDegrees(atan((kerbLevel(q.at+direction)-kerbLevel(q.at-direction))*.5));};
+  m->SetWorldLocationAndRotation(pos(q.at,kerbLevel(q.at)+.132)*100.,FRotator(angle(q.axis),FMath::RadiansToDegrees(atan2(q.axis.Y,q.axis.X)),-angle(v)));
   m->SetVisibility(true,true);
  }
 }

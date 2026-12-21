@@ -1,0 +1,105 @@
+{
+ "before": "6d5ea6f4ef07191159cafb74b796b85b82a312d0fc97e9967ea88728ad05bf6a",
+ "test": "262d30a83a7a4be01ac6f5b42eaa1ec0b3edbb92fd5cb2c00b7fbba7ed8f54a1",
+ "issues": [
+  {
+   "edge": 46903,
+   "cause": "pole_or_landmark",
+   "point": [
+    -13347.882,
+    1661.976
+   ],
+   "nodes": [
+    21880
+   ]
+  },
+  {
+   "edge": 46905,
+   "cause": "pole_or_landmark",
+   "point": [
+    -13402.941,
+    1653.948
+   ],
+   "nodes": [
+    21880
+   ]
+  },
+  {
+   "edge": 120669,
+   "cause": "pole_or_landmark",
+   "point": [
+    -2231.722,
+    2447.207
+   ],
+   "nodes": [
+    58759
+   ]
+  },
+  {
+   "edge": 638289,
+   "cause": "pole_or_landmark",
+   "point": [
+    8454.372,
+    -8816.078
+   ],
+   "nodes": [
+    318287
+   ]
+  },
+  {
+   "edge": 107941,
+   "cause": "more samples beyond paired street markings",
+   "nodes": [
+    52490
+   ],
+   "counts": [
+    0,
+    14
+   ],
+   "edges": [
+    107941,
+    107942,
+    107943,
+    107944
+   ]
+  },
+  {
+   "edge": 479825,
+   "cause": "more samples beyond paired street markings",
+   "nodes": [
+    238602
+   ],
+   "counts": [
+    0,
+    9
+   ],
+   "edges": [
+    479823,
+    479824,
+    479825,
+    479826
+   ]
+  },
+  {
+   "edge": 569626,
+   "cause": "more samples beyond paired street markings",
+   "nodes": [
+    283265
+   ],
+   "counts": [
+    4,
+    7
+   ],
+   "edges": [
+    569626,
+    569627,
+    569628,
+    569629
+   ]
+  }
+ ],
+ "route_check": {
+  "before": "a59b102811f2824ae6c9f67169f5bc5f898d610f2034b256dbf6c73627107ddb",
+  "after": "49e9dbbd43b5af8f7387ac1b1d64c3da4a07123ef02436ae548fa54a83bdc5ef"
+ }
+}

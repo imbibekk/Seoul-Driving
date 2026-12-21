@@ -1,0 +1,194 @@
+{
+ "groups": {
+  "access": {
+   "count": 2032,
+   "median_m": 5.44,
+   "p95_m": 158.22,
+   "max_m": 409.79,
+   "above_50m": 298,
+   "above_150m": 108
+  },
+  "all": {
+   "count": 22848,
+   "median_m": 8.01,
+   "p95_m": 63.59,
+   "max_m": 3789.623,
+   "above_50m": 1439,
+   "above_150m": 393
+  },
+  "area": {
+   "count": 121,
+   "median_m": 23.5,
+   "p95_m": 265.38,
+   "max_m": 3130.088,
+   "above_50m": 39,
+   "above_150m": 21
+  },
+  "bike": {
+   "count": 2789,
+   "median_m": 11.84,
+   "p95_m": 31.1,
+   "max_m": 290.561,
+   "above_50m": 70,
+   "above_150m": 8
+  },
+  "bus": {
+   "count": 11216,
+   "median_m": 7.4,
+   "p95_m": 19.2,
+   "max_m": 401.517,
+   "above_50m": 198,
+   "above_150m": 40
+  },
+  "cafe": {
+   "count": 25,
+   "median_m": 7.84,
+   "p95_m": 13.85,
+   "max_m": 15.062,
+   "above_50m": 0,
+   "above_150m": 0
+  },
+  "district": {
+   "count": 25,
+   "median_m": 3.38,
+   "p95_m": 9.64,
+   "max_m": 10.976,
+   "above_50m": 0,
+   "above_150m": 0
+  },
+  "dong": {
+   "count": 425,
+   "median_m": 20.05,
+   "p95_m": 160.47,
+   "max_m": 704.624,
+   "above_50m": 118,
+   "above_150m": 28
+  },
+  "exit": {
+   "count": 1821,
+   "median_m": 9.98,
+   "p95_m": 31.9,
+   "max_m": 122.079,
+   "above_50m": 39,
+   "above_150m": 0
+  },
+  "heritage": {
+   "count": 160,
+   "median_m": 109.63,
+   "p95_m": 245.18,
+   "max_m": 338.961,
+   "above_50m": 124,
+   "above_150m": 58
+  },
+  "junction": {
+   "count": 1698,
+   "median_m": 4.78,
+   "p95_m": 10.44,
+   "max_m": 22.486,
+   "above_50m": 0,
+   "above_150m": 0
+  },
+  "landmark": {
+   "count": 25,
+   "median_m": 8.43,
+   "p95_m": 69.22,
+   "max_m": 77.615,
+   "above_50m": 4,
+   "above_150m": 0
+  },
+  "order": {
+   "count": 150,
+   "median_m": 9.01,
+   "p95_m": 26.34,
+   "max_m": 120.977,
+   "above_50m": 1,
+   "above_150m": 0
+  },
+  "osmrail": {
+   "count": 378,
+   "median_m": 6.08,
+   "p95_m": 67.23,
+   "max_m": 155.046,
+   "above_50m": 29,
+   "above_150m": 1
+  },
+  "pier": {
+   "count": 8,
+   "median_m": 239.34,
+   "p95_m": 327.49,
+   "max_m": 343.797,
+   "above_50m": 8,
+   "above_150m": 7
+  },
+  "platform": {
+   "count": 341,
+   "median_m": 5.48,
+   "p95_m": 108.21,
+   "max_m": 3789.623,
+   "above_50m": 33,
+   "above_150m": 15
+  },
+  "rail": {
+   "count": 401,
+   "median_m": 5.27,
+   "p95_m": 68.21,
+   "max_m": 132.661,
+   "above_50m": 30,
+   "above_150m": 0
+  },
+  "shortcut": {
+   "count": 32,
+   "median_m": 4.8,
+   "p95_m": 219.07,
+   "max_m": 629.486,
+   "above_50m": 2,
+   "above_150m": 2
+  },
+  "space": {
+   "count": 903,
+   "median_m": 47.35,
+   "p95_m": 224.13,
+   "max_m": 530.538,
+   "above_50m": 428,
+   "above_150m": 102
+  },
+  "start": {
+   "count": 2,
+   "median_m": 1.73,
+   "p95_m": 1.92,
+   "max_m": 1.941,
+   "above_50m": 0,
+   "above_150m": 0
+  },
+  "visit": {
+   "count": 25,
+   "median_m": 2.28,
+   "p95_m": 20.99,
+   "max_m": 49.36,
+   "above_50m": 0,
+   "above_150m": 0
+  },
+  "walk": {
+   "count": 271,
+   "median_m": 9.96,
+   "p95_m": 69.69,
+   "max_m": 193.699,
+   "above_50m": 18,
+   "above_150m": 3
+  }
+ },
+ "reviewed": {
+  "outside playable city": 27,
+  "ramp, expressway, bridge or covered road": 58,
+  "no usable route to the gate": 115,
+  "connected road": 71,
+  "insufficient vehicle clearance": 27,
+  "access or barrier": 105
+ },
+ "threshold_m": 150,
+ "note": "Beyond 150 m or outside the city. Distances are Euclidean, not walking lengths. A pin can be in a park, complex, lake or underground. Reason describes the nearest compiled road, not all roads in the area.",
+ "catalog_sha256": "5e979c2da7bb920accac46914ff34e57cb07d39211c068632cb624fe5c614084",
+ "starts_sha256": "4cab5bbf0d4097de887cf282e38e053fbaf795880fa2ecf7faeeabccd413e5a2",
+ "graph_sha256": "c56bea2fa7950b3e729c14ef7217a04e2fe092eac3585a11b23c1319d8454ae9",
+ "csv_sha256": "70ded5a5dd49c618a62b03e3c2112d490fd0160d96e69f1f771879863ae480ea"
+}

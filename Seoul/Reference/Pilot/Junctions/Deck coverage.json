@@ -1,0 +1,56 @@
+{
+  "movements": 36805,
+  "before": {
+    "raw": 1024,
+    "trace": 1066,
+    "either": 1082
+  },
+  "projected": {
+    "raw": 196,
+    "trace": 304,
+    "either": 313
+  },
+  "intervals": 1441,
+  "unique_sides": 1376,
+  "horizontal_metres": 7680.605,
+  "junctions": 363,
+  "districts": {
+    "Dobong-gu": 15,
+    "Dongdaemun-gu": 18,
+    "Dongjak-gu": 9,
+    "Eunpyeong-gu": 3,
+    "Gangbuk-gu": 12,
+    "Gangdong-gu": 6,
+    "Gangnam-gu": 21,
+    "Gangseo-gu": 4,
+    "Geumcheon-gu": 9,
+    "Guro-gu": 10,
+    "Gwanak-gu": 2,
+    "Gwangjin-gu": 15,
+    "Jongno-gu": 4,
+    "Jung-gu": 1,
+    "Jungnang-gu": 10,
+    "Mapo-gu": 28,
+    "Nowon-gu": 11,
+    "Seocho-gu": 21,
+    "Seodaemun-gu": 14,
+    "Seongbuk-gu": 37,
+    "Seongdong-gu": 17,
+    "Songpa-gu": 22,
+    "Yangcheon-gu": 11,
+    "Yeongdeungpo-gu": 41,
+    "Yongsan-gu": 22
+  },
+  "outside": 0,
+  "script": "pilot_deck_turns.py",
+  "axis_tolerance_m": 0.026,
+  "contact_z_m": 0.65,
+  "candidate_z_m": 1.15,
+  "sources": {
+    "Deck links.csv": "6b529a6d0cd4bbf41d8da7fc5cc2f4945adac4bacf8c3238b30e6215f11240f6",
+    "Drive turns.bin": "58a65793625fa7720f2a90d0293ea3ba25d3a85570cca5af7a1be5638baff747",
+    "Parapets.bin": "c0da832c5d68876d09addc992a11986e71ce0e161cbe98c613a596c834cbfe0e",
+    "Carriageways.bin": "282e23b8ad5a303b3be46e28cf22c96abcbfec68426ff62a83e335f898c8b10f",
+    "MetroDeckOpeningsData.inl": "d8c76ba81b7558e8fec67b4c829332b3f78713e4151bbcefd69f16e06d912ece"
+  }
+}

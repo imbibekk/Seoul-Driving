@@ -1,0 +1,847 @@
+{
+ "sources": {
+  "transit.bin": "26f64b45ae8b5f978b6bff41b98af5a366b2800f2ce9211de0e64514fd29d80c",
+  "services.txt": "231e3e94117db4c81f4992f3508fb612376165148a024137d146998c8ac4ed26",
+  "Field/Bus.bin": "39a69267c6c90a30362b45b82f568cdb66647f64e0e0678457290ff447feca15",
+  "graph": "c56bea2fa7950b3e729c14ef7217a04e2fe092eac3585a11b23c1319d8454ae9"
+ },
+ "platforms": "64efbe076f9cbee7a60815185a29b73594be345620e13ef93f623107b8101575",
+ "curbs": "9a7910c78c353fb225d14dd0516e4bc7e80857c0c19da71eea71331bce37e750",
+ "origins": "5e979c2da7bb920accac46914ff34e57cb07d39211c068632cb624fe5c614084",
+ "services": [
+  {
+   "leg": 24,
+   "route": 100100006,
+   "line": 101,
+   "sequence": 46,
+   "from_id": 100000388,
+   "to_id": 100000390,
+   "boarding": false,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": -1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 93.8
+  },
+  {
+   "leg": 25,
+   "route": 100100006,
+   "line": 101,
+   "sequence": 47,
+   "from_id": 100000390,
+   "to_id": 100000392,
+   "boarding": true,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": 1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 107.71
+  },
+  {
+   "leg": 83,
+   "route": 100100008,
+   "line": 103,
+   "sequence": 41,
+   "from_id": 100000388,
+   "to_id": 100000390,
+   "boarding": false,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": -1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 93.8
+  },
+  {
+   "leg": 84,
+   "route": 100100008,
+   "line": 103,
+   "sequence": 42,
+   "from_id": 100000390,
+   "to_id": 100000392,
+   "boarding": true,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": 1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 107.71
+  },
+  {
+   "leg": 291,
+   "route": 100100019,
+   "line": 140,
+   "sequence": 59,
+   "from_id": 100000390,
+   "to_id": 100000392,
+   "boarding": true,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": 1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 107.71
+  },
+  {
+   "leg": 400,
+   "route": 100100022,
+   "line": 143,
+   "sequence": 92,
+   "from_id": 100000388,
+   "to_id": 100000390,
+   "boarding": false,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": -1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 93.8
+  },
+  {
+   "leg": 401,
+   "route": 100100022,
+   "line": 143,
+   "sequence": 93,
+   "from_id": 100000390,
+   "to_id": 100000392,
+   "boarding": true,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": 1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 107.71
+  },
+  {
+   "leg": 684,
+   "route": 100100029,
+   "line": 150,
+   "sequence": 93,
+   "from_id": 100000388,
+   "to_id": 100000390,
+   "boarding": false,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": -1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 93.8
+  },
+  {
+   "leg": 685,
+   "route": 100100029,
+   "line": 150,
+   "sequence": 94,
+   "from_id": 100000390,
+   "to_id": 100000392,
+   "boarding": true,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": 1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 107.71
+  },
+  {
+   "leg": 863,
+   "route": 100100033,
+   "line": 160,
+   "sequence": 90,
+   "from_id": 100000388,
+   "to_id": 100000390,
+   "boarding": false,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": -1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 93.8
+  },
+  {
+   "leg": 864,
+   "route": 100100033,
+   "line": 160,
+   "sequence": 91,
+   "from_id": 100000390,
+   "to_id": 100000392,
+   "boarding": true,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": 1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 107.71
+  },
+  {
+   "leg": 981,
+   "route": 100100038,
+   "line": 201,
+   "sequence": 64,
+   "from_id": 100000388,
+   "to_id": 100000390,
+   "boarding": false,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": -1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 93.8
+  },
+  {
+   "leg": 982,
+   "route": 100100038,
+   "line": 201,
+   "sequence": 65,
+   "from_id": 100000390,
+   "to_id": 100000392,
+   "boarding": true,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": 1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 107.71
+  },
+  {
+   "leg": 1071,
+   "route": 100100042,
+   "line": 260,
+   "sequence": 63,
+   "from_id": 100000388,
+   "to_id": 100000390,
+   "boarding": false,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": -1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 93.8
+  },
+  {
+   "leg": 1072,
+   "route": 100100042,
+   "line": 260,
+   "sequence": 64,
+   "from_id": 100000390,
+   "to_id": 100000392,
+   "boarding": true,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": 1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 107.71
+  },
+  {
+   "leg": 1184,
+   "route": 100100044,
+   "line": 262,
+   "sequence": 89,
+   "from_id": 100000388,
+   "to_id": 100000390,
+   "boarding": false,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": -1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 93.8
+  },
+  {
+   "leg": 1185,
+   "route": 100100044,
+   "line": 262,
+   "sequence": 90,
+   "from_id": 100000390,
+   "to_id": 100000392,
+   "boarding": true,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": 1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 107.71
+  },
+  {
+   "leg": 1223,
+   "route": 100100046,
+   "line": 270,
+   "sequence": 24,
+   "from_id": 100000388,
+   "to_id": 100000390,
+   "boarding": false,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": -1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 93.8
+  },
+  {
+   "leg": 1224,
+   "route": 100100046,
+   "line": 270,
+   "sequence": 25,
+   "from_id": 100000390,
+   "to_id": 100000392,
+   "boarding": true,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": 1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 107.71
+  },
+  {
+   "leg": 1307,
+   "route": 100100047,
+   "line": 271,
+   "sequence": 93,
+   "from_id": 100000388,
+   "to_id": 100000390,
+   "boarding": false,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": -1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 93.8
+  },
+  {
+   "leg": 1308,
+   "route": 100100047,
+   "line": 271,
+   "sequence": 94,
+   "from_id": 100000390,
+   "to_id": 100000392,
+   "boarding": true,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": 1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 107.71
+  },
+  {
+   "leg": 1403,
+   "route": 100100049,
+   "line": 273,
+   "sequence": 69,
+   "from_id": 100000388,
+   "to_id": 100000390,
+   "boarding": false,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": -1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 93.8
+  },
+  {
+   "leg": 1404,
+   "route": 100100049,
+   "line": 273,
+   "sequence": 70,
+   "from_id": 100000390,
+   "to_id": 100000392,
+   "boarding": true,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": 1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 107.71
+  },
+  {
+   "leg": 1620,
+   "route": 100100061,
+   "line": 370,
+   "sequence": 54,
+   "from_id": 100000388,
+   "to_id": 100000390,
+   "boarding": false,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": -1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 93.8
+  },
+  {
+   "leg": 1621,
+   "route": 100100061,
+   "line": 370,
+   "sequence": 55,
+   "from_id": 100000390,
+   "to_id": 100000392,
+   "boarding": true,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": 1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 107.71
+  },
+  {
+   "leg": 2230,
+   "route": 100100087,
+   "line": 602,
+   "sequence": 2,
+   "from_id": 114000258,
+   "to_id": 114000283,
+   "boarding": false,
+   "stop": 114000283,
+   "stop_xy": [
+    -12494.202,
+    6829.136
+   ],
+   "door_target": [
+    -12494.202,
+    6829.136
+   ],
+   "edge": 42477,
+   "sign": -1,
+   "loading_adjustment_m": -0.5,
+   "pin_distance_m": 2.76,
+   "old_door_distance_m": 3.78,
+   "fitted_door_distance_m": 2.76,
+   "max_shift_m": 4.81,
+   "minimum_radius_m": 16.1
+  },
+  {
+   "leg": 2267,
+   "route": 100100087,
+   "line": 602,
+   "sequence": 85,
+   "from_id": 114000288,
+   "to_id": 114000259,
+   "boarding": true,
+   "stop": 114000288,
+   "stop_xy": [
+    -12539.034,
+    6804.101
+   ],
+   "door_target": [
+    -12539.034,
+    6804.101
+   ],
+   "edge": 42477,
+   "sign": 1,
+   "loading_adjustment_m": -1.5,
+   "pin_distance_m": 3.06,
+   "old_door_distance_m": 9.54,
+   "fitted_door_distance_m": 3.06,
+   "max_shift_m": 10.91,
+   "minimum_radius_m": 17.21
+  },
+  {
+   "leg": 2790,
+   "route": 100100111,
+   "line": 720,
+   "sequence": 34,
+   "from_id": 100000388,
+   "to_id": 100000390,
+   "boarding": false,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": -1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 93.8
+  },
+  {
+   "leg": 2791,
+   "route": 100100111,
+   "line": 720,
+   "sequence": 35,
+   "from_id": 100000390,
+   "to_id": 100000392,
+   "boarding": true,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": 1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 107.71
+  },
+  {
+   "leg": 2847,
+   "route": 100100112,
+   "line": 721,
+   "sequence": 23,
+   "from_id": 100000388,
+   "to_id": 100000390,
+   "boarding": false,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": -1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 93.8
+  },
+  {
+   "leg": 2848,
+   "route": 100100112,
+   "line": 721,
+   "sequence": 24,
+   "from_id": 100000390,
+   "to_id": 100000392,
+   "boarding": true,
+   "stop": 100000390,
+   "stop_xy": [
+    1087.473,
+    422.026
+   ],
+   "door_target": [
+    1087.2448783858035,
+    417.5988268964722
+   ],
+   "edge": 388802,
+   "sign": 1,
+   "loading_adjustment_m": 0.0,
+   "pin_distance_m": 4.43,
+   "old_door_distance_m": 7.67,
+   "fitted_door_distance_m": 0.0,
+   "max_shift_m": 7.67,
+   "minimum_radius_m": 107.71
+  },
+  {
+   "leg": 3406,
+   "route": 100100550,
+   "line": 662,
+   "sequence": 55,
+   "from_id": 114000258,
+   "to_id": 114000283,
+   "boarding": false,
+   "stop": 114000283,
+   "stop_xy": [
+    -12494.202,
+    6829.136
+   ],
+   "door_target": [
+    -12494.202,
+    6829.136
+   ],
+   "edge": 42477,
+   "sign": -1,
+   "loading_adjustment_m": -0.5,
+   "pin_distance_m": 2.76,
+   "old_door_distance_m": 3.78,
+   "fitted_door_distance_m": 2.76,
+   "max_shift_m": 4.81,
+   "minimum_radius_m": 16.1
+  }
+ ],
+ "basis": "BIS route and ordered stop IDs, stop coordinates, measured road curve and nominal width. Modelled paths and door positions. At ARS 01015 the door target is on the measured boarding strip. Raw stop and BIS records are retained. Signal stations are unchanged.",
+ "sha256": "de754e2b6c3f02e6e1d9bf28e0cd42f78c03a530ace8388fa591a6e7376dcaf8"
+}

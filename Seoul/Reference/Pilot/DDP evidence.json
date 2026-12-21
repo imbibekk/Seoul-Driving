@@ -1,0 +1,39 @@
+{
+  "tile": "2_0",
+  "block": 50,
+  "original_vertices": 113,
+  "footprint_m2": 22671.655,
+  "envelope_m2": 22648.376,
+  "top_surface_plan_m2": 14615.065,
+  "roof_triangles": 4354,
+  "span_count": 928,
+  "original_height_m": 20,
+  "maximum_height_m": 29,
+  "cladding_bands": 34,
+  "maximum_sample_overhang_m": 0.092,
+  "source_tile_sha256": "e30d0fa58058005951e393b1ca7da60ac5c21b7c6a3dcdf112bb82f8fdf853f2",
+  "geometry": "Existing game polygon and collision hull. Its 113 vertices are preserved in the asset check. Silver skin and planted roof are fitted to the same site. Facade taper, insets, panel grid, materials and curved height field are a procedural approximation. No change to the street graph or level access.",
+  "sources": [
+    {
+      "name": "Seoul Design Foundation procurement brief, physical page 8, printed page 6, DDP scale and aerial reference",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R25BK00748113&bidPbancOrd=000&fileSeq=2&fileType=#page=8",
+      "sha256": "ed2b6774d5e723ce92cfe5c2c5bef357eb627c65b59d35b841fcfd1ca1a5881b"
+    },
+    {
+      "name": "Seoul Metropolitan Government, 45,133 aluminium panels planned for the original building",
+      "url": "https://news.seoul.go.kr/citybuild/archives/200861"
+    },
+    {
+      "name": "South corner visual comparison, Jun 2026",
+      "url": "https://map.kakao.com/link/roadview/37.5659511,127.0086564"
+    },
+    {
+      "name": "West profile visual comparison, Jul 2026",
+      "url": "https://map.kakao.com/link/roadview/37.5670022,127.0082257"
+    },
+    {
+      "name": "Northern wing visual comparison, Jul 2026",
+      "url": "https://map.kakao.com/link/roadview/37.5682418,127.0101639"
+    }
+  ]
+}

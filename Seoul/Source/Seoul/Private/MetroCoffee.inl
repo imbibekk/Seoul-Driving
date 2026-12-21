@@ -77,6 +77,10 @@ void coffeeRoom(Builder& b,const CoffeeSite& site,const Sign& s){
   piece(oak,1,3.56*side,3.27,.01,.069,6.49,.86);
   piece(steel,8,3.54*side,3.24,.0,.098,6.51,.103);
   piece(brass,4,3.52*side,3.24,.87,.11,6.51,.024);
+  // Slotted air outlets and a return grille under the ceiling, aligned to each storefront.
+  piece(ivory,0,3.53*side,3.31,2.71,.087,1.08,.192);
+  for(int j=0;j<6;j++)piece(steel,8,3.481*side,3.31,2.733+.024*j,.013,1.,.009);
+  piece(brass,4,3.47*side,3.31,2.699,.02,1.09,.012);
   for(int j=0;j<33;j++)piece(oak,1,3.52*side,.09+j*.136,.11,.036,.034,.75);
   for(double y:{1.43,3.39}){
    double x=2.24*side;

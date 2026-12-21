@@ -1,0 +1,688 @@
+{
+ "review": "19 terrain outliers and six other Hangang stops inspected on Kakao Map Skyview. Two additional outlines belong to the same reviewed venues. Pins use in-game geometry. No map imagery stored.",
+ "method": "The existing geometry determines position and extent. Published dimensions constrain the venue models. Roof curves, wall materials, details, landing freeboard and storey heights are approximations. Keep and hold leave geometry unchanged. For the seven original stops the number of levels follows the city council retail plan. The Seoul Forest estimate is based on the earlier single-level ferry building. Gangways follow the existing mapped bridge paths. Stair and lift access is illustrative. The stadium fabric follows the curved stadium perimeter, aligned with way 168102975. Seating, truss layout and line markings are illustrative. At Yongma, blend an estimated level competition apron to the surveyed path elevation. The five station support bases are estimates within the existing Guil hall outline and outside the path and road envelopes.",
+ "sources": {
+  "climb": [
+   "AL_D010 / 49809 / 2015-09-30 / 17.3 m",
+   "https://www.jungnangimc.or.kr/html/01150400"
+  ],
+  "stadium": [
+   "https://sisul.or.kr/open_content/worldcup/introduce/history.jsp",
+   "https://sisul.or.kr/open_content/worldcup/guidance/mainst.jsp",
+   "https://www.sisul.or.kr/open_content/worldcup/qna/qnaMsgDetail.do?qnaid=QNAS20240221000005",
+   "https://sisul.or.kr/open_content/worldcup/qna/qnaMsgDetail.do?qnaid=QNAS20260709000002"
+  ],
+  "river": [
+   "https://ms.smc.seoul.kr/record/recordView.do?key=bf883a06a2c6643207e75b095c7d24a058ca127b65886f23236d55e5a634ee5cbb72bfd2ea8c5b83",
+   "https://hangang.seoul.go.kr/www/bbsPost/17/714/detail.do?mid=980",
+   "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0071006.pdf?time=20260621214133#page=47",
+   "https://biz.heraldcorp.com/article/10637363"
+  ]
+ },
+ "checks": [
+  {
+   "id": "b:10_0:9",
+   "source": "g49809-2",
+   "label": "중랑스포츠클라이밍경기장",
+   "was": 6.5,
+   "model": "ground",
+   "note": "Trees, pond and paths occupy this park outline. The climbing structure stands on the separate east footprint. Retain the registered site in the source.",
+   "link": "https://map.kakao.com/link/map/%EC%A4%91%EB%9E%91%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%81%B4%EB%9D%BC%EC%9D%B4%EB%B0%8D%EA%B2%BD%EA%B8%B0%EC%9E%A5,37.5723741,127.0912375"
+  },
+  {
+   "id": "b:10_4:301",
+   "source": "g1979-3",
+   "label": "자양취수장",
+   "was": 3.2,
+   "model": "keep",
+   "note": "Low green roof on the river side beneath the expressway.",
+   "link": "https://map.kakao.com/link/map/%EC%9E%90%EC%96%91%EC%B7%A8%EC%88%98%EC%9E%A5,37.5293809,127.0907954"
+  },
+  {
+   "id": "b:-1_7:155",
+   "source": "g29555-11",
+   "label": "",
+   "was": 3.2,
+   "model": "hold",
+   "note": "A ramp crosses the small survey footprint. The view does not establish the clearance or the roof underneath.",
+   "link": "https://map.kakao.com/link/map/Check%202,37.5072555,126.9706415"
+  },
+  {
+   "id": "b:-7_4:791",
+   "source": "g24589-11",
+   "label": "",
+   "was": 3.2,
+   "model": "hold",
+   "note": "Tree cover obscures the river bank.",
+   "link": "https://map.kakao.com/link/map/Check%203,37.5369626,126.9058212"
+  },
+  {
+   "id": "b:10_4:98",
+   "source": "g16912-4",
+   "label": "",
+   "was": 3.2,
+   "model": "keep",
+   "note": "Small green roof next to the elevated road.",
+   "link": "https://map.kakao.com/link/map/Check%2012,37.5320758,127.0942410"
+  },
+  {
+   "id": "b:14_0:8",
+   "source": "g1288-21",
+   "label": "",
+   "was": 3.2,
+   "model": "keep",
+   "note": "Visible rectangular structure immediately north of Olympic-daero.",
+   "link": "https://map.kakao.com/link/map/Check%2017,37.5677028,127.1406546"
+  },
+  {
+   "id": "b:-1_7:152",
+   "source": "g5201-13",
+   "label": "",
+   "was": 3.2,
+   "model": "hold",
+   "note": "Possible parking shelter above school, insufficient evidence.",
+   "link": "https://map.kakao.com/link/map/Check%2018,37.5089623,126.9658811"
+  },
+  {
+   "id": "b:3_3:103",
+   "source": "w1418419418-0",
+   "label": "한강버스 옥수선착장",
+   "was": 23.1,
+   "model": "river",
+   "note": "Single-level narrow landing with a dark roof and west-bank access under the expressway.",
+   "link": "https://map.kakao.com/link/map/%ED%95%9C%EA%B0%95%EB%B2%84%EC%8A%A4%20%EC%98%A5%EC%88%98%EC%84%A0%EC%B0%A9%EC%9E%A5,37.5387998,127.0179651",
+   "name": "Oksu",
+   "node": 103000517,
+   "roof": 4278356,
+   "levels": 1,
+   "ramps": [
+    {
+     "way": "w1419166024",
+     "deck": [
+      3605.669,
+      3922.839
+     ],
+     "shore": [
+      3553.8,
+      3888.029
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b:12_2:16",
+   "source": "g17392-4",
+   "label": "",
+   "was": 3.2,
+   "model": "keep",
+   "note": "Green roofs by the highway.",
+   "link": "https://map.kakao.com/link/map/Check%2022,37.5559260,127.1130445"
+  },
+  {
+   "id": "b:-6_3:62",
+   "source": "w879319765-0",
+   "label": "",
+   "was": 9.9,
+   "model": "hold",
+   "note": "Construction site at Dangin-ri. The extent of its new roof is uncertain.",
+   "link": "https://map.kakao.com/link/map/Check%2025,37.5443378,126.9201930"
+  },
+  {
+   "id": "b:-12_0:392",
+   "source": "g18736-12",
+   "label": "",
+   "was": 3.2,
+   "model": "hold",
+   "note": "Small bank structure, uncertain outline.",
+   "link": "https://map.kakao.com/link/map/Check%2034,37.5698768,126.8520064"
+  },
+  {
+   "id": "b:-10_8:37",
+   "source": "r19442518-0",
+   "label": "구일역",
+   "was": 6.6,
+   "model": "span",
+   "note": "Guil Station crosses the stream and road. Retain the station above the gap.",
+   "link": "https://map.kakao.com/link/map/%EA%B5%AC%EC%9D%BC%EC%97%AD,37.4956134,126.8681803"
+  },
+  {
+   "id": "b:0_7:3",
+   "source": "g24391-2",
+   "label": "",
+   "was": 3.2,
+   "model": "marina",
+   "note": "Floating rectangular roof aligned with a second smaller landing. Keep the current low roof height.",
+   "link": "https://map.kakao.com/link/map/Check%2042,37.5071117,126.9847413"
+  },
+  {
+   "id": "b:5_4:34",
+   "source": "w1458956838-0",
+   "label": "한강버스 서울숲선착장",
+   "was": 23.1,
+   "model": "river",
+   "note": "Low landing south of the river walk. Estimate one level from the pre-retrofit Araho landing.",
+   "link": "https://map.kakao.com/link/map/%ED%95%9C%EA%B0%95%EB%B2%84%EC%8A%A4%20%EC%84%9C%EC%9A%B8%EC%88%B2%EC%84%A0%EC%B0%A9%EC%9E%A5,37.5378580,127.0409285",
+   "name": "SeoulForest",
+   "node": 103000519,
+   "roof": 11579308,
+   "levels": 1,
+   "ramps": [
+    {
+     "way": "w1527715787",
+     "deck": [
+      5646.871,
+      4015.268
+     ],
+     "shore": [
+      5651.67,
+      4003.579
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b:3_10:4",
+   "source": "w606624823-0",
+   "label": "국립예술단공연연습장",
+   "was": 9.9,
+   "model": "ground",
+   "note": "Round paved plaza beside the Seoul Arts Center. Existing map way has layer=-1. Preserve the underground record and leave the plaza open.",
+   "link": "https://map.kakao.com/link/map/%EA%B5%AD%EB%A6%BD%EC%98%88%EC%88%A0%EB%8B%A8%EA%B3%B5%EC%97%B0%EC%97%B0%EC%8A%B5%EC%9E%A5,37.4778538,127.0127368"
+  },
+  {
+   "id": "b:-7_0:138",
+   "source": "r9176866-0",
+   "label": "",
+   "was": 9.9,
+   "model": "bowl",
+   "note": "Open pitch within continuous pale stadium roof. The outer concourse and lower stands form a single venue.",
+   "link": "https://map.kakao.com/link/map/Check%20116,37.5683227,126.8972752"
+  },
+  {
+   "id": "b:-15_-2:73",
+   "source": "g28651-9",
+   "label": "",
+   "was": 3.2,
+   "model": "keep",
+   "note": "Long industrial roof in a corridor of parallel roads and rails.",
+   "link": "https://map.kakao.com/link/map/Check%20133,37.5876992,126.8084377"
+  },
+  {
+   "id": "b:-13_10:2",
+   "source": "w617750787-0",
+   "label": "",
+   "was": 9.9,
+   "model": "ground",
+   "note": "Woodland and a cluster of separate small roofs. No continuous roof over the 3.92 ha outline.",
+   "link": "https://map.kakao.com/link/map/Check%20146,37.4763715,126.8376346"
+  },
+  {
+   "id": "b:2_10:21",
+   "source": "w1078430011-0",
+   "label": "아크로리츠카운티아파트",
+   "was": 9.9,
+   "model": "ground",
+   "note": "Separate structures on a redevelopment block. The construction boundary is not a single apartment building.",
+   "link": "https://map.kakao.com/link/map/%EC%95%84%ED%81%AC%EB%A1%9C%EB%A6%AC%EC%B8%A0%EC%B9%B4%EC%9A%B4%ED%8B%B0%EC%95%84%ED%8C%8C%ED%8A%B8,37.4788778,127.0015952"
+  },
+  {
+   "id": "b:10_0:1",
+   "source": "w1324922781-0",
+   "label": "중랑스포츠클라이밍경기장",
+   "was": 9.9,
+   "model": "climb",
+   "note": "The facility itself has a compact roof. The height follows the sports facility record 49809, with a 17 m competition face.",
+   "link": "https://map.kakao.com/link/map/%EC%A4%91%EB%9E%91%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%81%B4%EB%9D%BC%EC%9D%B4%EB%B0%8D%EA%B2%BD%EA%B8%B0%EC%9E%A5,37.5734161,127.0912035"
+  },
+  {
+   "id": "b:-8_0:40",
+   "source": "g1027-10",
+   "label": "서울월드컵경기장",
+   "was": 6.3,
+   "model": "stadium",
+   "note": "A single overhanging roof surrounds the uncovered grass. Orient the model from the surveyed pitch opening.",
+   "link": "https://map.kakao.com/link/map/%EC%84%9C%EC%9A%B8%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B2%BD%EA%B8%B0%EC%9E%A5,37.5683317,126.8972299"
+  },
+  {
+   "id": "b:-12_-1:1",
+   "source": "w1418419406-0",
+   "label": "한강버스 마곡선착장",
+   "model": "river",
+   "name": "Magok",
+   "was": 23.1,
+   "node": 115000952,
+   "roof": 4475984,
+   "levels": 1,
+   "ramps": [
+    {
+     "way": "w1418419407",
+     "deck": [
+      -11752.759,
+      -112.6
+     ],
+     "shore": [
+      -11768.878,
+      -91.906
+     ]
+    },
+    {
+     "way": "w1418419408",
+     "deck": [
+      -11737.681,
+      -101.724
+     ],
+     "shore": [
+      -11753.491,
+      -80.885
+     ]
+    }
+   ],
+   "note": "Two shore connections, dark roof and light perimeter beside Olympic-daero.",
+   "link": "https://map.kakao.com/link/map/%ED%95%9C%EA%B0%95%EB%B2%84%EC%8A%A4%20%EB%A7%88%EA%B3%A1%EC%84%A0%EC%B0%A9%EC%9E%A5,37.5750319,126.8439462"
+  },
+  {
+   "id": "b:-4_5:78",
+   "source": "w1441742055-0",
+   "label": "한강버스 여의도선착장",
+   "model": "river",
+   "name": "Yeouido",
+   "was": 23.1,
+   "node": 118000622,
+   "roof": 10197399,
+   "levels": 3,
+   "ramps": [
+    {
+     "way": "w1441742056",
+     "deck": [
+      -3765.23,
+      5015.222
+     ],
+     "shore": [
+      -3782.25,
+      5035.293
+     ]
+    },
+    {
+     "way": "w1441742057",
+     "deck": [
+      -3751.97,
+      5030.751
+     ],
+     "shore": [
+      -3768.292,
+      5049.453
+     ]
+    }
+   ],
+   "note": "Unnamed footprint matches the floating terminal with two southwest bridges along the river park.",
+   "link": "https://map.kakao.com/link/map/Yeouido,37.5289198,126.9345134"
+  },
+  {
+   "id": "b:-8_2:4",
+   "source": "w1418419420-0",
+   "label": "한강버스 망원선착장",
+   "model": "river",
+   "name": "Mangwon",
+   "was": 23.1,
+   "node": 113000513,
+   "roof": 12171184,
+   "levels": 3,
+   "ramps": [
+    {
+     "way": "w1418419421",
+     "deck": [
+      -7252.85,
+      2157.593
+     ],
+     "shore": [
+      -7239.245,
+      2141.507
+     ]
+    },
+    {
+     "way": "w1566473607",
+     "deck": [
+      -7265.396,
+      2144.457
+     ],
+     "shore": [
+      -7251.968,
+      2130.798
+     ]
+    }
+   ],
+   "note": "Pale grey roof, ledge and approach from the northeast.",
+   "link": "https://map.kakao.com/link/map/%ED%95%9C%EA%B0%95%EB%B2%84%EC%8A%A4%20%EB%A7%9D%EC%9B%90%EC%84%A0%EC%B0%A9%EC%9E%A5,37.5545774,126.8946733"
+  },
+  {
+   "id": "b:3_5:34",
+   "source": "w1418419409-0",
+   "label": "한강버스 압구정선착장",
+   "model": "river",
+   "name": "Apgujeong",
+   "was": 23.1,
+   "node": 122000752,
+   "roof": 13088412,
+   "levels": 3,
+   "ramps": [
+    {
+     "way": "w1419166025",
+     "deck": [
+      3481.664,
+      5282.846
+     ],
+     "shore": [
+      3509.271,
+      5308.55
+     ]
+    },
+    {
+     "way": "w1419166026",
+     "deck": [
+      3494.528,
+      5269.588
+     ],
+     "shore": [
+      3521.437,
+      5296.094
+     ]
+    }
+   ],
+   "note": "Warm-toned roof with a light service structure at the northeast end, two southeast approaches.",
+   "link": "https://map.kakao.com/link/map/%ED%95%9C%EA%B0%95%EB%B2%84%EC%8A%A4%20%EC%95%95%EA%B5%AC%EC%A0%95%EC%84%A0%EC%B0%A9%EC%9E%A5,37.5266732,127.0164615"
+  },
+  {
+   "id": "b:7_5:30",
+   "source": "w1418419412-0",
+   "label": "한강버스 뚝섬선착장",
+   "model": "river",
+   "name": "Ttukseom",
+   "was": 23.1,
+   "node": 104000315,
+   "roof": 11251368,
+   "levels": 3,
+   "ramps": [
+    {
+     "way": "w1419166022",
+     "deck": [
+      7891.836,
+      5021.556
+     ],
+     "shore": [
+      7897.094,
+      5005.537
+     ]
+    },
+    {
+     "way": "w1419166023",
+     "deck": [
+      7907.938,
+      5028.046
+     ],
+     "shore": [
+      7913.037,
+      5011.905
+     ]
+    }
+   ],
+   "note": "Long grey roof by a separate floating platform. Two north approaches.",
+   "link": "https://map.kakao.com/link/map/%ED%95%9C%EA%B0%95%EB%B2%84%EC%8A%A4%20%EB%9A%9D%EC%84%AC%EC%84%A0%EC%B0%A9%EC%9E%A5,37.5288245,127.0664702"
+  },
+  {
+   "id": "b:9_6:146",
+   "source": "w1418419415-0",
+   "label": "한강버스 잠실선착장",
+   "model": "river",
+   "name": "Jamsil",
+   "was": 23.1,
+   "node": 123000689,
+   "roof": 12758674,
+   "levels": 3,
+   "ramps": [
+    {
+     "way": "w1419166020",
+     "deck": [
+      9501.221,
+      6156.486
+     ],
+     "shore": [
+      9507.741,
+      6196.884
+     ]
+    },
+    {
+     "way": "w1419166021",
+     "deck": [
+      9518.346,
+      6154.226
+     ],
+     "shore": [
+      9524.698,
+      6194.524
+     ]
+    }
+   ],
+   "note": "Warm pale roof, white service element to the east, two southern entries.",
+   "link": "https://map.kakao.com/link/map/%ED%95%9C%EA%B0%95%EB%B2%84%EC%8A%A4%20%EC%9E%A0%EC%8B%A4%EC%84%A0%EC%B0%A9%EC%9E%A5,37.5187722,127.0847814"
+  }
+ ],
+ "footprints_sha256": "5eab79e955addb7e3d7691f9a066d983cbb1f6403313b181aa374c3a169009c9",
+ "perimeters": {
+  "w168102974": [
+   [
+    -6896.098,
+    641.058
+   ],
+   [
+    -6896.477,
+    615.689
+   ],
+   [
+    -6901.683,
+    589.885
+   ],
+   [
+    -6910.912,
+    567.164
+   ],
+   [
+    -6921.561,
+    546.336
+   ],
+   [
+    -6923.846,
+    543.397
+   ],
+   [
+    -6938.121,
+    525.041
+   ],
+   [
+    -6959.19,
+    506.818
+   ],
+   [
+    -6981.265,
+    496.176
+   ],
+   [
+    -7000.19,
+    490.02
+   ],
+   [
+    -7015.948,
+    486.045
+   ],
+   [
+    -7021.091,
+    485.745
+   ],
+   [
+    -7048.169,
+    484.097
+   ],
+   [
+    -7071.929,
+    487.804
+   ],
+   [
+    -7086.354,
+    494.083
+   ],
+   [
+    -7091.286,
+    497.2
+   ],
+   [
+    -7108.314,
+    507.697
+   ],
+   [
+    -7130.618,
+    529.349
+   ],
+   [
+    -7148.361,
+    551.123
+   ],
+   [
+    -7163.51,
+    576.203
+   ],
+   [
+    -7171.556,
+    598.223
+   ],
+   [
+    -7176.426,
+    627.522
+   ],
+   [
+    -7177.229,
+    650.999
+   ],
+   [
+    -7173.444,
+    673.709
+   ],
+   [
+    -7165.636,
+    700.693
+   ],
+   [
+    -7162.292,
+    707.561
+   ],
+   [
+    -7153.328,
+    726.018
+   ],
+   [
+    -7148.167,
+    735.469
+   ],
+   [
+    -7137.474,
+    748.26
+   ],
+   [
+    -7120.198,
+    764.357
+   ],
+   [
+    -7113.511,
+    769.344
+   ],
+   [
+    -7103.638,
+    775.956
+   ],
+   [
+    -7087.554,
+    783.537
+   ],
+   [
+    -7064.588,
+    790.149
+   ],
+   [
+    -7062.285,
+    790.372
+   ],
+   [
+    -7047.075,
+    791.808
+   ],
+   [
+    -7032.34,
+    791.296
+   ],
+   [
+    -7024.594,
+    790.394
+   ],
+   [
+    -7005.096,
+    784.906
+   ],
+   [
+    -6988.42,
+    777.169
+   ],
+   [
+    -6982.138,
+    774.253
+   ],
+   [
+    -6964.581,
+    761.885
+   ],
+   [
+    -6956.587,
+    756.264
+   ],
+   [
+    -6936.939,
+    738.519
+   ],
+   [
+    -6921.42,
+    717.969
+   ],
+   [
+    -6909.35,
+    693.59
+   ],
+   [
+    -6901.065,
+    667.798
+   ],
+   [
+    -6896.098,
+    641.058
+   ]
+  ],
+  "w168102975": [
+   [
+    -6992.408,
+    592.59
+   ],
+   [
+    -7055.977,
+    575.792
+   ],
+   [
+    -7086.857,
+    692.655
+   ],
+   [
+    -7023.279,
+    709.453
+   ],
+   [
+    -6992.408,
+    592.59
+   ]
+  ]
+ }
+}

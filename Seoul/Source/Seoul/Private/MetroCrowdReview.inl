@@ -7,8 +7,8 @@ bool crowdFilm=false,crowdReview=false;
 P watchPoint=P::ZeroVector,watchAim=P::ZeroVector;
 bool streetStart(int district){
  if(district<0||district>=25)return false;
- static const StreetTurn starts[25][12]={
- #include "WalkStarts.inl"
+ static const StreetTurn starts[25][36]={
+ #include "FootwayStarts.inl"
  };
  int attempt=-1;
  for(const StreetTurn& bend:starts[district]){
