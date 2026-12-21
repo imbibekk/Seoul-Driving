@@ -18,6 +18,8 @@
 #include "SeoulWeather.h"
 #include "SeoulSeasons.h"
 #include "Misc/ScopeExit.h"
+#include "UObject/StrongObjectPtr.h"
+#include "MetroStreamWork.h"
 #include "Components/DecalComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Engine/Engine.h"
@@ -207,14 +209,24 @@ struct Builder{
   side(a,b);side(b,c);side(c,d);side(d,a);
   face(m,pos(a,z+dz),pos(b,z+dz),pos(c,z+dz),pos(d,z+dz));
  }
- UProceduralMeshComponent* finish(AMetroDriver* owner,bool shadow=true,UMaterialInterface* field=nullptr){
+ UProceduralMeshComponent* finish(AMetroDriver* owner,bool shadow=true,UMaterialInterface* field=nullptr,bool deferRegistration=false){
   auto* mesh=NewObject<UProceduralMeshComponent>(owner);
   mesh->SetCanEverAffectNavigation(false);mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
   mesh->SetCastShadow(shadow);mesh->SetWorldLocation(base*100.);mesh->bUseAsyncCooking=true;
-  int idx=0;
+  // The completed tile owns these CPU buffers. Move the large sections
+  // before registration. Set the final section normally to refresh bounds.
+  int idx=0,lastPart=-1;
+  for(int i=0;i<Count;++i)if(parts[i].ProcVertexBuffer.Num())lastPart=i;
   for(int i=0;i<Count;++i)if(parts[i].ProcVertexBuffer.Num()){
-   mesh->SetMaterial(idx,(i==GroundField&&field)?field:owner->Palette[i].Get());mesh->SetProcMeshSection(idx++,parts[i]);}
-  mesh->RegisterComponent();return mesh;
+   mesh->SetMaterial(idx,(i==GroundField&&field)?field:owner->Palette[i].Get());
+   if(deferRegistration&&i!=lastPart){
+    mesh->SetProcMeshSection(idx,FProcMeshSection{});
+    *mesh->GetProcMeshSection(idx)=MoveTemp(parts[i]);
+   }else mesh->SetProcMeshSection(idx,parts[i]);
+   ++idx;
+  }
+  if(!deferRegistration)mesh->RegisterComponent();
+  return mesh;
  }
 };
 struct WalkPanel{
@@ -512,25 +524,42 @@ struct FMetroScene{
  #include "MetroArena.inl"
  #include "MetroLandings.inl"
  #include "MetroVenueWalls.inl"
- bool build(FIntPoint key){
+ FStreetWork pendingStreet;
+ FIntPoint pendingKey=FIntPoint::ZeroValue;
+ double streetUntil=0.;
+ bool sliceExpired()const{return streetUntil>0.&&FPlatformTime::Seconds()>=streetUntil;}
+ bool build(FIntPoint key,bool sliced=false){
   if(tiles.Contains(key))return true;
-  if(!available.Contains(key))return false;
-  Bytes file;if(!corrected(file,FString::Printf(TEXT("%d_%d.bin"),key.X,key.Y),true))return false;
-  if(file.i()!=0x4d545232||file.i()!=key.X||file.i()!=key.Y)return false;
+  if(pendingStreet.handle&&pendingKey!=key)pendingStreet.cancel();
+  if(!pendingStreet.handle){
+   pendingKey=key;
+   pendingStreet=prepareStreet(key);
+  }
+  streetUntil=sliced?FPlatformTime::Seconds()+.003:0.;
+  const bool ok=pendingStreet.advance();
+  streetUntil=0.;
+  return ok;
+ }
+ FStreetWork prepareStreet(FIntPoint key){
+  if(tiles.Contains(key))co_return true;
+  if(!available.Contains(key))co_return false;
+  Bytes file;if(!corrected(file,FString::Printf(TEXT("%d_%d.bin"),key.X,key.Y),true))co_return false;
+  if(file.i()!=0x4d545232||file.i()!=key.X||file.i()!=key.Y)co_return false;
   DistrictTile layer;
-  if(!noDistricts&&!layer.read(key)){UE_LOG(LogTemp,Error,TEXT("DISTRICT_DATA_FAIL %d %d"),key.X,key.Y);return false;}
+  if(!noDistricts&&!layer.read(key)){UE_LOG(LogTemp,Error,TEXT("DISTRICT_DATA_FAIL %d %d"),key.X,key.Y);co_return false;}
   FootwayTile footways;
-  if(!priorSurvey&&!oldPaint&&!footways.read(key,layer))return false;
+  if(!priorSurvey&&!oldPaint&&!footways.read(key,layer))co_return false;
   const auto* changes=levels.tile(key.X,key.Y);
   Tile t;t.origin=P(key.X*K,key.Y*K);Builder b(pos(t.origin,0.));
   struct OldEdge {P a,delta;double oldHalf,newHalf;uint64 way;};
   TArray<OldEdge> formerEdges;
   TArray<Block> formerBases;
-  t.grid.SetNum(10201);t.land.SetNumUninitialized(1000000);if(file.b.Num()<50816)return false;
+  t.grid.SetNum(10201);t.land.SetNumUninitialized(1000000);if(file.b.Num()<50816)co_return false;
   FMemory::Memcpy(t.grid.GetData(),file.b.GetData()+file.n,40804);file.n+=40804;
   file.n+=10000;
   Bytes grid;
-  if(!grid.load(FString::Printf(TEXT("Ground/%d_%d.bin"),key.X,key.Y),true)||grid.b.Num()!=4194304)return false;
+  if(!grid.load(FString::Printf(TEXT("Ground/%d_%d.bin"),key.X,key.Y),true)||grid.b.Num()!=4194304)co_return false;
+  if(sliceExpired())co_await std::suspend_always{};
   for(int y=0;y<1000;y++)for(int x=0;x<1000;x++){
    const uint8* mask=grid.b.GetData()+4*((y+12)*1024+x+12);
    t.land[x+y*1000]=mask[1]?2:mask[2]?1:0;
@@ -545,40 +574,41 @@ struct FMetroScene{
   }
   if(changes)cutGround(*changes,t,b);
   if(!earlierPalace&&key==FIntPoint(-1,-1))courtVisitors(t);
-  int buildings=file.i();if(buildings<0||buildings>20000)return false;
+  int buildings=file.i();if(buildings<0||buildings>20000)co_return false;
   const auto* estateTile=estatesByTile.Find(key);
   int addedNames=0,addedLevels=0;
   RecordStream parcels;
-  if(!omitRegister&&!parcels.start(key,buildings))return false;
+  if(!omitRegister&&!parcels.start(key,buildings))co_return false;
   Bytes roofBytes;RoofPad pad;
-  if(!roofBytes.load(FString::Printf(TEXT("Heights/%d_%d.bin"),key.X,key.Y))||roofBytes.i()!=0x524f4632)return false;
+  if(!roofBytes.load(FString::Printf(TEXT("Heights/%d_%d.bin"),key.X,key.Y))||roofBytes.i()!=0x524f4632)co_return false;
   int pads=roofBytes.i();
-  if(pads<0||pads>buildings||roofBytes.b.Num()!=8+36*pads||(pads&&!pad.read(roofBytes,buildings)))return false;
+  if(pads<0||pads>buildings||roofBytes.b.Num()!=8+36*pads||(pads&&!pad.read(roofBytes,buildings)))co_return false;
   Bytes courts;int unbuilt=0,palaceIndex=-1;
   bool hasCourts=key==FIntPoint(1,-2)||(key.Y==-1&&key.X>=-1&&key.X<=1)||key==FIntPoint(-1,0)||key==FIntPoint(5,-2)||key==FIntPoint(6,7);
   if(hasCourts&&!earlierPalace){
-   if(!courts.load(FString::Printf(TEXT("Courts/%d_%d.bin"),key.X,key.Y))||courts.i()!=0x47574731)return false;
+   if(!courts.load(FString::Printf(TEXT("Courts/%d_%d.bin"),key.X,key.Y))||courts.i()!=0x47574731)co_return false;
    unbuilt=courts.i();palaceIndex=courts.i();
-   if(unbuilt<1||unbuilt>buildings)return false;
+   if(unbuilt<1||unbuilt>buildings)co_return false;
    if(checking)UE_LOG(LogTemp,Display,TEXT("PALACE_TILE %d %d %d"),key.X,key.Y,unbuilt);
   }
   Bytes housing;
-  if(!housing.load(FString::Printf(TEXT("Residences/%d_%d.bin"),key.X,key.Y))||housing.i()!=0x484f4d45)return false;
+  if(!housing.load(FString::Printf(TEXT("Residences/%d_%d.bin"),key.X,key.Y))||housing.i()!=0x484f4d45)co_return false;
   int left=housing.i();Residence home;
-  if(left<0||left>buildings||(left&&!home.read(housing,buildings)))return false;
+  if(left<0||left>buildings||(left&&!home.read(housing,buildings)))co_return false;
   Bytes profiles;
-  if(!profiles.load(FString::Printf(TEXT("Facades/%d_%d.bin"),key.X,key.Y))||profiles.i()!=0x46524e54||profiles.i()!=buildings||profiles.b.Num()!=8+12*buildings)return false;
+  if(!profiles.load(FString::Printf(TEXT("Facades/%d_%d.bin"),key.X,key.Y))||profiles.i()!=0x46524e54||profiles.i()!=buildings||profiles.b.Num()!=8+12*buildings)co_return false;
   Bytes styles;
-  if(buildings>0&&(!corrected(styles,FString::Printf(TEXT("Styles/%d_%d.bin"),key.X,key.Y))||styles.b.Num()!=4*buildings))return false;
+  if(buildings>0&&(!corrected(styles,FString::Printf(TEXT("Styles/%d_%d.bin"),key.X,key.Y))||styles.b.Num()!=4*buildings))co_return false;
   const auto* residuals=roadOverlaps.Find(key);
   const auto* shells=raisedBuildings.Find(key);
   int spansMade=0;
   for(int i=0;i<buildings;i++){
+   if((i%48)==0&&sliceExpired())co_await std::suspend_always{};
    int storeys=styles.get<uint8>(),year=styles.get<uint8>(),structure=styles.get<uint8>(),design=styles.get<uint8>();
    double h=file.f();int kind=file.i(),nr=file.i(),np=file.i(),ni=file.i();
-   if(nr<1||nr>5000||np<3||np>50000||ni%3||ni<3||ni>200000)return false;
-   Block block;block.skin=profiles.get<Front::Profile>();if(!block.skin.valid())return false;block.reported=storeys;block.yearStamp=year;block.structure=structure;block.usage=kind;block.variant=design;block.lo=P(1.e8,1.e8);block.hi=-block.lo;
-   for(int j=0;j<nr;j++){int end=file.i();if(end<=0||end>np)return false;block.ends.Add(end);}
+   if(nr<1||nr>5000||np<3||np>50000||ni%3||ni<3||ni>200000)co_return false;
+   Block block;block.skin=profiles.get<Front::Profile>();if(!block.skin.valid())co_return false;block.reported=storeys;block.yearStamp=year;block.structure=structure;block.usage=kind;block.variant=design;block.lo=P(1.e8,1.e8);block.hi=-block.lo;
+   for(int j=0;j<nr;j++){int end=file.i();if(end<=0||end>np)co_return false;block.ends.Add(end);}
    for(int j=0;j<np;j++){
     P p=file.point();block.poly.Add(p);
     block.lo.X=FMath::Min(block.lo.X,p.X);block.lo.Y=FMath::Min(block.lo.Y,p.Y);
@@ -587,8 +617,8 @@ struct FMetroScene{
    bool fitted=pads>0&&pad.id==i;
    RoofPad mount;
    if(fitted){
-    mount=pad;if(!block.hit(pad.p,0.)||kind==4||kind==3||kind==5)return false;
-    if(--pads&&(!pad.read(roofBytes,buildings)||pad.id<=i))return false;
+    mount=pad;if(!block.hit(pad.p,0.)||kind==4||kind==3||kind==5)co_return false;
+    if(--pads&&(!pad.read(roofBytes,buildings)||pad.id<=i))co_return false;
    }
    P centre=(block.lo+block.hi)*.5;
    double base=terrain(centre);
@@ -599,7 +629,7 @@ struct FMetroScene{
     if(kind!=0||nr!=1||np!=7||fitted||h>3.22||
        (block.lo-P(box[0],box[1])).GetAbsMax()>.023||
        (block.hi-P(box[2],box[3])).GetAbsMax()>.023||
-       !(SeoulCrests::roofBase>base&&SeoulCrests::roofBase<base+4.7))return false;
+       !(SeoulCrests::roofBase>base&&SeoulCrests::roofBase<base+4.7))co_return false;
     base=SeoulCrests::roofBase;onRailPad=block.onRailDeck=true;
    }
    if(network.separatedDecks&&key==FIntPoint(8,-4)){
@@ -608,15 +638,15 @@ struct FMetroScene{
      if(kind!=0||nr!=1||np!=seat.n||fitted||h>3.22||
         (block.lo-P(seat.x0,seat.y0)).GetAbsMax()>.023||
         (block.hi-P(seat.x1,seat.y1)).GetAbsMax()>.023||
-        !(seat.base>base&&seat.base<base+3.51))return false;
+        !(seat.base>base&&seat.base<base+3.51))co_return false;
      base=seat.base;onRailPad=block.onRailDeck=true;
     }
    }
    if(auto* fix=layer.levels.Find(i)){
-    if(FMath::Abs(h-fix->before)>.006){UE_LOG(LogTemp,Error,TEXT("DISTRICT_HEIGHT_FAIL %d %d %d"),key.X,key.Y,i);return false;}
+    if(FMath::Abs(h-fix->before)>.006){UE_LOG(LogTemp,Error,TEXT("DISTRICT_HEIGHT_FAIL %d %d %d"),key.X,key.Y,i);co_return false;}
     h=fix->after;
    }
-   if(!elevationReview(block,key,i,kind,h))return false;
+   if(!elevationReview(block,key,i,kind,h))co_return false;
    if(auto* observation=layer.skin.Find(i)){
     auto& skin=block.skin;
     if(observation->body){
@@ -637,11 +667,11 @@ struct FMetroScene{
    }
    if(auto* lowered=stationRoofs.Find(key))if(auto* capHeight=lowered->Find(i))h=FMath::Min(h,*capHeight);
    int slopes=0;StreetNumber plate;
-   if(!parcels.read(t,block,i,slopes,h,plate))return false;
+   if(!parcels.read(t,block,i,slopes,h,plate))co_return false;
    block.datum=base;block.top=base+h;
    if(!originalRoutes)if(const auto* lot=SeoulRoads::Venezia::parcel(key.X,key.Y,i)){
     if(!SeoulRoads::Venezia::fits(*lot,np,{block.lo.X,block.lo.Y},{block.hi.X,block.hi.Y})||
-       block.ends.Num()!=1||h<12.)return false;
+       block.ends.Num()!=1||h<12.)co_return false;
     block.coveredAccess=true;
    }
    // The GIS ring covers both lanes for 77 m at the west end of the
@@ -656,59 +686,59 @@ struct FMetroScene{
    const auto* openBase=namsanActive?courtyardBase(key,i):nullptr;
    // Consume the automatic roof estimates, retaining the height register
    // and the address. The three stone halls have dedicated roof profiles.
-   if(!identifyPlace(block,key,i))return false;
+   if(!identifyPlace(block,key,i))co_return false;
    const bool hall=college(block);
    const auto* venue=checkedSite(key,i);
    if(!parcels.finish(i,slopes,block,b,kind!=4&&kind!=5&&!specialBlock(block)&&!portalRoof&&!garage&&!openStreet&&!hall&&!venue&&!openBase&&
-      !(namsanActive&&key==FIntPoint(0,1)&&i==1400)))return false;
+      !(namsanActive&&key==FIntPoint(0,1)&&i==1400)))co_return false;
    if(venue){
     if(garage||portalRoof||openStreet||(left&&home.serial==i)||!buildVenue(b,*venue,block,file,ni)){
      UE_LOG(LogTemp,Error,TEXT("VENUE_FOOTPRINT_MISMATCH %d_%d %d kind=%d vertices=%d"),key.X,key.Y,i,kind,np);
-     return false;
+     co_return false;
     }
     t.blocks.Add(MoveTemp(block));continue;
    }
    if(namsanActive&&key==FIntPoint(0,1)&&i==1400){
     if(garage||openStreet||portalRoof||kind!=6||nr!=1||np!=4||(left&&home.serial==i)||
-       !namsanToll(t,b,block,file,ni))return false;
+       !namsanToll(t,b,block,file,ni))co_return false;
     t.blocks.Add(MoveTemp(block));continue;
    }
    if(samilActive&&key==FIntPoint(1,2)&&i==135){
     if(garage||openStreet||portalRoof||kind!=0||nr!=1||np!=4||(left&&home.serial==i)||
-       !samilToll(t,b,block,file,ni))return false;
+       !samilToll(t,b,block,file,ni))co_return false;
     t.blocks.Add(MoveTemp(block));continue;
    }
    if(openStreet){
     const auto& row=*openStreet;
     if(garage||portalRoof||fitted||(left&&home.serial==i)||nr!=1||row.n!=np||kind!=row.use||
        (block.lo-P(row.x0,row.y0)).GetAbsMax()>.025||(block.hi-P(row.x1,row.y1)).GetAbsMax()>.025||
-       block.districtModel>=0||block.coffee||block.coveredAccess)return false;
-    for(int j=0;j<ni;j++)if(!block.poly.IsValidIndex(file.i()))return false;
+       block.districtModel>=0||block.coffee||block.coveredAccess)co_return false;
+    for(int j=0;j<ni;j++)if(!block.poly.IsValidIndex(file.i()))co_return false;
     block.poly.Reset();block.ends.Reset();block.overStreet=true;
     t.blocks.Add(MoveTemp(block));continue;
    }
    if(const auto* openingSite=reviewedPassage(key,i)){
     if(garage||portalRoof||block.hip||block.cover||plate.edge>=0||(left&&home.serial==i)||
-       !openPassage(*openingSite,block,file,ni,b))return false;
+       !openPassage(*openingSite,block,file,ni,b))co_return false;
     t.blocks.Add(MoveTemp(block));continue;
    }
    if(garage){
-    if(nr!=1||np!=4||garage->kind!=kind||(left&&home.serial==i))return false;
-    for(int j=0;j<4;j++)if((xy(block.poly[j])-garage->ring[j]).length()>.016)return false;
+    if(nr!=1||np!=4||garage->kind!=kind||(left&&home.serial==i))co_return false;
+    for(int j=0;j<4;j++)if((xy(block.poly[j])-garage->ring[j]).length()>.016)co_return false;
     // The deck, its approach and the covered ground route are independent.
     // Preserve both GIS office wings under the upper aisles. The remaining
     // low footprint is the open bus platform, covered by the parking slab.
     block.top=SeoulRoads::Terminal::Plaza-1.29;
     for(int j=0;j<ni;j+=3){
      int l=file.i(),m=file.i(),r=file.i();
-     if(!block.poly.IsValidIndex(l)||!block.poly.IsValidIndex(m)||!block.poly.IsValidIndex(r))return false;
+     if(!block.poly.IsValidIndex(l)||!block.poly.IsValidIndex(m)||!block.poly.IsValidIndex(r))co_return false;
      if(kind==1)b.tri(Cement,pos(block.poly[l],block.top),pos(block.poly[m],block.top),pos(block.poly[r],block.top));
     }
     if(kind==1){
      block.underGarage=true;
      for(int k=0;k<4;k++){
       P a=block.poly[k],d=block.poly[(k+1)%4];
-      if(block.top-FMath::Max(terrain(a),terrain(d))<1.2)return false;
+      if(block.top-FMath::Max(terrain(a),terrain(d))<1.2)co_return false;
       panel(b,block,a,d,terrain(a)-.18,terrain(d)-.18,block.top,FMath::Max(1,FMath::RoundToInt((a-d).Size()/3.5)),3.25,false,false);
      }
     }else{
@@ -720,8 +750,8 @@ struct FMetroScene{
    if(portalRoof){
     if(kind!=0||np!=6||nr!=1||fitted||(left&&home.serial==i)||
        (block.lo-P(-6682.08,-1499.91)).GetAbsMax()>.025||
-       (block.hi-P(-6624.85,-1431.33)).GetAbsMax()>.025)return false;
-    for(int j=0;j<ni;++j)if(!block.poly.IsValidIndex(file.i()))return false;
+       (block.hi-P(-6624.85,-1431.33)).GetAbsMax()>.025)co_return false;
+    for(int j=0;j<ni;++j)if(!block.poly.IsValidIndex(file.i()))co_return false;
     block.overStreet=true;
     block.ends.Reset();block.poly.Reset();
     t.blocks.Add(MoveTemp(block));continue;
@@ -729,9 +759,9 @@ struct FMetroScene{
    bool residence=left&&home.serial==i;
    Residence selectedHome;
    if(residence){
-    if(kind!=3||home.edges[0]>=block.ends[0]||home.edges[1]>=block.ends[0])return false;
+    if(kind!=3||home.edges[0]>=block.ends[0]||home.edges[1]>=block.ends[0])co_return false;
     selectedHome=home;
-    if(--left&&(!home.read(housing,buildings)||home.serial<=i))return false;
+    if(--left&&(!home.read(housing,buildings)||home.serial<=i))co_return false;
    }
    if(estateTile)if(const auto* estate=estateTile->Find(i)){
     if(estate->levels&&!block.reported){block.reported=estate->levels;addedLevels++;}
@@ -748,9 +778,9 @@ struct FMetroScene{
        block.districtModel>=0||block.coveredAccess||
        (block.lo-P(openBase->x0,openBase->y0)).GetAbsMax()>.035||
        (block.hi-P(openBase->x1,openBase->y1)).GetAbsMax()>.035){
-     UE_LOG(LogTemp,Error,TEXT("COURT_BASE_CHANGED %d,%d/%d kind=%d np=%d"),key.X,key.Y,i,kind,np);return false;
+     UE_LOG(LogTemp,Error,TEXT("COURT_BASE_CHANGED %d,%d/%d kind=%d np=%d"),key.X,key.Y,i,kind,np);co_return false;
     }
-    for(int j=0;j<ni;j++)if(!block.poly.IsValidIndex(file.i()))return false;
+    for(int j=0;j<ni;j++)if(!block.poly.IsValidIndex(file.i()))co_return false;
     if(verifyGrade)formerBases.Add(block);
     if(openBase->x==-7)jeungsanScreen(t,b);
     if(openBase->x==-12)oryuRailScreen(t,b);
@@ -760,8 +790,8 @@ struct FMetroScene{
    residence=residence&&!olderHomes&&!previousFront;
    if(unbuilt&&i==palaceIndex){
     int meshSize=courts.i();P site=courts.point();double top=courts.f(),recorded=courts.f();P low=courts.point();
-    if(meshSize<1||meshSize>100000||courts.b.Num()-courts.n<40*meshSize||(low-block.lo).Size()>.02||FMath::Abs(h-recorded)>.02||residence)return false;
-    if((site-centre).Size()>80.||top<1.||top>50.)return false;
+    if(meshSize<1||meshSize>100000||courts.b.Num()-courts.n<40*meshSize||(low-block.lo).Size()>.02||FMath::Abs(h-recorded)>.02||residence)co_return false;
+    if((site-centre).Size()>80.||top<1.||top>50.)co_return false;
     block.palace=true;block.usage=4;block.top=base+top;
     auto vertex=[&](){P xy=courts.point();return pos(xy,base+courts.f());};
     for(int j=0;j<meshSize;j++){
@@ -769,22 +799,22 @@ struct FMetroScene{
      b.face(Floodlit,a,d,e,e,P(0,0),P(1,1),true);
     }
     b.color=FColor::White;
-    for(int j=0;j<ni;j++)if(!block.poly.IsValidIndex(file.i()))return false;
-    if(--unbuilt){palaceIndex=courts.i();if(palaceIndex<=i||palaceIndex>=buildings)return false;}
+    for(int j=0;j<ni;j++)if(!block.poly.IsValidIndex(file.i()))co_return false;
+    if(--unbuilt){palaceIndex=courts.i();if(palaceIndex<=i||palaceIndex>=buildings)co_return false;}
     t.blocks.Add(MoveTemp(block));continue;
    }
    if(samilActive&&key==FIntPoint(2,0)&&i==50){
     if(garage||portalRoof||block.hip||block.cover||block.coveredAccess||(left&&home.serial==i)||!plazaSkin(b,block,base)){
-     UE_LOG(LogTemp,Error,TEXT("DDP_TILE_FAIL %d %d %d %d %.2f"),i,kind,np,nr,h);return false;
+     UE_LOG(LogTemp,Error,TEXT("DDP_TILE_FAIL %d %d %d %d %.2f"),i,kind,np,nr,h);co_return false;
     }
-    for(int j=0;j<ni;j++)if(!block.poly.IsValidIndex(file.i()))return false;
+    for(int j=0;j<ni;j++)if(!block.poly.IsValidIndex(file.i()))co_return false;
     t.blocks.Add(MoveTemp(block));continue;
    }
    block.special=specialBlock(block);
    if(block.special){
     for(int j=0;j<ni;j+=3){
      int l=file.i(),m=file.i(),r=file.i();
-     if(!block.poly.IsValidIndex(l)||!block.poly.IsValidIndex(m)||!block.poly.IsValidIndex(r))return false;
+     if(!block.poly.IsValidIndex(l)||!block.poly.IsValidIndex(m)||!block.poly.IsValidIndex(r))co_return false;
      if(block.special==1)b.tri(RoofSkin,pos(block.poly[l],87.12),pos(block.poly[m],87.12),pos(block.poly[r],87.12));
     }
     replaced++;t.blocks.Add(MoveTemp(block));continue;
@@ -798,16 +828,16 @@ struct FMetroScene{
     bool resurveyed=network.separatedDecks&&
         ((key==FIntPoint(2,0)&&i==154)||(key==FIntPoint(6,-12)&&i==38)||(key==FIntPoint(6,-13)&&i==42));
     if(const auto* currentRoof=localShelter(key,i)){
-     if(!replaceShelter(b,block,*currentRoof))return false;
+     if(!replaceShelter(b,block,*currentRoof))co_return false;
      redundant=true;
     }
     if(redundant||resurveyed){
-     for(int j=0;j<ni;j++)if(!block.poly.IsValidIndex(file.i()))return false;
+     for(int j=0;j<ni;j++)if(!block.poly.IsValidIndex(file.i()))co_return false;
      block.poly.Reset();block.ends.Reset();t.blocks.Add(MoveTemp(block));continue;
     }
     for(int j=0;j<ni;j+=3){
      int a=file.i(),k=file.i(),l=file.i();
-     if(!block.poly.IsValidIndex(a)||!block.poly.IsValidIndex(k)||!block.poly.IsValidIndex(l))return false;
+     if(!block.poly.IsValidIndex(a)||!block.poly.IsValidIndex(k)||!block.poly.IsValidIndex(l))co_return false;
      b.tri(Metal,pos(block.poly[a],block.top),pos(block.poly[k],block.top),pos(block.poly[l],block.top));
     }
     for(int j=0,k=block.ends[0]-1;j<block.ends[0];k=j++){
@@ -824,7 +854,7 @@ struct FMetroScene{
        !buildRaisedShell(b,block,*envelope,file,ni)){
      UE_LOG(LogTemp,Error,TEXT("PILOT_SHELL_MISMATCH %d %d %d vertices=%d expected=%d atlas=%.2f recorded=%.2f"),
        key.X,key.Y,i,np,envelope->vertices,h,envelope->upper);
-     return false;
+     co_return false;
     }
     ++spansMade;
     t.blocks.Add(MoveTemp(block));continue;
@@ -835,9 +865,9 @@ struct FMetroScene{
        (block.lo-patch->low).GetAbsMax()>.022||(block.hi-patch->high).GetAbsMax()>.022){
      UE_LOG(LogTemp,Error,TEXT("PILOT_CONFLICT_SOURCE %d %d %d kind=%d h=%.2f n=%d/%d flags=%d%d%d%d plate=%d"),
       key.X,key.Y,i,kind,h,np,patch->sourceCount,int(fitted),block.reported,block.cover,int(block.hip),plate.edge);
-     return false;
+     co_return false;
     }
-    for(int j=0;j<ni;j++)if(!block.poly.IsValidIndex(file.i()))return false;
+    for(int j=0;j<ni;j++)if(!block.poly.IsValidIndex(file.i()))co_return false;
     block.poly=patch->poly;block.ends=patch->ends;
     if(!block.poly.Num()){t.blocks.Add(MoveTemp(block));continue;}
     block.lo=block.hi=block.poly[0];
@@ -860,7 +890,7 @@ struct FMetroScene{
    }
    const bool civic=block.districtModel>=0&&!beforePlaces&&!earlierRoofs;
    if(civic){
-    if((fitted&&mount.tier==4)||block.hip)return false;
+    if((fitted&&mount.tier==4)||block.hip)co_return false;
    }else if(block.place==SeoulPlaces::Church){
     block.plantFitted=true;
     sanctuary(b,block);
@@ -886,18 +916,18 @@ struct FMetroScene{
    }
    const auto* restored=outlineFor(key,i);
    if(restored){
-    if(patch||!restoreOutline(block,*restored,plate))return false;
-    for(int j=0;j<ni;j++){int previous=file.i();if(previous<0||previous>=np)return false;}
+    if(patch||!restoreOutline(block,*restored,plate))co_return false;
+    for(int j=0;j<ni;j++){int previous=file.i();if(previous<0||previous>=np)co_return false;}
     np=restored->nv;ni=restored->ni;
    }
    if(civic&&!publicRoof(b,block,key,i)){
     UE_LOG(LogTemp,Error,TEXT("CIVIC_ROOF_MISMATCH %d_%d %d n=%d model=%d"),key.X,key.Y,i,block.poly.Num(),block.districtModel);
-    return false;
+    co_return false;
    }
    auto roofIndex=[&](int at){return restored?restored->roof[at]:patch?patch->roof[at]:file.i();};
    for(int j=0;j<ni;j+=3){
     int l=roofIndex(j),m=roofIndex(j+1),r=roofIndex(j+2);
-    if(l<0||m<0||r<0||l>=np||m>=np||r>=np)return false;
+    if(l<0||m<0||r<0||l>=np||m>=np||r>=np)co_return false;
     if(const auto* observation=layer.skin.Find(i))if(observation->roof)roofColor=observation->roof;
     if(civic)roofColor=civicPalette[block.districtModel];else if(block.districtModel==0)roofColor=0x416456;
     if(block.hip||college(block)||block.place==SeoulPlaces::Church)continue;
@@ -941,7 +971,7 @@ struct FMetroScene{
      P u=(d-a)/len;
      if(!begin&&j==plate.edge&&!block.coffee){
       plate.along=u;
-      if(len<3.64 || FMath::Abs(cross(plate.place-a,u))>.015)return false;
+      if(len<3.64 || FMath::Abs(cross(plate.place-a,u))>.015)co_return false;
       if(block.top-terrain(plate.place)>2.19)t.plates.Add(plate);
       if(!shop){block.front=j;bestFront=-1.e9;}
      }
@@ -953,7 +983,7 @@ struct FMetroScene{
       if(mask[0]&&score<bestFront){block.front=j;bestFront=score;}
      }
      if(block.coffee&&!begin&&block.coffee->edge==j){
-      if((u|block.coffee->axis())<.999||FMath::Abs(cross(block.coffee->origin()-a,u))>.01)return false;
+      if((u|block.coffee->axis())<.999||FMath::Abs(cross(block.coffee->origin()-a,u))>.01)co_return false;
       coffeeShell(b,block,a,d,az,dz);continue;
      }
      if(block.coveredAccess&&accessWall(b,block,a,d,az,dz))continue;
@@ -1008,22 +1038,23 @@ struct FMetroScene{
    }
    t.blocks.Add(MoveTemp(block));
   }
-  if(shells&&spansMade!=shells->Num())return false;
-  if(!parcels.done())return false;
+  if(shells&&spansMade!=shells->Num())co_return false;
+  if(!parcels.done())co_return false;
   if(checking&&(addedNames||addedLevels))UE_LOG(LogTemp,Display,TEXT("ESTATE_DATA %d %d names %d levels %d"),key.X,key.Y,addedNames,addedLevels);
   if(checking)UE_LOG(LogTemp,Display,TEXT("LEDGER_TILE %d %d records %d hips %d plates %d"),key.X,key.Y,t.registrations,t.sloping,t.plates.Num());
-  if(unbuilt||courts.n!=courts.b.Num())return false;
-  if(pads||roofBytes.n!=roofBytes.b.Num())return false;
-  if(left||housing.n!=housing.b.Num())return false;
-  int roads=file.i();if(roads<0||roads>20000)return false;
-  FieldSheet sheet;if(!sheetFor(key,roads,sheet))return false;
+  if(unbuilt||courts.n!=courts.b.Num())co_return false;
+  if(pads||roofBytes.n!=roofBytes.b.Num())co_return false;
+  if(left||housing.n!=housing.b.Num())co_return false;
+  int roads=file.i();if(roads<0||roads>20000)co_return false;
+  FieldSheet sheet;if(!sheetFor(key,roads,sheet))co_return false;
   Bytes roadDesign;
-  if(!corrected(roadDesign,FString::Printf(TEXT("Boulevard/%d_%d.bin"),key.X,key.Y))||roadDesign.i()!=0x424c5631||roadDesign.i()!=roads)return false;
+  if(!corrected(roadDesign,FString::Printf(TEXT("Boulevard/%d_%d.bin"),key.X,key.Y))||roadDesign.i()!=0x424c5631||roadDesign.i()!=roads)co_return false;
   for(int i=0;i<roads;i++){
+   if((i%12)==0&&sliceExpired())co_await std::suspend_always{};
    int firstRoad=b.parts[Boulevard].ProcVertexBuffer.Num();
-   PaintPlan design;if(!design.read(roadDesign)||!reserveCrossingPaint(key,i,design,t))return false;
+   PaintPlan design;if(!design.read(roadDesign)||!reserveCrossingPaint(key,i,design,t))co_return false;
    double width=file.f();int flags=file.i(),lanes=file.i(),nodes=file.i();
-   if(nodes<2||nodes>100000||width<.1||width>50)return false;
+   if(nodes<2||nodes>100000||width<.1||width>50)co_return false;
    bool foot=flags&1,deck=flags&2,major=flags&4,oneway=flags&8;
    const SeoulSeats::Approach* deckPin=nullptr;
    if(!foot&&seatPins())for(const auto& r:SeoulSeats::approaches)
@@ -1035,43 +1066,43 @@ struct FMetroScene{
    if(const auto* indices=modelRamps.Find(key);indices&&indices->Contains(i)){
     if(!oneway||foot||deck||lanes!=1||FMath::Abs(width-2.24)>.008){
      UE_LOG(LogTemp,Error,TEXT("PILOT_RAMP_MISMATCH %d %d %d"),key.X,key.Y,i);
-     return false;
+     co_return false;
     }
     width=3.2;
    }
    const auto* joinedRamp=network.rampAt(key.X,key.Y,i);
    if(joinedRamp){
     if(flags!=joinedRamp->flags||nodes!=joinedRamp->points||!oneway||foot||deck||
-       lanes!=1||FMath::Abs(width-2.24)>.008)return false;
+       lanes!=1||FMath::Abs(width-2.24)>.008)co_return false;
     lanes=joinedRamp->lanes;width=3.2*lanes;
    }
    if(plazaSideRoad(key,i)){
-    if(!oneway||foot||deck||lanes<1||lanes>2)return false;
+    if(!oneway||foot||deck||lanes<1||lanes>2)co_return false;
     width=3.2;lanes=1;
    }
    bool lanePaintOneWay=oneway;
-   if(!reserveRegisteredPaint(key,i,design))return false;
+   if(!reserveRegisteredPaint(key,i,design))co_return false;
    if(const auto* ring=ringPaint(key,i)){
     // The driver already forbids reverse edges on these circulating lanes.
     // Change the shader's centre divider only. Leave lane surfaces untouched.
     if(foot||deck||oneway||FMath::Abs(design.total-ring->length)>.08){
-     UE_LOG(LogTemp,Error,TEXT("RING_PAINT_MISMATCH %d %d %d"),key.X,key.Y,i);return false;
+     UE_LOG(LogTemp,Error,TEXT("RING_PAINT_MISMATCH %d %d %d"),key.X,key.Y,i);co_return false;
     }
     lanePaintOneWay=true;
    }
    const auto* dashRows=dashStart(key,i);
    if(dashRows&&(foot||deck||oneway||lanes!=2||FMath::Abs(dashRows->total-design.total)>.08)){
-    UE_LOG(LogTemp,Error,TEXT("DIVIDER_DATA_FAIL %d %d %d"),key.X,key.Y,i);return false;
+    UE_LOG(LogTemp,Error,TEXT("DIVIDER_DATA_FAIL %d %d %d"),key.X,key.Y,i);co_return false;
    }
    // The Hannam inventory and both directed links have two lanes.
    const bool insideScreen=samilActive&&key==FIntPoint(12,-5)&&(i==72||i==74||i==75);
-   if(insideScreen&&(!oneway||deck||foot||nodes!=2||lanes!=(i==75?1:3)||FMath::Abs(width-3.2*lanes)>.02))return false;
+   if(insideScreen&&(!oneway||deck||foot||nodes!=2||lanes!=(i==75?1:3)||FMath::Abs(width-3.2*lanes)>.02))co_return false;
    const bool campus=samilActive&&key==FIntPoint(-5,-2)&&i==150;
-   if(campus&&(foot||deck||nodes!=30||oneway||FMath::Abs(width-3.84)>.01))return false;
+   if(campus&&(foot||deck||nodes!=30||oneway||FMath::Abs(width-3.84)>.01))co_return false;
    const bool hannam=samilActive&&key==FIntPoint(2,3)&&(i==3||i==20||i==192||i==193);
    if(hannam){
     if(!oneway||foot||deck!=(i==3||i==20)||lanes!=(i==20||(i==192&&!priorSurvey)?2:3)){
-     UE_LOG(LogTemp,Error,TEXT("HANNAM_TILE_FAIL %d %d %d"),i,flags,lanes);return false;
+     UE_LOG(LogTemp,Error,TEXT("HANNAM_TILE_FAIL %d %d %d"),i,flags,lanes);co_return false;
     }
     width=6.4;lanes=2;design.limit=50;
    }
@@ -1079,7 +1110,7 @@ struct FMetroScene{
    if(access){
     if(flags!=access->flags||lanes!=access->prior||FMath::Abs(width-access->orig)>.013||
        FMath::Abs(design.total-access->total)>.131||design.limit!=access->before||deck||foot||dashRows){
-     UE_LOG(LogTemp,Error,TEXT("ACCESS_MISMATCH road=%d tile=%d_%d flags=%d lanes=%d width=%.3f limit=%d"),i,key.X,key.Y,flags,lanes,width,design.limit);return false;
+     UE_LOG(LogTemp,Error,TEXT("ACCESS_MISMATCH road=%d tile=%d_%d flags=%d lanes=%d width=%.3f limit=%d"),i,key.X,key.Y,flags,lanes,width,design.limit);co_return false;
     }
     width=access->width;lanes=access->lanes;design.limit=access->limit;
    }
@@ -1087,7 +1118,7 @@ struct FMetroScene{
    if(slip){
     if(flags!=8||lanes!=slip->prior||nodes!=slip->points||FMath::Abs(width-slip->original)>.012||
        FMath::Abs(design.total-slip->distance)>.09||design.limit!=slip->was||access||joinedRamp||dashRows){
-     UE_LOG(LogTemp,Error,TEXT("SLIP_SHAPE_FAIL key=%d_%d road=%d flags=%d lanes=%d w=%.3f length=%.3f limit=%d"),key.X,key.Y,i,flags,lanes,width,design.total,design.limit);return false;
+     UE_LOG(LogTemp,Error,TEXT("SLIP_SHAPE_FAIL key=%d_%d road=%d flags=%d lanes=%d w=%.3f length=%.3f limit=%d"),key.X,key.Y,i,flags,lanes,width,design.total,design.limit);co_return false;
     }
     width=slip->width;lanes=slip->lanes;design.limit=slip->limit;
    }
@@ -1099,7 +1130,7 @@ struct FMetroScene{
    bool onSquare=!priorSurvey&&((key==FIntPoint(0,-1)&&(i==309||i==342||i==464||i==485))||(key==FIntPoint(0,0)&&(i==195||i==221)));
    bool southboundSquare=onSquare&&(key.Y<0?(i==309||i==464):i==195);
    bool junction=onSquare&&key.Y<0&&(i==464||i==485);
-   if(onSquare&&(!major||!oneway||deck||lanes!=(southboundSquare?3:4)+int(junction)))return false;
+   if(onSquare&&(!major||!oneway||deck||lanes!=(southboundSquare?3:4)+int(junction)))co_return false;
    auto approach=[&](double y){return onSquare&&!junction?3.2*FMath::SmoothStep(24.95,52.81,-y):0.;};
    auto median=[&](double y){
     return y<0.?13.58+.0272*y:13.58+.0268*y;
@@ -1112,19 +1143,19 @@ struct FMetroScene{
    const auto* salesPath=stalls?SeoulMarket::road:alley?SeoulMarket::fork:nullptr;
    if(salesPath){
     if(flags||lanes!=2||FMath::Abs(width-5.76)>.012||nodes!=(stalls?9:5)||
-       (a-planar(salesPath[0].original)).Size()>.018)return false;
+       (a-planar(salesPath[0].original)).Size()>.018)co_return false;
    }
    if(sideAlley){
-    if(flags||nodes!=5||(a-planar(SeoulMarket::fork[3].original)).Size()>.018)return false;
+    if(flags||nodes!=5||(a-planar(SeoulMarket::fork[3].original)).Size()>.018)co_return false;
     a=planar(SeoulMarket::fork[3].fit);
    }
    const auto* yardWalk=namsanActive&&key==FIntPoint(-12,8)?courtyardPath(i):nullptr;
    if(yardWalk){
-    if(!foot||deck||nodes!=yardWalk->oldCount||FMath::Abs(width-2.24)>.015)return false;
+    if(!foot||deck||nodes!=yardWalk->oldCount||FMath::Abs(width-2.24)>.015)co_return false;
     for(int j=0;j<nodes;++j){
      P source=j?file.point():a;
      if(j)file.f();
-     if((source-P(yardWalk->old[j].x,yardWalk->old[j].y)).Size()>.016)return false;
+     if((source-P(yardWalk->old[j].x,yardWalk->old[j].y)).Size()>.016)co_return false;
     }
     a=P(yardWalk->line[0].x,yardWalk->line[0].y);
     nodes=yardWalk->newCount;
@@ -1133,28 +1164,28 @@ struct FMetroScene{
    if(namsanActive&&key==FIntPoint(-9,3)&&deck&&!foot)interchange=mokdongEdge(i);
    if(interchange&&(interchange->flags!=flags||interchange->n!=nodes||FMath::Abs(width-interchange->width)>.012||
       (P(interchange->ax,interchange->ay)-a).GetAbsMax()>.012)){
-    UE_LOG(LogTemp,Error,TEXT("RAMP_DECK_MISMATCH %d %d %d"),key.X,key.Y,i);return false;
+    UE_LOG(LogTemp,Error,TEXT("RAMP_DECK_MISMATCH %d %d %d"),key.X,key.Y,i);co_return false;
    }
-   if(joinedRamp&&(xy(a)-joinedRamp->begin).length()>.024)return false;
+   if(joinedRamp&&(xy(a)-joinedRamp->begin).length()>.024)co_return false;
    const auto* crossing=network.separatedDecks?SeoulCrests::lookup(key.X,key.Y,i):nullptr;
    if(crossing&&(flags!=crossing->flags||nodes!=crossing->n||FMath::Abs(width-crossing->width)>.012||
       (a-P(crossing->ax,crossing->ay)).GetAbsMax()>.025||levels.strips.size()<=size_t(crossing->strip)||
-      levels.strips[crossing->strip].way!=crossing->way))return false;
+      levels.strips[crossing->strip].way!=crossing->way))co_return false;
    const auto originalLimit=design.limit;
    const auto* zone=priorityStreet(key,i);
    if(zone&&(deck||foot||flags!=zone->flags||FMath::Abs(zone->total-design.total)>.13||
        FMath::Abs(zone->width-width)>.012||originalLimit!=zone->prior)){
     UE_LOG(LogTemp,Error,TEXT("PRIORITY_TILE_FAIL key=%d_%d road=%d id=%d f=%d w=%.3f len=%.3f was=%d"),key.X,key.Y,i,zone->id,flags,width,design.total,design.limit);
-    return false;
+    co_return false;
    }
    for(int j=1;j<nodes;j++){
     width=baseRoadWidth;lanes=baseRoadLanes;design.limit=originalLimit;
     if(!originalRoutes&&!priorSurvey&&!network.bindSection(key.X,key.Y,i,j,oneway,width,lanes)){
      UE_LOG(LogTemp,Error,TEXT("PILOT_SECTION_MISMATCH %d %d %d %d"),key.X,key.Y,i,j);
-     return false;
+     co_return false;
     }
     if(namsanActive&&key==FIntPoint(0,8)&&i==161&&j<=3){
-     if(nodes!=20||flags!=14||lanes!=3||FMath::Abs(width-9.6)>.01)return false;
+     if(nodes!=20||flags!=14||lanes!=3||FMath::Abs(width-9.6)>.01)co_return false;
      width=6.4;lanes=2;
     }
     P end=yardWalk?P(yardWalk->line[j].x,yardWalk->line[j].y):file.point();
@@ -1162,23 +1193,23 @@ struct FMetroScene{
     if(access){
      if((j==1&&(a-P(access->x,access->y)).Size()>.022)||
         (j==nodes-1&&(end-P(access->ex,access->ey)).Size()>.022)||
-        FMath::Abs(width-access->width)>.012||lanes!=access->lanes)return false;
+        FMath::Abs(width-access->width)>.012||lanes!=access->lanes)co_return false;
     }
     if(slip&&((j==1&&(a-P(slip->x,slip->y)).Size()>.016)||
        (j==nodes-1&&(end-P(slip->endX,slip->endY)).Size()>.016)||
        FMath::Abs(width-slip->width)>.01||lanes!=slip->lanes)){
-     UE_LOG(LogTemp,Error,TEXT("SLIP_SPAN_FAIL key=%d_%d road=%d leg=%d"),key.X,key.Y,i,j);return false;
+     UE_LOG(LogTemp,Error,TEXT("SLIP_SPAN_FAIL key=%d_%d road=%d leg=%d"),key.X,key.Y,i,j);co_return false;
     }
     if(inMarket&&(i==77||i==78)){
      // Both stubs in the legacy street layer lead through solid homes.
      // Keep records in sequence but do not draw asphalt through shops.
-     if(flags||nodes!=(i==77?5:2)||lanes!=2||FMath::Abs(width-5.76)>.012)return false;
-     if(j==1&&(a-planar(SeoulMarket::road[i==77?7:5].original)).Size()>.018)return false;
-     if(j==nodes-1&&(end-(i==77?P(3396.33,-9025.45):P(3364.58,-9055.01))).Size()>.018)return false;
+     if(flags||nodes!=(i==77?5:2)||lanes!=2||FMath::Abs(width-5.76)>.012)co_return false;
+     if(j==1&&(a-planar(SeoulMarket::road[i==77?7:5].original)).Size()>.018)co_return false;
+     if(j==nodes-1&&(end-(i==77?P(3396.33,-9025.45):P(3364.58,-9055.01))).Size()>.018)co_return false;
      distance+=delta.Size();a=end;ya=yb;continue;
     }
     if(salesPath){
-     if((end-planar(salesPath[j].original)).Size()>.018)return false;
+     if((end-planar(salesPath[j].original)).Size()>.018)co_return false;
      end=planar(salesPath[j].fit);
      delta=end-a;
      width=stalls?(j==8?5.76:SeoulMarket::paved):SeoulMarket::sideWidth(j);
@@ -1189,10 +1220,10 @@ struct FMetroScene{
     if(viaToegye){
      // Check each source point before following the remeasured lane.
      // The two tile sections share the same corrected boundary point.
-     if(rampPoint<1||rampPoint>=int(UE_ARRAY_COUNT(SeoulSlips::entry)))return false;
+     if(rampPoint<1||rampPoint>=int(UE_ARRAY_COUNT(SeoulSlips::entry)))co_return false;
      const auto& start=SeoulSlips::entry[rampPoint-1];
      const auto& next=SeoulSlips::entry[rampPoint];
-     if((end-P(next.x,next.y)).Size()>.022)return false;
+     if((end-P(next.x,next.y)).Size()>.022)co_return false;
      a=P(start.ex,start.ey);
      end=P(next.ex,next.ey);
      delta=end-a;
@@ -1201,7 +1232,7 @@ struct FMetroScene{
     if(olympic){
      if(flags!=12||lanes!=2||FMath::Abs(width-6.4)>.02||slip||access||joinedRamp||dashRows||
         (a-P(olympic->ax,olympic->ay)).Size()>.014||(end-P(olympic->bx,olympic->by)).Size()>.014){
-      UE_LOG(LogTemp,Error,TEXT("OLYMPIC_MISMATCH %d %d"),i,j);return false;
+      UE_LOG(LogTemp,Error,TEXT("OLYMPIC_MISMATCH %d %d"),i,j);co_return false;
      }
      width=3.2*olympic->count;lanes=olympic->count;
     }
@@ -1212,27 +1243,27 @@ struct FMetroScene{
      const auto& hs=SeoulNamsan::street[j-4];
      const auto& he=SeoulNamsan::street[j-3];
      if(flags!=8||nodes!=19||lanes!=3||FMath::Abs(width-9.6)>.02||
-        (a-P(hs.x,hs.y)).Size()>.02||(end-P(he.x,he.y)).Size()>.02)return false;
+        (a-P(hs.x,hs.y)).Size()>.02||(end-P(he.x,he.y)).Size()>.02)co_return false;
      width=3.84;lanes=1;design.limit=30;
     }
     if(interchange&&(!SeoulDeckJoin::elevatedPoint(*interchange,j,end.X,end.Y,yb)||FMath::Abs(width-interchange->width)>.012)){
-     UE_LOG(LogTemp,Error,TEXT("RAMP_GRADE_MISMATCH %d %d %d %d"),key.X,key.Y,i,j);return false;
+     UE_LOG(LogTemp,Error,TEXT("RAMP_GRADE_MISMATCH %d %d %d %d"),key.X,key.Y,i,j);co_return false;
     }
-    if(joinedRamp&&j==nodes-1&&(xy(end)-joinedRamp->end).length()>.024)return false;
-    if(crossing&&j==nodes-1&&(end-P(crossing->bx,crossing->by)).GetAbsMax()>.025)return false;
+    if(joinedRamp&&j==nodes-1&&(xy(end)-joinedRamp->end).length()>.024)co_return false;
+    if(crossing&&j==nodes-1&&(end-P(crossing->bx,crossing->by)).GetAbsMax()>.025)co_return false;
     const auto* pocket=network.turnPocket(key.X,key.Y,i,j);
     if(pocket){
      auto& link=network.links[pocket->approach];
      P p0=pt(network.nodes[link.a].p),p1=pt(network.nodes[link.b].p);
      if(pocket->orientation<0)Swap(p0,p1);
      if(oneway!=(pocket->reverse<0)||foot||deck||lanes!=(pocket->measured()?pocket->nominalLanes:2)||FMath::Abs(width-2.*pocket->half())>.01||
-        (p0-a).Size()>.015||(p1-end).Size()>.015)return false;
+        (p0-a).Size()>.015||(p1-end).Size()>.015)co_return false;
     }
     double length=delta.Size();
     if(changes)if(auto* range=changes->replaced(i,j)){
      if((j==range->first&&(a-planar(range->a)).Size()>.08)||(j==range->last&&(end-planar(range->b)).Size()>.08)){
       UE_LOG(LogTemp,Error,TEXT("ROAD_REPLACEMENT_MISMATCH %d %d %d %d"),key.X,key.Y,i,j);
-      return false;
+      co_return false;
      }
      // Street trees are filtered before connectionMeshes builds the graded
      // surface. Retain each open-cut footprint for that pass without adding
@@ -1244,10 +1275,10 @@ struct FMetroScene{
      distance+=length;a=end;ya=yb;previousNormal=P(0,0);continue;
     }
     bool skipWalk=false;
-    if(foot&&!replaceOverpass(b,key,i,j,nodes,flags,width,a,end,skipWalk))return false;
+    if(foot&&!replaceOverpass(b,key,i,j,nodes,flags,width,a,end,skipWalk))co_return false;
     if(skipWalk){distance+=length;a=end;ya=yb;previousNormal=P(0,0);continue;}
     if(samilActive&&key==FIntPoint(1,1)&&i==39){
-     if(!foot||deck||nodes!=2||(a-samilWalkA()).Size()>.12||(end-samilWalkB()).Size()>.12)return false;
+     if(!foot||deck||nodes!=2||(a-samilWalkA()).Size()>.12||(end-samilWalkB()).Size()>.12)co_return false;
      distance+=length;a=end;ya=yb;continue;
     }
     if(fittedSegment(key,i,j)){distance+=length;a=end;ya=yb;continue;}
@@ -1261,7 +1292,7 @@ struct FMetroScene{
        SeoulRoads::Terminal::heightAt(i,j,xy(a),xy(end),ha,hb):0;
      if(upper==SeoulRoads::Terminal::Mismatch){
       UE_LOG(LogTemp,Error,TEXT("TERMINAL_MESH_MISMATCH %d %d %d/%d at %.4f %.4f to %.4f %.4f"),i,j,nodes,flags,a.X,a.Y,end.X,end.Y);
-      return false;
+      co_return false;
      }
      if(upper)deck=true;
      // A raised zebra is registered to its own roadway. Never trim a
@@ -1272,12 +1303,12 @@ struct FMetroScene{
      const int gapIndex=useOpenings&&namsanActive&&deck&&!foot?SeoulOpenings::find(key.X,key.Y,i,j):-1;
      if(!SeoulOpenings::fits(gapIndex,length,a.X,a.Y,end.X,end.Y)){
       UE_LOG(LogTemp,Error,TEXT("DECK_CUT_MISMATCH %d %d road=%d span=%d"),key.X,key.Y,i,j);
-      return false;
+      co_return false;
      }
      const auto* inset=originalRoutes||oldPaint?nullptr:streetSection(key,i,j);
      if(inset&&(deck||foot||pocket||onSquare||crossing||FMath::Abs(width-inset->width)>.012||
         (a-P(inset->ax,inset->ay)).Size()>.02||(end-P(inset->bx,inset->by)).Size()>.02)){
-      UE_LOG(LogTemp,Error,TEXT("STREET_FIT_MISMATCH %d %d %d/%d"),key.X,key.Y,i,j);return false;
+      UE_LOG(LogTemp,Error,TEXT("STREET_FIT_MISMATCH %d %d %d/%d"),key.X,key.Y,i,j);co_return false;
      }
      auto squareX=[&](P q,double lateral){
       double fitted=median(q.Y)+(southboundSquare?-lateral:lateral);
@@ -1314,33 +1345,33 @@ struct FMetroScene{
                     false,false,oneway,pocket->threeLanes(x)?3:pocket->measured()?lanes:(radius>3.94?3:2),design.limit});
       }
      }else if(olympic){
-      if(foot||deck||inset)return false;
+      if(foot||deck||inset)co_return false;
       const double lo=network.centreShift(olympic->id,0.),hi=network.centreShift(olympic->id,1.);
       t.roads.Add({a+side*lo,end+side*hi,half,ha,hb,false,false,true,lanes,design.limit});
      }else if(stalls){
-      if(deck||inset||foot||oneway)return false;
+      if(deck||inset||foot||oneway)co_return false;
       t.roads.Add({end,a,half,hb,ha,false,false,true,1,design.limit});
       if(j==1)marketSign(t,b,a,dir);
      }else if(!inset)t.roads.Add({a,end,half,ha,hb,deck,foot,oneway,lanes,design.limit});
      if(verifyGrade&&slip&&slip->width<slip->original){
-      if(foot||deck||pocket||inset||FMath::Abs(half-.5*slip->width)>.007)return false;
+      if(foot||deck||pocket||inset||FMath::Abs(half-.5*slip->width)>.007)co_return false;
       formerEdges.Add({a,delta,.5*slip->original,half,slip->way});
      }
      if(verifyGrade&&access&&access->width<access->orig){
-      if(foot||deck||pocket||inset||FMath::Abs(half-.5*access->width)>.007)return false;
+      if(foot||deck||pocket||inset||FMath::Abs(half-.5*access->width)>.007)co_return false;
       formerEdges.Add({a,delta,.5*access->orig,half,access->way});
      }
      const int fan=(deck&&namsanActive&&key==FIntPoint(-9,3)&&
         ((i==22&&j<=3)||i==205||(i==124&&j>=7)))?i:0;
      if(fan){
-      if(!forkGeometry(i,j,flags,width,nodes,a,end))return false;
+      if(!forkGeometry(i,j,flags,width,nodes,a,end))co_return false;
       if(i!=124)t.forkArms.Add(t.roads.Num()-1,fan);
      }
      const bool priorityPart=zone&&distance+length>zone->lo&&distance<zone->hi;
      if(priorityPart){
       if(deck||campus||foot||inset||pocket||onSquare||crossing||dashRows||FMath::Abs(width-zone->width)>.012){
        UE_LOG(LogTemp,Error,TEXT("PRIORITY_SEGMENT_FAIL id=%d road=%d seg=%d width=%.3f deck=%d fit=%d pocket=%d dash=%d"),zone->id,i,j,width,int(deck),int(inset!=nullptr),int(pocket!=nullptr),int(dashRows!=nullptr));
-       return false;
+       co_return false;
       }
       t.priority.Add(t.roads.Num()-1,Tile::Priority{zone,distance});
      }
@@ -1372,11 +1403,11 @@ struct FMetroScene{
      const RoadLevels::Station* capJoint=nullptr;
      if(network.separatedDecks&&key==FIntPoint(-13,9)&&i==98&&j==1){
       if(levels.strips.size()<=62||levels.strips[62].way!=554727794ULL||deck||foot||
-         FMath::Abs(20.2-width)>.015)return false;
+         FMath::Abs(20.2-width)>.015)co_return false;
       capJoint=&levels.strips[62].samples.back();
-      if((a-planar(capJoint->p)).Size()>.05)return false;
+      if((a-planar(capJoint->p)).Size()>.05)co_return false;
       startAxis=planar(capJoint->n);
-      if((startAxis|side)<.9)return false;
+      if((startAxis|side)<.9)co_return false;
      }
      auto fittedAxis=[&](double f){return length<half*.53?side:FMath::Lerp(startAxis,endAxis,f);};
      if(inset){
@@ -1396,7 +1427,7 @@ struct FMetroScene{
      }
      int crest=0;
      if(crossing){
-      if(deck||pocket||onSquare)return false;
+      if(deck||pocket||onSquare)co_return false;
       const auto& vault=levels.strips[crossing->strip];
       for(auto& sample:vault.samples)
        if((planar(sample.p)-(a+end)*.5).Size()<.5*length+vault.edge+32.){crest=crossing->strip;break;}
@@ -1887,14 +1918,15 @@ struct FMetroScene{
    if(!(flags&2)&&!foot)paintHump(b,t,key,i,firstRoad);
    if(const auto* pairRow=pairStart(key,i)){
     if(foot||deck||oneway||dashRows||!addCentrePaint(key,i,lanes,design.total,t,b,sheet,pairRow)){
-     UE_LOG(LogTemp,Error,TEXT("PAIR_MESH_FAIL %d %d %d"),key.X,key.Y,i);return false;
+     UE_LOG(LogTemp,Error,TEXT("PAIR_MESH_FAIL %d %d %d"),key.X,key.Y,i);co_return false;
     }
    }
    if(!(flags&2)&&!foot)if(auto* inventory=sheet.pieces.Find(i))measuredPaint(t,b,*inventory,firstRoad);
    if(dashRows)showDashes(dashRows,b,t,firstRoad);
   }
-  if(roadDesign.n!=roadDesign.b.Num())return false;
-  if(samilActive&&key==FIntPoint(1,1)&&!samilUnderpass(t,b))return false;
+  if(sliceExpired())co_await std::suspend_always{};
+  if(roadDesign.n!=roadDesign.b.Num())co_return false;
+  if(samilActive&&key==FIntPoint(1,1)&&!samilUnderpass(t,b))co_return false;
   fittedStreet(t,b,key);dividerPaint(b,footways);
   if(samilActive&&key==FIntPoint(0,0))markJongno(t,b);
   for(int index=0;index<t.roads.Num();index++){
@@ -1909,6 +1941,7 @@ struct FMetroScene{
    t.noWaiting.SetNumZeroed(131072);
    for(int k=0;k<footways.cover.Num();k++)if(footways.cover[k].B||footways.cover[k].A)t.noWaiting[k/8]|=1u<<(k%8);
   }
+  if(sliceExpired())co_await std::suspend_always{};
   t.spatial();
   // Park tree positions are inferred. The street survey below has priority.
   TArray<FTransform> batches[11],avenue[33];auto& tr=batches[0];
@@ -1964,20 +1997,21 @@ struct FMetroScene{
   }
   if(namsanActive&&key==FIntPoint(-3,6))olympicPlanting(herbs);
   if(samilActive&&key==FIntPoint(1,1))greenOverpass(herbs);
-  if(herbs.Num()){
-   auto* comp=NewObject<UInstancedStaticMeshComponent>(owner);
-   comp->SetStaticMesh(owner->CrownMeshes[15]);comp->SetMaterialByName(TEXT("M_Annual"),sprays[2][1]);
-   comp->SetCollisionEnabled(ECollisionEnabled::NoCollision);comp->SetCanEverAffectNavigation(false);
-   comp->SetCullDistances(6100,8300);comp->SetCastShadow(true);
-   comp->InstancingRandomSeed=1+(key.X+24)*1257+(key.Y+24)*17+13;
-   comp->AddInstances(herbs,false,false,false);comp->RegisterComponent();t.planted[11]=comp;
-  }
-  int nt=file.i();if(nt<0||nt>50000)return false;
-  if(nt>0||tr.Num()){
+  if(sliceExpired())co_await std::suspend_always{};
+  double tickTime=responseReview?FPlatformTime::Seconds():0.;
+  auto reportLoad=[&](const TCHAR* phase){
+   if(!responseReview)return;
+   const double now=FPlatformTime::Seconds();
+   UE_LOG(LogTemp,Display,TEXT("TILE %.2f %s %d,%d"),1000.*(now-tickTime),phase,key.X,key.Y);
+   tickTime=now;
+  };
+  int nt=file.i();if(nt<0||nt>50000)co_return false;
+  const bool forest=nt>0||tr.Num();
+  if(forest){
 
    const auto* treeRules=treeCuts.Find(key);
    for(int j=0;j<nt;j++){
-    P p=file.point();int species=int(file.f());if(species<0||species>10)return false;
+    P p=file.point();int species=int(file.f());if(species<0||species>10)co_return false;
     if(siteObstacle(p,.165))continue;
     double size=.68+.07*(j%5);if(species==7)size=.43;else if(species==3)size*=1.07;else if(species==1)size*=.91;
     if(levels.clipsBore({p.X,p.Y},terrain(p),3.*size,13.*size)){++treesUnsafe;continue;}
@@ -2011,7 +2045,7 @@ struct FMetroScene{
     if(verifyGrade&&treeMargin>0.)for(const auto& former:formerEdges){
      const double away=(p-former.a-former.delta*project(p,former.a,former.delta)).Size();
      if(away>=former.oldHalf+treeMargin)continue;
-     if(away<former.newHalf+treeMargin-.001)return false;
+     if(away<former.newHalf+treeMargin-.001)co_return false;
      UE_LOG(LogTemp,Display,TEXT("AVENUE_RECOVER tile=%d,%d pin=%d way=%llu species=%d xy=%.3f,%.3f clear=%.3f old=%.3f"),
       key.X,key.Y,j,(unsigned long long)former.way,species,p.X,p.Y,away-former.newHalf,away-former.oldHalf);
      ++gradeStats.recovered;
@@ -2021,7 +2055,7 @@ struct FMetroScene{
      float(scaleTree.Z),float(species),float(j),float(key.X),float(key.Y)});
     int cut=0;
     if(treeRules)if(const auto* trim=treeRules->Find(j)){
-     if(!applyAvenue(*trim,key,j,species,p,scaleTree,cut,headingTree))return false;
+     if(!applyAvenue(*trim,key,j,species,p,scaleTree,cut,headingTree))co_return false;
      if(scaleTree.X==0.)continue;
     }
     if(namsanActive&&nearBridge(p)>=0){
@@ -2066,8 +2100,8 @@ struct FMetroScene{
     if(!nativeSites)for(int x=-250;x<300;x+=16){plant(x,-241,1.08);if(x<-50||x>40)plant(x,-158,.92);}
    }
    mappedItems(t,layer,b,batches);
-   streetForest(t,key,batches,avenue);
   }
+  reportLoad(TEXT("trees"));
   TArray<ZebraGroup> crossingGroups;
   TUniquePtr<Builder> decals;
   if(namsanActive)decals=MakeUnique<Builder>(b.base);
@@ -2078,18 +2112,18 @@ struct FMetroScene{
    const int count=crossingPaint.parts[material].ProcVertexBuffer.Num()-begin;
    if(decals&&count>0)crossingGroups.Add({pin,material,begin,count,anchor,snapped,key,-1});
   };
-  int features=file.i();if(features<0||features>20000||footways.highestPin>=features){t.clear();return false;}
-  if(!applyCrossingMarks(key,layer,features)){t.clear();return false;}
+  int features=file.i();if(features<0||features>20000||footways.highestPin>=features){t.clear();co_return false;}
+  if(!applyCrossingMarks(key,layer,features)){t.clear();co_return false;}
   const auto* registeredPins=groundMarks.Find(key);
   if(seatPins()){
    for(const auto& row:SeoulSeats::surveys)if(key==FIntPoint(row.x,row.y)){
-    if(row.pin>=features||layer.marks.Contains(row.pin)){t.clear();return false;}
+    if(row.pin>=features||layer.marks.Contains(row.pin)){t.clear();co_return false;}
     layer.marks.Add(row.pin,DistrictTile::Mark{P(row.x1,row.y1),P(row.ux,row.uy),row.length,row.width});
    }
    for(const auto& row:SeoulSeats::approaches)if(key==FIntPoint(row.x,row.y)){
     auto* foundMark=layer.marks.Find(row.pin);
     if(!foundMark||row.pin>=features||(foundMark->p-P(row.east,row.south)).Size()>.013||
-       FMath::Abs(foundMark->length-row.span)>.025){t.clear();return false;}
+       FMath::Abs(foundMark->length-row.span)>.025){t.clear();co_return false;}
     foundMark->p=P(row.cx,row.cy);foundMark->u=P(row.ux,row.uy);foundMark->length=row.length;
    }
    // Keep the source tile and pin for all pedestrian logic. Only the
@@ -2102,13 +2136,13 @@ struct FMetroScene{
   }
   for(int j=0;j<features;j++){
    P p=file.point();int type=int(file.f());
-   if(!currentPin(registeredPins,j,p,type)){t.clear();return false;}
+   if(!currentPin(registeredPins,j,p,type)){t.clear();co_return false;}
    if(namsanActive&&type<=2){
     if(seatPins())for(const auto& r:SeoulSeats::surveys)if(j==r.pin&&key==FIntPoint(r.x,r.y)){
-     if(type!=r.signal+1||(p-P(r.rawX,r.rawY)).Size()>.004){t.clear();return false;}
+     if(type!=r.signal+1||(p-P(r.rawX,r.rawY)).Size()>.004){t.clear();co_return false;}
     }
-    if(key==FIntPoint(-9,7)&&j==45&&(type!=1||(p-P(-8974.61,7501.01)).Size()>.015))return false;
-    if(key==FIntPoint(-4,-1)&&j==52&&(type!=1||(p-P(-3534.87,-948.08)).Size()>.015))return false;
+    if(key==FIntPoint(-9,7)&&j==45&&(type!=1||(p-P(-8974.61,7501.01)).Size()>.015))co_return false;
+    if(key==FIntPoint(-4,-1)&&j==52&&(type!=1||(p-P(-3534.87,-948.08)).Size()>.015))co_return false;
    }
    double z=terrain(p);
    if(type<=2)if(const auto* mark=layer.marks.Find(j)){
@@ -2121,20 +2155,20 @@ struct FMetroScene{
          (mark->u-P(other->ux,other->uy)).Size()>.003||
          FMath::Abs(mark->length-other->length)>.017||FMath::Abs(mark->width-other->width)>.017){
        UE_LOG(LogTemp,Error,TEXT("PAINT_BORDER_MISMATCH %d,%d slot=%d"),key.X,key.Y,j);
-       t.clear();return false;
+       t.clear();co_return false;
       }
       t.cityMarks.Add(Tile::SeenMark{j,mark->p,mark->u,mark->length,mark->width,false});
       continue;
      }
      if(samilActive&&key==FIntPoint(-5,-2)&&j==18){
-      if(school||FMath::Abs(mark->length-3.90049)>.018||FMath::Abs(mark->width-4.41825)>.02)return false;
+      if(school||FMath::Abs(mark->length-3.90049)>.018||FMath::Abs(mark->width-4.41825)>.02)co_return false;
       deposit(j,mark->p,Paint,false,[&]{campusMark(crossingPaint);});
       const P cross=campusCrossing(.5,1.)-campusCrossing(.5,0.);
       t.cityMarks.Add(Tile::SeenMark{j,campusCrossing(.5,.5),cross.GetSafeNormal(),cross.Size(),mark->width,false});
       continue;
      }
      if(namsanActive&&key==FIntPoint(-12,0)&&j==2){
-      if(type!=2||school)return false;
+      if(type!=2||school)co_return false;
       deposit(j,mark->p,Paint,false,[&]{gayangZebra(crossingPaint,*mark);});
      }else deposit(j,mark->p,school?Gold:Paint,false,[&]{
       districtPaint(crossingPaint,*mark,school?Gold:Paint);
@@ -2166,14 +2200,16 @@ struct FMetroScene{
   }
   if(network.separatedDecks)overheadShelters(b,t,key);
   installPlates(t,b,sheet);
-  if(file.n!=file.b.Num()||!kerbTile(t,key,b)||!readAlleys(t,key)||!readShops(t,key)||!roadNames(t,b,key)||!boards(b,key)){t.clear();return false;}
-  auto* material=surfaceMaterial(grid.b.GetData(),1024);
-  if(!material||!footways.attach(material)){t.clear();return false;}
+  if(file.n!=file.b.Num()||!kerbTile(t,key,b)||!readAlleys(t,key)||!readShops(t,key)||!roadNames(t,b,key)||!boards(b,key)){t.clear();co_return false;}
+  reportLoad(TEXT("fixture"));
+  if(sliceExpired()){co_await std::suspend_always{};tickTime=responseReview?FPlatformTime::Seconds():0.;}
   measuredFurniture(t,key,b);placeHardware(t,b);
   districtFronts(t,layer,b);districtGround(t,layer,b);
+  reportLoad(TEXT("fronts"));
+  if(sliceExpired()){co_await std::suspend_always{};tickTime=responseReview?FPlatformTime::Seconds():0.;}
   makeTreeBeds(t,footways);
   placeGround(key,b);
-  if(layer.data.n!=layer.data.b.Num()){t.clear();return false;}
+  if(layer.data.n!=layer.data.b.Num()){t.clear();co_return false;}
   curbSites(t,b);
   if(connectionSurvey&&FParse::Param(FCommandLine::Get(),TEXT("InspectBores")))inspectBores(b,key);
   if(changes)connectionMeshes(*changes,t,b,grid);
@@ -2181,11 +2217,40 @@ struct FMetroScene{
   if(pilotAudit||pilotFleet){
    // Geometry and placed fixtures are identical. Release graphics on a headless survey.
    t.clear();for(auto& comp:t.planted)comp=nullptr;
-   tiles.Add(key,MoveTemp(t));return true;
+   tiles.Add(key,MoveTemp(t));co_return true;
   }
-  if(decals&&!finishStripes(t,b,*decals,key,crossingGroups)){t.clear();return false;}
+  reportLoad(TEXT("structures"));
+  if(sliceExpired()){co_await std::suspend_always{};tickTime=responseReview?FPlatformTime::Seconds():0.;}
+  // Texture uploads and proxy registration each can wait for the render thread.
+  // Keep the transient material rooted until the mesh owns it, even across GC.
+  TStrongObjectPtr<UMaterialInstanceDynamic> surfaceOwner(surfaceMaterial(grid.b.GetData(),1024));
+  auto* material=surfaceOwner.Get();
+  if(!material)co_return false;
+  reportLoad(TEXT("coverage"));
+  if(sliceExpired()){co_await std::suspend_always{};tickTime=responseReview?FPlatformTime::Seconds():0.;}
+  if(!footways.attach(material))co_return false;
+  reportLoad(TEXT("sidewalks"));
+  if(sliceExpired()){co_await std::suspend_always{};tickTime=responseReview?FPlatformTime::Seconds():0.;}
+  // No more suspension points after the first component is published.
+  if(herbs.Num()){
+   auto* comp=NewObject<UInstancedStaticMeshComponent>(owner);
+   comp->SetStaticMesh(owner->CrownMeshes[15]);comp->SetMaterialByName(TEXT("M_Annual"),sprays[2][1]);
+   comp->SetCollisionEnabled(ECollisionEnabled::NoCollision);comp->SetCanEverAffectNavigation(false);
+   comp->SetCullDistances(6100,8300);comp->SetCastShadow(true);
+   comp->InstancingRandomSeed=1+(key.X+24)*1257+(key.Y+24)*17+13;
+   comp->AddInstances(herbs,false,false,false);comp->RegisterComponent();t.planted[11]=comp;
+  }
+  if(forest)streetForest(t,key,batches,avenue);
+  if(decals&&!finishStripes(t,b,*decals,key,crossingGroups)){t.clear();co_return false;}
   railway(b,key,true);
-  t.mesh=b.finish(owner,true,material);transferLight(t,key,material);tiles.Add(key,MoveTemp(t));return true;
+  reportLoad(TEXT("paint"));
+  t.mesh=b.finish(owner,true,material,true);
+  reportLoad(TEXT("mesh"));
+  transferLight(t,key,material);
+  reportLoad(TEXT("light"));
+  t.mesh->RegisterComponent();
+  reportLoad(TEXT("register"));
+  tiles.Add(key,MoveTemp(t));co_return true;
  }
  // A 480 m look-ahead keeps both sides of a tile seam resident before crossing.
  bool stream(P p,bool full=false){
@@ -2194,11 +2259,23 @@ struct FMetroScene{
    FIntPoint k=mid+FIntPoint(i,j);
    double dx=FMath::Max(0.,FMath::Abs(p.X-(k.X+.5)*K)-500.);
    double dy=FMath::Max(0.,FMath::Abs(p.Y-(k.Y+.5)*K)-500.);
-   if(available.Contains(k)&&FMath::Max(dx,dy)<(aerial?990.:480.))need.Add(k);
+   const double reach=aerial?990.:480.;
+   // Keep a small overlap for U-turns and for driving parallel to a seam.
+   const double extra=!full&&!aerial&&tiles.Contains(k)?65.:0.;
+   if(available.Contains(k)&&FMath::Max(dx,dy)<reach+extra)need.Add(k);
   }
   for(auto it=tiles.CreateIterator();it;++it)if(!need.Contains(it.Key())){it.Value().clear();it.RemoveCurrent();}
   if(!build(mid)){UE_LOG(LogTemp,Error,TEXT("CITY_TILE_BAD %d %d"),mid.X,mid.Y);return false;}
-  for(auto k:need)if(!tiles.Contains(k)){if(!build(k)){UE_LOG(LogTemp,Error,TEXT("CITY_TILE_BAD %d %d"),k.X,k.Y);return false;}if(!full)break;}
+  if(pendingStreet.handle&&!need.Contains(pendingKey))pendingStreet.cancel();
+  // Refresh only during normal driving. A teleport, audit or imminent
+  // crossing must have collision data ready before any motion can use it.
+  const bool spread=!full&&!checking&&!aerial&&!pilotFleet&&!pilotAudit;
+  if(pendingStreet.handle&&spread){
+   if(!build(pendingKey,true))return false;
+  }else for(auto k:need)if(!tiles.Contains(k)){
+   if(!build(k,spread)){UE_LOG(LogTemp,Error,TEXT("CITY_TILE_BAD %d %d"),k.X,k.Y);return false;}
+   if(spread)break;
+  }
   auto inRange=[&](FIntPoint k,int radius){return FMath::Abs(k.X-mid.X)<=radius&&FMath::Abs(k.Y-mid.Y)<=radius;};
   for(auto it=far.CreateIterator();it;++it)if(tiles.Contains(it.Key())||!inRange(it.Key(),4)){
    it.Value()->ClearAllMeshSections();it.Value()->DestroyComponent();it.RemoveCurrent();
@@ -2633,6 +2710,7 @@ struct FMetroScene{
  #include "MetroPilotLive.inl"
  #include "MetroVisitor.inl"
  #include "MetroPilotSpace.inl"
+ #include "MetroResponse.inl"
  void reviewTick(double dt);
 };
 
@@ -3104,6 +3182,16 @@ void AMetroDriver::BeginPlay(){
   }
  }else if(!s.checking&&s.ready&&FParse::Value(FCommandLine::Get(),TEXT("VisitorDrive="),visitorDrive)){
   if(!s.visitorStart(visitorDrive,false))s.flash(TEXT("Visitor route unavailable"));
+  else{
+   double startAt=0.;
+   if(FParse::Value(FCommandLine::Get(),TEXT("VisitorDistance="),startAt)){
+    if(s.locateDrive(startAt))s.responseReview=FParse::Param(FCommandLine::Get(),TEXT("ResponseCheck"));
+    else UE_LOG(LogTemp,Warning,TEXT("VISITOR_START_UNAVAILABLE"));
+   }
+  }
+  if(!s.responseReview&&FParse::Param(FCommandLine::Get(),TEXT("ResponseCheck"))){
+   UE_LOG(LogTemp,Error,TEXT("RESPONSE_START_FAILED"));FPlatformMisc::RequestExit(false);return;
+  }
  }
  if(!s.checking&&s.ready&&FParse::Param(FCommandLine::Get(),TEXT("VisitorMenu"))){
   if(!s.visitorStart(1,true))s.flash(TEXT("Visitor route unavailable"));
@@ -3392,6 +3480,11 @@ void AMetroDriver::Tick(float dt){
  if(press(EKeys::Eight))go(s.stops[16].point,16);
  if(s.job.live()&&press(EKeys::R)){s.beginJob(s.job.id);return;}
  if(s.job.live()&&press(EKeys::Escape)){s.jump(s.here(),-1);return;}
+ if(press(EKeys::R)&&(down(EKeys::LeftShift)||down(EKeys::RightShift))&&s.routing()&&!s.race&&!s.car.walking&&!s.aerial&&!s.riding&&!s.withBus){
+  if(FMath::Abs(s.car.speed)>.5)s.flash(TEXT("Stop before recovering"));
+  else s.flash(s.recoverDrive()?TEXT("Back on route"):TEXT("No clear spot behind you"));
+  return;
+ }
  if(press(EKeys::R)){int n=s.reset;go(s.stops[n].point,n);}
  if(press(EKeys::Y)&&!s.boardBus())s.flash(TEXT("Wait by the open front door"),2.);
  if(s.riding){
@@ -3460,7 +3553,13 @@ void AMetroDriver::Tick(float dt){
  if(s.car.walking||down(EKeys::LeftMouseButton))s.tilt=FMath::Clamp(s.tilt-dy*.003,-.75,1.5);
  else s.tilt*=exp(-5*dt);
  if(!s.aerial){
-  Hongdae::Input keys;keys.drive=double(down(EKeys::W))-double(down(EKeys::S));keys.turn=double(down(EKeys::D))-double(down(EKeys::A));keys.run=down(EKeys::LeftShift);keys.brake=down(EKeys::SpaceBar);
+  // A press and release can arrive between the same two rendered frames.
+  auto pedal=[&](FKey k){return down(k)||press(k);};
+  Hongdae::Input keys;
+  keys.drive=double(pedal(EKeys::W)||pedal(EKeys::Up))-double(pedal(EKeys::S)||pedal(EKeys::Down));
+  keys.turn=double(pedal(EKeys::D)||pedal(EKeys::Right))-double(pedal(EKeys::A)||pedal(EKeys::Left));
+  keys.run=down(EKeys::LeftShift);keys.brake=pedal(EKeys::SpaceBar);
+  if(s.responseReview)s.responseControls(keys,dt);
   if(!s.pilotDir.IsEmpty()){
    if(s.pilotWallAt<s.pilotViewUntil){s.orbit=s.pilotYaw;s.tilt=s.pilotPitch;}
    s.pilotControlTick(dt,keys);
@@ -3615,12 +3714,12 @@ void AMetroHUD::DrawHUD(){
  FString place=s.current>=0?s.stops[s.current].name:FString(TEXT("Seoul"));
  if(s.notice>0)place=s.msg;
  if(!s.car.walking&&!s.aerial)line(TEXT("Shift+Y   Bikes     Shift+C   Car cameras     ,   Left     .   Right     /   Hazards"),410*f,44*f,white,1.04*f);
- if(!s.car.walking&&!s.aerial&&!s.riding&&!s.job.live())line(TEXT("F7  Yonsei gate      Shift+F7  Gwanghwamun      F8  Visitor drives"),410*f,70*f,mint,1.03*f);
+ if(!s.car.walking&&!s.aerial&&!s.riding&&!s.job.live())line(TEXT("F7  Yonsei gate      Shift+F7  Gwanghwamun      F8  Visitor drives      Shift+R  Recover on route"),410*f,70*f,mint,1.03*f);
  if(s.cabVisible)line(TEXT("Shift + V   Road view     Backspace   Wipe"),38*f,141*f,white,1.04*f);
  line(place+FString::Printf(TEXT("     %02d km/h"),FMath::RoundToInt(FMath::Abs(s.car.speed)*3.6)),38*f,58*f,white,1.15*f);
  DrawRect(dark,22*f,h-80*f,1030*f,60*f);
  if(s.aerial)line(TEXT("A D  Orbit      W S  Zoom      Up Down  Height      F  Return      Tab  Map      B  Hide"),37*f,h-73*f,white,1.03*f);
- else line(TEXT("WASD  Move      Space  Brake      E  Car      F  Aerial      V  Cockpit      Tab  Map      H  Hongdae      R  Reset      B  Hide      N  Sound      J  Light      C  Photo"),37*f,h-73*f,white,1.03*f);
+ else line(TEXT("WASD / Arrows  Move    Space  Brake    E  Car    F  Aerial    V  Cockpit    Tab  Map    H  Hongdae    R  Reset    B  Hide    N  Sound    J  Light    C  Photo"),37*f,h-73*f,white,1.03*f);
  line(TEXT("1  Gwanghwamun    2  Jamsil    3  Mapo    4  Namsan    5  Hongik    6  Teheran-ro    7  Yeouido    8  Nowon     9  Kyobo     0  Gojong     K  Woldae"),37*f,h-49*f,mint,.98*f);
 }
 void FMetroScene::reviewTick(double dt){

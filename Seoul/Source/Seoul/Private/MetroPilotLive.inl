@@ -649,9 +649,9 @@ void pilotInbox(APlayerController* pc){
   }
  }
  if(pilotMode!=PilotMode::Human){
-  for(auto key:{EKeys::W,EKeys::A,EKeys::S,EKeys::D,EKeys::SpaceBar,EKeys::Escape,EKeys::E,EKeys::Tab,EKeys::M,
+  for(auto key:{EKeys::W,EKeys::A,EKeys::S,EKeys::D,EKeys::Up,EKeys::Down,EKeys::Left,EKeys::Right,EKeys::SpaceBar,EKeys::Escape,EKeys::E,EKeys::Tab,EKeys::M,
                 EKeys::F7,EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Seven}){
-   if(pc->IsInputKeyDown(key)){pilotRelease(TEXT("manual"),false);break;}
+   if(pc->IsInputKeyDown(key)||pc->WasInputKeyJustPressed(key)){pilotRelease(TEXT("manual"),false);break;}
   }
   if(!pilotAvailable())pilotRelease(TEXT("manual"),false);
  }

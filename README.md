@@ -4,6 +4,8 @@
 
 [Drive from Gwanghwamun to Yonsei](Seoul/Connections.md) via the restored Sajik and Geumhwa tunnels. The Mac build accepts `./Field.command yonsei`, `./Field.command return` and `./Field.command sajik-gate` from the Seoul project folder.
 
+To resume near the Hyeonjeo flyover exit, run `./Field.command flyover` from the Seoul folder. Drive with **WASD** or **arrow keys** and brake with **Space**. While stopped on a regular GPS drive, **Shift+R** looks for a clear spot 3–24 m behind you on the route and keeps the destination. **R** alone resets the drive. The Mac field launcher renders at 83% internal resolution with reduced shadow, reflection, illumination and postprocessing settings. Use `SEOUL_FULL_DETAIL=1 ./Field.command flyover` for the original graphics settings.
+
 [Sidewalks and crossings](Seoul/Footways.md) covers the 사직로 and 효자로 junction, divider checks in all 25 districts, the [location results](Seoul/Reference/Footways/DividerChecks.csv) and pedestrian movement tests. Run `bash Seoul/VerifyFootways.command --data-only` for an offline check.
 
 [Streets and transit](Seoul/Field.md) adds a junction browser, recorded road speeds, timetable-based metro journeys, mapped bus traces and optional observations from Seoul. Open the transport browser with **Shift + M** and press **J** to pick a road, **B** to find a street bus or **H** to plan a winter Hangang Bus trip.
@@ -36,6 +38,8 @@ bash Seoul/BuildMac.command
 ```
 
 Both scripts accept the engine installation directory as their first argument. The default is `/Users/Shared/Epic Games/UE_5.7`. The packaging script prints the path to the resulting app under `Seoul-Builds/`. Open the app to drive. For the optional launchers, copy the packaged app to `Seoul.app` beside the `Seoul/` directory and run `bash Seoul/Light.command rain` to start in Gwanghwamun.
+
+For a double-click launch, copy the two [Mac launchers](Seoul/MacLaunchers) into the same folder as the packaged `Seoul.app`. Choose **Gwanghwamun to Yonsei** for the full trip or **Hyeonjeo to Yonsei** to start on the flyover.
 
 Press **M** for the city map. Choose a district and press **I** for a landmark walk or **Shift + I** for neighborhood starts.
 

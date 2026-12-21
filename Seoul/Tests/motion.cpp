@@ -19,6 +19,19 @@ Motion go(int hz){
  return m;
 }
 int main(){
+ // A rejected turn used to rotate the body through a wall even though
+ // the centre stayed still. The same wall then rejected reverse, too.
+ for(int hz:{15,30,60,144}){
+  Motion car;car.x=0.;car.y=1.;car.speed=15.;car.steer=1.;
+  auto clear=[&](double,double y){return y+1.49*std::abs(std::sin(car.heading))<=1.;};
+  for(int i=0;i<hz;i++)car.Step(1./hz,{1,1},clear);
+  assert(car.speed==0.&&car.x==0.&&car.heading==0.&&clear(car.x,car.y));
+  for(int i=0;i<hz;i++)car.Step(1./hz,{-1,0},clear);
+  assert(car.x< -1.&&car.speed< -2.);
+ }
+ Motion walker;walker.walking=true;
+ walker.Step(.1,{1.,1.},[](double,double){return false;});
+ assert(walker.x==-51.&&walker.y==-6.&&walker.heading>.2&&walker.speed==0.);
  Motion mouse;
  mouse.lookOnFoot(562.5);
  assert(mouse.heading==0.);

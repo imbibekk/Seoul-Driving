@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 defaultApp=../Seoul.app
 if [[ -x "../../outputs/Seoul-Grounding/Seoul.app/Contents/MacOS/Seoul" ]]; then defaultApp="../../outputs/Seoul-Grounding/Seoul.app"; fi
+if [[ -x "../../outputs/Seoul-Play/Seoul.app/Contents/MacOS/Seoul" ]]; then defaultApp="../../outputs/Seoul-Play/Seoul.app"; fi
 app="${SEOUL_APP:-$defaultApp}"
 game="$app/Contents/MacOS/Seoul"
 [[ -x "$game" ]] || { echo "Choose a packaged Seoul.app with SEOUL_APP"; exit 1; }
@@ -13,7 +14,11 @@ for number in "$@"; do
   [[ "$number" =~ ^[0-9]{1,12}$ ]] || { echo "Use numeric identifiers and replay hours"; exit 2; }
 done
 options=(-nosplash -NoScreenMessages -NoP4 -windowed -ResX=1440 -ResY=810 -FieldData)
+if [[ "${SEOUL_FULL_DETAIL:-0}" != 1 ]]; then
+  options+=(-ExecCmds="r.TSR.History.ScreenPercentage 100,r.ScreenPercentage 83,sg.ShadowQuality 2,sg.ReflectionQuality 2,sg.GlobalIlluminationQuality 2,sg.PostProcessQuality 2")
+fi
 case "$mode" in
+  flyover) options+=(-VisitorDrive=11 -VisitorOrigin=0 -VisitorDistance=1711.37 -SeoulHour=3056) ;;
   visitors)
     [[ "${1:-0}" =~ ^([0-9]|1[0-9]|2[0-5])$ ]] || { echo "Choose 0 for Gwanghwamun or a district from 1 to 25"; exit 2; }
     options+=(-VisitorMenu "-VisitorOrigin=${1:-0}" "-SeoulHour=${2:-3056}") ;;
@@ -68,6 +73,6 @@ case "$mode" in
   areas)
     options+=(-Areas -Crossing=1813 -SeoulHour=3056)
     if [[ -n "${1:-}" ]]; then options+=("-PlaceCode=$1"); fi ;;
-  *) echo "Choose play, visitors, visitor, visitor-return, scene, crosswalk, hump, seasons, places, civic, roofs, yonsei, return, sajik-gate, sajik, walk, stroll, metro, bus, stop, ferry, areas, districts or junctions"; exit 2 ;;
+  *) echo "Choose play, flyover, visitors, visitor, visitor-return, scene, crosswalk, hump, seasons, places, civic, roofs, yonsei, return, sajik-gate, sajik, walk, stroll, metro, bus, stop, ferry, areas, districts or junctions"; exit 2 ;;
 esac
 exec "$game" "${options[@]}"

@@ -15,6 +15,7 @@ struct Motion {
   elapsed=std::clamp(elapsed,0.,.15);
   while(elapsed>1.e-7) {
    const double dt=std::min(1./90.,elapsed);elapsed-=dt;
+   const double priorHeading=heading;
    if(walking){
     heading+=keys.turn*dt*2.45;
     speed=keys.drive*(keys.run?5.2:1.94);
@@ -29,7 +30,12 @@ struct Motion {
     heading+=dt*speed*std::tan(steer*limit)/wheelbase;
    }
    double X=x+dt*speed*std::cos(heading),Y=y+dt*speed*std::sin(heading);
-   if((!metropolitan&&(X<-345||Y<-243||X>330||Y>400))||!allowed(X,Y))speed=0;
+   if((!metropolitan&&(X<-345||Y<-243||X>330||Y>400))||!allowed(X,Y)){
+    // Reject the entire car pose. Preserve wheel steering at rest so the
+    // driver can unwind it and reverse. Walkers can still turn in place.
+    if(!walking){heading=priorHeading;if(keys.turn==0.)steer=0.;}
+    speed=0;
+   }
    else{x=X;y=Y;}
   }
  }

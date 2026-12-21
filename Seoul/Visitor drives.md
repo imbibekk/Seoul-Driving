@@ -12,11 +12,16 @@ For a source checkout, build the Mac app as described in the [project README](..
 
 - **F8** opens the route menu. Use **← →** to choose a start. The first one is 광화문. The other 25 are one public site per district.
 - **↑ ↓** or **W S** move between destinations. **1–9** and **0** select the first ten. **Y** selects Yonsei. **Enter** starts the drive. **Esc** closes the menu.
-- Use **W A S D** to drive. **Space** brakes, **V** changes the view and **L** shows the keys. **E** switches between driving and walking where available.
+- Use **W A S D** or the arrow keys to drive. **Space** brakes, **V** changes the view and **L** shows the keys. **E** switches between driving and walking where available.
+- If stuck on a GPS drive, stop and press **Shift+R** to reposition on a clear section of the same route up to 24 m behind you. This keeps your destination. If there is no safe gap, wait for traffic or reverse with **S**.
 
 Open **index.html** beside the app to compare the game with the evidence. It works offline except for links to external sites. Pick a trip, zoom into the game trace and select a point to open Kakao Roadview. The arrow and distance use the game's drivable approach. A campus, station or shop label can be on another side of the road. The **Districts** tab groups 11 trips by starting district. **Before & after** compares 123 fixed-camera pairs at 74 locations. **Kakao checks** compares the distance of every menu trip with an observation from 19 December 2026 UTC. Filter for a larger gap to see where more work is needed. The **Tunnels** tab adds 12 views of Seoripul and Sinwol, plus the return drives. **Evidence** lists the sources, methods and limitations.
 
 ## Direct launch
+
+Run `bash Field.command flyover` to join the Yonsei drive about 214 m before the end of 현저고가차도. The field launcher uses a lighter rendering preset. Prefix the command with `SEOUL_FULL_DETAIL=1` to compare the original graphics.
+
+To test the packaged game on a Mac with Metal, set `SEOUL_APP` and use `DEST="$(pwd)/response-$(date +%s)" bash Tools/pilot_playtests.sh response`. The test uses separate saves. It checks recovery, drives 163 m across a loading boundary with offscreen rendering, reports frame times after 15 warmup frames, then checks arrival with traffic on the full route without rendering.
 
 In the packaged folder use the commands below. In the project folder the corresponding script is `./Field.command`. The visitor arguments are **destination first, origin second**. When launching a different build, set `SEOUL_APP` to the absolute path of that app.
 
