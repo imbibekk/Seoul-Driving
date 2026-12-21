@@ -1,26 +1,56 @@
-# Seoul After Dark
+# Seoul Delivery · 서울
 
-[Visitor drives](Seoul/Visitor%20drives.md) connect Gwanghwamun and 25 district starts with 11 destinations. Use **F8** to pick a trip, **R** to reverse it and **Enter** to drive. The [junction review](Seoul/Reference/Pilot/Junctions/README.md) includes the latest route and bridge checks. The prepared game data works offline.
+**A playable 3D Seoul for games, urban simulation, and AI agent evaluation.**
 
-[Drive from Gwanghwamun to Yonsei](Seoul/Connections.md) via the restored Sajik and Geumhwa tunnels. The Mac build accepts `./Field.command yonsei`, `./Field.command return` and `./Field.command sajik-gate` from the Seoul project folder.
+We’re building a virtual copy of Seoul that anyone can explore and improve. Imagine designing a delivery mission across the Han River, then using those same streets to test whether a driving agent picks the right ramp, stops at red lights, and recovers from a missed turn.
 
-To resume near the Hyeonjeo flyover exit, run `./Field.command flyover` from the Seoul folder. Drive with **WASD** or **arrow keys** and brake with **Space**. While stopped on a regular GPS drive, **Shift+R** looks for a clear spot 3–24 m behind you on the route and keeps the destination. **R** alone resets the drive. The Mac field launcher renders at 83% internal resolution with reduced shadow, reflection, illumination and postprocessing settings. Use `SEOUL_FULL_DETAIL=1 ./Field.command flyover` for the original graphics settings.
+[Help build Seoul](#help-build-seoul) · [Try the project](#try-the-project) · [Run an agent](#run-an-agent) · [Report a map error](https://github.com/imbibekk/seoul-delivery/issues/new)
 
-[Sidewalks and crossings](Seoul/Footways.md) covers the 사직로 and 효자로 junction, divider checks in all 25 districts, the [location results](Seoul/Reference/Footways/DividerChecks.csv) and pedestrian movement tests. Run `bash Seoul/VerifyFootways.command --data-only` for an offline check.
+<p>
+  <img src="docs/images/namsan.jpg" width="49%" alt="N Seoul Tower above the forested slopes of Namsan in the game">
+  <img src="docs/images/line-2.jpg" width="49%" alt="A green Line 2 train crossing the Han River in the game">
+</p>
 
-[Streets and transit](Seoul/Field.md) adds a junction browser, recorded road speeds, timetable-based metro journeys, mapped bus traces and optional observations from Seoul. Open the transport browser with **Shift + M** and press **J** to pick a road, **B** to find a street bus or **H** to plan a winter Hangang Bus trip.
+## What works today
 
-[Morning buses and the stop atlas](Seoul/Commute.md) cover all 25 districts. Open Commute.command to start at 홍대입구역. From the map use Shift + U for a busy stop in the selected district.
+The city runs offline in Unreal Engine 5.7 and streams **762 map tiles across all 25 districts**.
 
-An Unreal Engine 5.7 driving and walking game across all 25 districts of Seoul. The city streams 762 map tiles. Buildings, streets, transit and weather draw on geographic records and historical data. Traffic, pedestrians, surface wear, lighting and sound are simulated.
+| Explore | What you can try |
+| --- | --- |
+| [Streets and landmarks](Seoul/Visitor%20drives.md) | Pick a start from 26 locations and a destination from 11 options. Compare the outbound and return routes through one-way streets and tunnels. |
+| [Neighborhoods](Seoul/Neighborhoods.md) | Walk through 425 administrative neighborhoods with over 700,000 building footprints within Seoul. |
+| [Transit](Seoul/Field.md) | Find a bus stop, follow a mapped bus route, or plan a metro journey using timetable data. |
+| [Gameplay](Seoul/Rider.md) | Take a scooter shift with a café stop in each district or explore Hongdae on foot. |
+| [Agent tools](Seoul/Tools/seoul_agent.py) | Search locations, inspect nearby traffic, plan a route, and track a simulated drive from Python or an MCP client. |
 
-## Street deliveries
+### How closely does it match Seoul?
 
-[Seoul Rider](Seoul/Rider.md) adds a scooter shift with 25 café stops, a Hongdae live-house delivery and a Red Road walking start. In the packaged game, open the map with M and use Z for the selected district or Shift+Z for Hongdae.
+Street geometry, building footprints, crossings, and transit data draw on Seoul Metropolitan Government, Seoul Metro, and OpenStreetMap records. Some building heights and façades are estimates. Traffic, pedestrians, and weather are simulated.
 
-## Get the project
+We [check selected routes against Kakao Map](Seoul/ROUTE_REVIEW.md). A route can pass a driving test and still be wrong on the ground. Local knowledge helps us find those gaps.
 
-Install Git LFS before cloning. It stores the large Hongdae reference file.
+## Help build Seoul
+
+**Know a street in Seoul?** [Report a mismatch](https://github.com/imbibekk/seoul-delivery/issues/new) in English or Korean. Include the nearest landmark or coordinates, your direction of travel, and what looks different in real life. A map link or a screenshot helps. No installation needed.
+
+한국어로도 제보해 주세요. 위치와 이동 방향, 게임 속 모습이 실제 서울과 어떻게 다른지 알려 주시면 됩니다.
+
+| If you work with… | A useful first contribution |
+| --- | --- |
+| Local geography or GIS | Pick one [flagged junction](Seoul/Reference/Pilot/Junctions/Deck%20review.csv). Check whether a railing blocks a turn or the roads pass at different heights. Include the approach and exit IDs. |
+| 3D art or architecture | Improve one storefront, station entrance, or landmark. Share a before-and-after view from the same camera and credit your references. |
+| AI or robotics | Specify one repeatable driving task with a start, destination, traffic conditions, and a measurable failure case. |
+| C++ or Unreal Engine | Reproduce a [sidewalk conflict](Seoul/Footways.md) or a [route issue](Seoul/Reference/Pilot/Junctions/README.md). Add a regression check alongside the fix. |
+
+**Submitting a change**
+
+1. Fork the repository, create a branch, and keep the change focused on one location or behavior.
+2. For new data or assets, document the source, date, license, and transformations. Only include material you can redistribute. Leave out API keys and personal data.
+3. Open a pull request against `main` with the location or scenario, what changed, and how you tested it.
+
+## Try the project
+
+Install Git LFS before cloning. The checkout includes prepared city data and source assets. The engine and packaged game are separate.
 
 ```sh
 git lfs install
@@ -29,30 +59,62 @@ cd seoul-delivery
 git lfs pull
 ```
 
-## Build and play on Mac
+### Explore without Unreal
 
-Install Unreal Engine 5.7 and Xcode. From the repository root, open the city in the editor with `bash Seoul/Prepare.command`. To package a development build, run the following command.
+With Python 3.11 or later, look up Gwanghwamun and list the agent tools. The last command checks pedestrian routes and crossings across all 25 districts.
 
 ```sh
-bash Seoul/BuildMac.command
+bash Seoul/Agent.command search 광화문
+bash Seoul/Agent.command tools
+bash Seoul/VerifyFootways.command --data-only
 ```
 
-Both scripts accept the engine installation directory as their first argument. The default is `/Users/Shared/Epic Games/UE_5.7`. The packaging script prints the path to the resulting app under `Seoul-Builds/`. Open the app to drive. For the optional launchers, copy the packaged app to `Seoul.app` beside the `Seoul/` directory and run `bash Seoul/Light.command rain` to start in Gwanghwamun.
+To reproduce the [route planning reports](Seoul/Reference/Pilot/Junctions/README.md), run `bash Seoul/Tests/check_routes.sh` with Clang, C++20, and zlib. These checks compare route plans, while in-game tests measure driving behavior.
 
-For a double-click launch, copy the two [Mac launchers](Seoul/MacLaunchers) into the same folder as the packaged `Seoul.app`. Choose **Gwanghwamun to Yonsei** for the full trip or **Hyeonjeo to Yonsei** to start on the flyover.
+### Build and play on macOS
 
-Press **M** for the city map. Choose a district and press **I** for a landmark walk or **Shift + I** for neighborhood starts.
+Install Xcode and Unreal Engine 5.7. From the repository root, choose either command.
 
-## Skyline edition
+```sh
+bash Seoul/Prepare.command    # Open the city in the editor
+bash Seoul/BuildMac.command   # Package and verify a development app
+```
 
-The [river route and rendering guide](Seoul/Skyline.md) covers the drive from Yongsan to Yeouido, the 63 visitor floors, two event replays, and the capture tools. After packaging, place the Seoul.app bundle beside the Seoul project folder to use the launch scripts.
+Both scripts accept the engine directory as their first argument and default to `/Users/Shared/Epic Games/UE_5.7`. The build prints the path to `Seoul.app` under `Seoul-Builds/`. Open the app and press **F8** to choose a route, **R** to reverse it in the menu, and **Enter** to start. Drive with **WASD** or the arrow keys. **Space** brakes, **V** changes the camera, **M** opens the map, and **L** shows controls.
 
-## Project guide
+## Run an agent
 
-- [Unreal project](Seoul/Seoul.uproject) and [C++ gameplay source](Seoul/Source/Seoul)
-- [Lighting, audio, weather and verification](Seoul/Lighting.md)
-- [Neighborhood data and coverage](Seoul/Neighborhoods.md)
-- [Build notes and controls](Seoul/README.md)
-- [Source credits and asset licenses](Seoul/CREDITS.md)
+<p>
+  <img src="docs/images/gangnam.jpg" width="49%" alt="An agent driving through Gangnam with recorded speed and throttle displayed">
+  <img src="docs/images/teheran-ro.jpg" width="49%" alt="A car on Teheran-ro in simulated rain">
+</p>
 
-With Python 3, NumPy and Pillow installed, run `python3 Seoul/Tests/light.py` to check the lighting fields and tile seams without launching Unreal. The repository includes the prepared assets. The engine, packaged executables and galleries are distributed separately from the source project.
+Try a drive from **Gwanghwamun (광화문) to Yonsei Main Gate (연세대학교 정문)**. Replace the path below with the app path printed by the Mac build.
+
+```sh
+export SEOUL_APP="/absolute/path/to/Seoul.app"
+bash Seoul/Agent.command --app "$SEOUL_APP" drive start-palace start-yonsei
+```
+
+The agent reports speed, remaining distance, and signal state. For a Model Context Protocol (MCP) client, run `bash Seoul/Agent.command --app "$SEOUL_APP" serve` over stdio from the repository root.
+
+The `coverage` command requires `Seoul/Reference/Pilot/Drives.csv`, a separate archive omitted from this checkout.
+
+### A first evaluation to build together
+
+Can an agent complete the same trip in morning and evening traffic without human intervention? Record arrivals, red-light violations, and takeovers alongside the build commit, route IDs, and conditions. The goal is a repeatable benchmark across districts.
+
+<details>
+<summary>More driving shortcuts and checks</summary>
+
+With `SEOUL_APP` set, run `bash Seoul/Field.command visitors` for the route menu. Replace `visitors` with `yonsei`, `return`, or `sajik-gate` for [specific routes](Seoul/Connections.md). Use `flyover` to resume near the Hyeonjeo exit, or `SEOUL_FULL_DETAIL=1 bash Seoul/Field.command flyover` for full graphics. When stopped on a GPS drive, **Shift+R** looks for a clear spot behind you and keeps the destination. **R** alone resets the drive.
+
+Press **Shift+M** for transport, then **J** for junctions, **B** for buses, or **H** for the winter Hangang Bus schedule. See [morning commutes](Seoul/Commute.md), [skyline and river routes](Seoul/Skyline.md), [lighting and weather](Seoul/Lighting.md), and [Mac launchers](Seoul/MacLaunchers). Run `python3 Seoul/Tests/light.py` with NumPy and Pillow to check lighting across tile boundaries.
+
+</details>
+
+## Source and credits
+
+[Unreal project](Seoul/Seoul.uproject) · [C++ source](Seoul/Source/Seoul) · [Tools](Seoul/Tools) · [Tests](Seoul/Tests) · [Technical guide](Seoul/README.md)
+
+Map data includes © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and Seoul Metropolitan Government public data. See [source credits and asset licenses](Seoul/CREDITS.md) for attribution and dataset-specific terms. The repository currently has no project-wide software license.
