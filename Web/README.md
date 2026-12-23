@@ -113,7 +113,7 @@ This Three.js and Vite client uses derived data from the native project at revis
 
 [All 286 routes](../docs/checks/routes.csv) · [District observations](../docs/checks/districts.csv) · [Additional drives](../docs/checks/regressions.csv)
 
-The [tested browser build](https://github.com/imbibekk/seoul-delivery/commit/67928bbc6638a9732e117f3f7b7774c4aad16c89) completed 286 routes with zero recorded contacts. Run these commands from `Web` after `npm ci` to repeat the scheduled traffic scenario.
+The [tested browser build](https://github.com/imbibekk/Seoul-Driving/commit/67928bbc6638a9732e117f3f7b7774c4aad16c89) completed 286 routes with zero recorded contacts. Run these commands from `Web` after `npm ci` to repeat the scheduled traffic scenario.
 
 ```sh
 SEED=17 TRAFFIC_KST=2026-12-23T18:00:00+09:00 npm run --silent test:traffic -- --all > all.jsonl

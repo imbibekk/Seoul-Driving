@@ -8,7 +8,7 @@
 
 <p align="center">
   🎮 <a href="https://seoul-delivery-web.vercel.app/?lang=ko"><strong>웹에서 플레이</strong></a> ·
-  🎬 <a href="https://github.com/imbibekk/seoul-delivery/releases/tag/seoul-in-game-4k">4K 시네마틱 영상 보기</a> ·
+  🎬 <a href="https://github.com/imbibekk/Seoul-Driving/releases/tag/seoul-in-game-4k">4K 시네마틱 영상 보기</a> ·
   <a href="README.md">English</a>
 </p>
 
@@ -20,7 +20,7 @@
 |:---:|:---:|:---:|:---:|
 | 자치구 | 행정동 | 건물 외곽선 | [주행을 검증한 경로](docs/guide.ko.md#데이터와-검증) |
 
-[![언리얼 엔진 버전에서 촬영한 60초짜리 서울 4K 영상 보기](docs/images/seoul-in-game.jpg)](https://github.com/imbibekk/seoul-delivery/releases/tag/seoul-in-game-4k)
+[![언리얼 엔진 버전에서 촬영한 60초짜리 서울 4K 영상 보기](docs/images/seoul-in-game.jpg)](https://github.com/imbibekk/Seoul-Driving/releases/tag/seoul-in-game-4k)
 
 ## 실제 데이터로 만든 도시
 
@@ -52,8 +52,8 @@ Node.js 24와 Git LFS를 설치한 뒤 아래 명령을 실행하세요. 로컬�
 
 ```bash
 git lfs install
-git clone https://github.com/imbibekk/seoul-delivery.git
-cd seoul-delivery/Web
+git clone https://github.com/imbibekk/Seoul-Driving.git
+cd Seoul-Driving/Web
 npm ci
 npm run dev
 ```
@@ -66,7 +66,7 @@ npm run dev
 
 실제와 다른 도로나 건물, 랜드마크를 발견하셨나요? 스크린샷과 함께 위치와 실제 모습이 어떻게 다른지 알려 주세요. 한국어와 영어 모두 환영합니다.
 
-**[이슈 등록하기](https://github.com/imbibekk/seoul-delivery/issues/new)** · **[코드 기여하기](docs/guide.ko.md#기여하기)**
+**[이슈 등록하기](https://github.com/imbibekk/Seoul-Driving/issues/new)** · **[코드 기여하기](docs/guide.ko.md#기여하기)**
 
 ---
 

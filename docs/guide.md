@@ -8,7 +8,7 @@ Choose **English** or **한국어** when the game opens. You can switch language
 
 1. Choose **Routes → AI drive** for the 4.35 km trip from Gwanghwamun to Yonsei Main Gate. Steer or brake to take over.
 2. Open **City life** or press **V** for road speeds and signal readings. Under **Buses**, select a district and pin a route to see recent bus positions on the minimap.
-3. Open **Seoul map** and find a street you know. If a turn or building looks wrong, [report the location and direction of travel](https://github.com/imbibekk/seoul-delivery/issues/new).
+3. Open **Seoul map** and find a street you know. If a turn or building looks wrong, [report the location and direction of travel](https://github.com/imbibekk/Seoul-Driving/issues/new).
 
 [Browser controls and development guide](../Web/README.md) · [Run an agent](#run-an-agent)
 
@@ -26,7 +26,7 @@ Vehicles are simulated. The browser uses recent road speeds where the road segme
 
 The full replay used a fixed weekday 6 p.m. traffic profile and excluded pedestrians and live feed updates. A route can pass the replay even if a turn restriction or lane layout differs from the real street.
 
-[Tested build](https://github.com/imbibekk/seoul-delivery/commit/67928bbc6638a9732e117f3f7b7774c4aad16c89) · [Reproduce the test](../Web/README.md#reproduce-the-full-traffic-check) · [Data sources and coverage](../Web/DATA.md)
+[Tested build](https://github.com/imbibekk/Seoul-Driving/commit/67928bbc6638a9732e117f3f7b7774c4aad16c89) · [Reproduce the test](../Web/README.md#reproduce-the-full-traffic-check) · [Data sources and coverage](../Web/DATA.md)
 
 ## Unreal Engine edition
 
@@ -46,8 +46,8 @@ Install Git LFS before cloning. The checkout includes prepared city data and sou
 
 ```sh
 git lfs install
-git clone https://github.com/imbibekk/seoul-delivery.git
-cd seoul-delivery
+git clone https://github.com/imbibekk/Seoul-Driving.git
+cd Seoul-Driving
 git lfs pull
 ```
 
@@ -114,7 +114,7 @@ Press **Shift+M** for transport, then **J** for junctions, **B** for buses, or *
 
 ## Help build Seoul
 
-**Know a street in Seoul?** [Report a mismatch](https://github.com/imbibekk/seoul-delivery/issues/new) in English or Korean. Include the nearest landmark or coordinates, your direction of travel, and what looks different in real life. A map link or a screenshot helps. No installation needed.
+**Know a street in Seoul?** [Report a mismatch](https://github.com/imbibekk/Seoul-Driving/issues/new) in English or Korean. Include the nearest landmark or coordinates, your direction of travel, and what looks different in real life. A map link or a screenshot helps. No installation needed.
 
 | Area | A useful first contribution |
 | --- | --- |

@@ -8,7 +8,7 @@
 
 1. **경로 → AI 주행**을 선택하면 광화문에서 연세대학교 정문까지 4.35km를 자동으로 주행합니다. 방향키나 브레이크를 누르면 직접 운전할 수 있습니다.
 2. **서울 생활** 또는 **V**를 눌러 도로별 통행속도와 교차로 신호를 확인하세요. **버스**에서 자치구와 노선을 고르면 최근 버스 위치를 미니맵에 표시할 수 있습니다.
-3. **서울 지도**에서 익숙한 동네를 찾아보세요. 실제와 다른 길이나 건물이 보이면 [위치와 이동 방향을 알려 주세요](https://github.com/imbibekk/seoul-delivery/issues/new).
+3. **서울 지도**에서 익숙한 동네를 찾아보세요. 실제와 다른 길이나 건물이 보이면 [위치와 이동 방향을 알려 주세요](https://github.com/imbibekk/Seoul-Driving/issues/new).
 
 [웹 버전 조작법과 개발 가이드](../Web/README.md) · [에이전트 실행하기](#에이전트-실행하기)
 
@@ -26,7 +26,7 @@
 
 전체 경로 검사는 평일 오후 6시 교통 패턴으로 조건을 고정했습니다. 보행자와 실시간 정보 갱신은 제외했습니다. 게임에서 완주한 경로도 실제 도로의 회전 제한이나 차로 배치와 다를 수 있습니다.
 
-[검증한 버전](https://github.com/imbibekk/seoul-delivery/commit/67928bbc6638a9732e117f3f7b7774c4aad16c89) · [검사 재현 방법](../Web/README.md#reproduce-the-full-traffic-check) · [데이터 출처와 적용 범위](../Web/DATA.md)
+[검증한 버전](https://github.com/imbibekk/Seoul-Driving/commit/67928bbc6638a9732e117f3f7b7774c4aad16c89) · [검사 재현 방법](../Web/README.md#reproduce-the-full-traffic-check) · [데이터 출처와 적용 범위](../Web/DATA.md)
 
 ## 언리얼 엔진 버전
 
@@ -46,8 +46,8 @@
 
 ```sh
 git lfs install
-git clone https://github.com/imbibekk/seoul-delivery.git
-cd seoul-delivery
+git clone https://github.com/imbibekk/Seoul-Driving.git
+cd Seoul-Driving
 git lfs pull
 ```
 
@@ -118,7 +118,7 @@ GPS 경로를 따라가다가 정차한 상태에서 **Shift+R**을 누르면 �
 
 ## 기여하기
 
-**익숙한 거리가 실제와 다른가요?** 게임을 설치하지 않아도 [GitHub 이슈로 제보](https://github.com/imbibekk/seoul-delivery/issues/new)할 수 있습니다. 가까운 건물이나 좌표, 이동 방향, 실제와 다른 점을 한국어나 영어로 적어 주세요. 지도 링크나 스크린샷을 첨부해 주시면 위치를 찾기 쉽습니다.
+**익숙한 거리가 실제와 다른가요?** 게임을 설치하지 않아도 [GitHub 이슈로 제보](https://github.com/imbibekk/Seoul-Driving/issues/new)할 수 있습니다. 가까운 건물이나 좌표, 이동 방향, 실제와 다른 점을 한국어나 영어로 적어 주세요. 지도 링크나 스크린샷을 첨부해 주시면 위치를 찾기 쉽습니다.
 
 | 관심 분야 | 처음 해 볼 만한 작업 |
 | --- | --- |

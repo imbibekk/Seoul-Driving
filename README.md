@@ -8,7 +8,7 @@
 
 <p align="center">
   🎮 <a href="https://seoul-delivery-web.vercel.app/"><strong>Play online</strong></a> ·
-  🎬 <a href="https://github.com/imbibekk/seoul-delivery/releases/tag/seoul-in-game-4k">Watch the 4K cinematic</a> ·
+  🎬 <a href="https://github.com/imbibekk/Seoul-Driving/releases/tag/seoul-in-game-4k">Watch the 4K cinematic</a> ·
   <a href="README.ko.md">한국어</a>
 </p>
 
@@ -20,7 +20,7 @@ We're building a virtual Seoul that anyone can explore, experiment with, and con
 |:---:|:---:|:---:|:---:|
 | Districts | Neighborhoods | Building footprints | [Tested driving routes](docs/guide.md#data-and-verification) |
 
-[![Watch the 60-second 4K tour of Seoul, filmed in the Unreal Engine edition](docs/images/seoul-in-game.jpg)](https://github.com/imbibekk/seoul-delivery/releases/tag/seoul-in-game-4k)
+[![Watch the 60-second 4K tour of Seoul, filmed in the Unreal Engine edition](docs/images/seoul-in-game.jpg)](https://github.com/imbibekk/Seoul-Driving/releases/tag/seoul-in-game-4k)
 
 ## Built from real-world data
 
@@ -52,8 +52,8 @@ Install Node.js 24 and Git LFS. Local play requires no API keys.
 
 ```bash
 git lfs install
-git clone https://github.com/imbibekk/seoul-delivery.git
-cd seoul-delivery/Web
+git clone https://github.com/imbibekk/Seoul-Driving.git
+cd Seoul-Driving/Web
 npm ci
 npm run dev
 ```
@@ -66,7 +66,7 @@ We welcome developers, 3D artists, GIS specialists, AI researchers, and anyone w
 
 Found a road, building, or landmark that looks wrong? Send a screenshot with the location and what you expected to see. English and Korean are both welcome.
 
-**[Report an issue](https://github.com/imbibekk/seoul-delivery/issues/new)** · **[Contribute code](docs/guide.md#help-build-seoul)**
+**[Report an issue](https://github.com/imbibekk/Seoul-Driving/issues/new)** · **[Contribute code](docs/guide.md#help-build-seoul)**
 
 ---
 
