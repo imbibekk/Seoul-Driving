@@ -20,7 +20,7 @@ On touchscreens, use the controls at the bottom. In **AI drive**, steering, brak
 
 Open **City life** or press **V**. Choose **한국어** for Korean in this panel and the market.
 
-- **Traffic** compares fresh road speeds with the same links at this hour in 2025. The panel identifies the observation time and the nearest C-ITS junction. Only a verified game junction and matching direction can change a light. A monitor-only reading is informational.
+- **Traffic** compares current road speeds with 2025 profiles for the same links, month, day type and hour. TOPIS shows the fetch time. Seoul hotspot data shows the measurement time. The panel identifies the observation time and the nearest C-ITS junction. Only a verified game junction and matching direction can change a light. A monitor-only reading is informational.
 - **Buses** lets you choose a district and a route. Inspect service windows, reported intervals, stops in sequence and the verified portions of the route. Coral dots show recent bus positions. Check **Show selected line and GPS on minimap** to keep following the selected service as you drive. Street buses simulate driving, queuing and boarding.
 - **Night market** starts a separate walk on Gwanghwamun Square. Use E or tap Talk. Take hotteok from Mina to Jun, talk to Jun again for the lantern puzzle, and visit Ara for tuho. Use Space or tap Throw when the marker is in the gold band. Stamps stay in local browser storage. The music button enables short chimes. Choose **Drive** to return to the car. The event is fictional.
 
@@ -53,9 +53,19 @@ After building `release` as above, use Python 3.9+, Node 24 and curl on macOS. K
 SEOUL_FIELD_ENV=/absolute/path/to/private.env npm run play
 ```
 
-Open [the game](http://127.0.0.1:4796/) or [the night market](http://127.0.0.1:4796/?market=1). Only this local port enables the observation client. The server serves `release` and three rate-limited, numeric-ID, read-only observation endpoints. It shares the native game's parsers in `../Seoul/Tools/seoul_live.py`. Requests use HTTPS. The public Seoul city dashboard supplies a fallback if the keyed city service is unavailable over HTTPS. TOPIS supplies recent bus positions without an extra key. Check [data coverage](DATA.md) before interpreting any readings.
+Open [the game](http://127.0.0.1:4796/) or [the night market](http://127.0.0.1:4796/?market=1). This port enables the local observation client. The server serves `release` and three rate-limited, numeric-ID, read-only observation endpoints. It shares the native game's parsers in `../Seoul/Tools/seoul_live.py`. Requests use HTTPS. The public Seoul city dashboard supplies a fallback if the keyed city service is unavailable over HTTPS. TOPIS supplies recent bus positions without an extra key. Check [data coverage](DATA.md) before interpreting any readings.
 
-A static build runs with historical traffic and schedule data only. Keep the Python helper, local cache, credential file and Node server outside all static deployments. The loopback adapter is for a local player. Public live service would need an authenticated or quota-protected server and shared cache.
+A static build runs with historical traffic and schedule data only. Keep the Python helper, local cache, credential file and Node server outside all static deployments. The loopback adapter is for a local player.
+
+### Live traffic on Vercel
+
+The public game uses a same-origin Node function at `/api/observations`. It accepts only numeric IDs from the packaged road, junction, area and bus lists. It returns projected positions without bus identifiers, link speeds and matched signal phases. It discards expired or conflicting readings. Vercel caches repeated requests and each running instance limits bursts. The operator's API quota is shared across players. The game falls back to historical speeds, simulated lights and scheduled buses when feeds are unavailable.
+
+1. Set `SEOUL_TDATA_API_KEY` as a sensitive production variable in Vercel for C-ITS. The public TOPIS and city dashboard endpoints need no key. Never prefix a key with `VITE_`.
+2. Run `npm run build` and check the static files with `pipeline/release.mjs` as above. Then run `python3 pipeline/stage.py /path/to/linked-vercel-directory`. This adds the function and its allowlist to the clean Build Output directory. Keep the link file outside the static site.
+3. Scan the staged output, deploy from that directory with `vercel deploy --prebuilt --prod --skip-domain`, check responses and the release files, then promote the verified deployment. The client enables the function on the project domain and its held deployments. Add any new production hostname explicitly in `src/city-life.ts`.
+
+Run `python3 pipeline/topis_roads.py` to refresh the road directory using the native speed profiles. For terrain updates, run `python3 pipeline/native_terrain.py ../Seoul` with NumPy, then `node --import tsx pipeline/build_skyline.ts` and `node --import tsx pipeline/pack_trips.ts`. The tests compare the packed terrain and skyline with their source data.
 
 To refresh the derived assets from an existing native workspace, run `python3 pipeline/municipal.py` with the native field pipeline dependencies, and `python3 pipeline/topis_schedule.py` for the official timetable snapshot. Rebuild after refreshing.
 

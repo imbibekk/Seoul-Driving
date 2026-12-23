@@ -58,6 +58,7 @@ export class Municipal {
  }
  clock(time:number,force=false){
   const prev=this.now;this.now=time;
+  for(const [i,v] of this.recentRoads)if(time>=v.until){this.recentRoads.delete(i);this.revision++;}
   for(const [i,v] of this.current)if(time>=v.until){this.current.delete(i);this.revision++;}
   if(!force&&Math.floor(prev/60000)===Math.floor(time/60000))return;
   this.slot=kst(time).slot;this.revision++;this.departures.clear();
@@ -72,6 +73,30 @@ export class Municipal {
    }
   }
  }
+ // A measurement with an explicit provider time takes priority over a
+ // recent TOPIS popup lookup. Keep the latter separately as a short fallback.
+ readonly recentRoads=new Map<number,{kph:number;until:number}>();
+ ingestRoad(received:number,rows:number[][]){
+  if(!Number.isFinite(received)||received>this.now||this.now-received>=90000)return;
+  for(const [id,kph] of rows){
+   const i=this.index.get(id);
+   if(i===undefined||!(kph>0&&kph<=160)||(this.recentRoads.get(i)?.until??0)>received+90000)continue;
+   this.recentRoads.set(i,{kph,until:received+90000});
+  }
+  this.revision++;
+ }
+ nearestProfile(p:Point){
+  let best=400**2,profile=-1;
+  const k=cell(p.x,p.z);
+  for(let i=-5;i<=5;i++)for(let j=-5;j<=5;j++){
+   const list=this.grid.get(k+i*10000+j);
+   if(list)for(const [,x,z,,,index] of list){
+    const d=(x-p.x)**2+(z-p.z)**2;
+    if(d<best){best=d;profile=index}
+   }
+  }
+  return this.data.ids[profile];
+ }
  ingest(stamp:number,rows:number[][]){
   if(!Number.isFinite(stamp)||stamp>this.now||this.now-stamp>=600000)return;
   for(const [id,kph] of rows){
@@ -83,7 +108,7 @@ export class Municipal {
  }
  pace(i:number){
   if(i<0)return 0;
-  return this.current.get(i)?.kph??this.speeds[i*576+this.slot]*.5;
+  return this.current.get(i)?.kph??this.recentRoads.get(i)?.kph??this.speeds[i*576+this.slot]*.5;
  }
  // Speed observations include junction delays. Preserve acceleration/braking
  // and allow partial speed recovery between stops, capped by driver and road.

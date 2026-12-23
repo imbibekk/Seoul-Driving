@@ -62,3 +62,29 @@ test('an ambient driver keeps a registration through tile refreshes and releases
  sim.tick(1/60,[]);
  assert.equal(car.braking,false);
 });
+test('a crawling pilot still sees traffic approaching on converging levels, a stopped pilot can release it',()=>{
+ const sim=new AmbientTraffic(20);
+ sim.setRoads([single],{x:0,z:0},1000);
+ const c=sim.cars[0];sim.cars=[c];
+ sim.apart=(_,preview)=>!preview;
+ assert.ok(sim.hazards({x:c.x,z:c.z,speed:1.43}).length);
+ assert.equal(sim.hazards({x:c.x,z:c.z,speed:0}).length,0);
+ assert.equal(sim.circles().length,0,'preview does not change physical contact');
+});
+test('a bus starting a shallow merge reserves more than its stationary footprint',()=>{
+ const sim=new AmbientTraffic(20);sim.setRoads([single],{x:0,z:0},1000);
+ const c=sim.cars.find(q=>q.lane.length-q.s>5)!;sim.cars=[c];
+ c.bus=true;c.speed=0;
+ const p={x:c.x-2,z:c.z+5,yaw:.32,speed:7};
+ assert.ok(sim.hazards(p).length>sim.circles().length);
+ assert.equal(sim.hazards({...p,yaw:0}).length,sim.circles().length);
+});
+test('a crosswise 11m bus covers the gap from its centre to the approaching lane even under braking',()=>{
+ const sim=new AmbientTraffic(20);sim.setRoads([single],{x:0,z:0},1000);
+ const c=sim.cars.find(q=>q.lane.length-q.s>5)!;sim.cars=[c];
+ c.bus=true;c.speed=0;
+ // The player heads east and the bus faces north, its nose 2.2 m off the lane.
+ const p={x:c.x-4,z:c.z-6.4,yaw:Math.PI/2,speed:1};
+ assert.ok(sim.hazards(p).some(q=>Math.hypot(q.x-c.x,q.z-(c.z-4.2))<.01));
+ assert.equal(sim.circles(p).length,5,'physical background fleet is unchanged');
+});

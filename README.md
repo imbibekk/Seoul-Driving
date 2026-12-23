@@ -6,7 +6,7 @@
 
 **[Play in your browser](https://seoul-delivery-web.vercel.app/)** · [Browser source and agent controls](Web/README.md)
 
-Choose **Routes → AI drive** to follow the 4.35 km trip from Gwanghwamun to Yonsei Main Gate. Steer or brake to take over. The browser edition streams all 25 districts and simulates traffic locally.
+Choose **Routes → AI drive** to follow the 4.35 km trip from Gwanghwamun to Yonsei Main Gate. Steer or brake to take over. The browser edition streams all 25 districts. Simulated vehicles use current Seoul road speeds on matched links and historical patterns elsewhere. Open **City life** to check road speeds, signal readings and recent bus positions.
 
 We’re building a virtual copy of Seoul that anyone can explore and improve. Imagine designing a delivery mission across the Han River, then using those same streets to test whether a driving agent picks the right ramp, stops at red lights, and recovers from a missed turn.
 

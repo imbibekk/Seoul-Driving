@@ -138,7 +138,8 @@ export class AmbientTraffic{
  ahead(p:{x:number;z:number},t:number,preview=false){return this.cars.filter(c=>c.speed>1&&Math.hypot(c.x-p.x,c.z-p.z)<40&&!this.apart(c,preview)).flatMap(c=>{const q=beyond(c.lane,c.s+c.speed*t,c.lat);return (c.bus?[-3.6,-1.8,0,1.8,3.6]:[-1.4,0,1.4]).map(d=>({x:q.x+Math.sin(q.yaw)*d,z:q.z-Math.cos(q.yaw)*d,radius:c.bus?1.55:1.2}));});}
  /** Preview approaching ramps while moving. At a standstill only the actual level can keep us waiting. */
  hazards(p:{x:number;z:number;speed:number;yaw?:number}){
-  const preview=Math.abs(p.speed)>1.5;
+  // A ramp can converge with crossing traffic even at a crawl.
+  const preview=Math.abs(p.speed)>.3;
   const nearby=[...this.circles(p,preview),...this.ahead(p,.6,preview),...this.ahead(p,1.2,preview)];
   // A car creeping up to the mouth of a side street is still a crossing hazard.
   // At walking speed the normal constant-speed preview cuts out. Cover the
@@ -146,16 +147,22 @@ export class AmbientTraffic{
   if(preview&&p.yaw!==undefined)for(const c of this.cars){
    const left=c.lane.length-c.s;
    if(c.speed>1||left<=0||Math.abs(c.x-p.x)>40||Math.abs(c.z-p.z)>40||
-      Math.abs(Math.sin(c.yaw-p.yaw))<.45||this.apart(c,true))continue;
+      Math.abs(Math.sin(c.yaw-p.yaw))<(c.bus ? .2 : .45)||this.apart(c,true))continue;
    // A stalled merging car may roll forward before its speed is high
    // enough for the ordinary preview. Reserve its first metre of travel
    // while we are still approaching at driving speed.
    if(left>1.5){
+    // At right angles a bus nose reaches the lane while its centre is
+    // still over 6 m away. Keep its physical ends in view as we brake.
+    if(c.bus){
+     const hull=bodyCircles(c,true);
+     nearby.push(hull[0],hull[hull.length-1]);
+    }
     if(p.speed<4)continue;
     const side=(c.x-p.x)*Math.cos(p.yaw)+(c.z-p.z)*Math.sin(p.yaw);
-    if(side*Math.sin(c.yaw-p.yaw)>=0||Math.abs(side)>5)continue;
+    if(side*Math.sin(c.yaw-p.yaw)>=0||Math.abs(side)>(c.bus ? 7.6 : 5))continue;
    }
-   nearby.push(...vehicleCircles(pose(c.lane,left<=1.5?c.lane.length:c.s+1,c.lat),!!c.bus));
+   nearby.push(...vehicleCircles(pose(c.lane,left<=1.5?c.lane.length:c.s+(c.bus?1.5:1),c.lat),!!c.bus));
   }
   return nearby;
  }
@@ -295,7 +302,7 @@ export class AmbientTraffic{
       closingGap(before,c,!!c.bus,playerHull,
        // The tail swings outward as the player turns away from a crossing
        // bus. Leave space until the rear bumper has cleared its nose.
-       c.bus&&speed>1&&Math.abs(Math.sin(c.yaw-driver.yaw!))>.6 ? .45 : .08))
+       c.bus&&speed>1&&Math.abs(Math.sin(c.yaw-driver.yaw!))>.2 ? .45 : .08))
     Object.assign(c,before,{speed:0,braking:true});
    if(c.speed<.2&&obstacles.some(o=>Math.hypot(o.x-c.x,o.z-c.z)<22)){const t=(this.held.get(c.id)??0)+dt;this.held.set(c.id,t);
     if(t>30){this.held.delete(c.id);const l=this.lanes[Math.floor(this.rand()*this.lanes.length)],s=this.rand()*(l?.length??0),q=l&&pose(l,s);if(q&&!everyone.some(o=>Math.hypot(o.x-q.x,o.z-q.z)<60)){c.lane=l;c.s=s;c.lat=l.offset;Object.assign(c,q);continue;}}}

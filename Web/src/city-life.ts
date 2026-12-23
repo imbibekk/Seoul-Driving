@@ -4,6 +4,12 @@ import {fieldLights,type Packet} from './field-light';
 import type {Point} from './simulation';
 import type {Atlas} from './streaming';
 import './life.css';
+import directory from '../pipeline/topis-roads.json';
+const byLink=new Map<number,{code:number;name:string}>();
+for(const [code,name,ids] of directory as [number,string,number[]][]){
+ const road={code,name};
+ for(const id of ids)byLink.set(id,road);
+}
 
 async function dataset(name:string){
  const r=await fetch('./data/municipal/'+name+'.bin');
@@ -18,7 +24,10 @@ type GPS=[number,number,number,boolean];
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const hhmm=(t:number)=>[Math.floor(t/60)%24,t%60].map(i=>String(i).padStart(2,'0')).join(':');
 const date=(t:number)=>new Date(t+32400000).toISOString().slice(11,19);
-const live=location.port==='4796'&&['localhost','127.0.0.1'].includes(location.hostname);
+const local=location.port==='4796'&&['localhost','127.0.0.1'].includes(location.hostname);
+const hosted=location.protocol==='https:'&&(
+ location.hostname==='seoul-delivery-web.vercel.app'||
+ /^seoul-delivery-[a-z0-9-]+-bibek-side-projects\.vercel\.app$/.test(location.hostname));
 const nearest=<T>(rows:T[],distance:(q:T)=>number,limit=Infinity)=>{
  let hit:T|undefined;
  for(const q of rows){const d=distance(q);if(d<limit){hit=q;limit=d;}}
@@ -29,6 +38,9 @@ export class CityLife {
  private next=new Map<string,number>();
  private zone?:Zone; private site?:Site;
  private applied=false;
+ private road?:{code:number;name:string};
+ private detail?:{id:number;received:number;rows:number[][]};
+ private roadDue=0;
  private speeds?:{id:number;stamp:number;rows:number[][];source:string};
  private base?:{line:Service;ready:boolean;canvas:HTMLCanvasElement};
  private positions:GPS[]=[]; private line?:Service;
@@ -58,7 +70,7 @@ export class CityLife {
   <section id="tab-traffic">
   <h2>${t('On the road','도로 현황')}</h2><div id="road-time"></div>
   <p id="road-data"></p><div id="speed-grid"></div><div class="signal"><b id="junction"></b><p id="phase"></p></div>
-  <p class="explain">${t('Seoul road speeds override matched links for up to 10 minutes. Other links use 2025 TOPIS profiles where available. Traffic volume varies by month, day type and hour. Vehicles are simulated.','서울시 소통 정보는 일치하는 구간에 최대 10분 동안 반영됩니다. 그 외에는 가능한 경우 2025년 TOPIS 통계를 활용합니다. 차량은 월·요일 유형·시간대별 교통량에 따라 시뮬레이션됩니다.')}</p>
+  <p class="explain">${t('Road comparisons use the named road first, then the nearby area. TOPIS lookups expire in 90 seconds. Time-stamped city readings take priority for up to 10 minutes. Other links use 2025 TOPIS profiles where available. Traffic volume varies by month, day type and hour. Vehicles are simulated.','도로별 비교가 우선이며, 없으면 주변 지역을 표시합니다. TOPIS 조회값은 90초간 유효하며, 관측 시각이 있는 서울시 자료를 최대 10분간 우선 적용합니다. 그 외에는 가능한 경우 2025년 TOPIS 통계를 활용합니다. 차량은 월·요일 유형·시간대별 교통량에 따라 시뮬레이션됩니다.')}</p>
   <small>${t('C-ITS readings last at most 12 seconds. Only aligned, matched signals control the game. For play only.','C-ITS 관측값은 최대 12초간 유효합니다. 위치와 방향이 일치하는 신호만 게임에 적용합니다. 실제 주행에 사용하지 마세요.')}</small></section>
   <section id="tab-bus" hidden>
   <div class="life-select"><label>${t('District','자치구')}<select id="life-gu"></select></label><label>${t('Route','노선')}<select id="life-route"></select></label></div>
@@ -196,9 +208,10 @@ export class CityLife {
   ctx.restore();
  }
  private request<T extends {id:number}>(kind:string,id:number,delay:number,accept:(q:T)=>void){
-  if(!live||document.hidden||Date.now()<(this.next.get(kind)??0))return;
+  if((!hosted&&!local)||document.hidden||Date.now()<(this.next.get(kind)??0))return;
   this.next.set(kind,Date.now()+delay);
-  void fetch('/field/'+kind+'/'+id,{cache:'no-store',signal:AbortSignal.timeout(26000)})
+  const url=hosted?'/api/observations?kind='+kind+'&id='+id:'/field/'+kind+'/'+id;
+  void fetch(url,{cache:'no-store',signal:AbortSignal.timeout(26000)})
    .then(r=>r.ok?r.json():null).then(q=>{if(q?.id===id)accept(q)}).catch(()=>{});
  }
  update(p:Point){
@@ -207,6 +220,15 @@ export class CityLife {
   this.last=now;this.loc={...p};
   const m=this.city;m.clock(now);
   if(this.revision!==m.revision){this.refresh();this.revision=m.revision}
+  if(hosted){
+   this.road=byLink.get(m.nearestProfile(p));
+   if(this.road&&(this.detail?.id!==this.road.code||this.roadDue<=now)){
+    this.request<NonNullable<typeof this.detail>>('axis',this.road.code,12000,q=>{
+     m.clock(Date.now());m.ingestRoad(q.received,q.rows);
+     if(this.road?.code===q.id){this.detail=q;this.roadDue=Date.now()+45000}
+    });
+   }
+  }
   this.zone=nearest(m.data.zones,q=>Math.hypot(q[3]-p.x,q[4]-p.z),1800);
   if(this.zone)this.request<NonNullable<typeof this.speeds>>('road',this.zone[0],80000,q=>{
    m.clock(Date.now());m.ingest(q.stamp,q.rows);if(q.id===this.zone?.[0])this.speeds=q;
@@ -223,7 +245,10 @@ export class CityLife {
  }
  status(){
   const now=Date.now(),s=this.speeds,l=fieldLights.reading(now);
-  return {slot:this.city.slot,links:this.city.current.size,area:this.zone?.[1],areaLinks:s&&s.id===this.zone?.[0]&&s.stamp<=now&&now-s.stamp<600000?s.rows.length:0,
+  const road=this.detail;
+  const roadLinks=road&&road.id===this.road?.code&&road.received<=now&&now-road.received<90000?road.rows.length:0;
+  return {slot:this.city.slot,links:new Set([...this.city.current.keys(),...this.city.recentRoads.keys()]).size,
+   road:this.road?.name,roadLinks,area:this.zone?.[1],areaLinks:s&&s.id===this.zone?.[0]&&s.stamp<=now&&now-s.stamp<600000?s.rows.length:0,
    site:this.site?.[1],matched:this.applied,signal:l&&l.id===this.site?.[0]?l.states.filter(r=>r[2]>now):[],route:this.line?.[1],pinned:this.pinned,positions:this.positions.length};
  }
  private display(){
@@ -237,11 +262,14 @@ export class CityLife {
   if(!chip.hidden)chip.textContent=s.site+'  ·  '+phases;
   if(!this.open)return;
   if(this.tab==='traffic'){
-   el('road-time').textContent=date(now)+' KST   /   '+(s.areaLinks?t('Recent observations','최근 관측'):t('Historical patterns','과거 통계'));
-   el('road-data').textContent=s.areaLinks?s.area+' · '+date(this.speeds!.stamp)+' KST · '+s.areaLinks+t(' road links','개 구간')+' · '+this.speeds!.source:
+   el('road-time').textContent=date(now)+' KST   /   '+(s.areaLinks||s.roadLinks?t('Recent observations','최근 관측'):t('Historical patterns','과거 통계'));
+   const area=s.areaLinks?s.area+' · '+date(this.speeds!.stamp)+' KST · '+s.areaLinks+t(' road links','개 구간')+' · '+this.speeds!.source:
+    '';
+   const road=s.roadLinks?'TOPIS · '+s.road+' · '+s.roadLinks+t(' links · fetched ','개 구간 · 조회 ')+date(this.detail!.received)+' KST':'';
+   el('road-data').textContent=[road,area].filter(Boolean).join('  /  ')||
     t('No fresh speed readings for this area.','이 지역의 최신 속도 정보가 없습니다.');
    const grid=el('speed-grid'),m=this.city;
-   const sample=s.areaLinks?this.speeds!.rows:[];
+   const sample=s.roadLinks?this.detail!.rows:s.areaLinks?this.speeds!.rows:[];
    const comparable=sample.flatMap(([id,k])=>{
     const index=m.index.get(id);
     if(index===undefined)return [];

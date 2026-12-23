@@ -88,3 +88,24 @@ test('a stalled turn never authorizes creeping through a physical obstruction',(
  const held=boxedIn.input({...v},{brake:false,throttle:0,steer:0},1/60,[{x:2.7,z:-140.4,radius:1.2},{x:v.x-Math.sin(v.yaw)*4,z:v.z+Math.cos(v.yaw)*4,radius:1.2}],10);
  assert.ok(held.brake);assert.equal(held.throttle,0);
 });
+test('the TOPIS directory names every directed link exactly once and maps to street positions',()=>{
+ const rows=JSON.parse(readFileSync('pipeline/topis-roads.json','utf8')) as [number,string,number[]][];
+ const links=rows.flatMap(r=>r[2]);
+ assert.equal(new Set(rows.map(r=>r[0])).size,rows.length);
+ assert.equal(links.length,m.data.ids.length);
+ assert.deepEqual(new Set(links),new Set(m.data.ids));
+ for(const [,x,z] of m.data.edges.filter((_,i)=>i%50===0))assert.ok(m.nearestProfile({x,z}));
+ assert.equal(m.nearestProfile({x:30000,z:30000}),undefined);
+});
+test('TOPIS lookup expires after 90s and cannot override a time-stamped city speed',()=>{
+ const city=new Municipal(m.data,m.buses,now),base=city.pace(0),id=city.data.ids[0];
+ city.ingestRoad(now+1,[[id,12]]);city.ingestRoad(now-90000,[[id,14]]);
+ city.ingestRoad(now,[[-1,1],[id,0],[id,NaN],[id,200]]);
+ assert.equal(city.recentRoads.size,0);
+ city.ingestRoad(now,[[id,8]]);city.ingestRoad(now-1000,[[id,2]]);
+ assert.equal(city.pace(0),8);assert.equal(city.moving(0),8*1.22/3.6);
+ city.ingest(now-570000,[[id,11]]);
+ assert.equal(city.pace(0),11);
+ city.clock(now+30000);assert.equal(city.pace(0),8);
+ city.clock(now+90000);assert.equal(city.pace(0),base);
+});

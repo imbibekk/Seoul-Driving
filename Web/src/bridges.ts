@@ -89,7 +89,8 @@ export class BridgeDecks{
    for(let i=points.length-2;i>0;i--){
     const n=nodes.get(key(points[i]))!,after=points[i+1];
     distance+=Math.hypot(n.x-after[0],n.z-after[1]);
-    const target=endHeight+Math.min(6.5,.115*distance);
+    // Allow for the cross slope of Olympic-daero under the curved ramp.
+    const target=endHeight+Math.min(road.id===59079487?7.1:6.5,.115*distance);
     if(n.base+n.lift>=target)break;
     n.lift=target-n.base;
    }
