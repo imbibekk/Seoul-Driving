@@ -1,0 +1,13 @@
+route,origin,destination,result,metres_driven,metres_mapped,sim_seconds,longest_wait_seconds,contacts,matched_profiles,bus_lines,stop_calls,peak_cars,traffic_clock,seed,scenario,snapshot_profiles_matched
+1-7,Dobong-gu,Apgujeong,arrived,22189,22190,2097,39,0,417,32,21,140,2026-12-23T08:00:00+09:00,123,scheduled,0
+1-7,Dobong-gu,Apgujeong,arrived,22189,22190,2157,36,0,417,32,34,140,2026-12-23T08:00:00+09:00,17,scheduled,0
+1-7,Dobong-gu,Apgujeong,arrived,22189,22190,2113,36,0,417,32,25,140,2026-12-23T08:00:00+09:00,42,scheduled,0
+1-7,Dobong-gu,Apgujeong,arrived,22189,22190,2227,37,0,417,32,24,140,2026-12-23T08:00:00+09:00,991,scheduled,0
+18-10,Seocho-gu,Olympic Park N2,arrived,17316,17318,1540,38,0,190,5,1,140,2026-12-26T14:00:00+09:00,991,scheduled,0
+8-9,Gangseo-gu,Namdaemun Market,arrived,17396,17397,2180,39,0,228,25,30,140,2026-12-26T14:00:00+09:00,991,scheduled,0
+9-3,Geumcheon-gu,Gwangjang Market,arrived,17131,17133,2728,39,0,287,38,46,142,2026-12-26T14:00:00+09:00,991,scheduled,0
+0-11,Gwanghwamun,Yonsei Main Gate,arrived,4353,4355,653,60,0,41,5,5,141,2026-12-23T16:13:38+09:00,991,TOPIS snapshot,4
+18-10,Seocho-gu,Olympic Park N2,arrived,17316,17318,1610,38,0,190,4,9,140,2026-12-23T16:13:38+09:00,991,TOPIS snapshot,8
+8-9,Gangseo-gu,Namdaemun Market,arrived,17396,17397,2320,39,0,228,23,29,141,2026-12-23T16:13:38+09:00,991,TOPIS snapshot,27
+9-3,Geumcheon-gu,Gwangjang Market,arrived,17131,17133,2728,39,0,287,35,63,142,2026-12-23T16:13:38+09:00,991,TOPIS snapshot,46
+1-7,Dobong-gu,Apgujeong,arrived,22189,22190,2236,36,0,417,32,35,140,2026-12-23T16:13:38+09:00,991,TOPIS snapshot,67

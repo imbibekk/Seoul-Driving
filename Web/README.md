@@ -88,7 +88,7 @@ The arguments are the origin ID, destination ID and whether to enable the pilot.
 
 ## Data and verification
 
-[DATA.md](DATA.md) lists what is measured and what is inferred. `pipeline/tunnels.py ../Seoul` exports road tunnels from the Unreal levels. After it, run `buried_ways.ts` (surface roads that really run underground), `viaduct_piers.ts` (metro piers clear of the lanes) and `avenue_ends.ts` (where the city-centre lanes meet the street traffic) with `node --import tsx pipeline/<name>`. `node --import tsx pipeline/drive_traffic.ts 1/40` drives a share of the 286 routes without a browser, through real traffic, and reports contacts and jams.
+[DATA.md](DATA.md) lists what is measured and what is inferred. `pipeline/tunnels.py ../Seoul` exports road tunnels from the Unreal levels. After it, run `buried_ways.ts` (surface roads that really run underground), `viaduct_piers.ts` (metro piers clear of the lanes) and `avenue_ends.ts` (where the city-centre lanes meet the street traffic) with `node --import tsx pipeline/<name>`. `node --import tsx pipeline/drive_traffic.ts 1/40` drives a share of the 286 routes without a browser, through simulated traffic, and reports contacts and jams.
 
 `pipeline/pack_sky.ts` packs `sky.hdr` into the smaller `sky.bin` that players download, and checks that every pixel is equal. `pipeline/drive_traffic.ts` drives routes through simulated traffic. Set `SEED` and `TRAFFIC_KST` to try other random traffic and other hours, for example `SEED=991 TRAFFIC_KST=2026-12-26T14:00:00+09:00`.
 
@@ -96,7 +96,7 @@ After changing tiles, routes or shop records, run `node --import tsx pipeline/pa
 
 WebGL 2 is the only renderer. `benchmark/` compares it with WebGPU on real tiles; WebGPU saved under 1 ms per frame at best on an Apple M4 Pro, and the custom surface shaders have no WebGPU version.
 
-This Three.js and Vite client uses derived data from the native project at revision `374fb76`. It has its own rendering, traffic and physics. Materials, façades, vegetation, landmark geometry, tunnels, grade separation and street furniture can differ from the native build and current Seoul. Signal timing is simulated. The pilot can encounter discrepancies between the native paths and the browser collision geometry.
+This Three.js and Vite client uses derived data from the native project at revision `374fb76`. It has its own rendering, traffic and physics. Materials, façades, vegetation, landmark geometry, tunnels, grade separation and street furniture can differ from the native build and current Seoul. Signal timing is simulated when no current, direction-matched C-ITS phase is available. The pilot can encounter discrepancies between the native paths and the browser collision geometry.
 
 - `public/data/edition.json` records the import. The 762 tiles cover 25 districts. The import includes 50,425 height updates, 482 footprint corrections, 93 road adjustments, 208,483 pedestrian segments and 12,708 crossing records. The client selects nearby pedestrians and retains custom streetscape work in the central district.
 - `pipeline/routes.py ../Seoul` run with Python 3 and a C++20 compiler rebuilds 26 × 11 paths and checks each hash and distance against the native reports. The browser reads individual routes on demand.
@@ -109,9 +109,17 @@ This Three.js and Vite client uses derived data from the native project at revis
 
 ### Reproduce the full traffic check
 
+[All 286 routes](../docs/checks/routes.csv) · [District observations](../docs/checks/districts.csv) · [Additional drives](../docs/checks/regressions.csv)
+
+The [tested browser build](https://github.com/imbibekk/seoul-delivery/commit/67928bbc6638a9732e117f3f7b7774c4aad16c89) completed 286 routes with zero recorded contacts. Run these commands from `Web` after `npm ci` to repeat the scheduled traffic scenario.
+
 ```sh
-TRAFFIC_KST=2026-12-23T18:00:00+09:00 npm run --silent test:traffic -- --all > all.jsonl
+SEED=17 TRAFFIC_KST=2026-12-23T18:00:00+09:00 npm run --silent test:traffic -- --all > all.jsonl
 npm run --silent test:traffic -- --all --report all.jsonl
 ```
 
 The headless check fixes the clock, traffic seed and time step. It exercises mapped speed profiles, traffic volume, scheduled stop calls, parked and moving vehicles, building collisions, tunnels and bridge separation. It uses raw signal records and excludes changing network observations, pedestrians, refined stop bars and rendering. Check live readings and keyboard or touch takeover separately in a browser.
+
+The district check queried a road, a bus line serving each district, and a signal controller. Bus counts cover the selected line, which can cross district boundaries. Signal readings took a second attempt in Seongbuk and a different junction in Gwanak. The separate city hotspot feed matched links in 23 districts. TOPIS supplied road speeds in all 25.
+
+The additional drives include seven scheduled replays and five replays with 626 measured link speeds held fixed. The CSV records how many of those links matched each drive. The live feeds change continuously, so the commands above reproduce only the scheduled scenario.

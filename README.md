@@ -2,22 +2,36 @@
 
 **English** · [한국어](README.ko.md)
 
-**A playable 3D Seoul for games, urban simulation, and AI agent evaluation.**
+**Drive through all 25 districts of Seoul in your browser.**
 
-**[Play in your browser](https://seoul-delivery-web.vercel.app/)** · [Browser source and agent controls](Web/README.md)
+[Play now](https://seoul-delivery-web.vercel.app/) · [Help build Seoul](#help-build-seoul) · [Browser source and agent controls](Web/README.md) · [Run an agent](#run-an-agent)
 
-Choose **Routes → AI drive** to follow the 4.35 km trip from Gwanghwamun to Yonsei Main Gate. Steer or brake to take over. The browser edition streams all 25 districts. Simulated vehicles use current Seoul road speeds on matched links and historical patterns elsewhere. Open **City life** to check road speeds, signal readings and recent bus positions.
+Seoul Delivery is a playable 3D model of Seoul for games, urban simulation, and AI agent evaluation. Build a delivery mission across the Han River, then use the same streets to test whether a driving agent takes the right ramp.
 
-We’re building a virtual copy of Seoul that anyone can explore and improve. Imagine designing a delivery mission across the Han River, then using those same streets to test whether a driving agent picks the right ramp, stops at red lights, and recovers from a missed turn.
+[![A browser drive from Gwanghwamun toward Yonsei Main Gate](docs/images/browser-gwanghwamun.jpg)](https://seoul-delivery-web.vercel.app/)
 
-[Help build Seoul](#help-build-seoul) · [Try the project](#try-the-project) · [Run an agent](#run-an-agent) · [Report a map error](https://github.com/imbibekk/seoul-delivery/issues/new)
+## Your first drive
+
+1. Choose **Routes → AI drive** for the 4.35 km trip from Gwanghwamun to Yonsei Main Gate. Steer or brake to take over.
+2. Open **City life** or press **V** for road speeds and signal readings. Under **Buses**, select a district and pin a route to see recent bus positions on the minimap.
+3. Open **Seoul map** and find a street you know. If a turn or building looks wrong, [send us the location and a screenshot](https://github.com/imbibekk/seoul-delivery/issues/new).
+
+**How does live traffic work?** Vehicles are simulated. They use recent Seoul traffic speeds where the road segment and direction match. When readings expire, the game falls back to historical profiles where available. A live signal can affect a light only when the junction and approach match. [See sources and coverage](Web/DATA.md).
+
+## Browser verification
+
+The pilot completed **286 of 286 routes** on the [tested build](https://github.com/imbibekk/seoul-delivery/commit/67928bbc6638a9732e117f3f7b7774c4aad16c89), covering 3,804 km with zero recorded contacts across 26 origins and 11 destinations.
+
+The full replay used a fixed weekday 6 p.m. traffic profile and excluded pedestrians and live feed updates. Separately, we sampled road speeds, bus positions and signal phases in all 25 districts and replayed five drives with a snapshot of measured speeds.
+
+[Route results](docs/checks/routes.csv) · [District samples](docs/checks/districts.csv) · [Additional drives](docs/checks/regressions.csv) · [Reproduce the test](Web/README.md#reproduce-the-full-traffic-check)
+
+## Unreal Engine edition
 
 <p>
   <img src="docs/images/namsan.jpg" width="49%" alt="N Seoul Tower above the forested slopes of Namsan in the game">
   <img src="docs/images/line-2.jpg" width="49%" alt="A green Line 2 train crossing the Han River in the game">
 </p>
-
-## What works today
 
 The city runs offline in Unreal Engine 5.7 and streams **762 map tiles across all 25 districts**.
 
@@ -45,6 +59,7 @@ We [check selected routes against Kakao Map](Seoul/ROUTE_REVIEW.md). A route can
 | --- | --- |
 | Local geography or GIS | Pick one [flagged junction](Seoul/Reference/Pilot/Junctions/Deck%20review.csv). Check whether a railing blocks a turn or the roads pass at different heights. Include the approach and exit IDs. |
 | 3D art or architecture | Improve one storefront, station entrance, or landmark. Share a before-and-after view from the same camera and credit your references. |
+| TypeScript or Three.js | Reproduce a traffic issue using a [route ID](docs/checks/routes.csv) and add a test in [Web/tests](Web/tests). |
 | AI or robotics | Specify one repeatable driving task with a start, destination, traffic conditions, and a measurable failure case. |
 | C++ or Unreal Engine | Reproduce a [sidewalk conflict](Seoul/Footways.md) or a [route issue](Seoul/Reference/Pilot/Junctions/README.md). Add a regression check alongside the fix. |
 
@@ -52,7 +67,7 @@ We [check selected routes against Kakao Map](Seoul/ROUTE_REVIEW.md). A route can
 
 1. Fork the repository, create a branch, and keep the change focused on one location or behavior.
 2. For new data or assets, document the source, date, license, and transformations. Only include material you can redistribute. Leave out API keys and personal data.
-3. Open a pull request against `main` with the location or scenario, what changed, and how you tested it.
+3. Target `web-realism` for changes to the live browser edition and `main` for native-only changes. Include the location or scenario, what changed, and how you tested it.
 
 ## Try the project
 
@@ -60,9 +75,17 @@ Install Git LFS before cloning. The checkout includes prepared city data and sou
 
 ```sh
 git lfs install
-git clone https://github.com/imbibekk/seoul-delivery.git
+git clone --branch web-realism https://github.com/imbibekk/seoul-delivery.git
 cd seoul-delivery
 git lfs pull
+```
+
+### Run the browser edition
+
+Use Node.js 24 and open the URL printed by Vite. Local development uses historical traffic profiles and needs no API key. See the [browser guide](Web/README.md) for live feeds and agent experiments.
+
+```sh
+(cd Web && npm ci && npm run dev)
 ```
 
 ### Explore without Unreal
