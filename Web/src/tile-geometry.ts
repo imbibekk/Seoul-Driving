@@ -1,16 +1,18 @@
+import {isOpenRoof,openRoof} from './canopies';
 import {westSidewalkPit} from './jongno-junction';
 import {SUNGNYEMUN_ID,isSungnyemunPart} from './sungnyemun-layout';
 import {buildingWindowPlan} from './window-lighting';
 import {KYOBO_ID} from './kyobo-entrance';
 import {isGojongPart} from './gojong-layout';
 import {isMapoLandmark} from './mapo-landmarks';
+import {isNativeSite,nativeColliders} from './native-sites';
 import * as T from 'three';
 import {siteFence} from './site-fence';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {Batch,shrubBeds,hanokWalls,DDP_IDS,isElevatedStation,elevatedStation,isModernHanok,ddpBuilding,hedgeRing,hanok,cityGate,parcOneFrame,PARC1_TOWERS,isHanok,hanokHouse,roofColor,wallTint,buildingStyle,facadeGeometry} from './city';
 import {inside,distanceSegment,obstacle,type Obstacle} from './simulation';
 import {replacementHeight} from './landmarks';
-import {roadGeometry} from './roads';
+import {roadGeometry,shadeRoads} from './roads';
 import {isDeckRoad} from './bridge-kind';
 import type {TileData} from './streaming';
 import {Terrain} from './terrain';
@@ -22,6 +24,7 @@ export function prepareTile(data:TileData,terrain:Terrain){const [x0,z0,x1,z1]=d
  // out of view instead of drawing a whole square kilometre of buildings.
  const CH=2,cellOf=(ring:number[][])=>{let sx=0,sz=0;for(const p of ring){sx+=p[0];sz+=p[1];}const cx=Math.min(CH-1,Math.max(0,Math.floor((sx/ring.length-x0)/(x1-x0)*CH))),cz=Math.min(CH-1,Math.max(0,Math.floor((sz/ring.length-z0)/(z1-z0)*CH)));return cz*CH+cx;};
  const traditionals=Array.from({length:CH*CH},()=>new Batch());let traditional=traditionals[0];const sungnyemun=new Batch();const walls:T.BufferGeometry[][]=Array.from({length:6*CH*CH},()=>[]),roofChunks:T.BufferGeometry[][]=Array.from({length:CH*CH},()=>[]);let roofs=roofChunks[0];
+ colliders.push(...nativeColliders(data.bounds,(x,z)=>terrain.height(x,z)));
  shrubBeds(traditionals[0],data.areas,(px,pz)=>terrain.height(px,pz));
  hanokWalls(traditionals[0],data.buildings.filter(b=>b.ring.length>=3&&isHanok(b)),data.roads,(px,pz)=>terrain.height(px,pz));
  for(const b of data.buildings){if(b.ring.length<3||b.id===KYOBO_ID||isSungnyemunPart(b.id)||isGojongPart(b.id))continue;
@@ -29,9 +32,10 @@ export function prepareTile(data:TileData,terrain:Terrain){const [x0,z0,x1,z1]=d
   if(String(b.id)!=='r9176866-0')colliders.push({...obstacle(b.ring.map(([x,z])=>({x,z}))),height:terrain.height(b.ring[0][0],b.ring[0][1])+b.height,holes:b.holes?.map(r=>r.map(([x,z])=>({x,z})))});
   continue;
  }
+ if(isNativeSite(b.id)){colliders.push({...obstacle(b.ring.map(([x,z])=>({x,z}))),height:Math.max(...b.ring.map(p=>terrain.height(p[0],p[1])))+b.height});continue;}
  if(b.type==='construction'){siteFence(traditionals[cellOf(b.ring)],b.fenceLines??[],(x,z)=>terrain.height(x,z),colliders);continue;}
  if(replacementHeight(String(b.id))!){colliders.push({...obstacle(b.ring.map(p=>({x:p[0],z:p[1]}))),height:terrain.height(b.ring[0][0],b.ring[0][1])+replacementHeight(String(b.id))!});continue;}const cell=cellOf(b.ring);traditional=traditionals[cell];roofs=roofChunks[cell];const index=buildingStyle(b)*CH*CH+cell;if(b.type==='apartments'&&b.height>=25)hedgeRing(traditional,b.ring,Math.min(...b.ring.map(p=>terrain.height(p[0],p[1]))));
- const base=Math.min(...b.ring.map(p=>terrain.height(p[0],p[1]))),top=Math.max(...b.ring.map(p=>terrain.height(p[0],p[1])))+b.height;if(PARC1_TOWERS.has(String(b.id)))parcOneFrame(traditional,b.ring,top-b.height,b.height);if(b.type==='city_gate'&&!(b.holes?.length)){const lit=String(b.id)===SUNGNYEMUN_ID;cityGate(lit?sungnyemun:traditional,b.ring,base,lit);colliders.push({...obstacle(b.ring.map(p=>({x:p[0],z:p[1]}))),height:top+10});continue;}if(isElevatedStation(b,data.roads)){elevatedStation(traditional,b.ring,base,b.height);continue;}if(DDP_IDS.has(String(b.id))){ddpBuilding(traditional,b.ring,b.holes,base,b.height);colliders.push({...obstacle(b.ring.map(p=>({x:p[0],z:p[1]}))),height:top+2});continue;}if(isHanok(b)){hanokHouse(traditional,b.ring,b.holes,base,isModernHanok(b)?2:1);colliders.push({...obstacle(b.ring.map(p=>({x:p[0],z:p[1]}))),height:base+6,holes:b.holes?.map(r=>r.map(p=>({x:p[0],z:p[1]})))});continue;}if(b.palace&&!(b.holes?.length)){const xs=b.ring.map(p=>p[0]),zs=b.ring.map(p=>p[1]),minx=Math.min(...xs),maxx=Math.max(...xs),minz=Math.min(...zs),maxz=Math.max(...zs);hanok(traditional,(minx+maxx)/2,(minz+maxz)/2,maxx-minx,maxz-minz,Math.min(8,b.height),false,base);colliders.push({...obstacle(b.ring.map(p=>({x:p[0],z:p[1]}))),height:top+4});continue;}
+ const base=Math.min(...b.ring.map(p=>terrain.height(p[0],p[1]))),top=Math.max(...b.ring.map(p=>terrain.height(p[0],p[1])))+b.height;if(PARC1_TOWERS.has(String(b.id)))parcOneFrame(traditional,b.ring,top-b.height,b.height);if(b.type==='city_gate'&&!(b.holes?.length)){const lit=String(b.id)===SUNGNYEMUN_ID;cityGate(lit?sungnyemun:traditional,b.ring,base,lit);colliders.push({...obstacle(b.ring.map(p=>({x:p[0],z:p[1]}))),height:top+10});continue;}if(isElevatedStation(b,data.roads)){elevatedStation(traditional,b.ring,base,b.height,data.roads,(x,z)=>terrain.height(x,z));continue;}if(isOpenRoof(b)){openRoof(traditional,b,data.roads,(x,z)=>terrain.height(x,z));continue;}if(DDP_IDS.has(String(b.id))){ddpBuilding(traditional,b.ring,b.holes,base,b.height);colliders.push({...obstacle(b.ring.map(p=>({x:p[0],z:p[1]}))),height:top+2});continue;}if(isHanok(b)){hanokHouse(traditional,b.ring,b.holes,base,isModernHanok(b)?2:1);colliders.push({...obstacle(b.ring.map(p=>({x:p[0],z:p[1]}))),height:base+6,holes:b.holes?.map(r=>r.map(p=>({x:p[0],z:p[1]})))});continue;}if(b.palace&&!(b.holes?.length)){const xs=b.ring.map(p=>p[0]),zs=b.ring.map(p=>p[1]),minx=Math.min(...xs),maxx=Math.max(...xs),minz=Math.min(...zs),maxz=Math.max(...zs);hanok(traditional,(minx+maxx)/2,(minz+maxz)/2,maxx-minx,maxz-minz,Math.min(8,b.height),false,base);colliders.push({...obstacle(b.ring.map(p=>({x:p[0],z:p[1]}))),height:top+4});continue;}
  const tint=wallTint(b,buildingStyle(b)),tinted=(g:T.BufferGeometry)=>{const n=g.getAttribute('position').count,c=new Float32Array(n*3);for(let i=0;i<n;i++){c[i*3]=tint[0];c[i*3+1]=tint[1];c[i*3+2]=tint[2];}g.setAttribute('color',new T.BufferAttribute(c,3));return g;};const plan=buildingWindowPlan(b,base,top-base),rows=Math.round((top-base-.3)*plan[2]);
  walls[index].push(tinted(facadeGeometry(b.ring,top-base,rows,buildingStyle(b)===1,plan).translate(0,base,0)));
  for(const hole of b.holes||[])walls[index].push(tinted(facadeGeometry(hole,top-base,rows,false,plan).translate(0,base,0)));
@@ -69,7 +73,7 @@ export function prepareTile(data:TileData,terrain:Terrain){const [x0,z0,x1,z1]=d
   trees.push(new T.Matrix4().compose(new T.Vector3(x,g+base+.55*sy,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),(x*.37+z*.71)%6.28),new T.Vector3(r*v,sy,r*v)));
   treeColors.push(cr,cg,cb);trunks.push(x,g,z,base+.75*sy,k===1||k===2?1.25:k===3?.9:1,paved?.pit??(soil?-1:1+streetYaw(x,z)),k);
  }
- for(let i=0;!aerial&&i<450&&trees.length<180;i++){const x=x0+random()*(x1-x0),z=z0+random()*(z1-z0),p={x,z};if(!greens.some(a=>inside(p,a.ring.map(v=>({x:v[0],z:v[1]})))))continue;if(colliders.some(o=>x>o.minX-3&&x<o.maxX+3&&z>o.minZ-3&&z<o.maxZ+3))continue;if(data.roads.some(r=>r.points.some((v,j)=>j>0&&distanceSegment(p,{x:v[0],z:v[1]},{x:r.points[j-1][0],z:r.points[j-1][1]})<r.width/2+4)))continue;plant(x,z,6+random()*5,6);}const roads=roadGeometry((data.renderRoads??data.roads).filter(r=>!isDeckRoad(r)),(x,z)=>terrain.height(x,z));return {walls:packedWalls,wallChunks:CH*CH,roofs:packedRoofs,palace,trees:new Float32Array(trees.flatMap(m=>m.elements)),trunks:new Float32Array(trunks),treeColors:new Float32Array([...treeColors,...new Array(Math.max(0,trees.length*3-treeColors.length)).fill(1)]),forest:forestPlacements(data,terrain,colliders),colliders,roads:{asphalt:new Float32Array(roads.asphalt),white:new Float32Array(roads.white),yellow:new Float32Array(roads.yellow),blue:new Float32Array(roads.blue)}};
+ for(let i=0;!aerial&&i<450&&trees.length<180;i++){const x=x0+random()*(x1-x0),z=z0+random()*(z1-z0),p={x,z};if(!greens.some(a=>inside(p,a.ring.map(v=>({x:v[0],z:v[1]})))))continue;if(colliders.some(o=>x>o.minX-3&&x<o.maxX+3&&z>o.minZ-3&&z<o.maxZ+3))continue;if(data.roads.some(r=>r.points.some((v,j)=>j>0&&distanceSegment(p,{x:v[0],z:v[1]},{x:r.points[j-1][0],z:r.points[j-1][1]})<r.width/2+4)))continue;plant(x,z,6+random()*5,6);}const roads=roadGeometry((data.renderRoads??data.roads).filter(r=>!isDeckRoad(r)),(x,z)=>terrain.height(x,z)),roadArrays={asphalt:new Float32Array(roads.asphalt),white:new Float32Array(roads.white),yellow:new Float32Array(roads.yellow),blue:new Float32Array(roads.blue)};return {walls:packedWalls,wallChunks:CH*CH,roofs:packedRoofs,palace,trees:new Float32Array(trees.flatMap(m=>m.elements)),trunks:new Float32Array(trunks),treeColors:new Float32Array([...treeColors,...new Array(Math.max(0,trees.length*3-treeColors.length)).fill(1)]),forest:forestPlacements(data,terrain,colliders),colliders,roads:roadArrays,shade:shadeRoads(roadArrays)};
 }
 export type PreparedTile=ReturnType<typeof prepareTile>;
 

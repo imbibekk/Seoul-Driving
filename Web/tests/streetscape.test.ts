@@ -23,10 +23,11 @@ test('sidewalk detail stays local and excludes motorways and bridges',()=>{
  assert.equal(walkSegments([road],[],3000,3000).length,0);
  const once=walkSegments([road],[],0,0);assert.equal(walkSegments([road,road],[],0,0).length,once.length);
 });
-test('wide hillside road ribbons are subdivided across their width, limiting ground intersections',()=>{
+test('wide hillside road ribbons keep their height above folded terrain across their whole width',()=>{
  const h=(x:number,z:number)=>Math.abs(z)*.18+x*.08;
  const positions=roadGeometry([{...road,width:30}],h).asphalt;
- for(let i=0;i<positions.length;i+=9){const a=positions.slice(i,i+3),b=positions.slice(i+3,i+6),c=positions.slice(i+6,i+9);const x=(a[0]+b[0]+c[0])/3,z=(a[2]+b[2]+c[2])/3,y=(a[1]+b[1]+c[1])/3;assert.ok(y>h(x,z)+.05,'ribbon stays above folded terrain');assert.ok(Math.hypot(a[0]-b[0],a[2]-b[2])<3,'street triangles retain metre-scale detail');}
+ for(let i=0;i<positions.length;i+=9){const a=positions.slice(i,i+3),b=positions.slice(i+3,i+6),c=positions.slice(i+6,i+9);// Large triangles are fine as long as every point inside them keeps its exact height above the ground.
+  for(const [u,v,w] of [[1/3,1/3,1/3],[.8,.1,.1],[.1,.8,.1],[.1,.1,.8],[.5,.5,0],[0,.5,.5],[.5,0,.5]]){const x=a[0]*u+b[0]*v+c[0]*w,z=a[2]*u+b[2]*v+c[2]*w,y=a[1]*u+b[1]*v+c[1]*w;assert.ok(Math.abs(y-h(x,z)-.19)<1e-6,'ribbon follows folded terrain everywhere');}}
 });
 test('utility poles stand on one side of narrow lanes at ~30 m spacing, never on arterials',async()=>{
  const T=await import('three');const {utilityPoles}=await import('../src/street-details');const {Batch}=await import('../src/city');const {RoadIndex}=await import('../src/road-index');

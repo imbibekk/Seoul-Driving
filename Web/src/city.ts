@@ -1,3 +1,6 @@
+import {signBack} from './sign-back';
+import {stationSupports} from './canopies';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {gateFrame} from './sungnyemun-layout';
 import {buildingWindowPlan,type WindowPlan} from './window-lighting';
 import {KYOBO_ID,kyoboEntrance,kyoboApron,kyoboRoadsideLawns,kyoboForecourtHeight} from './kyobo-entrance';
@@ -8,15 +11,19 @@ import {buildWoldae} from './woldae';
 import {sajikPalaceCurb} from './sajik-junction';
 import {makeGojongPavilion} from './gojong-pavilion';
 import {isGojongPart,gojongColliders} from './gojong-layout';
+import {isNativeSite} from './native-sites';
 import {seoulBus} from './seoul-bus';
 import {detailedCar} from './sedan';
 import {inSeongsu} from './facade-profile';
 import * as T from 'three';
+import {settleSnow} from './settled-snow';
 import type {TreeInstance} from './trees';
 import {ROOF_ANCHORS} from './anchor-roofs';
 import {styleMaterial} from './world-style';
 import {groundSeason} from './natural-ground';
-import {heritageGround,urbanGround,masonry} from './materials';
+import {weatherRoof} from './roofs';
+import {LOT,PAVED,paintLots} from './lots';
+import {granitePaving,heritageGround,urbanGround,masonry} from './materials';
 import {foliageGeometry,foliageMaterial} from './vegetation';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -27,7 +34,7 @@ export interface Building{fenceLines?:Ring[];id:number;name:string;en:string;rin
 export interface Road{bridge?:boolean;layer?:number;id:number;name:string;kind:string;width:number;points:Ring;oneway:boolean;/** Registered lanes, both directions (국가표준노드링크). */lanes?:number;/** Registered speed limit, km/h. */maxspeed?:number}
 export interface MapData{buildings:Building[];roads:Road[];areas:{id:number;name:string;kind:string;ring:Ring}[];timestamp:string;waterways:{name:string;points:Ring;width:number}[]}
 const material=(c:T.ColorRepresentation)=>new T.MeshStandardMaterial({color:c,roughness:.86});
-const stone=material('#d1cbb8'), dark=material('#404a46'), roof=material('#303b40'), wood=material('#965148'), teal=material('#426e62'), grass=material('#9cae78'), asphalt=material('#66716c'), line=material('#eee8cf'), soil=material('#c9cbb5'), gold=material('#b89b53'), granite=material('#8f8c84'), plaster=material('#e6e0d2'), timber=material('#5c3d2b'), hanji=material('#ece2c8'), lattice=material('#7a5a43'), parcRed=material('#c8352a');
+const stone=settleSnow(material('#d1cbb8'),'roof'), dark=settleSnow(material('#404a46'),'roof'), roof=settleSnow(material('#303b40'),'roof'), wood=material('#965148'), teal=material('#426e62'), grass=material('#9cae78'), asphalt=material('#66716c'), line=material('#eee8cf'), soil=material('#c9cbb5'), gold=material('#b89b53'), granite=settleSnow(material('#8f8c84'),'roof'), plaster=material('#e6e0d2'), timber=material('#5c3d2b'), hanji=material('#ece2c8'), lattice=material('#7a5a43'), parcRed=material('#c8352a');
 export class Batch {
  buckets=new Map<T.Material,T.BufferGeometry[]>();
  add(g:T.BufferGeometry,m:T.Material){if(!m.userData.keepUv)g.deleteAttribute('uv');if(g.index)g=g.toNonIndexed();const a=this.buckets.get(m)||[];a.push(g);this.buckets.set(m,a);}
@@ -120,7 +127,8 @@ export function hanokHouse(batch:Batch,ring:Ring,holes:Ring[]|undefined,base:num
  batch.add(place(new T.BoxGeometry(2*ridge+.7,.42,.52),rise+.14),dark);
  for(const sgn of [-1,1]){batch.add(place(new T.BoxGeometry(2*ridge+.5,.12,.06).translate(0,0,sgn*.27),rise+.02),plaster);batch.add(place(new T.BoxGeometry(.3,.5,.56).translate(sgn*(ridge+.35),0,0),rise+.36),dark);}
 }
-const hedgeGreen=material('#3a5530'),hedgeKerb=material('#a9a69c');
+export const HEDGE_KEY=0x3a5530;
+const hedgeGreen=settleSnow(material(HEDGE_KEY),'hedge'),hedgeKerb=material('#a9a69c');
 /** Apartment blocks in Seoul complexes stand in planting beds (화단): a granite kerb and clipped boxwood/azalea hedges about 2 m
  * out from the wall, broken where paths reach the entrances (photographed in Gangnam and Jamsil complexes). */
 /** Planted beds (화단) inside small mapped gardens, as photographed in Seoul apartment grounds and roadside beds: a clipped boxwood
@@ -179,13 +187,12 @@ const MAIN_ROADS=new Set(['trunk','primary','secondary','tertiary']);
 function inRing(x:number,z:number,ring:Ring){let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
 export function isElevatedStation(b:Building,roads:Road[]){return b.type==='train_station'&&b.height<=12&&((b as Building&{overpass?:boolean}).overpass||roads.some(r=>MAIN_ROADS.has(r.kind)&&r.points.some(p=>inRing(p[0],p[1],b.ring))));}
 const stationDeck=material('#b9bab5'),stationGlass=material('#5f7680'),stationPier=material('#a9aaa5');
-export function elevatedStation(batch:Batch,ring:Ring,base:number,h:number){
+export function elevatedStation(batch:Batch,ring:Ring,base:number,h:number,roads:Road[],ground:(x:number,z:number)=>number){
  const bottom=6.3,s=new T.Shape(ring.map(p=>new T.Vector2(p[0],-p[1])));
  const deck=new T.ExtrudeGeometry(s,{depth:1.4,bevelEnabled:false});deck.rotateX(-Math.PI/2);deck.translate(0,base+bottom,0);batch.add(deck,stationDeck);
  const screen=new T.ExtrudeGeometry(s,{depth:Math.max(1,h-bottom-1.6),bevelEnabled:false});screen.rotateX(-Math.PI/2);screen.translate(0,base+bottom+1.4,0);batch.add(screen,stationGlass);
  const roof=new T.ExtrudeGeometry(s,{depth:.25,bevelEnabled:false});roof.rotateX(-Math.PI/2);roof.translate(0,base+h-.25,0);batch.add(roof,stationDeck);
- // Piers at the footprint corners (on the pavements either side of the carriageway).
- for(const p of ring)batch.box(p[0],base+bottom/2,p[1],1.1,bottom,1.1,stationPier,0);}
+ stationSupports(batch,ring,roads,ground,base+bottom,stationPier);}
 let giwaMaterial:T.Material|undefined;
 /** Tile workers ship materials as plain colours; this key colour marks hanok tile roofs so the main thread can swap in the textured material. */
 export const GIWA_KEY=0x2c3337;
@@ -198,7 +205,7 @@ export function giwa(){if(giwaMaterial)return giwaMaterial;if(typeof document===
   x.fillStyle='#121517';x.fillRect(u+41,0,3,256);for(let y=0;y<256;y+=64){x.fillStyle='rgba(10,12,14,.35)';x.fillRect(u,y,44,2);x.fillStyle='rgba(10,12,14,.6)';x.fillRect(u+44,y+30,20,3);}}
  for(let n=0;n<900;n++){x.fillStyle=`rgba(${n%3?255:0},${n%3?255:0},${n%3?255:0},.04)`;x.fillRect(Math.random()*256,Math.random()*256,2,2);}
  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
- giwaMaterial=new T.MeshStandardMaterial({map:t,roughness:.78,side:T.DoubleSide});giwaMaterial.userData.sharedPalace=true;giwaMaterial.userData.keepUv=true;return giwaMaterial;}
+ giwaMaterial=settleSnow(new T.MeshStandardMaterial({map:t,roughness:.78,side:T.DoubleSide}),'giwa');giwaMaterial.userData.sharedPalace=true;giwaMaterial.userData.keepUv=true;return giwaMaterial;}
 export function facadeTexture(i:number){const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d')!;const colors=['#a8735e','#deded6','#c8c0aa','#a8acaa','#72929a','#b6bec0'];ctx.fillStyle=colors[i%6];ctx.fillRect(0,0,256,256);
  if(i===1){// Korean apartment slab: each unit shows one wide expanded-balcony window (sliding frames), a white floor slab and a glass railing.
   ctx.fillStyle='#e4e3dc';ctx.fillRect(0,0,256,256);ctx.fillStyle='#cfcec6';ctx.fillRect(0,0,256,30);ctx.fillRect(0,196,256,4);
@@ -297,29 +304,38 @@ export function parcOneFrame(batch:Batch,ring:Ring,base:number,h:number){
  for(const [a,b] of [[L,D],[-L,D],[L,-D],[-L,-D]]){const [x,z]=at(a+Math.sign(a)*.6,b+Math.sign(b)*.6);batch.box(x,base+h/2,z,c,h,c,parcRed,yaw);}
  for(const t of [.25,.5,.75,.995])for(const side of [-1,1]){const [x,z]=at(0,side*(D+.6));batch.box(x,base+h*t,z,2*L+2.4,3.2,1.2,parcRed,yaw);const [x2,z2]=at(side*(L+.6),0);batch.box(x2,base+h*t,z2,1.2,3.2,2*D+2.4,parcRed,yaw);}
 }
-function labelMesh(text:string,w:number,h:number,bg:string,fg:string){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d')!;ctx.fillStyle=bg;ctx.fillRect(0,0,512,128);ctx.fillStyle=fg;ctx.font='bold 62px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,256,68,474);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;return new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}));}
+function labelMesh(text:string,w:number,h:number,bg:string,fg:string){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d')!;ctx.fillStyle=bg;ctx.fillRect(0,0,512,128);ctx.fillStyle=fg;ctx.font='bold 62px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,256,68,474);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;return new T.Mesh(new T.PlaneGeometry(w,h),signBack(new T.MeshBasicMaterial({map:tex,side:T.DoubleSide})));}
+/** Monuments sculpted by pipeline/sculpt_statues.mjs. Vertex colour carries occlusion, which also dulls the metal in the folds. */
+function loadStatue(name:string,color:string,group:T.Group,at:{x:number;z:number}){if(typeof window==='undefined')return;
+ void new GLTFLoader().loadAsync(`./models/statues/${name}.glb`).then(model=>model.scene.traverse(o=>{if(!(o instanceof T.Mesh))return;
+  const metal=new T.MeshStandardMaterial({color,vertexColors:true,metalness:.8,roughness:.4});metal.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=mix(.78,roughnessFactor,vColor.r);');};
+  const mesh=new T.Mesh(o.geometry,metal);mesh.name='Monument '+name;mesh.position.set(at.x,0,at.z);mesh.castShadow=mesh.receiveShadow=true;group.add(mesh);})).catch(()=>{});}
 export const landmarkPoints=[{name:'GWANGHWAMUN · 광화문',...project(37.575944,126.976815),height:27},{name:'KING SEJONG · 세종대왕',...project(37.5729184,126.9769125),height:10},{name:'SEJONG CENTER · 세종문화회관',...project(37.57249,126.975427),height:24},{name:'YI SUN-SIN · 이순신',...project(37.5709682,126.9769505),height:20}];
 export const sejongPlaza=[[-56,-124.6],[-46,-121.6],[-35.75,-118.6],[-26.25,-116.35],[-17.75,-114.55],[-13,-112.15],[-8.9,-107.25],[-6.4,-101.4],[-5.9,-96],[-5.45,-57.5],[1,370],[-8,401],[-29,398],[-29,207],[-56,201]];
+/** Outline of the palace halls in the streamed map, metres. */
+const DEOKSUGUNG_COURT:Ring=[[-217,980],[-209,856],[-207,848],[-196,845],[-188,847],[-67,879],[-32,990],[-36,1009],[-170,990],[-198,985],[-207,982]];
 export function makeCity(data:MapData){const stone=masonry('concrete_wall_006','#d1cbb8',2.4);const group=new T.Group(),batch=new Batch(),colliders:Obstacle[]=[],facades=Array.from({length:6},(_,i)=>facadeTexture(i)),walls:T.BufferGeometry[][]=facades.map(()=>[]);const ground=new T.Mesh(new T.PlaneGeometry(1400,1800),material('#b8c4ae'));ground.rotation.x=-Math.PI/2;ground.position.y=-.2;ground.receiveShadow=true;group.add(ground);
  // Rasterize mapped road ribbons into one surface: shared junctions have no coplanar seams.
  const mapCanvas=document.createElement('canvas');const mapResolution=matchMedia('(pointer:coarse)').matches?2048:4096;mapCanvas.width=mapCanvas.height=mapResolution;const c=mapCanvas.getContext('2d')!;
- c.fillStyle='#b4b5ad';c.fillRect(0,0,mapResolution,mapResolution);c.setTransform(mapResolution/1400,0,0,mapResolution/1800,mapResolution/2,mapResolution/2);
+ c.fillStyle=LOT;c.fillRect(0,0,mapResolution,mapResolution);c.setTransform(mapResolution/1400,0,0,mapResolution/1800,mapResolution/2,mapResolution/2);
  function polygon(r:Ring,color:string){c.fillStyle=color;c.beginPath();r.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill();}
- polygon(kyoboApron,'#c9c4ae');
- for(const a of data.areas){if(kyoboRoadsideLawns.has(a.id))continue;if(['grass','garden','park','forest','recreation_ground'].includes(a.kind))polygon(a.ring,'#899d67');else if(a.kind==='water')polygon(a.ring,'#63968d');else if(a.kind==='pedestrian')polygon(a.ring,'#c9c4ae');}
+ paintLots(c,data.roads,data.buildings);
+ // Deoksugung (덕수궁): its halls are mapped in the surrounding tiles, but its court runs onto this surface.
+ polygon(DEOKSUGUNG_COURT,PAVED);c.strokeStyle=PAVED;c.lineWidth=24;c.stroke();
+ polygon(kyoboApron,PAVED);
+ for(const a of data.areas){if(kyoboRoadsideLawns.has(a.id))continue;if(['grass','garden','park','forest','recreation_ground'].includes(a.kind))polygon(a.ring,'#899d67');else if(a.kind==='water')polygon(a.ring,'#63968d');else if(a.kind==='pedestrian')polygon(a.ring,PAVED);}
  const paths=data.roads.filter(r=>['footway','path','pedestrian','cycleway'].includes(r.kind)),roads=data.roads.filter(r=>!paths.includes(r));
  function stroke(r:Road,width:number,color:string,dash:number[]=[]){c.strokeStyle=color;c.lineWidth=width;c.lineJoin='round';c.lineCap='round';c.setLineDash(dash);c.beginPath();r.points.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.setLineDash([]);}
  for(const r of data.waterways||[]){stroke({...r,id:0,kind:'water',oneway:false},r.width+5,'#8f9b8d');stroke({...r,id:0,kind:'water',oneway:false},r.width,'#518d87');}
- paths.forEach(r=>stroke(r,r.width,'#d0cbb7'));roads.forEach(r=>stroke(r,r.width+3,'#a8aaa8'));roads.forEach(r=>stroke(r,r.width,'#5c6764'));
+ paths.forEach(r=>stroke(r,r.width,'#d0cbb7'));roads.forEach(r=>stroke(r,r.width+3,PAVED));roads.forEach(r=>stroke(r,r.width,'#5c6764'));
  for(const r of roads){if(r.width<8)continue;for(let i=1;i<r.points.length;i++){const a=r.points[i-1],b=r.points[i],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<.1)continue;for(let off=-r.width/2+3.2;off<r.width/2-1;off+=3.2){const points=[[a[0]+dz/l*off,a[1]-dx/l*off],[b[0]+dz/l*off,b[1]-dx/l*off]];stroke({...r,points},.15,'#dddcc4',[4,6]);}}}
  const mapTex=new T.CanvasTexture(mapCanvas);mapTex.colorSpace=T.SRGBColorSpace;mapTex.anisotropy=8;const roadMap=new T.Mesh(new T.PlaneGeometry(1400,1800),urbanGround(mapTex));roadMap.rotation.x=-Math.PI/2;roadMap.position.y=.1;roadMap.receiveShadow=true;group.add(roadMap); // Terrain-following streamed tiles own all asphalt and lane paint.
  // Contemporary plaza: broad pedestrian space west of Sejong-daero.
  const plaza=sejongPlaza;// Light granite, as in photographs; the concrete-slab texture rendered dark as asphalt with parking-like joints.
- surface(batch,plaza,.26,material('#d6d0bb'));for(let i=0;i<plaza.length;i++)strip(batch,plaza[i],plaza[(i+1)%plaza.length],.35,.38,stone);
- // Large granite slabs with fine, low-contrast joints (bold 8 m lines read as parking bays in the photo comparison).
- const paving=material('#c8c2ad');for(let z=-100;z<390;z+=4)strip(batch,[z<200?-54:-27,z],[z< -55?-6:-3,z],.05,.28,paving);for(let x=-52;x<-3;x+=4)strip(batch,[x,x> -10?-96:-110],[x,x< -29?200:390],.05,.28,paving);
+ surface(batch,plaza,.26,granitePaving());for(let i=0;i<plaza.length;i++)strip(batch,plaza[i],plaza[(i+1)%plaza.length],.35,.38,stone);
  // Waterway, planted islands and paths run down the west edge of the square.
- for(let z=-60;z<375;z+=58){const x=z<190?-48:-25;batch.box(x,.4,z,9,.4,32,grass);batch.box(x-5,.4,z,1,.3,32,teal);batch.box(x,.7,z+17,7,.7,1.2,stone);}
+ const lawn=heritageGround('grass_ground',groundSeason.grass.value.clone()),channel=new T.MeshStandardMaterial({color:'#2f3d3c',roughness:.12});
+ for(let z=-60;z<375;z+=58){const x=z<190?-48:-25;batch.box(x,.35,z,9.5,.38,32.5,stone);batch.box(x,.4,z,9,.4,32,lawn);batch.box(x-5,.4,z,1,.3,32,channel);batch.box(x,.7,z+17,7,.7,1.2,stone);}
  // Crossings align to the main boulevard at real junctions.
  // Crosswalks are emitted from mapped crossing nodes by StreetDetails.
  // Landmark terrace and palace courtyards.
@@ -339,7 +355,7 @@ export function makeCity(data:MapData){const stone=masonry('concrete_wall_006','
  for(const b of data.buildings){const ring=b.ring,cx=ring.reduce((s,p)=>s+p[0],0)/ring.length,cz=ring.reduce((s,p)=>s+p[1],0)/ring.length;if(ring.length<3)continue;
   if(isGojongPart(b.id))continue;
   if(b.type!=='shelter')colliders.push(obstacle((b.id===KYOBO_ID?kyoboEntrance(b)?.footprint:undefined)??ring.map(p=>({x:p[0],z:p[1]}))));
-  if(b.id===170199440)continue;
+  if(b.id===170199440||isNativeSite(b.id))continue;
   const minx=Math.min(...ring.map(p=>p[0])),maxx=Math.max(...ring.map(p=>p[0])),minz=Math.min(...ring.map(p=>p[1])),maxz=Math.max(...ring.map(p=>p[1]));
   if(b.type==='shelter'){batch.box(cx,3.2,cz,maxx-minx,.25,maxz-minz,roof);for(const x of [minx+.4,maxx-.4])for(const z of [minz+.4,maxz-.4])batch.cylinder(x,1.6,z,.12,3.2,dark);continue;}
   if(b.palace){const area=Math.abs(ring.reduce((s,p,i)=>s+p[0]*ring[(i+1)%ring.length][1]-ring[(i+1)%ring.length][0]*p[1],0))/2;
@@ -362,7 +378,7 @@ export function makeCity(data:MapData){const stone=masonry('concrete_wall_006','
  // Two timber galleries recede under separate tiled eaves. The south plaque faces the avenue.
  const lacquer=material('#753f33'),shadow=material('#382e29'),bracket=material('#4b6859');
  const roofTile=material('#394046'),ridge=material('#575853'),panel=material('#c4aa7f');
- roofTile.side=T.DoubleSide;
+ roofTile.side=T.DoubleSide;settleSnow(roofTile,'roof');
  for(const [width,depth,eave,rise,base] of [[46,18,13.15,3.25,8.1],[36,13.5,18.7,3.15,15.1]]){
   const wall=depth*.30;
   batch.box(gate.x,(base+eave)/2,gate.z,width*.76,eave-base,2*wall,shadow);
@@ -399,25 +415,10 @@ export function makeCity(data:MapData){const stone=masonry('concrete_wall_006','
  for(const [x,w] of [[-119.2,157.6],[112.8,210.4]]){batch.box(x,2,gate.z,w,4,2.5,stone);batch.box(x,4.2,gate.z,w,.6,3.4,roof);}
  // Sculptural interpretations at the real monument positions.
  function statue(lat:number,lon:number,seated:boolean){
- const p=project(lat,lon),bronze=seated?gold:material('#4f5145'),granite=material('#a9a79e');
+ const p=project(lat,lon),granite=material('#a9a79e');
  for(let i=0;i<3;i++)batch.box(p.x,.22+i*.3,p.z,10-i*.65,.3,9-i*.65,stone);
  batch.box(p.x,seated?1.8:5.4,p.z,seated?6.6:4.8,seated?2:9.2,seated?5.4:4.6,granite);
- const ellipsoid=(x:number,y:number,z:number,rx:number,ry:number,rz:number)=>{const g=new T.SphereGeometry(1,16,12);g.scale(rx,ry,rz);g.translate(p.x+x,y,p.z+z);batch.add(g,bronze);};
- const limb=(a:number[],b:number[],r:number)=>{const start=new T.Vector3(...a as [number,number,number]),end=new T.Vector3(...b as [number,number,number]),delta=end.clone().sub(start);const g=new T.CylinderGeometry(r*.85,r,delta.length(),10);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),delta.normalize()));g.translate(p.x+(a[0]+b[0])/2,(a[1]+b[1])/2,p.z+(a[2]+b[2])/2);batch.add(g,bronze);};
- if(seated){
-  batch.box(p.x,4.7,p.z-1.2,3.3,4.2,.55,bronze);batch.box(p.x,3.6,p.z,3.8,.5,3.6,bronze);
-  ellipsoid(0,6.1,-.25,1.5,2.1,.9);ellipsoid(0,8.65,-.2,.7,.92,.65);
-  batch.box(p.x,9.45,p.z-.25,1.7,.4,1.15,bronze);batch.box(p.x-1.05,9.45,p.z-.25,.55,.2,.5,bronze);batch.box(p.x+1.05,9.45,p.z-.25,.55,.2,.5,bronze);
-  for(const side of [-1,1]){ellipsoid(side*.8,3.8,1,1,1.5,1.1);limb([side*.85,3.6,1.1],[side*.85,2.4,1.5],.5);ellipsoid(side*.85,2.4,1.8,.55,.3,.8);limb([side*1.25,7.1,0],[side*1.7,5.8,.8],.46);limb([side*1.7,5.8,.8],[side*1.05,5.6,1.3],.35);ellipsoid(side*1.05,5.6,1.3,.35,.22,.45);}
-  for(let i=-4;i<=4;i++)limb([i*.24,5.2,1.05],[i*.3,2.8,1.6],.055);
-  batch.box(p.x,5.7,p.z+1.35,1.7,.12,.9,bronze);
- }else{
-  ellipsoid(0,13.4,0,.95,1.6,.6);const robe=new T.CylinderGeometry(.8,1.15,2.7,16);robe.translate(p.x,11.8,p.z);batch.add(robe,bronze);
-  ellipsoid(0,15.35,0,.52,.65,.48);const helmet=new T.ConeGeometry(.65,.65,16);helmet.translate(p.x,16,p.z);batch.add(helmet,bronze);
-  for(const side of [-1,1]){limb([side*.45,11.5,0],[side*.45,10.3,.1],.28);ellipsoid(side*.45,10.2,.35,.3,.22,.55);ellipsoid(side*.9,14.1,0,.45,.4,.6);limb([side*.95,14,0],[side*1.1,12.7,.3],.25);}
-  limb([1.1,12.7,.3],[1.25,13.3,.6],.19);batch.box(p.x+1.3,12.3,p.z+.65,.16,4.5,.15,bronze);batch.box(p.x+1.3,13.7,p.z+.65,.7,.13,.2,bronze);
-  for(let y=12.5;y<14.5;y+=.25)batch.box(p.x,y,p.z+.62,1.6,.055,.06,bronze);
- }
+ loadStatue(seated?'sejong':'yi-sun-sin',seated?'#b98a3c':'#5d5b45',group,p);
  const plaque=labelMesh(seated?'세종대왕':'충무공 이순신',seated?4:3,1,'#4e5049','#d3d0be');plaque.position.set(p.x,seated?1.8:5.4,p.z+(seated?2.72:2.32));group.add(plaque);return p;
 }
  statue(37.5729184,126.9769125,true);statue(37.5709682,126.9769505,false);
@@ -448,7 +449,7 @@ export function makeBoulevardFixtures(roads:Road[],colliders:Obstacle[]){
  }
  batch.flush(group);return {group,lamps,setNight:(on:boolean)=>{lens.emissiveIntensity=on?2.6:0;}};
 }
-const materialRoof=['#807e73','#81958b','#a39a88','#81858a','#6c7d83','#969b8d'].map(material);
+const materialRoof=['#949186','#93a99e','#b3aa97','#94989d','#7f9198','#a7ac9d'].map(c=>weatherRoof(material(c)));
 export function makeCar(color='#f2b24f',bus=false,animated=false){
  return bus?seoulBus(color,animated):detailedCar(color,animated);
 }

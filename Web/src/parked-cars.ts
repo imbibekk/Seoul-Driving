@@ -1,6 +1,6 @@
 import * as T from 'three';
-import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {makeCar,type Road} from './city';
+import type {Road} from './city';
+import {FarFleet,FleetLayer,loadFarFleet,fleetKind,loadFleet} from './fleet';
 
 /** Lanes where residents park along the kerb: Seoul's villa alleys and minor streets (photographed in Mangwon-dong and Yeonnam-dong). */
 const PARKING=new Set(['residential','living_street','unclassified','tertiary']);
@@ -28,19 +28,27 @@ export function parkingSpots(roads:Road[],x:number,z:number,radius=180,max=240):
  return spots;
 }
 
+/** Tells whether a parked car would stand in the path of a route: the nose swings out by up to a metre in bends. */
+export function routeLane(points:readonly (readonly number[])[]){
+ const cells=new Map<string,(readonly number[])[]>();for(const p of points){const k=Math.floor(p[0]/8)+'_'+Math.floor(p[1]/8);let list=cells.get(k);if(!list)cells.set(k,list=[]);list.push(p);}
+ return (s:{x:number;z:number;yaw:number})=>[-1.5,0,1.5].some(d=>{const x=s.x+Math.sin(s.yaw)*d,z=s.z-Math.cos(s.yaw)*d,i=Math.floor(x/8),j=Math.floor(z/8);
+  for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(const p of cells.get((i+a)+'_'+(j+b))??[])if(Math.hypot(p[0]-x,p[1]-z)<3.1)return true;return false;});
+}
 /** Parked cars around the player, drawn as instanced copies of the game's car model and solid to the player's car. */
 export class ParkedCars{
- private parts:{mesh:T.InstancedMesh;tinted:boolean}[]=[];private spots:Spot[]=[];private fx=Infinity;private fz=Infinity;private revision=-1;
- constructor(private scene:T.Scene,private height:(x:number,z:number)=>number,private capacity=240){
-  const car=makeCar('#ffffff');car.updateMatrixWorld(true);const byMat=new Map<T.Material,T.BufferGeometry[]>();
-  car.traverse(o=>{if(!(o instanceof T.Mesh)||Array.isArray(o.material))return;let g=(o.geometry as T.BufferGeometry).clone().applyMatrix4(o.matrixWorld);if(g.index)g=g.toNonIndexed();for(const k of Object.keys(g.attributes))if(k!=='position'&&k!=='normal'&&k!=='uv')g.deleteAttribute(k);if(!g.getAttribute('normal'))g.computeVertexNormals();const list=byMat.get(o.material)||[];list.push(g);byMat.set(o.material,list);});
-  for(const [mat,list] of byMat){const geometry=mergeGeometries(list);if(!geometry)continue;const m=(mat as T.MeshStandardMaterial).clone();const tinted=!!m.color&&!m.map&&m.color.getHex()===0xffffff;const mesh=new T.InstancedMesh(geometry,m,capacity);mesh.count=0;mesh.castShadow=false;mesh.receiveShadow=true;mesh.name='parked-cars';mesh.frustumCulled=false;scene.add(mesh);this.parts.push({mesh,tinted});}
+ private layer:FleetLayer;private far:FarFleet;private spots:Spot[]=[];private fx=Infinity;private fz=Infinity;private revision=-1;
+ constructor(scene:T.Scene,private height:(x:number,z:number)=>number,private capacity=240){
+  this.layer=new FleetLayer(scene,capacity,'parked-cars',true);this.far=new FarFleet(scene,capacity,'parked-cars',true);void Promise.all([loadFleet(),loadFarFleet()]).then(()=>this.place()).catch(()=>{});
  }
- needsUpdate(x:number,z:number,revision:number){return revision!==this.revision||Math.hypot(x-this.fx,z-this.fz)>60;}
- update(x:number,z:number,roads:Road[],revision:number){this.fx=x;this.fz=z;this.revision=revision;this.spots=parkingSpots(roads,x,z,180,this.capacity);
-  const m=new T.Matrix4(),q=new T.Quaternion(),p=new T.Vector3(),s=new T.Vector3(1,1,1),c=new T.Color(),up=new T.Vector3(0,1,0);
-  for(const {mesh,tinted} of this.parts){this.spots.forEach((spot,i)=>{q.setFromAxisAngle(up,-spot.yaw);p.set(spot.x,this.height(spot.x,spot.z),spot.z);mesh.setMatrixAt(i,m.compose(p,q,s));if(tinted)mesh.setColorAt(i,c.set(spot.colour));});
-   mesh.count=this.spots.length;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;}}
+ needsUpdate(x:number,z:number,revision:number){return revision!==this.revision||Math.hypot(x-this.fx,z-this.fz)>20;}
+ private inLane?:(s:Spot)=>boolean;
+ /** Keeps the lane of a trip free. Without points, every parking place is used again. */
+ setRoute(points?:readonly (readonly number[])[]){this.inLane=points&&routeLane(points);this.revision=-1;}
+ update(x:number,z:number,roads:Road[],revision:number){this.fx=x;this.fz=z;this.revision=revision;this.spots=parkingSpots(roads,x,z,180,this.capacity);if(this.inLane)this.spots=this.spots.filter(s=>!this.inLane!(s));
+  this.place();}
+ private place(){if(!this.layer.begin()||!this.far.begin())return;const m=new T.Matrix4(),q=new T.Quaternion(),p=new T.Vector3(),one=new T.Vector3(1,1,1),c=new T.Color(),up=new T.Vector3(0,1,0);
+  this.spots.forEach(s=>{q.setFromAxisAngle(up,-s.yaw);p.set(s.x,this.height(s.x,s.z)+.2,s.z);m.compose(p,q,one);const kind=fleetKind(Math.round(s.x*3+s.z*7));c.set(s.colour);if(Math.hypot(s.x-this.fx,s.z-this.fz)<65)this.layer.add(m,kind,c,Math.round(s.x*5+s.z*3));else this.far.add(m,kind,c);});this.layer.finish();this.far.finish();}
  /** Collision circles near a point (the player's car), so parked cars are solid. */
+ bodies(near:{x:number;z:number}){return this.circles(near,20);}
  circles(near?:{x:number;z:number},range=40){return this.spots.filter(s=>!near||Math.hypot(s.x-near.x,s.z-near.z)<range).flatMap(s=>[-1.5,0,1.5].map(d=>({x:s.x+Math.sin(s.yaw)*d,z:s.z-Math.cos(s.yaw)*d,radius:.9})));}
 }

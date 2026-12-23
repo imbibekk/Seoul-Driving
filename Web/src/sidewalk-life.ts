@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {settleSnow} from './settled-snow';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {sejongPlaza,type Road} from './city';
 import {RoadIndex,projectToRoad} from './road-index';
@@ -11,10 +12,11 @@ import type {TreeInstance} from './trees';
 import type {BoardingRider,WalkingPose} from './bus-boarding';
 import {commuterLook,commuterFace} from './commuter-look';
 import {CommuterPool} from './commuters';
+import {Citizens} from './citizens';
 import {RainUmbrellas} from './rain-umbrellas';
 import {busFaceMaterial,busHead} from './bus-heads';
 
-export type Walk={a:Point;b:Point;length:number;seed:number;surveyed:boolean;site?:'terrace'|'court'};
+export type Walk={a:Point;b:Point;length:number;seed:number;surveyed:boolean;site?:'terrace'|'court';/** City tile route: level with the ground unless raised paving is built there. */ street?:boolean};
 const plazaRing=sejongPlaza.map(([x,z])=>({x,z}));
 const hash=(x:number,z:number)=>Math.abs(Math.imul(Math.round(x*19),73856093)^Math.imul(Math.round(z*23),19349663))>>>0;
 const west=(x:number,z:number)=>x>=-16&&x<=-14&&z>=470&&z<=500;
@@ -113,7 +115,7 @@ const limb=new T.CylinderGeometry(.86,1,1,8);
 const up=new T.Vector3(0,1,0);
 const shoe=new RoundedBoxGeometry(2,2,2,2,.65);
 const accessory=new RoundedBoxGeometry(2,2,2,2,.43);
-const capacity=32;
+const capacity=32,crowd=112;
 function pedestrianContact(){
  const n=32,rgba=new Uint8Array(n*n*4);
  for(let i=0;i<n*n;i++){
@@ -122,13 +124,14 @@ function pedestrianContact(){
  }
  const map=new T.DataTexture(rgba,n,n);map.magFilter=map.minFilter=T.LinearFilter;map.needsUpdate=true;
  const mat=new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
- const mesh=new T.InstancedMesh(new T.PlaneGeometry(.72,.94).rotateX(-Math.PI/2),mat,capacity);
+ const mesh=new T.InstancedMesh(new T.PlaneGeometry(.72,.94).rotateX(-Math.PI/2),mat,capacity+crowd);
  mesh.count=0;mesh.frustumCulled=false;mesh.name='Pedestrian contact shadows';return mesh;
 }
 export class SidewalkPeople{
  readonly group=new T.Group();
  private commuters=new CommuterPool(this.group);
- private walks:Walk[]=[];
+ private walks:Walk[]=[];readonly citizens=new Citizens(this.group,crowd);
+ /** The player on foot, drawn with the same figures. */ player?:{x:number;y:number;z:number;yaw:number;phase:number;blend:number};
  private faces:T.InstancedMesh[]=[];
  private time=0;
  private umbrellas?:RainUmbrellas;
@@ -143,12 +146,40 @@ export class SidewalkPeople{
   });
   this.group.add(this.contact);this.group.name='Sejong-daero sidewalk pedestrians';scene.add(this.group);
  }
- set(walks:Walk[]){this.walks=walks;}
+ /** People standing still, such as visitors on the square. */ standing:{x:number;y:number;z:number;yaw:number}[]=[];
+ /** Sparse areas get company: more walkers on each long route, kept to their own side so they pass rather than overlap. */
+ set(walks:Walk[]){
+  if(walks.length>=crowd){this.walks=walks;return;}
+  this.walks=walks.flatMap(w=>{
+   if(w.length<9||!this.citizens.supported)return [w];
+   const nx=-(w.b.z-w.a.z)/w.length,nz=(w.b.x-w.a.x)/w.length;
+   return Array.from({length:w.length>18?3:2},(_,k)=>{const side=[.32,-.32,0][k],o=(p:Point)=>({x:p.x+nx*side,z:p.z+nz*side});
+    return {...w,a:o(w.a),b:o(w.b),seed:k?Math.imul(w.seed+k*7919,0x45d9f3b)>>>1:w.seed};});});
+ }
+ private paces=new Map<number,{x:number;z:number;walked:number;blend:number;at:number}>();
+ /** Bus passengers step with the distance they actually cover, tap their card and close the umbrella at the door. */
+ private rider(p:BoardingRider,raining:boolean,distance2:number){
+  let pace=this.paces.get(p.seed);if(!pace){if(this.paces.size>200)this.paces.clear();this.paces.set(p.seed,pace={x:p.x,z:p.z,walked:0,blend:0,at:this.time});}
+  const d=Math.hypot(p.x-pace.x,p.z-pace.z),dt=Math.max(this.time-pace.at,0);if(d<1)pace.walked+=d;
+  if(dt>0)pace.blend+=(Math.min(1,d/dt/.45)-pace.blend)*(1-Math.exp(-dt*9));pace.x=p.x;pace.z=p.z;pace.at=this.time;
+  if((p.cabin??0)<.5)this.contact.setMatrixAt(this.contact.count++,this.matrix.compose(this.point.set(p.x,p.base+.008,p.z),this.rot.setFromAxisAngle(up,p.yaw),this.scale.setScalar(1)));
+  const covered=raining&&p.umbrella>.05,hand=this.citizens.add(p.x,p.base,p.z,p.yaw,.97,p.seed,pace.walked,pace.blend,covered,distance2,false,Math.max(p.tap*1.05,p.grip*1.5));
+  if(hand)this.umbrellas!.add(this.point.copy(hand),p.yaw,1,p.seed,p.umbrella);
+ }
+ private citizen(p:WalkingPose,seed:number,base:number,raining:boolean,distance2:number){
+  const size=.95+(seed%11)/100;
+  this.contact.setMatrixAt(this.contact.count++,this.matrix.compose(this.point.set(p.x,base+.008,p.z),this.rot.setFromAxisAngle(up,p.yaw),this.scale.setScalar(size)));
+  // Shuffle through the turn instead of pivoting on the spot.
+  const turning=p.turnProgress!==undefined&&p.turnProgress<1,walked=(p.stepDistance??0)/size;
+  const hand=this.citizens.add(p.x,base,p.z,p.yaw,size,seed,turning?walked+p.turnProgress!*1.7:walked,turning?.32*Math.sin(Math.PI*p.turnProgress!):p.stepBlend??1,raining&&seed%7!==0,distance2);
+  if(hand)this.umbrellas!.add(this.point.copy(hand),p.yaw,size,seed,1);
+ }
  update(dt:number,eye:Point,ground:(x:number,z:number)=>number,visible:boolean,pavingHeight:(x:number,z:number)=>number|undefined=()=>undefined,boarders:BoardingRider[]=[],raining=false){
-  this.time+=dt;this.group.visible=visible&&(boarders.length>0||this.walks.length>0);
+  this.time+=dt;this.group.visible=visible&&(boarders.length>0||this.walks.length>0||!!this.player);
   if(!this.group.visible)return;
-  if(raining&&!this.umbrellas){this.umbrellas=new RainUmbrellas(capacity);this.group.add(this.umbrellas.group);}
-  this.umbrellas?.reset(raining);this.commuters.reset();
+  if(raining&&!this.umbrellas){this.umbrellas=new RainUmbrellas(capacity+crowd);this.group.add(this.umbrellas.group);}
+  this.umbrellas?.reset(raining);this.commuters.reset();this.citizens.begin();
+  const me=this.player;if(me)this.citizens.add(me.x,me.y,me.z,me.yaw,1,0,me.phase,me.blend,false,0,true);
   if(!this.faces.length){
    for(let i=0;i<4;i++){
     const geometry=busHead(i);if(!geometry)break;
@@ -161,15 +192,17 @@ export class SidewalkPeople{
   // Closest routes first so an outer plaza never uses the whole instance budget.
   const distance=(w:Walk)=>(eye.x-(w.a.x+w.b.x)/2)**2+(eye.z-(w.a.z+w.b.z)/2)**2;
   const people:{p:WalkingPose;seed:number;base:number;boarder?:BoardingRider}[]=boarders.slice(0,capacity).map(p=>({p,seed:p.seed,base:p.base,boarder:p}));
-  const nearby=this.walks.map(w=>({w,d:distance(w)})).filter(v=>v.d<155**2).sort((a,b)=>a.d-b.d).slice(0,capacity-people.length);
+  const nearby=this.walks.map(w=>({w,d:distance(w)})).filter(v=>v.d<155**2).sort((a,b)=>a.d-b.d).slice(0,this.citizens.ready?crowd-1-this.standing.length:capacity-people.length);
   for(const {w} of nearby){
    const p=walkerPose(w,this.time),lift=w.site==='terrace'?.27+terraceRise(p.x,p.z):w.site==='court'?courtHeight:undefined;
-   const base=lift===undefined?(pavingHeight(p.x,p.z)??(ground(p.x,p.z)+(w.surveyed?.337:inside(p,plazaRing)?.26:.1))):ground(p.x,p.z)+lift;
+   const base=lift===undefined?(pavingHeight(p.x,p.z)??(ground(p.x,p.z)+(w.street?.037:w.surveyed?.337:inside(p,plazaRing)?.26:.1))):ground(p.x,p.z)+lift;
    people.push({p,seed:w.seed,base});
   }
   const distanceToEye=(p:Point)=>(p.x-eye.x)**2+(p.z-eye.z)**2;
   people.sort((a,b)=>a.boarder||b.boarder?Number(!!b.boarder)-Number(!!a.boarder):distanceToEye(a.p)-distanceToEye(b.p));
+  for(const q of this.standing){const d=distanceToEye(q);if(d<140**2)this.citizens.add(q.x,q.y,q.z,q.yaw,.96,hash(q.x,q.z),0,0,raining,d);}
   for(const {p,seed,base,boarder} of people){
+   if(this.citizens.ready){if(boarder)this.rider(boarder,raining,distanceToEye(p));else this.citizen(p,seed,base,raining,distanceToEye(p));continue;}
    const look=commuterLook(seed),size=boarder?1:.91+(seed%17)/100,shirt=look.top,skin=skins[(seed>>>5)%skins.length],trouser=look.trouser;
    const cs=Math.cos(p.yaw),sn=Math.sin(p.yaw);
    this.contact.setMatrixAt(this.contact.count++,this.matrix.compose(this.point.set(p.x,base+.008,p.z),
@@ -268,7 +301,7 @@ export class SidewalkPeople{
     part(1,side*.211,.812+bob,hand,.043,.063,.045,skin);
    }
   }
-  this.commuters.finish();this.umbrellas?.finish();
+  this.commuters.finish();this.citizens.finish();this.umbrellas?.finish();
   this.contact.instanceMatrix.needsUpdate=true;
   for(const face of this.faces)face.instanceMatrix.needsUpdate=true;
   for(const m of this.shapes){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;}
@@ -281,7 +314,7 @@ export class JongnoPlanting{
  readonly group=new T.Group();
  private wood=new T.MeshStandardMaterial({color:'#625443',roughness:.95});
  private soil=new T.MeshStandardMaterial({color:'#564c3e',roughness:1});
- private leaves=new T.MeshStandardMaterial({color:'#ffffff',roughness:.94});
+ private leaves=settleSnow(new T.MeshStandardMaterial({color:'#ffffff',roughness:.94}),'branch');
  constructor(scene:T.Scene){this.group.name='Jongno planting and tree supports';scene.add(this.group);}
  rebuild(trees:readonly TreeInstance[],height:(x:number,z:number)=>number){
   for(const mesh of this.group.children.slice() as T.InstancedMesh[]){

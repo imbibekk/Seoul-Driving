@@ -1,0 +1,66 @@
+{
+ "dist": "release",
+ "options": {
+  "route": "8-10",
+  "kin": "22",
+  "skip": "3000",
+  "drive": "90",
+  "settle": "12"
+ },
+ "errors": [],
+ "failed": [],
+ "readyMs": 4496,
+ "readyMB": 21.95,
+ "readyRequests": 110,
+ "settledMB": 41.97,
+ "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+ "fps": 58.2,
+ "p50": 16.8,
+ "p95": 21.2,
+ "p99": 31.4,
+ "worst": 86.4,
+ "over50": 6,
+ "over100": 0,
+ "lost": 481,
+ "tilesCrossed": 4,
+ "busyMs": 0,
+ "notReadyMs": 0,
+ "big": [
+  [
+   74,
+   -8785,
+   2339,
+   false
+  ],
+  [
+   81,
+   -8754,
+   2354,
+   false
+  ],
+  [
+   72,
+   -8747,
+   2357,
+   false
+  ],
+  [
+   86,
+   -8695,
+   2377,
+   false
+  ]
+ ],
+ "longTasks": 4,
+ "longWorst": 82,
+ "metres": 5046,
+ "route": "Gangseo-gu > Olympic Park N2",
+ "heapMB": 615,
+ "drawCalls": 564,
+ "triangles": 7059858,
+ "geometries": 926,
+ "textures": 229,
+ "tiles": 9,
+ "heapAfterGcMB": 421,
+ "totalMB": 43.1
+}

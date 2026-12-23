@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {busHead,busFaceMaterial} from './bus-heads';
+import {busHead,busFaceMaterial,busPassenger,busRiderMaterial} from './bus-heads';
 import {worldStyle} from './world-style';
 
 export const TAXI_ORANGE='#c87a50';
@@ -59,9 +59,11 @@ export function addTaxiLamp(mesh:T.InstancedMesh,matrix:T.Matrix4,id:number){
 }
 export function taxiPassenger(scene:T.Scene,capacity:number){
  const head=busHead(3),cloth=new T.MeshStandardMaterial({color:'#546279',roughness:.94});
+ const native=busPassenger(1);
  const torso=new T.SphereGeometry(1,14,9).scale(.202,.18,.112).translate(.382,1.114,.448);
- const shapes:T.InstancedMesh[]=[new T.InstancedMesh(torso,cloth,capacity)];
- if(head)shapes.push(new T.InstancedMesh(head.scale(.94,.94,.94).rotateY(-.15).translate(.385,1.211,.44),busFaceMaterial,capacity));
+ const shapes:T.InstancedMesh[]=[native?new T.InstancedMesh(native.scale(.88,.88,.88).translate(.385,.70,.44),busRiderMaterial,capacity):new T.InstancedMesh(torso,cloth,capacity)];
+ if(native){head?.dispose();}
+ else if(head)shapes.push(new T.InstancedMesh(head.scale(.94,.94,.94).rotateY(-.15).translate(.385,1.211,.44),busFaceMaterial,capacity));
  else shapes.push(new T.InstancedMesh(new T.SphereGeometry(1,14,10).scale(.10,.13,.105).translate(.385,1.36,.44),cloth,capacity));
  for(const mesh of shapes){mesh.name='Taxi rear passenger';mesh.count=0;mesh.frustumCulled=false;mesh.receiveShadow=true;scene.add(mesh);}
  return shapes;

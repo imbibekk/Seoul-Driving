@@ -30,7 +30,7 @@ function between(lower:(u:number)=>T.Vector3,upper:(u:number)=>T.Vector3){
 export function busHeaderSurface(){
  return skin((s,t)=>front((s*2-1)*.89,1).add(new T.Vector3(0,.035+t*.24,-.014+.022*t)),16,1);
 }
-export function buildBusCab(add:Add,color:string,glass:T.Material,lamps:T.Material,headPart:Add|null=add){
+export function buildBusCab(add:Add,color:string,glass:T.Material,lamps:T.Material,headPart:Add|null=add,figure=true){
  function box(x:number,y:number,z:number,w:number,h:number,d:number,c:string,r=0){
   const geometry=r?new RoundedBoxGeometry(w,h,d,1,r):new T.BoxGeometry(w,h,d);
   add(geometry.translate(x,y,z),c);
@@ -96,6 +96,7 @@ export function buildBusCab(add:Add,color:string,glass:T.Material,lamps:T.Materi
   rod(hip,knee,.098,'#303a46');rod(knee,ankle,.072,'#29353e');
   box(ankle.x,.795,ankle.z-.05,.14,.095,.22,'#2a2f34',.035);
  }
+ if(figure){
  const shirt=[[1.27,.15],[1.33,.184],[1.53,.205],[1.68,.229],[1.71,.204],[1.763,.086]];
  add(new T.LatheGeometry(shirt.map(([y,r])=>new T.Vector2(r,y)),16).scale(1,1,.72).translate(-.57,0,-4.02),'#495f73');
  box(-.57,1.566,-4.163,.019,.19,.014,'#344657',.006);
@@ -116,6 +117,7 @@ export function buildBusCab(add:Add,color:string,glass:T.Material,lamps:T.Materi
   const shoulder=new T.Vector3(-.57+side*.175,1.73,-4.055),elbow=new T.Vector3(-.57+side*.21,1.55,-4.18),hand=new T.Vector3(-.57+side*.19,1.62,-4.43);
   rod(shoulder,elbow,.061,'#526e82');rod(elbow,hand,.043,'#b79077');
   add(new T.SphereGeometry(.045,8,6).translate(...hand.toArray()),'#b79077');
+ }
  }
  add(new T.TorusGeometry(.196,.018,8,24).rotateX(.75).translate(-.57,1.62,-4.43),'#30373b');
  box(-.57,1.44,-4.49,.10,.30,.10,'#3c4245');

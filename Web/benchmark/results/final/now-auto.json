@@ -1,0 +1,45 @@
+{
+ "dist": "dist",
+ "options": {
+  "route": "0-11",
+  "drive": "90"
+ },
+ "errors": [],
+ "failed": [],
+ "readyMs": 4382,
+ "readyMB": 21.95,
+ "readyRequests": 110,
+ "settledMB": 41.97,
+ "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+ "fps": 46.2,
+ "p50": 22,
+ "p95": 24.9,
+ "p99": 28.9,
+ "worst": 82,
+ "over50": 1,
+ "over100": 0,
+ "lost": 53,
+ "tilesCrossed": 1,
+ "busyMs": 0,
+ "notReadyMs": 0,
+ "big": [
+  [
+   82,
+   17,
+   -120,
+   false
+  ]
+ ],
+ "longTasks": 0,
+ "longWorst": 0,
+ "metres": 49,
+ "route": "Gwanghwamun > Yonsei Main Gate",
+ "heapMB": 634,
+ "drawCalls": 700,
+ "triangles": 9311194,
+ "geometries": 961,
+ "textures": 218,
+ "tiles": 10,
+ "heapAfterGcMB": 631,
+ "totalMB": 42.18
+}

@@ -1,5 +1,6 @@
+import {signBack} from './sign-back';
 import * as T from 'three';
-import {Batch,type Building,makePerson} from './city';
+import {Batch,type Building} from './city';
 import {facadeProfile} from './facade-profile';
 import {inside,blocked,obstacle,type Obstacle} from './simulation';
 /** Mapped building names; architectural and street furniture details are interpretive. */
@@ -14,11 +15,11 @@ export function makeCorridorIdentity(buildings:Building[],colliders:Obstacle[]){
   for(const side of [-1,1]){const px=x+nx*2.8-nz*side*(w/2+2),pz=z+nz*2.8+nx*side*(w/2+2);if(blocked({x:px,z:pz},1.3,colliders)||Math.abs(px-20)<18)continue;colliders.push({...obstacle([{x:px-.9,z:pz-.9},{x:px+.9,z:pz-.9},{x:px+.9,z:pz+.9},{x:px-.9,z:pz+.9}]),height:1.4});batch.box(px,.38,pz,1.8,.75,1.8,stone);batch.box(px,.78,pz,1.6,.05,1.6,soil);batch.box(px,1.08,pz,1.45,.6,1.45,green);}
  }
  // A few people occupy the pedestrian square and its established paths, not carriageways.
- const peopleMaterials=new Map<string,T.Material>();
+ const visitors:{x:number;y:number;z:number;yaw:number}[]=[];group.userData.visitors=visitors;
  for(const [i,p] of [[-17,260],[-19,270],[-44,116],[-33,165],[-15,320],[-40,20],[-20,-75],[-34,-40]].entries()){
-  if(blocked({x:p[0],z:p[1]},.6,colliders))continue;colliders.push({...obstacle([{x:p[0]-.3,z:p[1]-.3},{x:p[0]+.3,z:p[1]-.3},{x:p[0]+.3,z:p[1]+.3},{x:p[0]-.3,z:p[1]+.3}]),height:1.8});const person=makePerson();person.position.set(p[0],.28,p[1]);person.rotation.y=i*1.7;person.updateMatrixWorld(true);person.traverse(o=>{if(o instanceof T.Mesh){const material=o.material as T.MeshStandardMaterial,key=material.color.getHexString();let shared=peopleMaterials.get(key);if(!shared){shared=material;peopleMaterials.set(key,shared);}batch.add(o.geometry.clone().applyMatrix4(o.matrixWorld),shared);o.geometry.dispose();if(material!==shared)material.dispose();}});
+  if(blocked({x:p[0],z:p[1]},.6,colliders))continue;colliders.push({...obstacle([{x:p[0]-.3,z:p[1]-.3},{x:p[0]+.3,z:p[1]-.3},{x:p[0]+.3,z:p[1]+.3},{x:p[0]-.3,z:p[1]+.3}]),height:1.8});visitors.push({x:p[0],y:.28,z:p[1],yaw:i*1.7});
  }
  // Directional street-name plates complement the mapped bus-stop names.
- for(const [x,z,word] of [[34,392,'종로  Jongno'],[33,-118,'사직로  Sajik-ro']] as const){batch.cylinder(x,2.1,z,.055,4.2,metal);const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d')!;ctx.fillStyle='#234e85';ctx.fillRect(0,0,512,128);ctx.strokeStyle='#c6d5df';ctx.lineWidth=8;ctx.strokeRect(8,8,496,112);ctx.fillStyle='#fff';ctx.font='bold 45px sans-serif';ctx.textAlign='center';ctx.fillText(word,256,79,470);const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;const sign=new T.Mesh(new T.PlaneGeometry(3.3,.82),new T.MeshStandardMaterial({map,side:T.DoubleSide}));sign.position.set(x-1.2,3.9,z);group.add(sign);}
+ for(const [x,z,word] of [[34,392,'종로  Jongno'],[33,-118,'사직로  Sajik-ro']] as const){batch.cylinder(x,2.1,z,.055,4.2,metal);const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d')!;ctx.fillStyle='#234e85';ctx.fillRect(0,0,512,128);ctx.strokeStyle='#c6d5df';ctx.lineWidth=8;ctx.strokeRect(8,8,496,112);ctx.fillStyle='#fff';ctx.font='bold 45px sans-serif';ctx.textAlign='center';ctx.fillText(word,256,79,470);const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;const sign=new T.Mesh(new T.PlaneGeometry(3.3,.82),signBack(new T.MeshStandardMaterial({map,side:T.DoubleSide})));sign.position.set(x-1.2,3.9,z);group.add(sign);}
  batch.flush(group);return group;
 }

@@ -9,11 +9,20 @@ Start at Gwanghwamun, open **Routes** to choose an itinerary, or use **Seoul map
 | WASD or arrows | Accelerate, reverse and steer |
 | Space | Brake |
 | G | Choose a route |
+| V | City life, traffic and bus maps, Gwanghwamun night market |
 | C | Cycle chase, elevated and hood views |
 | F / E | Enter or exit a vehicle / interact |
 | M / R / Esc | Overview / reset / pause |
 
 On touchscreens, use the controls at the bottom. In **AI drive**, steering, braking or accelerating returns control to you. **Report** saves a local JSON file with the current trip metrics. If the pilot stalls in traffic or meets a blocked lane, take over and drive past it.
+
+## City life
+
+Open **City life** or press **V**. Choose **한국어** for Korean in this panel and the market.
+
+- **Traffic** compares fresh road speeds with the same links at this hour in 2025. The panel identifies the observation time and the nearest C-ITS junction. Only a verified game junction and matching direction can change a light. A monitor-only reading is informational.
+- **Buses** lets you choose a district and a route. Inspect service windows, reported intervals, stops in sequence and the verified portions of the route. Coral dots show recent bus positions. Check **Show selected line and GPS on minimap** to keep following the selected service as you drive. Street buses simulate driving, queuing and boarding.
+- **Night market** starts a separate walk on Gwanghwamun Square. Use E or tap Talk. Take hotteok from Mina to Jun, talk to Jun again for the lantern puzzle, and visit Ara for tuho. Use Space or tap Throw when the marker is in the gold band. Stamps stay in local browser storage. The music button enables short chimes. Choose **Drive** to return to the car. The event is fictional.
 
 ## Run locally
 
@@ -26,7 +35,29 @@ npm run test:routes
 npm run dev
 ```
 
-Run `npm run build` and `npm run preview` to test the production bundle. Deploy only the output in `dist/`. The static site has no backend and requires no API keys. Vite reads no environment files. Do not add credentials to the browser, assets, or build configuration. Optional live weather uses public Open-Meteo endpoints. Trains, traffic lights, pedestrians and vehicles are simulated.
+To test what players will get, build a release and serve it with the production headers, then open http://127.0.0.1:4795:
+
+```sh
+npm run build
+node pipeline/release.mjs release --env /path/to/.env
+node pipeline/serve.mjs release
+```
+
+`release.mjs` needs an empty output folder. It scans every file for secrets, including the values in any `--env` file, and stops if it finds one. Vercel and Netlify can serve this static folder. Deploy only this output. The static site has no backend and requires no API keys. Vite reads no environment files. Do not add credentials to the browser, assets, or build configuration. Optional live weather uses public Open-Meteo endpoints. Trains, traffic lights, pedestrians and vehicles are simulated.
+
+### Optional local observations
+
+After building `release` as above, use Python 3.9+, Node 24 and curl on macOS. Keep the credentials in a private file outside the project. The optional file can supply `SEOUL_TDATA_API_KEY` and `SEOUL_OPEN_DATA_API_KEY`. The command takes the file path, never a key.
+
+```sh
+SEOUL_FIELD_ENV=/absolute/path/to/private.env npm run play
+```
+
+Open [the game](http://127.0.0.1:4796/) or [the night market](http://127.0.0.1:4796/?market=1). Only this local port enables the observation client. The server serves `release` and three rate-limited, numeric-ID, read-only observation endpoints. It shares the native game's parsers in `../Seoul/Tools/seoul_live.py`. Requests use HTTPS. The public Seoul city dashboard supplies a fallback if the keyed city service is unavailable over HTTPS. TOPIS supplies recent bus positions without an extra key. Check [data coverage](DATA.md) before interpreting any readings.
+
+A static build runs with historical traffic and schedule data only. Keep the Python helper, local cache, credential file and Node server outside all static deployments. The loopback adapter is for a local player. Public live service would need an authenticated or quota-protected server and shared cache.
+
+To refresh the derived assets from an existing native workspace, run `python3 pipeline/municipal.py` with the native field pipeline dependencies, and `python3 pipeline/topis_schedule.py` for the official timetable snapshot. Rebuild after refreshing.
 
 ## Run a driving experiment
 
@@ -37,6 +68,8 @@ const agent = window.SeoulAgent
 const { starts, ends } = await agent.routes()
 await agent.start(0, 11, true)
 agent.status()
+agent.field()
+agent.market()
 agent.manual()
 agent.result()
 ```
@@ -45,10 +78,28 @@ The arguments are the origin ID, destination ID and whether to enable the pilot.
 
 ## Data and verification
 
+[DATA.md](DATA.md) lists what is measured and what is inferred. `pipeline/tunnels.py ../Seoul` exports road tunnels from the Unreal levels. After it, run `buried_ways.ts` (surface roads that really run underground), `viaduct_piers.ts` (metro piers clear of the lanes) and `avenue_ends.ts` (where the city-centre lanes meet the street traffic) with `node --import tsx pipeline/<name>`. `node --import tsx pipeline/drive_traffic.ts 1/40` drives a share of the 286 routes without a browser, through real traffic, and reports contacts and jams.
+
+After changing tiles, routes or shop records, run `node --import tsx pipeline/pack_city.ts` and `node --import tsx pipeline/pack_trips.ts`.
+
+WebGL 2 is the only renderer. `benchmark/` compares it with WebGPU on real tiles; WebGPU saved under 1 ms per frame at best on an Apple M4 Pro, and the custom surface shaders have no WebGPU version.
+
 This Three.js and Vite client uses derived data from the native project at revision `374fb76`. It has its own rendering, traffic and physics. Materials, façades, vegetation, landmark geometry, tunnels, grade separation and street furniture can differ from the native build and current Seoul. Signal timing is simulated. The pilot can encounter discrepancies between the native paths and the browser collision geometry.
 
 - `public/data/edition.json` records the import. The 762 tiles cover 25 districts. The import includes 50,425 height updates, 482 footprint corrections, 93 road adjustments, 208,483 pedestrian segments and 12,708 crossing records. The client selects nearby pedestrians and retains custom streetscape work in the central district.
 - `pipeline/routes.py ../Seoul` run with Python 3 and a C++20 compiler rebuilds 26 × 11 paths and checks each hash and distance against the native reports. The browser reads individual routes on demand.
-- `npm run test:routes` drives all paths with the vehicle dynamics, simulated stops and an empty road. It excludes occupied lanes, building collisions and rendering. The production browser also needs interactive testing.
+- `npm run test:routes` drives all paths with the vehicle dynamics, simulated stops and an empty road. It excludes parked cars, other traffic, building collisions and rendering, so a pass does not prove that a trip can be finished in the game. The production browser also needs interactive testing.
+- `npm run --silent test:traffic > trips.jsonl` replays the 33 known problem routes and all 26 Yonsei origins. It checks 56 unique trips with parked cars, moving traffic and walls. Use `-- --remaining` for the other 230 or `-- --all` for all 286. Set `JOBS=2` to limit CPU use. These longer simulations use a fixed seed and omit pedestrians and the browser's refined stop bars.
+- `npm run test:traffic -- --report trips.jsonl` checks saved results for missing trips, contacts and incomplete drives. Pass the same route selection when checking a report, e.g. `npm run test:traffic -- --remaining --report remaining.jsonl`. To investigate a failure, run `TRACE=1 node --import tsx pipeline/drive_traffic.ts 1/1 8-8` with the failing route ID. The first contact includes position, braking, signal and relative speed when available.
 - The processed tiles in `public/` are ready to use. Recreating them from scratch with `pipeline/city.py` additionally needs the original browser base tiles and the matching native atlas input cache. Use `python3 pipeline/city.py ../Seoul /path/to/base-project /path/to/atlas-cache` followed by `node --import tsx pipeline/build_skyline.ts`. Keep these inputs separate from the output.
 - Run `python3 pipeline/stage.py /path/to/linked-vercel-directory` to stage a clean build in an empty Vercel output directory. Scan the release files before publishing.
+
+
+### Reproduce the full traffic check
+
+```sh
+TRAFFIC_KST=2026-12-23T18:00:00+09:00 npm run --silent test:traffic -- --all > all.jsonl
+npm run --silent test:traffic -- --all --report all.jsonl
+```
+
+The headless check fixes the clock, traffic seed and time step. It exercises mapped speed profiles, traffic volume, scheduled stop calls, parked and moving vehicles, building collisions, tunnels and bridge separation. It uses raw signal records and excludes changing network observations, pedestrians, refined stop bars and rendering. Check live readings and keyboard or touch takeover separately in a browser.

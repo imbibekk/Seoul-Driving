@@ -1,0 +1,286 @@
+{"key":"0-2","result":"arrived","metres":6391,"of":6393,"seconds":1055,"longestWait":38,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"11-9","result":"arrived","metres":12671,"of":12672,"seconds":1830,"longestWait":47,"contacts":1,"at":[71,1752],"cue":"Arrived","hit":"street car (ahead 3.5, right -0.5, turned 101°, its speed 0.0, mine 3.0, id 5213)"}
+{"key":"15-5","result":"arrived","metres":12567,"of":12568,"seconds":1597,"longestWait":32,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"19-11","result":"arrived","metres":3900,"of":3901,"seconds":519,"longestWait":32,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"21-8","result":"arrived","metres":3129,"of":3131,"seconds":530,"longestWait":38,"contacts":0,"at":[2896,953],"cue":"Arrived","hit":""}
+{"key":"25-4","result":"arrived","metres":10920,"of":10921,"seconds":1858,"longestWait":39,"contacts":0,"at":[6777,3192],"cue":"Arrived","hit":""}
+{"key":"6-10","result":"arrived","metres":3488,"of":3489,"seconds":641,"longestWait":37,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"9-7","result":"arrived","metres":19352,"of":19353,"seconds":1877,"longestWait":34,"contacts":0,"at":[4763,5061],"cue":"Arrived","hit":""}
+{"key":"11-5","result":"arrived","metres":16593,"of":16595,"seconds":2227,"longestWait":37,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"15-11","result":"arrived","metres":16870,"of":16871,"seconds":2518,"longestWait":62,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"18-8","result":"arrived","metres":10960,"of":10962,"seconds":1440,"longestWait":34,"contacts":0,"at":[2896,953],"cue":"Arrived","hit":""}
+{"key":"21-4","result":"arrived","metres":3429,"of":3430,"seconds":458,"longestWait":26,"contacts":0,"at":[6776,3192],"cue":"Arrived","hit":""}
+{"key":"25-10","result":"arrived","metres":20023,"of":20025,"seconds":1960,"longestWait":38,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"5-7","result":"arrived","metres":13486,"of":13487,"seconds":2297,"longestWait":36,"contacts":0,"at":[4763,5061],"cue":"Arrived","hit":""}
+{"key":"9-3","result":"arrived","metres":17131,"of":17133,"seconds":2658,"longestWait":47,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"0-6","result":"arrived","metres":10588,"of":10589,"seconds":1414,"longestWait":37,"contacts":0,"at":[4472,8455],"cue":"Arrived","hit":""}
+{"key":"12-2","result":"arrived","metres":18347,"of":18348,"seconds":1704,"longestWait":31,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"15-9","result":"arrived","metres":13110,"of":13111,"seconds":2066,"longestWait":38,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"19-5","result":"arrived","metres":17979,"of":17980,"seconds":2437,"longestWait":36,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"22-11","result":"arrived","metres":25573,"of":25575,"seconds":2496,"longestWait":37,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"25-8","result":"arrived","metres":5737,"of":5737,"seconds":799,"longestWait":36,"contacts":0,"at":[2895,951],"cue":"Arrived","hit":""}
+{"key":"6-4","result":"arrived","metres":8111,"of":8113,"seconds":1228,"longestWait":35,"contacts":0,"at":[6777,3192],"cue":"Arrived","hit":""}
+{"key":"1-1","result":"arrived","metres":17023,"of":17024,"seconds":2443,"longestWait":35,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"12-6","result":"arrived","metres":7944,"of":7948,"seconds":1077,"longestWait":38,"contacts":0,"at":[4474,8453],"cue":"Arrived","hit":""}
+{"key":"16-2","result":"arrived","metres":2417,"of":2418,"seconds":303,"longestWait":29,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"19-9","result":"arrived","metres":7131,"of":7132,"seconds":990,"longestWait":39,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"22-5","result":"collision","metres":6567,"of":8478,"seconds":947,"longestWait":38,"contacts":1,"at":[8247,7052],"cue":"Blocked · steer around","hit":"street car (ahead 4.9, right -1.1, turned 0°, its speed 0.1, mine 10.5, id 5974)"}
+{"key":"3-11","result":"arrived","metres":13695,"of":13697,"seconds":1656,"longestWait":38,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"6-8","result":"arrived","metres":12411,"of":12412,"seconds":1930,"longestWait":38,"contacts":0,"at":[2896,953],"cue":"Arrived","hit":""}
+{"key":"1-3","result":"arrived","metres":16103,"of":16104,"seconds":2311,"longestWait":35,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"13-1","result":"arrived","metres":4220,"of":4221,"seconds":623,"longestWait":38,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"16-6","result":"arrived","metres":18652,"of":18654,"seconds":1848,"longestWait":39,"contacts":0,"at":[4472,8455],"cue":"Arrived","hit":""}
+{"key":"2-2","result":"arrived","metres":14447,"of":14449,"seconds":2471,"longestWait":35,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"22-9","result":"arrived","metres":17773,"of":17774,"seconds":2810,"longestWait":39,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"3-5","result":"arrived","metres":9436,"of":9437,"seconds":1807,"longestWait":39,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"7-11","result":"arrived","metres":15243,"of":15244,"seconds":2113,"longestWait":51,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"1-7","result":"arrived","metres":22189,"of":22190,"seconds":2157,"longestWait":35,"contacts":0,"at":[4763,5061],"cue":"Arrived","hit":""}
+{"key":"13-3","result":"arrived","metres":3300,"of":3301,"seconds":488,"longestWait":36,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"17-1","result":"arrived","metres":12732,"of":12734,"seconds":1981,"longestWait":38,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"2-6","result":"arrived","metres":12225,"of":12225,"seconds":1637,"longestWait":37,"contacts":0,"at":[4472,8453],"cue":"Arrived","hit":""}
+{"key":"23-2","result":"arrived","metres":9131,"of":9132,"seconds":1283,"longestWait":36,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"3-9","result":"arrived","metres":11123,"of":11125,"seconds":1226,"longestWait":34,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"7-5","result":"arrived","metres":3886,"of":3887,"seconds":757,"longestWait":39,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"10-10","result":"collision","metres":25951,"of":34582,"seconds":2083,"longestWait":27,"contacts":1,"at":[6879,5294],"cue":"Blocked · steer around","hit":"street car (ahead 1.8, right -2.7, turned 50°, its speed 9.2, mine 8.7, id 8353)"}
+{"key":"13-7","result":"arrived","metres":9079,"of":9080,"seconds":1457,"longestWait":38,"contacts":0,"at":[4763,5061],"cue":"Arrived","hit":""}
+{"key":"17-3","result":"arrived","metres":11812,"of":11814,"seconds":1818,"longestWait":36,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"20-1","result":"arrived","metres":10891,"of":10892,"seconds":1673,"longestWait":36,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"23-6","result":"arrived","metres":17761,"of":17762,"seconds":2107,"longestWait":39,"contacts":0,"at":[4472,8455],"cue":"Arrived","hit":""}
+{"key":"4-2","result":"arrived","metres":10824,"of":10825,"seconds":1822,"longestWait":37,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"7-9","result":"arrived","metres":10097,"of":10098,"seconds":1200,"longestWait":37,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"10-4","result":"arrived","metres":29358,"of":29360,"seconds":2558,"longestWait":38,"contacts":0,"at":[6777,3192],"cue":"Arrived","hit":""}
+{"key":"14-10","result":"arrived","metres":13700,"of":13701,"seconds":2100,"longestWait":38,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"17-7","result":"arrived","metres":16645,"of":16647,"seconds":1317,"longestWait":31,"contacts":0,"at":[4764,5061],"cue":"Arrived","hit":""}
+{"key":"20-3","result":"arrived","metres":9971,"of":9972,"seconds":1608,"longestWait":36,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"24-1","result":"arrived","metres":12426,"of":12427,"seconds":1631,"longestWait":37,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"4-6","result":"arrived","metres":20698,"of":20699,"seconds":3033,"longestWait":39,"contacts":0,"at":[4472,8455],"cue":"Arrived","hit":""}
+{"key":"8-2","result":"arrived","metres":10959,"of":10961,"seconds":1284,"longestWait":38,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"10-8","result":"arrived","metres":23046,"of":23046,"seconds":2549,"longestWait":38,"contacts":0,"at":[2895,951],"cue":"Arrived","hit":""}
+{"key":"14-4","result":"arrived","metres":6100,"of":6102,"seconds":1088,"longestWait":38,"contacts":0,"at":[6776,3192],"cue":"Arrived","hit":""}
+{"key":"18-10","result":"collision","metres":16596,"of":17318,"seconds":1390,"longestWait":38,"contacts":1,"at":[13755,5815],"cue":"Blocked · steer around","hit":"street car (ahead 6.9, right -1.6, turned 366°, its speed 9.6, mine 10.0, id 6987)"}
+{"key":"20-7","result":"arrived","metres":13404,"of":13406,"seconds":1195,"longestWait":36,"contacts":0,"at":[4764,5061],"cue":"Arrived","hit":""}
+{"key":"24-3","result":"arrived","metres":13145,"of":13146,"seconds":1818,"longestWait":38,"contacts":1,"at":[2000,360],"cue":"Arrived","hit":"street car (ahead -2.8, right -4.1, turned 25°, its speed 1.1, mine 2.9, id 6389)"}
+{"key":"5-1","result":"arrived","metres":11928,"of":11929,"seconds":1953,"longestWait":38,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"8-6","result":"arrived","metres":21830,"of":21832,"seconds":2037,"longestWait":39,"contacts":0,"at":[4472,8455],"cue":"Arrived","hit":""}
+{"key":"11-11","result":"arrived","metres":12390,"of":12391,"seconds":1660,"longestWait":39,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"14-8","result":"arrived","metres":482,"of":483,"seconds":110,"longestWait":35,"contacts":0,"at":[2896,953],"cue":"Arrived","hit":""}
+{"key":"18-4","result":"arrived","metres":12094,"of":12095,"seconds":1158,"longestWait":38,"contacts":0,"at":[6777,3192],"cue":"Arrived","hit":""}
+{"key":"21-10","result":"arrived","metres":11028,"of":11030,"seconds":1470,"longestWait":37,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"24-7","result":"arrived","metres":14819,"of":14821,"seconds":1262,"longestWait":37,"contacts":0,"at":[4764,5061],"cue":"Arrived","hit":""}
+{"key":"5-3","result":"arrived","metres":11008,"of":11009,"seconds":1678,"longestWait":37,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"9-1","result":"arrived","metres":16249,"of":16250,"seconds":2471,"longestWait":47,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"0-11","result":"arrived","metres":4353,"of":4355,"seconds":685,"longestWait":36,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"11-8","result":"arrived","metres":16103,"of":16105,"seconds":2280,"longestWait":38,"contacts":0,"at":[2896,953],"cue":"Arrived","hit":""}
+{"key":"15-4","result":"arrived","metres":9559,"of":9561,"seconds":1430,"longestWait":33,"contacts":0,"at":[6776,3192],"cue":"Arrived","hit":""}
+{"key":"19-10","result":"arrived","metres":29512,"of":29514,"seconds":2450,"longestWait":38,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"21-7","result":"arrived","metres":3936,"of":3938,"seconds":407,"longestWait":22,"contacts":0,"at":[4763,5061],"cue":"Arrived","hit":""}
+{"key":"25-3","result":"arrived","metres":4449,"of":4450,"seconds":525,"longestWait":17,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"6-1","result":"arrived","metres":14623,"of":14625,"seconds":2233,"longestWait":39,"contacts":1,"at":[739,1461],"cue":"Arrived","hit":"street car (ahead -1.7, right 3.2, turned -14°, its speed 0.1, mine 4.8, id 5278)"}
+{"key":"9-6","result":"arrived","metres":14807,"of":14808,"seconds":2031,"longestWait":39,"contacts":0,"at":[4471,8455],"cue":"Arrived","hit":""}
+{"key":"11-4","result":"arrived","metres":21041,"of":21043,"seconds":2698,"longestWait":36,"contacts":0,"at":[6777,3192],"cue":"Arrived","hit":""}
+{"key":"15-10","result":"arrived","metres":14528,"of":14529,"seconds":2170,"longestWait":55,"contacts":1,"at":[13326,5555],"cue":"Arrived","hit":"street car (ahead 4.0, right -2.7, turned 137°, its speed 0.0, mine 6.0, id 5035)"}
+{"key":"18-7","result":"arrived","metres":6453,"of":6454,"seconds":1107,"longestWait":38,"contacts":0,"at":[4764,5061],"cue":"Arrived","hit":""}
+{"key":"21-3","result":"arrived","metres":5774,"of":5775,"seconds":978,"longestWait":38,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"25-1","result":"arrived","metres":3790,"of":3792,"seconds":440,"longestWait":34,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"5-6","result":"arrived","metres":19073,"of":19074,"seconds":2885,"longestWait":36,"contacts":0,"at":[4472,8455],"cue":"Arrived","hit":""}
+{"key":"9-2","result":"arrived","metres":13515,"of":13516,"seconds":1750,"longestWait":36,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"0-5","result":"arrived","metres":12865,"of":12866,"seconds":1947,"longestWait":37,"contacts":1,"at":[7079,6933],"cue":"Arrived","hit":"street car (ahead 1.9, right -2.2, turned 11°, its speed 7.8, mine 4.5, id 5639)"}
+{"key":"12-11","result":"arrived","metres":14878,"of":14880,"seconds":2409,"longestWait":37,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"15-8","result":"arrived","metres":10053,"of":10054,"seconds":1650,"longestWait":38,"contacts":0,"at":[2896,953],"cue":"Arrived","hit":""}
+{"key":"19-4","result":"arrived","metres":15617,"of":15618,"seconds":2488,"longestWait":37,"contacts":0,"at":[6777,3192],"cue":"Arrived","hit":""}
+{"key":"22-10","result":"arrived","metres":3885,"of":3887,"seconds":420,"longestWait":34,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"25-7","result":"arrived","metres":8596,"of":8597,"seconds":1177,"longestWait":38,"contacts":0,"at":[4763,5061],"cue":"Arrived","hit":""}
+{"key":"6-3","result":"arrived","metres":15056,"of":15057,"seconds":2238,"longestWait":38,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"0-9","result":"arrived","metres":2388,"of":2389,"seconds":570,"longestWait":36,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"12-5","result":"arrived","metres":4513,"of":4514,"seconds":547,"longestWait":32,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"16-11","result":"arrived","metres":4446,"of":4448,"seconds":521,"longestWait":31,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"19-8","result":"arrived","metres":10600,"of":10600,"seconds":1499,"longestWait":35,"contacts":0,"at":[2895,951],"cue":"Arrived","hit":""}
+{"key":"22-4","result":"arrived","metres":9666,"of":9667,"seconds":1508,"longestWait":39,"contacts":0,"at":[6777,3192],"cue":"Arrived","hit":""}
+{"key":"3-10","result":"arrived","metres":16574,"of":16575,"seconds":2660,"longestWait":39,"contacts":1,"at":[13326,5555],"cue":"Arrived","hit":"street car (ahead 3.2, right -2.0, turned -36°, its speed 5.7, mine 1.0, id 5320)"}
+{"key":"6-7","result":"arrived","metres":12333,"of":12334,"seconds":1179,"longestWait":33,"contacts":0,"at":[4763,5061],"cue":"Arrived","hit":""}
+{"key":"1-2","result":"arrived","metres":22379,"of":22380,"seconds":3288,"longestWait":37,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"12-9","result":"arrived","metres":10659,"of":10660,"seconds":1760,"longestWait":39,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"16-5","result":"arrived","metres":22890,"of":22892,"seconds":2017,"longestWait":38,"contacts":1,"at":[7079,6933],"cue":"Arrived","hit":"street car (ahead 3.4, right -2.4, turned -260°, its speed 0.0, mine 3.1, id 5541)"}
+{"key":"2-11","result":"arrived","metres":13569,"of":13570,"seconds":2183,"longestWait":70,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"22-8","result":"arrived","metres":14805,"of":14806,"seconds":2280,"longestWait":41,"contacts":0,"at":[2896,953],"cue":"Arrived","hit":""}
+{"key":"3-4","result":"arrived","metres":14567,"of":14569,"seconds":1438,"longestWait":36,"contacts":0,"at":[6777,3192],"cue":"Arrived","hit":""}
+{"key":"7-10","result":"arrived","metres":11024,"of":11025,"seconds":1470,"longestWait":38,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"1-6","result":"arrived","metres":26360,"of":26360,"seconds":2827,"longestWait":39,"contacts":0,"at":[4472,8453],"cue":"Arrived","hit":""}
+{"key":"13-2","result":"arrived","metres":9576,"of":9578,"seconds":1542,"longestWait":35,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"16-9","result":"arrived","metres":8854,"of":8855,"seconds":1060,"longestWait":39,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"2-5","result":"arrived","metres":8790,"of":8791,"seconds":1247,"longestWait":35,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"23-11","result":"arrived","metres":11532,"of":11533,"seconds":1730,"longestWait":36,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"3-8","result":"collision","metres":3150,"of":13085,"seconds":439,"longestWait":32,"contacts":1,"at":[514,8079],"cue":"Blocked · steer around","hit":"street car (ahead -2.5, right -2.1, turned 8°, its speed 11.5, mine 12.4, id 5330)"}
+{"key":"7-4","result":"arrived","metres":8346,"of":8347,"seconds":1177,"longestWait":49,"contacts":0,"at":[6776,3192],"cue":"Arrived","hit":""}
+{"key":"10-1","result":"arrived","metres":21252,"of":21253,"seconds":2373,"longestWait":37,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"13-6","result":"arrived","metres":11084,"of":11086,"seconds":1487,"longestWait":36,"contacts":0,"at":[4472,8455],"cue":"Arrived","hit":""}
+{"key":"17-2","result":"arrived","metres":18089,"of":18090,"seconds":2801,"longestWait":36,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"2-9","result":"arrived","metres":9808,"of":9809,"seconds":1690,"longestWait":39,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"23-5","result":"arrived","metres":20154,"of":20156,"seconds":2647,"longestWait":39,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"4-11","result":"collision","metres":7260,"of":11635,"seconds":1410,"longestWait":37,"contacts":1,"at":[-2544,-1224],"cue":"Blocked · steer around","hit":"street car (ahead 5.2, right -0.5, turned -2°, its speed 4.2, mine 9.6, id 5832)"}
+{"key":"7-8","result":"arrived","metres":9622,"of":9624,"seconds":1370,"longestWait":38,"contacts":0,"at":[2896,953],"cue":"Arrived","hit":""}
+{"key":"10-3","result":"arrived","metres":21970,"of":21971,"seconds":2448,"longestWait":35,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"14-1","result":"arrived","metres":2694,"of":2696,"seconds":371,"longestWait":36,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"17-6","result":"arrived","metres":20817,"of":20817,"seconds":2126,"longestWait":35,"contacts":0,"at":[4472,8453],"cue":"Arrived","hit":""}
+{"key":"20-2","result":"arrived","metres":16247,"of":16248,"seconds":2666,"longestWait":39,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"23-9","result":"arrived","metres":14234,"of":14236,"seconds":1930,"longestWait":38,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"4-5","result":"collision","metres":7262,"of":22977,"seconds":1340,"longestWait":37,"contacts":1,"at":[-2543,-1223],"cue":"Blocked · steer around","hit":"street car (ahead 5.2, right 0.0, turned -1°, its speed 5.9, mine 7.8, id 5866)"}
+{"key":"8-11","result":"arrived","metres":12989,"of":12990,"seconds":1499,"longestWait":35,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"10-7","result":"arrived","metres":24577,"of":24578,"seconds":2028,"longestWait":13,"contacts":0,"at":[4763,5061],"cue":"Arrived","hit":""}
+{"key":"14-3","result":"collision","metres":2213,"of":3127,"seconds":370,"longestWait":39,"contacts":1,"at":[1364,651],"cue":"Blocked · steer around","hit":"street car (ahead -2.1, right -0.8, turned 70°, its speed 0.0, mine 7.4, id 5306)"}
+{"key":"18-1","result":"collision","metres":5532,"of":10052,"seconds":622,"longestWait":38,"contacts":1,"at":[876,4234],"cue":"Blocked · steer around","hit":"street car (ahead 2.7, right 1.5, turned 359°, its speed 9.0, mine 9.4, id 5790)"}
+{"key":"20-6","result":"arrived","metres":17576,"of":17576,"seconds":2056,"longestWait":36,"contacts":0,"at":[4472,8453],"cue":"Arrived","hit":""}
+{"key":"24-2","result":"arrived","metres":8730,"of":8732,"seconds":1267,"longestWait":37,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"4-9","result":"arrived","metres":12128,"of":12130,"seconds":2040,"longestWait":37,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"8-5","result":"arrived","metres":24224,"of":24225,"seconds":2577,"longestWait":39,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"11-10","result":"arrived","metres":22763,"of":22764,"seconds":2730,"longestWait":39,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"14-7","result":"arrived","metres":6374,"of":6375,"seconds":1037,"longestWait":38,"contacts":0,"at":[4764,5061],"cue":"Arrived","hit":""}
+{"key":"18-3","result":"arrived","metres":10966,"of":10968,"seconds":1328,"longestWait":38,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"21-1","result":"arrived","metres":5342,"of":5343,"seconds":903,"longestWait":39,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"24-6","result":"arrived","metres":13575,"of":13577,"seconds":1408,"longestWait":37,"contacts":0,"at":[4472,8455],"cue":"Arrived","hit":""}
+{"key":"5-2","result":"arrived","metres":17284,"of":17285,"seconds":2656,"longestWait":36,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"8-9","result":"arrived","metres":17396,"of":17397,"seconds":1970,"longestWait":36,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"0-10","result":"arrived","metres":17546,"of":17548,"seconds":2870,"longestWait":39,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"11-7","result":"arrived","metres":15701,"of":15703,"seconds":1667,"longestWait":46,"contacts":1,"at":[4763,5061],"cue":"Arrived","hit":"street car (ahead 3.6, right -0.5, turned 100°, its speed 0.0, mine 3.1, id 5213)"}
+{"key":"15-3","result":"arrived","metres":11473,"of":11474,"seconds":1836,"longestWait":36,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"19-1","result":"arrived","metres":8806,"of":8807,"seconds":1281,"longestWait":37,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"21-6","result":"arrived","metres":8108,"of":8108,"seconds":1286,"longestWait":34,"contacts":0,"at":[4472,8453],"cue":"Arrived","hit":""}
+{"key":"25-2","result":"arrived","metres":6770,"of":6771,"seconds":1119,"longestWait":37,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"5-9","result":"arrived","metres":12683,"of":12684,"seconds":1900,"longestWait":39,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"9-5","result":"arrived","metres":18956,"of":18957,"seconds":2507,"longestWait":36,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"11-3","result":"arrived","metres":15228,"of":15230,"seconds":2308,"longestWait":39,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"15-1","result":"arrived","metres":12354,"of":12356,"seconds":1981,"longestWait":40,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"18-6","result":"arrived","metres":4227,"of":4228,"seconds":567,"longestWait":38,"contacts":0,"at":[4472,8455],"cue":"Arrived","hit":""}
+{"key":"21-2","result":"arrived","metres":11383,"of":11385,"seconds":2032,"longestWait":39,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"24-9","result":"arrived","metres":10751,"of":10752,"seconds":1410,"longestWait":37,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"5-5","result":"arrived","metres":16481,"of":16483,"seconds":2857,"longestWait":37,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"9-11","result":"arrived","metres":13565,"of":13567,"seconds":1880,"longestWait":37,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"0-4","result":"arrived","metres":9947,"of":9948,"seconds":1858,"longestWait":39,"contacts":0,"at":[6777,3192],"cue":"Arrived","hit":""}
+{"key":"12-10","result":"arrived","metres":8344,"of":8345,"seconds":1190,"longestWait":35,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"15-7","result":"arrived","metres":12938,"of":12940,"seconds":1877,"longestWait":37,"contacts":0,"at":[4764,5061],"cue":"Arrived","hit":""}
+{"key":"19-3","result":"arrived","metres":8839,"of":8840,"seconds":1216,"longestWait":36,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"22-1","result":"arrived","metres":17017,"of":17019,"seconds":2681,"longestWait":39,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"25-6","result":"arrived","metres":9173,"of":9174,"seconds":1275,"longestWait":38,"contacts":0,"at":[4472,8455],"cue":"Arrived","hit":""}
+{"key":"6-2","result":"arrived","metres":25070,"of":25071,"seconds":2343,"longestWait":33,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"9-9","result":"arrived","metres":14574,"of":14575,"seconds":2250,"longestWait":39,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"0-8","result":"arrived","metres":4449,"of":4449,"seconds":706,"longestWait":37,"contacts":0,"at":[2895,951],"cue":"Arrived","hit":""}
+{"key":"12-4","result":"arrived","metres":2551,"of":2552,"seconds":458,"longestWait":33,"contacts":0,"at":[6777,3192],"cue":"Arrived","hit":""}
+{"key":"16-10","result":"arrived","metres":28519,"of":28520,"seconds":2310,"longestWait":38,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"19-7","result":"arrived","metres":15124,"of":15125,"seconds":2017,"longestWait":37,"contacts":0,"at":[4763,5061],"cue":"Arrived","hit":""}
+{"key":"22-3","result":"arrived","metres":17449,"of":17451,"seconds":2734,"longestWait":38,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"3-1","result":"arrived","metres":12323,"of":12324,"seconds":1421,"longestWait":33,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"6-6","result":"arrived","metres":11458,"of":11458,"seconds":1777,"longestWait":37,"contacts":0,"at":[4472,8453],"cue":"Arrived","hit":""}
+{"key":"1-11","result":"arrived","metres":21500,"of":21501,"seconds":3214,"longestWait":67,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"12-8","result":"arrived","metres":7690,"of":7692,"seconds":1300,"longestWait":38,"contacts":0,"at":[2896,953],"cue":"Arrived","hit":""}
+{"key":"16-4","result":"arrived","metres":17339,"of":17341,"seconds":2558,"longestWait":37,"contacts":0,"at":[6776,3192],"cue":"Arrived","hit":""}
+{"key":"2-10","result":"arrived","metres":11352,"of":11353,"seconds":1540,"longestWait":38,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"22-7","result":"arrived","metres":11516,"of":11518,"seconds":1597,"longestWait":37,"contacts":0,"at":[4763,5061],"cue":"Arrived","hit":""}
+{"key":"3-3","result":"arrived","metres":13239,"of":13240,"seconds":1691,"longestWait":36,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"7-1","result":"arrived","metres":9341,"of":9342,"seconds":1113,"longestWait":38,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"1-5","result":"collision","metres":20008,"of":22039,"seconds":2598,"longestWait":39,"contacts":1,"at":[6884,5297],"cue":"Blocked · steer around","hit":"street car (ahead -1.6, right 2.3, turned 311°, its speed 16.4, mine 12.6, id 7807)"}
+{"key":"13-11","result":"arrived","metres":8697,"of":8698,"seconds":1385,"longestWait":74,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"16-8","result":"arrived","metres":11858,"of":11863,"seconds":1405,"longestWait":31,"contacts":0,"at":[2897,949],"cue":"Arrived","hit":""}
+{"key":"2-4","result":"arrived","metres":5783,"of":5784,"seconds":948,"longestWait":38,"contacts":0,"at":[6777,3192],"cue":"Arrived","hit":""}
+{"key":"23-10","result":"arrived","metres":29009,"of":29010,"seconds":2940,"longestWait":37,"contacts":1,"at":[13326,5555],"cue":"Arrived","hit":"street car (ahead -3.3, right 3.6, turned 342°, its speed 0.7, mine 5.6, id 5730)"}
+{"key":"3-7","result":"arrived","metres":9223,"of":9225,"seconds":1457,"longestWait":49,"contacts":0,"at":[4764,5061],"cue":"Arrived","hit":""}
+{"key":"7-3","result":"arrived","metres":10520,"of":10522,"seconds":1328,"longestWait":38,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"1-9","result":"arrived","metres":17778,"of":17780,"seconds":2530,"longestWait":38,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"13-5","result":"arrived","metres":12074,"of":12075,"seconds":2017,"longestWait":39,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"17-11","result":"arrived","metres":17209,"of":17211,"seconds":2786,"longestWait":66,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"2-8","result":"arrived","metres":6841,"of":6842,"seconds":1090,"longestWait":38,"contacts":0,"at":[2896,953],"cue":"Arrived","hit":""}
+{"key":"23-4","result":"arrived","metres":23787,"of":23788,"seconds":2479,"longestWait":37,"contacts":0,"at":[6777,3192],"cue":"Arrived","hit":""}
+{"key":"4-10","result":"arrived","metres":28213,"of":28215,"seconds":4690,"longestWait":39,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"7-7","result":"arrived","metres":4820,"of":4822,"seconds":709,"longestWait":37,"contacts":0,"at":[4763,5061],"cue":"Arrived","hit":""}
+{"key":"10-2","result":"arrived","metres":12646,"of":12647,"seconds":1847,"longestWait":36,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"13-9","result":"arrived","metres":4976,"of":4977,"seconds":710,"longestWait":38,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"17-5","result":"arrived","metres":16495,"of":16496,"seconds":2157,"longestWait":39,"contacts":1,"at":[7079,6933],"cue":"Arrived","hit":"street car (ahead 2.9, right 3.2, turned -92°, its speed 0.1, mine 4.2, id 6728)"}
+{"key":"20-11","result":"arrived","metres":15368,"of":15369,"seconds":2365,"longestWait":74,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"23-8","result":"arrived","metres":17704,"of":17704,"seconds":2549,"longestWait":38,"contacts":0,"at":[2895,951],"cue":"Arrived","hit":""}
+{"key":"4-4","result":"arrived","metres":20614,"of":20615,"seconds":3609,"longestWait":38,"contacts":0,"at":[6776,3192],"cue":"Arrived","hit":""}
+{"key":"8-10","result":"arrived","metres":33078,"of":33080,"seconds":2730,"longestWait":36,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"10-6","result":"arrived","metres":23333,"of":23334,"seconds":2342,"longestWait":35,"contacts":0,"at":[4472,8455],"cue":"Arrived","hit":""}
+{"key":"14-2","result":"arrived","metres":8735,"of":8737,"seconds":1549,"longestWait":35,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"17-9","result":"arrived","metres":13488,"of":13489,"seconds":2040,"longestWait":38,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"20-5","result":"arrived","metres":16400,"of":16401,"seconds":1738,"longestWait":36,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"24-11","result":"collision","metres":6148,"of":8782,"seconds":783,"longestWait":37,"contacts":1,"at":[-4056,3097],"cue":"Blocked · steer around","hit":"street car (ahead -3.2, right 0.0, turned -1°, its speed 10.2, mine 8.0, id 5699)"}
+{"key":"4-8","result":"arrived","metres":15597,"of":15597,"seconds":2549,"longestWait":37,"contacts":0,"at":[2895,951],"cue":"Arrived","hit":""}
+{"key":"8-4","result":"arrived","metres":27856,"of":27857,"seconds":2418,"longestWait":36,"contacts":0,"at":[6776,3192],"cue":"Arrived","hit":""}
+{"key":"11-1","result":"arrived","metres":14346,"of":14347,"seconds":2193,"longestWait":44,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"14-6","result":"arrived","metres":8989,"of":8991,"seconds":1143,"longestWait":36,"contacts":0,"at":[4472,8455],"cue":"Arrived","hit":""}
+{"key":"18-2","result":"collision","metres":810,"of":11764,"seconds":149,"longestWait":30,"contacts":1,"at":[672,8222],"cue":"Blocked · steer around","hit":"street car (ahead -2.3, right -0.9, turned 24°, its speed 10.1, mine 9.2, id 5089)"}
+{"key":"20-9","result":"arrived","metres":11646,"of":11648,"seconds":1760,"longestWait":38,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"24-5","result":"arrived","metres":15969,"of":15970,"seconds":1877,"longestWait":39,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"5-11","result":"arrived","metres":16405,"of":16406,"seconds":2510,"longestWait":74,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"8-8","result":"stuck","metres":16481,"of":20405,"seconds":2162,"longestWait":240,"contacts":0,"at":[464,-176],"cue":"Traffic ahead","hit":""}
+{"key":"0-1","result":"arrived","metres":2894,"of":2896,"seconds":581,"longestWait":37,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"11-6","result":"arrived","metres":12445,"of":12446,"seconds":1749,"longestWait":39,"contacts":0,"at":[4471,8455],"cue":"Arrived","hit":""}
+{"key":"15-2","result":"arrived","metres":17749,"of":17750,"seconds":2723,"longestWait":40,"contacts":1,"at":[-4752,1948],"cue":"Arrived","hit":"street car (ahead 7.3, right 2.3, turned 8°, its speed 0.8, mine 6.0, id 5368)"}
+{"key":"18-9","result":"arrived","metres":8851,"of":8852,"seconds":950,"longestWait":38,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"21-5","result":"arrived","metres":6932,"of":6933,"seconds":897,"longestWait":36,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"25-11","result":"arrived","metres":5704,"of":5705,"seconds":886,"longestWait":38,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"5-8","result":"arrived","metres":10565,"of":10567,"seconds":1790,"longestWait":39,"contacts":0,"at":[2896,953],"cue":"Arrived","hit":""}
+{"key":"9-4","result":"arrived","metres":24134,"of":24135,"seconds":2488,"longestWait":38,"contacts":0,"at":[6776,3192],"cue":"Arrived","hit":""}
+{"key":"11-2","result":"arrived","metres":12339,"of":12340,"seconds":1604,"longestWait":36,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"14-9","result":"arrived","metres":3450,"of":3451,"seconds":500,"longestWait":35,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"18-5","result":"arrived","metres":6620,"of":6621,"seconds":1037,"longestWait":39,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"21-11","result":"arrived","metres":10317,"of":10319,"seconds":1657,"longestWait":38,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"24-8","result":"arrived","metres":14220,"of":14220,"seconds":1919,"longestWait":37,"contacts":0,"at":[2895,951],"cue":"Arrived","hit":""}
+{"key":"5-4","result":"arrived","metres":13188,"of":13189,"seconds":2348,"longestWait":37,"contacts":0,"at":[6776,3192],"cue":"Arrived","hit":""}
+{"key":"9-10","result":"collision","metres":6417,"of":25126,"seconds":1051,"longestWait":37,"contacts":1,"at":[-1520,10640],"cue":"Blocked · steer around","hit":"street car (ahead 7.8, right 1.0, turned -1°, its speed 9.3, mine 9.3, id 5902)"}
+{"key":"0-3","result":"arrived","metres":2632,"of":2634,"seconds":514,"longestWait":37,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"12-1","result":"arrived","metres":9903,"of":9905,"seconds":1673,"longestWait":39,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"15-6","result":"arrived","metres":15999,"of":16002,"seconds":2196,"longestWait":36,"contacts":0,"at":[4474,8453],"cue":"Arrived","hit":""}
+{"key":"19-2","result":"arrived","metres":2764,"of":2766,"seconds":348,"longestWait":32,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"21-9","result":"collision","metres":5860,"of":6099,"seconds":946,"longestWait":39,"contacts":1,"at":[255,1615],"cue":"Blocked · steer around","hit":"street car (ahead 4.8, right -1.2, turned -358°, its speed 7.5, mine 11.0, id 5640)"}
+{"key":"25-5","result":"arrived","metres":11450,"of":11452,"seconds":1737,"longestWait":39,"contacts":1,"at":[7079,6933],"cue":"Arrived","hit":"street car (ahead 3.7, right 2.3, turned 622°, its speed 0.1, mine 4.8, id 5578)"}
+{"key":"6-11","result":"arrived","metres":19600,"of":19601,"seconds":3266,"longestWait":39,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"9-8","result":"arrived","metres":18006,"of":18007,"seconds":2700,"longestWait":39,"contacts":0,"at":[2896,953],"cue":"Arrived","hit":""}
+{"key":"0-7","result":"arrived","metres":10011,"of":10012,"seconds":1387,"longestWait":37,"contacts":0,"at":[4763,5061],"cue":"Arrived","hit":""}
+{"key":"12-3","result":"collision","metres":9421,"of":10336,"seconds":1630,"longestWait":38,"contacts":1,"at":[1364,651],"cue":"Blocked · steer around","hit":"street car (ahead -2.1, right -0.8, turned 70°, its speed 0.0, mine 7.4, id 6024)"}
+{"key":"16-1","result":"arrived","metres":10308,"of":10309,"seconds":1281,"longestWait":54,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"19-6","result":"arrived","metres":15701,"of":15702,"seconds":2045,"longestWait":38,"contacts":0,"at":[4472,8455],"cue":"Arrived","hit":""}
+{"key":"22-2","result":"arrived","metres":25763,"of":25765,"seconds":2405,"longestWait":37,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"25-9","result":"arrived","metres":2625,"of":2627,"seconds":360,"longestWait":32,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"6-5","result":"arrived","metres":9331,"of":9333,"seconds":1387,"longestWait":37,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"1-10","result":"arrived","metres":23286,"of":23288,"seconds":3220,"longestWait":36,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"12-7","result":"arrived","metres":5117,"of":5118,"seconds":757,"longestWait":38,"contacts":2,"at":[4763,5061],"cue":"Arrived","hit":"street car (ahead -1.4, right 1.6, turned -49°, its speed 18.4, mine 0.0, id 5343)"}
+{"key":"16-3","result":"collision","metres":2572,"of":10047,"seconds":266,"longestWait":20,"contacts":1,"at":[-4024,1291],"cue":"Blocked · steer around","hit":"street car (ahead 2.4, right 1.9, turned 3°, its speed 8.4, mine 7.3, id 5292)"}
+{"key":"2-1","result":"arrived","metres":9053,"of":9054,"seconds":1533,"longestWait":38,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"22-6","result":"arrived","metres":10604,"of":10604,"seconds":1567,"longestWait":38,"contacts":0,"at":[4472,8453],"cue":"Arrived","hit":""}
+{"key":"3-2","result":"arrived","metres":13885,"of":13887,"seconds":1563,"longestWait":34,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"6-9","result":"arrived","metres":15379,"of":15380,"seconds":2390,"longestWait":39,"contacts":0,"at":[71,1752],"cue":"Arrived","hit":""}
+{"key":"1-4","result":"arrived","metres":19032,"of":19033,"seconds":2628,"longestWait":36,"contacts":0,"at":[6776,3192],"cue":"Arrived","hit":""}
+{"key":"13-10","result":"arrived","metres":16889,"of":16890,"seconds":2380,"longestWait":37,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"16-7","result":"collision","metres":17687,"of":19301,"seconds":1460,"longestWait":38,"contacts":1,"at":[5003,3701],"cue":"Blocked · steer around","hit":"street car (ahead 2.7, right -1.5, turned -8°, its speed 13.2, mine 8.0, id 7592)"}
+{"key":"2-3","result":"arrived","metres":8171,"of":8173,"seconds":1328,"longestWait":38,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"23-1","result":"arrived","metres":15910,"of":15911,"seconds":2261,"longestWait":38,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"3-6","result":"arrived","metres":5498,"of":5499,"seconds":1012,"longestWait":37,"contacts":0,"at":[4472,8455],"cue":"Arrived","hit":""}
+{"key":"7-2","result":"arrived","metres":14286,"of":14287,"seconds":1955,"longestWait":38,"contacts":0,"at":[-4752,1948],"cue":"Arrived","hit":""}
+{"key":"1-8","result":"arrived","metres":15660,"of":15661,"seconds":2560,"longestWait":39,"contacts":0,"at":[2896,953],"cue":"Arrived","hit":""}
+{"key":"13-4","result":"arrived","metres":8805,"of":8806,"seconds":1578,"longestWait":39,"contacts":0,"at":[6777,3192],"cue":"Arrived","hit":""}
+{"key":"17-10","result":"arrived","metres":17743,"of":17744,"seconds":2450,"longestWait":37,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"2-7","result":"arrived","metres":7802,"of":7804,"seconds":897,"longestWait":32,"contacts":0,"at":[4763,5061],"cue":"Arrived","hit":""}
+{"key":"23-3","result":"arrived","metres":16781,"of":16782,"seconds":2388,"longestWait":39,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"4-1","result":"arrived","metres":13803,"of":13804,"seconds":2191,"longestWait":37,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"7-6","result":"arrived","metres":540,"of":540,"seconds":96,"longestWait":32,"contacts":0,"at":[4472,8453],"cue":"Arrived","hit":""}
+{"key":"10-11","result":"arrived","metres":15047,"of":15048,"seconds":2191,"longestWait":39,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"13-8","result":"arrived","metres":2976,"of":2976,"seconds":496,"longestWait":32,"contacts":0,"at":[2895,951],"cue":"Arrived","hit":""}
+{"key":"17-4","result":"arrived","metres":13489,"of":13490,"seconds":1849,"longestWait":39,"contacts":0,"at":[6777,3192],"cue":"Arrived","hit":""}
+{"key":"20-10","result":"arrived","metres":18527,"of":18529,"seconds":2450,"longestWait":35,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"23-7","result":"arrived","metres":19005,"of":19006,"seconds":2017,"longestWait":39,"contacts":0,"at":[4764,5061],"cue":"Arrived","hit":""}
+{"key":"4-3","result":"collision","metres":7262,"of":13837,"seconds":1341,"longestWait":38,"contacts":1,"at":[-2543,-1222],"cue":"Blocked · steer around","hit":"street car (ahead 4.3, right -1.7, turned -1°, its speed 6.5, mine 7.8, id 5742)"}
+{"key":"8-1","result":"arrived","metres":18850,"of":18852,"seconds":2233,"longestWait":35,"contacts":0,"at":[739,1461],"cue":"Arrived","hit":""}
+{"key":"10-5","result":"arrived","metres":25726,"of":25727,"seconds":2717,"longestWait":39,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"14-11","result":"arrived","metres":7670,"of":7671,"seconds":1311,"longestWait":38,"contacts":0,"at":[-3531,1540],"cue":"Arrived","hit":""}
+{"key":"17-8","result":"arrived","metres":11370,"of":11371,"seconds":1930,"longestWait":38,"contacts":0,"at":[2896,953],"cue":"Arrived","hit":""}
+{"key":"20-4","result":"arrived","metres":11360,"of":11361,"seconds":1438,"longestWait":36,"contacts":0,"at":[6776,3192],"cue":"Arrived","hit":""}
+{"key":"24-10","result":"arrived","metres":24823,"of":24825,"seconds":2030,"longestWait":37,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"4-7","result":"arrived","metres":20121,"of":20123,"seconds":3067,"longestWait":37,"contacts":0,"at":[4763,5061],"cue":"Arrived","hit":""}
+{"key":"8-3","result":"arrived","metres":18588,"of":18590,"seconds":2133,"longestWait":35,"contacts":0,"at":[2000,360],"cue":"Arrived","hit":""}
+{"key":"10-9","result":"arrived","metres":19576,"of":19578,"seconds":2110,"longestWait":37,"contacts":1,"at":[71,1752],"cue":"Arrived","hit":"?"}
+{"key":"14-5","result":"arrived","metres":9369,"of":9371,"seconds":1527,"longestWait":38,"contacts":0,"at":[7079,6933],"cue":"Arrived","hit":""}
+{"key":"18-11","result":"arrived","metres":11573,"of":11574,"seconds":1380,"longestWait":39,"contacts":1,"at":[-3531,1540],"cue":"Arrived","hit":"street car (ahead 3.6, right -0.1, turned -88°, its speed 0.1, mine 7.0, id 5634)"}
+{"key":"20-8","result":"arrived","metres":8968,"of":8970,"seconds":1090,"longestWait":36,"contacts":0,"at":[2896,953],"cue":"Arrived","hit":""}
+{"key":"24-4","result":"arrived","metres":19601,"of":19602,"seconds":1719,"longestWait":37,"contacts":0,"at":[6777,3192],"cue":"Arrived","hit":""}
+{"key":"5-10","result":"arrived","metres":21267,"of":21268,"seconds":2730,"longestWait":39,"contacts":0,"at":[13326,5555],"cue":"Arrived","hit":""}
+{"key":"8-7","result":"arrived","metres":23074,"of":23076,"seconds":1877,"longestWait":35,"contacts":0,"at":[4764,5061],"cue":"Arrived","hit":""}

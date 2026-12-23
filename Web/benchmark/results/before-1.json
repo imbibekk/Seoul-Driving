@@ -1,0 +1,41 @@
+{
+ "dist": "dist",
+ "options": {
+  "csp": "0",
+  "route": "0-11",
+  "drive": "90",
+  "shot": "before-1.jpg"
+ },
+ "errors": [
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "failed": [],
+ "readyMs": 23915,
+ "readyMB": 24.33,
+ "readyRequests": 71,
+ "settledMB": 24.33,
+ "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+ "fps": 34,
+ "p50": 31.1,
+ "p95": 41.1,
+ "p99": 44.1,
+ "worst": 107.6,
+ "over50": 13,
+ "over100": 1,
+ "lost": 4440,
+ "tilesCrossed": 1,
+ "busyMs": 0,
+ "notReadyMs": 0,
+ "longTasks": 2,
+ "longWorst": 88,
+ "metres": 49,
+ "route": "Gwanghwamun > Yonsei Main Gate",
+ "heapMB": 823,
+ "drawCalls": 1203,
+ "triangles": 24492041,
+ "geometries": 647,
+ "textures": 116,
+ "tiles": 12,
+ "heapAfterGcMB": 800,
+ "totalMB": 24.7
+}

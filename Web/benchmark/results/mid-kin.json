@@ -1,0 +1,127 @@
+{
+ "dist": "mid-raw",
+ "options": {
+  "route": "8-10",
+  "kin": "22",
+  "skip": "3000",
+  "drive": "120",
+  "settle": "12",
+  "prof": "mid.cpuprofile"
+ },
+ "errors": [],
+ "failed": [],
+ "readyMs": 8171,
+ "readyMB": 22.63,
+ "readyRequests": 114,
+ "settledMB": 42.36,
+ "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+ "fps": 43.2,
+ "p50": 22,
+ "p95": 30.1,
+ "p99": 42.4,
+ "worst": 457.9,
+ "over50": 25,
+ "over100": 12,
+ "lost": 3717,
+ "tilesCrossed": 4,
+ "busyMs": 4047,
+ "notReadyMs": 3645,
+ "big": [
+  [
+   196,
+   -10000,
+   1265,
+   false
+  ],
+  [
+   145,
+   -9996,
+   1268,
+   true
+  ],
+  [
+   179,
+   -9992,
+   1270,
+   true
+  ],
+  [
+   314,
+   -9986,
+   1275,
+   true
+  ],
+  [
+   297,
+   -9185,
+   2000,
+   false
+  ],
+  [
+   74,
+   -9176,
+   2009,
+   true
+  ],
+  [
+   267,
+   -9174,
+   2012,
+   true
+  ],
+  [
+   268,
+   -9168,
+   2018,
+   true
+  ],
+  [
+   303,
+   -9161,
+   2026,
+   true
+  ],
+  [
+   224,
+   -9000,
+   2189,
+   false
+  ],
+  [
+   279,
+   -8995,
+   2193,
+   true
+  ],
+  [
+   393,
+   -8989,
+   2198,
+   true
+  ],
+  [
+   90,
+   -8980,
+   2205,
+   true
+  ],
+  [
+   458,
+   -8979,
+   2207,
+   true
+  ]
+ ],
+ "longTasks": 17,
+ "longWorst": 354,
+ "metres": 5711,
+ "route": "Gangseo-gu > Olympic Park N2",
+ "heapMB": 651,
+ "drawCalls": 302,
+ "triangles": 8325751,
+ "geometries": 827,
+ "textures": 233,
+ "tiles": 12,
+ "heapAfterGcMB": 553,
+ "totalMB": 44.84
+}

@@ -45,19 +45,21 @@ export function atmosphere(altitude:number,c:Conditions|null):Atmosphere{
  const clouds=(c?.cloudCover??15)/100,weather=describeWeather(c?.weatherCode??0),pm=c?.pm25??12;
  const daylight=smooth(-6,12,altitude),low=1-smooth(0,28,altitude);
  const overcast=Math.max(clouds*clouds,weather.precipitation!=='none'?.85:0);
- const sunIntensity=Math.max(.14,2.6*smooth(-2,20,altitude)*(1-.78*overcast));
- const sunColor=daylight<.05?hex('#9db4ff'):mix(hex('#fff4d8'),hex('#ffae66'),low*(1-overcast*.6));
+ const sunIntensity=Math.max(.14,3.9*smooth(-2,20,altitude)*(1-.78*overcast));
+ const sunColor=daylight<.05?hex('#9db4ff'):mix(mix(hex('#fff4d8'),hex('#ffae66'),low*(1-overcast*.6)),hex('#e6eaee'),overcast*.85);
  // Fine dust and humidity give Seoul its characteristic yellow-grey horizon.
  const haze=smooth(10,90,pm),clearFog=hex('#b9cbd6'),dustFog=hex('#c8c2ae'),greyFog=hex('#a7adb1'),nightFog=hex('#1d2433'),duskFog=hex('#d6a682');
  let fog=mix(mix(clearFog,dustFog,haze),greyFog,overcast*.8);fog=mix(fog,duskFog,low*daylight*(1-overcast)*.7);// At night Seoul's sky glows from the city's lights, scattered more by fine dust.
  fog=mix(mix(nightFog,hex('#463b3a'),.35+.5*haze+.15*overcast),fog,daylight);
  const visibility=Math.max(600,c?.visibility??24000);
  const fogFar=Math.max(1800,Math.min(32000,visibility*1.1,36000/(1+pm/30)));
+ // Rain and snow veil the skyline well before the reported visibility limit.
+ const veil=weather.precipitation==='none'?1:1/(1+(weather.precipitation==='snow'?9:5)*(.35+Math.min(1,(c?.precipitation??.5)/3)));
  const wetness=weather.precipitation==='rain'?1:weather.precipitation==='snow'?.45:Math.min(1,(c?.precipitation??0)*2);
  const skyZenith=mix(mix(mix(hex('#4f86cc'),hex('#9fb0bd'),haze*.85),hex('#a2a8ad'),overcast),mix(hex('#121a28'),hex('#3b3134'),Math.min(.85,.25+.55*haze+.45*overcast)),1-daylight);// Night zenith: Seoul's skyglow — city light scattered by fine dust and cloud turns the sky a dull orange-grey, never black.
  // Lying snow: measured depth, or fresh accumulation while it snows below freezing.
  const snowCover=Math.min(1,Math.max((c?.snowDepth??0)/.04,weather.precipitation==='snow'&&(c?.temperature??5)<1?.45:0));
- return {snowCover,night:altitude<2,daylight,overcast,haze,skyZenith,sunIntensity,sunColor,ambient:.16+.22*daylight+.18*overcast*daylight,fogColor:fog,fogNear:fogFar*.18,fogFar,exposure:.8+.08*daylight+.1*overcast*daylight,turbidity:Math.min(12,2.5+pm/12+overcast*4),backgroundIntensity:.07+.73*daylight*(1-overcast*.45),environmentIntensity:.16+.49*daylight*(1-overcast*.35),wetness,precipitation:weather.precipitation,precipitationRate:weather.precipitation==='none'?0:Math.max(.25,Math.min(1,(c?.precipitation??.5)/3))};
+ return {snowCover,night:altitude<2,daylight,overcast,haze,skyZenith,sunIntensity,sunColor,ambient:.34+.66*daylight*(1-overcast*.7)+.18*overcast*daylight,fogColor:fog,fogNear:fogFar*veil*.18,fogFar:Math.max(1400,fogFar*veil),exposure:1.08-.2*daylight+.1*overcast*daylight,turbidity:Math.min(12,2.5+pm/12+overcast*4),backgroundIntensity:.07+.73*daylight*(1-overcast*.45),environmentIntensity:.16+.74*daylight*(1-overcast*.35),wetness,precipitation:weather.precipitation,precipitationRate:weather.precipitation==='none'?0:Math.max(.25,Math.min(1,(c?.precipitation??.5)/3))};
 }
 
 /** Current Seoul conditions, or null if offline / blocked. Two keyless requests with a short timeout. */

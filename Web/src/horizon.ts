@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {splitMesh} from './split-mesh';
 import {NATURAL_GROUND_HEAD,naturalGroundBody,addSeasonUniforms,finishNaturalGround} from './natural-ground';
 export type HorizonData={x0:number;z0:number;step:number;cols:number;rows:number;values:number[];baseline:number};
 /** Coarse terrain beyond the city limit, so the ring of mountains around the Seoul basin stands on the horizon.
@@ -13,4 +14,4 @@ export function makeHorizon(d:HorizonData,inner:number[]){const [ix0,iz0,ix1,iz1
  mat.onBeforeCompile=shader=>{addSeasonUniforms(shader);shader.vertexShader='varying vec3 vHorizonWorld;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvHorizonWorld=(modelMatrix*vec4(transformed,1.0)).xyz;');
   shader.fragmentShader='varying vec3 vHorizonWorld;\n'+NATURAL_GROUND_HEAD+'\n'+shader.fragmentShader.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+naturalGroundBody('vHorizonWorld',true));shader.fragmentShader=finishNaturalGround(shader.fragmentShader);};
  mat.customProgramCacheKey=()=>'horizon-natural';
- const mesh=new T.Mesh(g,mat);mesh.position.set(cx,0,cz);mesh.receiveShadow=false;mesh.renderOrder=-1;return mesh;}
+ const mesh=new T.Mesh(g,mat);mesh.position.set(cx,0,cz);mesh.receiveShadow=false;mesh.renderOrder=-1;return splitMesh(mesh,15000);}

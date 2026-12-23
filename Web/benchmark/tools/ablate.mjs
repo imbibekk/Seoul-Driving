@@ -1,0 +1,16 @@
+import {chromium} from 'playwright-core';import {serve} from '../../pipeline/serve.mjs';
+const [,,dist,x,z,yaw='0',q='quality=high&time=day']=process.argv,s=await serve(dist,0),b=await chromium.launch({channel:'chrome',headless:true,args:['--disable-frame-rate-limit','--disable-gpu-vsync']}),p=await b.newPage({viewport:{width:1440,height:900}});await p.route(/^https:/,r=>r.abort());
+p.on('crash',()=>console.log('CRASH'));p.on('framenavigated',f=>console.log('nav',f.url()));p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto(`http://127.0.0.1:${s.address().port}/?${q}`);await p.waitForFunction(()=>/\d{3}/.test(document.querySelector('#data-stats')?.textContent||''),null,{timeout:120000});await p.evaluate(()=>document.querySelector('#start').click());await p.evaluate(([x,z,y])=>window.seoulDebug.teleport(x,z,y),[+x,+z,+yaw]);await p.waitForTimeout(20000);
+const fps=()=>p.evaluate(()=>new Promise(r=>{let n=0,t=0;const f=()=>{const w=performance.now();if(!t)t=w;n++;w-t>3500?r(+((w-t)/n).toFixed(2)):requestAnimationFrame(f);};setTimeout(()=>requestAnimationFrame(f),500);}));
+const run=async(name,on,off)=>{await p.evaluate(`(()=>{${on}})()`);const v=await fps(),d=await p.evaluate(()=>{const d=JSON.parse([...document.querySelectorAll('canvas')].map(c=>c.dataset.state).find(Boolean));return [d.triangles,d.drawCalls];});console.log(name.padEnd(34),v,'ms',...d);await p.evaluate(`(()=>{${off}})()`);};
+await p.evaluate(()=>{const D=window.seoulDebug,R=D.rendering();window.A={R,hide:t=>{A.h=[];D.scene().traverse(m=>{if(m.isMesh&&m.visible&&t(m)){m.visible=false;A.h.push(m);}});},show:()=>A.h?.forEach(m=>m.visible=true),q:R.quality};});
+const none='0';await run('baseline',none,none);
+await run('no ambient occlusion','A.d=Object.getOwnPropertyDescriptor(A.R.ao,"enabled");Object.defineProperty(A.R.ao,"enabled",{get:()=>false,set(){},configurable:true})','delete A.R.ao.enabled;A.R.ao.enabled=true');
+await run('no bloom','Object.defineProperty(A.R.bloom,"enabled",{get:()=>false,set(){},configurable:true})','delete A.R.bloom.enabled;A.R.bloom.enabled=true');
+await run('no shadow passes','A.l=[];seoulDebug.scene().traverse(o=>{if(o.isLight&&o.castShadow){A.l.push([o,o.shadow.autoUpdate]);o.shadow.autoUpdate=false;}})','A.l.forEach(([o,v])=>o.shadow.autoUpdate=v)');
+await run('no msaa (2x less samples)','A.s=A.R.composer.renderTarget2.samples;A.R.composer.renderTarget2.samples=0;A.R.composer.renderTarget2.dispose()','A.R.composer.renderTarget2.samples=A.s;A.R.composer.renderTarget2.dispose()');
+const G=[['trees','m=>/^tree-|forest/.test(m.name)'],['forest far','m=>/forest/.test(m.name)'],['buildings walls','m=>/^\\(s, r\\)/.test(m.material.customProgramCacheKey?.()||"")'],['skyline','m=>m.isInstancedMesh&&m.count>50000'],['people','m=>/Citizen/.test(m.name)'],['cars','m=>/parked|Traffic|ambient/i.test(m.name)'],['everything','m=>true']];
+for(const [n,f] of G)await run('hide '+n,`A.hide(${f})`,'A.show()');
+await run('half resolution','A.R.composer.setPixelRatio(.5)','A.R.resize()');await run('baseline again',none,none);
+await b.close();s.close();

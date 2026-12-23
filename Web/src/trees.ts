@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {settleSnow} from './settled-snow';
 import {texture} from './materials';
 import {TREE_GRATE_WIDTH} from './tree-clearance';
 import {autumnTint,foliageMaterial,foliageBare} from './vegetation';
@@ -179,10 +180,10 @@ export function growTree(species:number,lod:Lod=0,variant=0):TreeModel{
 }
 
 // Shared local scans. Brown bark is an approximation for furrowed ginkgo and elm.
-const scan:Record<number,string>={0:'bark_brown_01',1:'bark_platanus',2:'japanese_zelkova_bark',3:'sakura_bark',9:'trident_maple_bark',10:'bark_brown_01'};
+const scan:Record<number,string>={0:'bark_brown_01',1:'bark_platanus',2:'japanese_zelkova_bark',3:'sakura_bark',4:'japanese_zelkova_bark',6:'trident_maple_bark',7:'japanese_zelkova_bark',8:'bark_brown_01',9:'trident_maple_bark',10:'bark_brown_01'};
 // Build bare shoots on demand from the same attachment points as summer sprays.
 const winterGeometry=new WeakMap<T.BufferGeometry,T.BufferGeometry>();
-const twigMaterial=new T.MeshStandardMaterial({color:'#665547',roughness:.98});
+const twigMaterial=settleSnow(new T.MeshStandardMaterial({color:'#665547',roughness:.98}),'branch');
 export function bareShoots(cards:T.BufferGeometry,lod:Lod){
  const cached=winterGeometry.get(cards);if(cached)return cached;
  const p=cards.getAttribute('position'),twigs=new Builder(),vertex=(i:number)=>new T.Vector3().fromBufferAttribute(p,i);
@@ -212,7 +213,7 @@ function needleMaterial(){if(needles)return needles;let map:T.Texture|undefined;
  if(typeof document!=='undefined'){const canvas=document.createElement('canvas');canvas.width=canvas.height=128;const c=canvas.getContext('2d')!,rnd=lcg(4242);c.lineCap='round';
   for(let i=0;i<34;i++){const cx=20+rnd()*88,cy=20+rnd()*88;for(let k=0;k<26;k++){const a=rnd()*Math.PI*2,l=6+rnd()*12;c.strokeStyle=`hsl(${95+rnd()*30} ${28+rnd()*18}% ${16+rnd()*16}%)`;c.lineWidth=1.3;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(a)*l,cy+Math.sin(a)*l);c.stroke();}}
   map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;}
- needles=new T.MeshStandardMaterial({alphaTest:.4,side:T.DoubleSide,alphaToCoverage:true,roughness:1,color:'#d8dccb'});if(map)needles.map=map;needles.userData.sharedFoliage=true;return needles;}
+ needles=new T.MeshStandardMaterial({alphaTest:.4,side:T.DoubleSide,alphaToCoverage:true,roughness:1,color:'#d8dccb'});if(map)needles.map=map;needles.userData.sharedFoliage=true;settleSnow(needles,'branch');return needles;}
 
 type SurfaceHeight=(x:number,z:number)=>number|undefined;
 /** Fit a thin grate to five points on the actual sidewalk. At a curb break or
@@ -257,7 +258,7 @@ function grateTexture(){
 const models=new Map<string,TreeModel>();
 export function treeModel(species:number,lod:Lod,variant=0){const key=`${species}:${lod}:${variant}`;let m=models.get(key);if(!m){m=growTree(species,lod,variant);models.set(key,m);}return m;}
 const woodMats=new Map<number,T.MeshStandardMaterial>();
-function woodMaterial(species:number){let m=woodMats.get(species);if(!m){m=new T.MeshStandardMaterial({roughness:.95});const asset=scan[species];
+function woodMaterial(species:number){let m=woodMats.get(species);if(!m){m=settleSnow(new T.MeshStandardMaterial({roughness:.95}),'branch');const asset=scan[species];
  if(asset&&typeof document!=='undefined'){
   m.map=texture(asset+'_diffuse',true);m.normalMap=texture(asset+'_nor_gl');m.normalScale.set(.55,.55);
  }else{m.map=barkTexture(species)??null;}woodMats.set(species,m);}return m;}
@@ -326,7 +327,7 @@ export class TreePool{
  }
  /** Cheap per-frame call: re-partitions level of detail after the player has moved 35 m. */
  focus(x:number,z:number){if(Math.hypot(x-this.fx,z-this.fz)<35)return;this.fx=x;this.fz=z;this.layout();}
- private mesh(species:number,lod:Lod,count:number,variant:number){const key=`${species}:${lod}:${variant}`;let entry=this.meshes.get(key);
+ private mesh(species:number,lod:Lod,count:number,variant:number,sector:number){const key=`${species}:${lod}:${variant}:${sector}`;let entry=this.meshes.get(key);
   const model=treeModel(species,lod,variant),bare=species!==5&&foliageBare();
   const geometry=bare?bareShoots(model.cards,lod):model.cards,material=bare?twigMaterial:cardMaterial(species);
   if(entry&&entry.wood.instanceMatrix.count>=count){entry.cards.geometry=geometry;entry.cards.material=material;return entry;}
@@ -343,12 +344,12 @@ export class TreePool{
    const species=HABITS[t.species]?t.species:6;
    const variant=species===2?treeHash(t.x,t.z)%zelkovaForms.length:
     [0,1,6,10].includes(species)?Math.abs(Math.round(t.x*17+t.z*3))%2:0;
-   const key=`${species}:${lod}:${variant}`;
+   const sector=lod===2&&this.shadows?Math.floor((Math.atan2(t.z-this.fz,t.x-this.fx)/Math.PI+1)*4)%8||0:0,key=`${species}:${lod}:${variant}:${sector}`;
    let list=buckets.get(key);if(!list)buckets.set(key,list=[]);list.push(t);
   }
   for(const [key,entry] of this.meshes)if(!buckets.has(key)){entry.wood.count=entry.cards.count=0;}
   const m=new T.Matrix4(),q=new T.Quaternion(),pos=new T.Vector3(),scale=new T.Vector3(),col=new T.Color();
-  for(const [key,list] of buckets){const [species,lod,variant]=key.split(':').map(Number) as [number,Lod,number],model=treeModel(species,0,variant),entry=this.mesh(species,lod,list.length,variant);
+  for(const [key,list] of buckets){const [species,lod,variant,sector]=key.split(':').map(Number) as [number,Lod,number,number],model=treeModel(species,0,variant),entry=this.mesh(species,lod,list.length,variant,sector);
    list.forEach((t,i)=>{const turn=treeHash(t.x,t.z)/4294967296;q.setFromAxisAngle(UP,turn*Math.PI*2);const sy=t.height/model.height,sxz=sy*Math.min(1.3,Math.max(.75,t.radius/(model.radius*sy)));
     pos.set(t.x,t.y-.1,t.z);scale.set(sxz,sy,sxz);m.compose(pos,q,scale);entry.wood.setMatrixAt(i,m);entry.cards.setMatrixAt(i,m);
     const vary=.88+.24*((turn*13)%1);col.copy(scan[species]?whiteBarkTint:BARK[species]??BARK[6]).multiplyScalar(vary);entry.wood.setColorAt(i,col);

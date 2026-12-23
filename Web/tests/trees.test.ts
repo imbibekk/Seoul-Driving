@@ -16,7 +16,8 @@ test('pool partitions trees by distance and scales them to their registered heig
  const scene=new T.Scene(),pool=new TreePool(scene);
  pool.set([{x:0,y:0,z:0,height:12,radius:3,species:0,pit:1},{x:300,y:0,z:0,height:9,radius:4,species:1,pit:0},{x:900,y:0,z:0,height:9,radius:4,species:1,pit:0}]);
  pool.focus(0,0);
- const count=(name:string)=>(scene.getObjectByName(name) as T.InstancedMesh|undefined)?.count??0;
+ // Far trees are split by direction, so one name can cover several meshes.
+ const count=(name:string)=>scene.children.filter(o=>o.name===name).reduce((n,o)=>n+(o as T.InstancedMesh).count,0);
  assert.equal(count('tree-wood-0-0'),1);assert.equal(count('tree-wood-1-1'),1);assert.equal(count('tree-wood-1-2'),1);assert.equal(count('tree-pits'),1);
  const box=new T.Box3();for(const name of ['tree-wood-0-0','tree-crown-0-0']){const mesh=scene.getObjectByName(name) as T.InstancedMesh,m=new T.Matrix4();mesh.getMatrixAt(0,m);box.union(new T.Box3().setFromBufferAttribute(mesh.geometry.getAttribute('position') as T.BufferAttribute).applyMatrix4(m));}
  assert.ok(Math.abs(box.max.y-12)<.6,`top at ${box.max.y.toFixed(1)} m`);

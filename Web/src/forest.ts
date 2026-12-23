@@ -24,33 +24,39 @@ function colorize(trunk:T.BufferGeometry,trunkColor:string,crown:T.BufferGeometr
 export const FOREST_NEAR=320,FOREST_NEAR_MAX=2500;
 export class ForestPool{
  private near:TreePool;private arrays:Float32Array[]=[];private fx=Infinity;private fz=Infinity;
- private meshes:[T.InstancedMesh|undefined,T.InstancedMesh|undefined]=[undefined,undefined];
+ private far=new Map<Float32Array,{meshes:(T.InstancedMesh|undefined)[];box:number[];cut:boolean}>();
+ private shapes=[pineGeometry(),broadleafGeometry()];
  private material=new T.MeshStandardMaterial({vertexColors:true,roughness:.95});
  private season='winter';
  constructor(private scene:T.Scene,month=new Date(Date.now()+9*3600000).getUTCMonth()+1){this.season=seasonFor(month);this.near=new TreePool(scene,120,false);}
  /** Re-partitions near and far hill trees after the player has moved 60 m. */
- focus(x:number,z:number){if(Math.hypot(x-this.fx,z-this.fz)<60)return;this.fx=x;this.fz=z;this.sync(this.arrays);}
- setMonth(month:number,arrays:Float32Array[]){const s=seasonFor(month);if(s===this.season)return;this.season=s;this.sync(arrays);}
- sync(arrays:Float32Array[]){this.arrays=arrays;
+ focus(x:number,z:number){if(Math.hypot(x-this.fx,z-this.fz)<60)return;this.fx=x;this.fz=z;this.layout();}
+ setMonth(month:number,arrays:Float32Array[]){const s=seasonFor(month);if(s===this.season)return;this.season=s;for(const a of [...this.far.keys()])this.drop(a);this.arrays=arrays;this.layout();}
+ private drop(a:Float32Array){for(const m of this.far.get(a)?.meshes??[])if(m){this.scene.remove(m);m.dispose();}this.far.delete(a);}
+ sync(arrays:Float32Array[]){if(arrays.length===this.arrays.length&&arrays.every(a=>this.far.has(a)))return;this.arrays=arrays;for(const a of [...this.far.keys()])if(!arrays.includes(a))this.drop(a);this.layout();}
+ private layout(){
   // Nearest hill trees become real species models: Korean red pine (5) and oak, drawn with the broadleaf habit (6).
-  const near:(TreeInstance&{d:number})[]=[],isNear=(a:Float32Array,i:number)=>Math.hypot(a[i]-this.fx,a[i+2]-this.fz)<FOREST_NEAR;
-  for(const a of arrays)for(let i=0;i<a.length;i+=5)if(isNear(a,i)){const h=a[i+3],kind=a[i+4];near.push({x:a[i],y:a[i+1]-.4,z:a[i+2],height:Math.max(4,h),radius:h*(kind?.42:.34),species:kind?6:5,pit:0,d:Math.hypot(a[i]-this.fx,a[i+2]-this.fz)});}
-  near.sort((a,b)=>a.d-b.d);const kept=near.slice(0,FOREST_NEAR_MAX),cut=kept.length?kept[kept.length-1].d:0;this.near.set(kept);
-  const skip=(a:Float32Array,i:number)=>isNear(a,i)&&Math.hypot(a[i]-this.fx,a[i+2]-this.fz)<=cut&&kept.length>0;
-  const counts=[0,0];for(const a of arrays)for(let i=0;i<a.length;i+=5)if(!skip(a,i))counts[a[i+4]]++;
+  const near:(TreeInstance&{d:number})[]=[],away=(a:Float32Array,i:number)=>Math.hypot(a[i]-this.fx,a[i+2]-this.fz);
+  const reaches=(b:number[])=>Math.hypot(Math.max(b[0]-this.fx,0,this.fx-b[2]),Math.max(b[1]-this.fz,0,this.fz-b[3]))<FOREST_NEAR;
+  const boxes=new Map<Float32Array,number[]>();for(const a of this.arrays){let b=this.far.get(a)?.box;if(!b){b=[Infinity,Infinity,-Infinity,-Infinity];for(let i=0;i<a.length;i+=5){b[0]=Math.min(b[0],a[i]);b[1]=Math.min(b[1],a[i+2]);b[2]=Math.max(b[2],a[i]);b[3]=Math.max(b[3],a[i+2]);}}boxes.set(a,b);}
+  for(const [a,b] of boxes)if(reaches(b))for(let i=0;i<a.length;i+=5){const d=away(a,i);if(d<FOREST_NEAR){const h=a[i+3],kind=a[i+4];near.push({x:a[i],y:a[i+1]-.4,z:a[i+2],height:Math.max(4,h),radius:h*(kind?.42:.34),species:kind?6:5,pit:0,d});}}
+  near.sort((a,b)=>a.d-b.d);const kept=near.slice(0,FOREST_NEAR_MAX),cut=kept.length?kept[kept.length-1].d:-1;this.near.set(kept);
+  for(const [a,b] of boxes){const close=reaches(b),old=this.far.get(a);if(old&&!old.cut&&!close)continue;this.fill(a,b,close?cut:-1,close);}
+ }
+ private fill(a:Float32Array,box:number[],cut:number,close:boolean){
+  const entry=this.far.get(a)??{meshes:[undefined,undefined],box,cut:close};entry.cut=close;this.far.set(a,entry);
   const matrix=new T.Matrix4(),q=new T.Quaternion(),pos=new T.Vector3(),scale=new T.Vector3(),color=new T.Color(),up=new T.Vector3(0,1,0);
   for(const kind of [0,1] as const){
-   let mesh=this.meshes[kind];const count=counts[kind];
-   if(!count){if(mesh)mesh.count=0;continue;}
-   if(!mesh||mesh.instanceMatrix.count<count){if(mesh){this.scene.remove(mesh);mesh.dispose();mesh.geometry.dispose();}
-    mesh=new T.InstancedMesh(kind?broadleafGeometry():pineGeometry(),this.material,2**Math.ceil(Math.log2(count)));mesh.castShadow=false;mesh.receiveShadow=true;mesh.userData.omitWetReflection=true;mesh.name=kind?'forest-broadleaf':'forest-pine';this.meshes[kind]=mesh;this.scene.add(mesh);}
+   let mesh=entry.meshes[kind];
+   if(!mesh){let total=0;for(let i=4;i<a.length;i+=5)if(a[i]===kind)total++;if(!total)continue;
+    mesh=new T.InstancedMesh(this.shapes[kind],this.material,total);mesh.castShadow=false;mesh.receiveShadow=true;mesh.userData.omitWetReflection=true;mesh.name=kind?'forest-broadleaf':'forest-pine';entry.meshes[kind]=mesh;this.scene.add(mesh);}
    const palette=kind?BROADLEAF[this.season]:PINE;let n=0;
-   for(const a of arrays)for(let i=0;i<a.length;i+=5){if(a[i+4]!==kind||skip(a,i))continue;const h=a[i+3],r=Math.abs(Math.sin(a[i]*.37+a[i+2]*.71));
+   for(let i=0;i<a.length;i+=5){if(a[i+4]!==kind||cut>=0&&Math.hypot(a[i]-this.fx,a[i+2]-this.fz)<=cut)continue;const h=a[i+3],r=Math.abs(Math.sin(a[i]*.37+a[i+2]*.71));
     // Trees sink slightly so crowns stay grounded on the 50 m terrain triangles.
     pos.set(a[i],a[i+1]-.4,a[i+2]);q.setFromAxisAngle(up,r*Math.PI*2);const w=h*(kind?1.05+r*.35:.9+r*.45);scale.set(w,h,w);
     mesh.setMatrixAt(n,matrix.compose(pos,q,scale));color.set(palette[Math.floor(r*997)%palette.length]).multiplyScalar(.85+.3*((r*31)%1));mesh.setColorAt(n,color);n++;}
-   mesh.count=n;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;mesh.computeBoundingSphere();
+   mesh.count=n;mesh.visible=n>0;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;mesh.computeBoundingSphere();
   }
  }
- dispose(){for(const m of this.meshes)if(m){this.scene.remove(m);m.dispose();m.geometry.dispose();}this.material.dispose();}
+ dispose(){for(const a of [...this.far.keys()])this.drop(a);for(const g of this.shapes)g.dispose();this.material.dispose();}
 }

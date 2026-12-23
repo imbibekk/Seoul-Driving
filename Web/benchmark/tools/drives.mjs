@@ -1,0 +1,8 @@
+// node drives.mjs <site> <minutes> <from-to>…: the autopilot drives whole routes in the real game, with traffic. Reports where each one ends or gets stuck.
+import {chromium} from 'playwright-core';import {serve} from '../../pipeline/serve.mjs';
+const [,,site,minutes,...routes]=process.argv,s=await serve(site,0);
+await Promise.all([0,1,2].map(async i=>{await new Promise(r=>setTimeout(r,i*12000));for(let r;r=routes.shift();){const b=await chromium.launch({channel:'chrome'}),p=await b.newPage({viewport:{width:480,height:320}}),errors=new Set();p.on('pageerror',e=>errors.add(e.message));
+ try{await p.goto(`http://127.0.0.1:${s.address().port}/?quality=balanced&time=day`);await p.waitForFunction(()=>/\d{3}/.test(document.querySelector('#data-stats')?.textContent||''),null,{timeout:120000});await p.evaluate(([a,z])=>window.SeoulAgent.start(a,z,true),r.split('-').map(Number));
+ let last=-1,still=0,longest=0,q;const end=Date.now()+minutes*60000;while(Date.now()<end){await p.waitForTimeout(5000);q=await p.evaluate(()=>({...window.SeoulAgent.status(),cue:document.querySelector('#route-cue').textContent}));if(q.arrived||!q.auto)break;if(q.progress-last<1)still+=5;else still=0;longest=Math.max(longest,still);last=q.progress;if(still>=150)break;}
+ console.log(r,q.arrived?'ARRIVED':!q.auto?'HANDED OVER':still>=150?'STUCK':'out of time',`${Math.round(q.progress)}/${Math.round(q.length)} m in ${Math.round(q.elapsed)} s, impacts ${q.impacts}, longest wait ${longest} s, off line ${q.maxOffset.toFixed(1)} m, at ${q.x.toFixed(0)},${q.z.toFixed(0)}, ${q.cue}`,[...errors]);
+ if(!q.arrived)await p.screenshot({path:`stuck-${r}.jpg`,type:'jpeg'});}catch(e){console.log(r,'FAILED',e.message.slice(0,200));}await b.close();}}));s.close();

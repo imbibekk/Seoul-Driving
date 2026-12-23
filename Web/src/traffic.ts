@@ -1,3 +1,4 @@
+import type {Municipal} from './municipal';
 import {inSlipCrossing} from './gwanghwamun-slip';
 import {BusSuspension} from './bus-suspension';
 import type {TrafficLane} from './pilot-lanes';
@@ -7,7 +8,7 @@ export type BusService={number:string;destination:string;via:string};
 export type CorridorRoute={id:string;name:string;points:number[][];speed:number;level:number;busStop?:{distance:number;markerDistance?:number;name:string;osmId?:number;featureId?:number;arsId?:string;service?:BusService;dwell:number}};
 export type CorridorData={version:number;routes:CorridorRoute[];edges:{id:string;start:string;end:string;way:number;name:string;level:number;lanes?:number;oneway?:boolean}[];nodes:Record<string,number[]>};
 export type Route=CorridorRoute&{length:number;distances:number[];sajik?:{entry:number;exit:number;phase:number;turn:boolean};junction?:{entry:number;exit:number};slip?:{bar:number;merge:number;through:string}};
-export type Agent={id:number;route:Route;distance:number;speed:number;active:boolean;wait:number;pose:Vehicle;bus:boolean;dwell:number;served:boolean;suspension?:BusSuspension;braking?:boolean;committed?:string;yieldTime?:number};
+export type Agent={id:number;route:Route;distance:number;speed:number;active:boolean;wait:number;pullingAway?:boolean;squeeze?:number;pose:Vehicle;bus:boolean;dwell:number;served:boolean;suspension?:BusSuspension;braking?:boolean;committed?:string;yieldTime?:number};
 export const SIGNALS=[{id:'jongno',x:20,z:420,radius:30},{id:'sajik',x:1,z:-129,radius:36}];
 export function signalState(time:number,phase:number,signal='jongno'):'green'|'amber'|'red'{const cycle=signal==='sajik'?78:52,t=((time%cycle)+cycle)%cycle;const start=phase*26;return t>=start&&t<start+20?'green':t>=start+20&&t<start+23?'amber':'red';}
 export function makeRoute(r:CorridorRoute):Route{let length=0;const distances=[0];for(let i=1;i<r.points.length;i++){length+=Math.hypot(r.points[i][0]-r.points[i-1][0],r.points[i][1]-r.points[i-1][1]);distances.push(length);}return {...r,length,distances};}
@@ -29,6 +30,10 @@ export function sample(route:Route,distance:number):Vehicle{
  return {x:p.x,z:p.z,yaw:Math.atan2(bx-ax,az-bz),speed:0};
 }
 export function vehicleCircles(p:Point&{yaw:number},bus=false):Circle[]{return (bus?[-3.6,-1.8,0,1.8,3.6]:[-1.4,0,1.4]).map(d=>({x:p.x+Math.sin(p.yaw)*d,z:p.z-Math.cos(p.yaw)*d,radius:bus?1.55:1.2}));}
+/** The body itself, 2 m wide, for contact with the player. The rounder hull above also holds the distance drivers like to keep. */
+export function bodyCircles(p:Point&{yaw:number},bus=false):Circle[]{return (bus?[-4.2,-2.1,0,2.1,4.2]:[-1.6,-.55,.55,1.6]).map(d=>({x:p.x+Math.sin(p.yaw)*d,z:p.z-Math.cos(p.yaw)*d,radius:bus?1.3:1}));}
+/** What a car moving at this speed can run into: nothing that has come up behind it. */
+export function inTheWay(p:Point&{yaw:number;speed:number},bodies:Circle[]){const s=Math.sign(p.speed)||0;return s?bodies.filter(o=>((o.x-p.x)*Math.sin(p.yaw)-(o.z-p.z)*Math.cos(p.yaw))*s>-1.6):bodies;}
 export function circlesOverlap(a:Circle[],b:Circle[],margin=0){return a.some(x=>b.some(y=>Math.hypot(x.x-y.x,x.z-y.z)<x.radius+y.radius+margin));}
 export function signalPhase(route:Route){return route.name==='세종대로'?0:1;}
 // These distances cover the same hull as vehicleCircles without allocating
@@ -46,8 +51,22 @@ function hits(p:Vehicle,bus:boolean,obstacles:Circle[],margin:number){
 }
 /** Small deterministic traffic simulation. All calls happen under the player's fixed-step gate. */
 export class Traffic {
+ municipal?:Municipal;
+ private speedCells=new Map<number,{x:number;z:number;yaw:number;index:number}>();
+ private pace(a:Agent){
+  if(!this.municipal)return Infinity;
+  const {x,z,yaw}=a.pose;
+  let cached=this.speedCells.get(a.id);
+  if(!cached||Math.abs(cached.yaw-yaw)>.15||(x-cached.x)**2+(z-cached.z)**2>12**2){
+   cached={x,z,yaw,index:this.municipal.match(x,z,Math.sin(yaw),-Math.cos(yaw))};
+   this.speedCells.set(a.id,cached);
+  }
+  return this.municipal.moving(cached.index);
+ }
  agents:Agent[]=[];time=0;sajikTime=0;recycled=0;routes:Route[];
  light(phase:number,signal:string){return signalState(signal==='sajik'?this.sajikTime:this.time,phase,signal);}
+ /** Takes over a car that reaches the end of its lane in view; false keeps it here. */
+ handover:(a:Agent)=>boolean=()=>false;
  private advanceSajikClock(dt:number){
   const boundary=(Math.floor(this.sajikTime/26)+1)*26,next=this.sajikTime+dt;
   // Extend all-red through the tail of a long turn. Each following approach
@@ -89,9 +108,9 @@ export class Traffic {
    }
   }
  }
- circles(except=-1){return this.agents.filter(a=>a.active&&a.id!==except).flatMap(a=>vehicleCircles(a.pose,a.bus));}
+ circles(except=-1,near?:Point){return this.agents.filter(a=>a.active&&a.id!==except&&(!near||(a.pose.x-near.x)**2+(a.pose.z-near.z)**2<65**2)).flatMap(a=>vehicleCircles(a.pose,a.bus));}
  clear(p:Point,radius:number){return !circlesOverlap([{...p,radius}],this.circles(),1);}
- tick(dt:number,external:Circle[],visible:(p:Point)=>boolean,ready:(p:Point)=>boolean){
+ tick(dt:number,external:Circle[],visible:(p:Point)=>boolean,ready:(p:Point)=>boolean,externalBodies=external){
   this.time+=dt;this.advanceSajikClock(dt);
   // Keep hulls in world-space cells. A driver sees updates made by earlier
   // vehicles in the same fixed step, including spawns and portal removals.
@@ -108,16 +127,28 @@ export class Traffic {
    return out;
   };
   for(const a of this.agents){
-   if(!a.active){const p=sample(a.route,8);if(!visible(p)&&ready(p)&&!hits(p,a.bus,nearby(p,18,a),.45)){a.active=true;a.distance=8;a.pose=p;a.speed=0;a.wait=0;a.served=false;a.dwell=0;if(a.bus)a.suspension=new BusSuspension();a.committed=undefined;a.yieldTime=0;record(a);}continue;}
+   if(!a.active){const p=sample(a.route,8);if(!visible(p)&&ready(p)&&!hits(p,a.bus,nearby(p,18,a),.45)){a.active=true;a.distance=8;a.pose=p;a.speed=0;a.wait=0;a.pullingAway=false;a.served=false;a.dwell=0;if(a.bus)a.suspension=new BusSuspension();a.committed=undefined;a.yieldTime=0;record(a);}continue;}
    const fromCell=cell(a.pose);let gap=Infinity,stopLimit=Infinity;
    // Follow the actual path around bends, rather than checking only the current heading.
    const look=Math.max(15,a.speed*a.speed/6+12);
    const nearSignal=SIGNALS.some(s=>Math.hypot(s.x-a.pose.x,s.z-a.pose.z)<look+s.radius+16);
    const obstacles=nearby(a.pose,look+(nearSignal?90:12),a);
+   // Only what lies within reach of the look-ahead can matter to it: the distance, half a bus and both radii.
+   const reachable=obstacles.filter(o=>{const reach=look+8+o.radius;return (o.x-a.pose.x)**2+(o.z-a.pose.z)**2<reach*reach;});
    // A following car can enter the courtesy buffer around a bus's tail on a
    // bend. Probe ahead so the leading bus can move away. Every 25 cm of
    // actual movement still checks the physical envelope.
-   for(let d=2;d<=look;d+=2){if(hits(sample(a.route,a.distance+d),a.bus,obstacles,.22)){gap=Math.max(0,d-2);break;}}
+   // Two vehicles that met side by side would wait for each other for ever. After a long stand they pass with a hand's width; the player always keeps the full margin.
+   if(a.wait>85)a.squeeze=8;else if(a.squeeze)a.squeeze=Math.max(0,a.squeeze-dt);
+   // Two parallel queues can overlap courtesy buffers while their bodies are clear.
+   // Once stopped side by side, let the leader pull away only along a clear swept path.
+   const release:boolean=(a.wait>3||!!a.pullingAway)&&hits(a.pose,a.bus,external,.23)&&!circlesOverlap(bodyCircles(a.pose,a.bus),externalBodies,.03);
+   // Keep checking body clearance until the buffers separate. Moving resets wait.
+   a.pullingAway=release;
+   const others=a.squeeze||release?reachable.filter(o=>!external.includes(o)):reachable,guests=a.squeeze?reachable.filter(o=>external.includes(o)):[];
+   const touching=(p:Vehicle,margin:number)=>release?
+    hits(p,a.bus,others,a.squeeze?-.55:margin)||circlesOverlap(bodyCircles(p,a.bus),externalBodies,.03):a.squeeze?hits(p,a.bus,others,-.55)||hits(p,a.bus,guests,margin):hits(p,a.bus,reachable,margin);
+   if(reachable.length)for(let d=2;d<=look;d+=2){if(touching(sample(a.route,a.distance+d),.22)){gap=Math.max(0,d-2);break;}}
    for(const signal of SIGNALS){
     let entry=-1,exit=-1;
     const measured=signal.id==='sajik'?a.route.sajik:a.route.junction;
@@ -190,9 +221,9 @@ export class Traffic {
     if(!a.served)gap=Math.min(gap,Math.max(0,stop.distance-a.distance+2));
    }
    const remaining=a.route.length-a.distance;
-   if(remaining<8&&!visible(a.pose)){a.active=false;a.speed=0;bins.get(fromCell)?.delete(a);this.recycled++;continue;}
+   if(remaining<8&&(!visible(a.pose)||this.handover(a))){a.active=false;a.speed=0;bins.get(fromCell)?.delete(a);this.recycled++;continue;}
    gap=Math.min(gap,Math.max(0,remaining-3));
-   let target=Math.min(a.route.speed,Math.sqrt(Math.max(0,2*3*(gap-2))));
+   let target=Math.min(a.route.speed,this.pace(a),Math.sqrt(Math.max(0,2*3*(gap-2))));
    if(!ready(sample(a.route,a.distance+Math.max(12,a.speed*2))))target=0;
    const curve=a.route.sajik;
    if(slip&&a.distance>slip.bar-20&&a.distance<slip.merge+5)target=Math.min(target,4.6);
@@ -200,12 +231,12 @@ export class Traffic {
    const previousSpeed=a.speed,previousYaw=a.pose.yaw;
    a.speed=Math.max(0,a.speed+Math.max(-6*dt,Math.min((a.bus?1.4:2.2)*dt,target-a.speed)));
    const move=Math.min(a.speed*dt,stopLimit,Math.max(0,gap-.2)),steps=Math.max(1,Math.ceil(move/.25));
-   for(let i=0;i<steps;i++){const next=sample(a.route,a.distance+move/steps);if(!ready(next)||hits(next,a.bus,obstacles,.05)){a.speed=0;break;}a.distance+=move/steps;a.pose=next;}
+   for(let i=0;i<steps;i++){const next=sample(a.route,a.distance+move/steps);if(!ready(next)||touching(next,.05)){a.speed=0;break;}a.distance+=move/steps;a.pose=next;}
    a.suspension?.step(dt,previousSpeed,a.speed,previousYaw,a.pose.yaw);
    a.braking=a.speed<.35||a.speed<previousSpeed-.45*dt;
    a.pose.speed=a.speed;a.wait=a.speed<.1?a.wait+dt:0;
    const inQueue=curve&&a.distance>=curve.entry-350&&a.distance<=curve.exit+6;
-   if(a.wait>104&&!inQueue&&!visible(a.pose)){a.active=false;a.speed=0;this.recycled++;}
+   if(a.wait>(inQueue?200:104)&&!visible(a.pose)){a.active=false;a.speed=0;this.recycled++;}
    if(!a.active||cell(a.pose)!==fromCell)bins.get(fromCell)?.delete(a);
    if(a.active)record(a);
   }

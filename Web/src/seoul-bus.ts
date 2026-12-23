@@ -4,7 +4,7 @@ import {serviceSigns} from './bus-signs';
 import type {BusService} from './traffic';
 import {buildBusCab,busHeaderSurface} from './bus-cab';
 import {carReflections} from './car-reflections';
-import {busHead,busFaceMaterial} from './bus-heads';
+import {busHead,busFaceMaterial,busDriver,busRiderMaterial} from './bus-heads';
 import {BUS_FLOOR_Y,BUS_SILL_X} from './bus-road';
 import {seatedRider} from './bus-passengers';
 import {worldStyle} from './world-style';
@@ -42,7 +42,7 @@ export function seoulBus(color:string,workingDoors=false,fleetNumber=0,separateW
  const rubber='#252b30', skirt=service?color:'#b9c1c3', alloy='#9ca3a7';
  function painted(geo:T.BufferGeometry,c:string,mat:T.Material){
   // The textured head meshes already share an indexed position/normal/UV layout.
-  if(mat===busFaceMaterial)return geo;
+  if(mat===busFaceMaterial||mat===busRiderMaterial)return geo;
   const g=geo.index?geo.toNonIndexed():geo;
   const n=g.getAttribute('position').count, rgb=new Float32Array(n*3),tint=new T.Color(c);
   for(let i=0;i<n;i++)tint.toArray(rgb,i*3);
@@ -219,10 +219,10 @@ export function seoulBus(color:string,workingDoors=false,fleetNumber=0,separateW
    box(1.245,BUS_FLOOR_Y-.033,(a+b)/2,.078,.065,b-a,'#c9ac58');
   }
  }
- let driverHead:T.Mesh|undefined;
+ let driverHead:T.Mesh|undefined,driverTurn:T.Mesh|undefined;
  if(workingDoors)bus.userData.setDoors=(amount:number)=>{
   const t=T.MathUtils.clamp(amount,0,1),open=t*t*(3-2*t);
-  if(driverHead)driverHead.rotation.y=-.48*open;
+  if(driverHead)driverHead.rotation.y=-.48*open;if(driverTurn)driverTurn.rotation.y=-.2*open;
   for(const {pivot,hinge,side,sliding} of leaves){
    if(sliding){pivot.position.x=1.243+.092*Math.min(1,open*5);pivot.position.z=hinge+side*.67*Math.max(0,(open-.2)/.8);}
    else pivot.rotation.y=side*open*1.45;
@@ -236,14 +236,21 @@ export function seoulBus(color:string,workingDoors=false,fleetNumber=0,separateW
  }
  const headParts:T.BufferGeometry[]=[];
  const neck=new T.Vector3(-.57,1.803,-4.042);
- const detailed=busHead((fleetNumber%2)*3);
+ const whole=busDriver();
+ if(whole)whole.scale(.93,.93,.93).translate(-.57,1.235,-4.05);
+ const detailed=whole?undefined:busHead((fleetNumber%2)*3);
+ if(whole&&!workingDoors)add(whole,'#ffffff',busRiderMaterial);
  if(detailed){
   if(workingDoors)headParts.push(painted(detailed,'#ffffff',busFaceMaterial));
   else add(detailed.translate(...neck.toArray()),'#ffffff',busFaceMaterial);
  }
- buildBusCab(add,color,windshield,lenses,detailed?null:workingDoors?(geo,c)=>{
+ buildBusCab(add,color,windshield,lenses,detailed||whole?null:workingDoors?(geo,c)=>{
   headParts.push(painted(geo.translate(-neck.x,-neck.y,-neck.z),c,solid));
- }:add);
+ }:add,!whole);
+ if(whole&&workingDoors){
+  // The driver looks over as people get on.
+  const mesh=new T.Mesh(whole.translate(.57,0,4.05),busRiderMaterial);mesh.name='Bus driver';mesh.position.set(-.57,0,-4.05);mesh.castShadow=mesh.receiveShadow=true;bus.add(mesh);driverTurn=mesh;
+ }
  if(headParts.length){
   const head=new T.Mesh(mergeGeometries(headParts),detailed?busFaceMaterial:solid);headParts.forEach(g=>g.dispose());
   head.name='Bus driver head';head.position.copy(neck);head.castShadow=head.receiveShadow=true;bus.add(head);

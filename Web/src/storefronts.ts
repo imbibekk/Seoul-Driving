@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {inflate} from './city-pack';
 // Real storefront names from OpenStreetMap (scripts/build_pois.py). Signs show the mapped business nearest to
 // each shopfront bay; unmapped bays keep generic category signs. Brand colours are approximations in text only.
 /** x, z, name, category, floor (1 street level, 2+ upper floors, -1 basement, 0 unknown; register 층정보). */
@@ -6,12 +7,13 @@ export type Poi=[number,number,string,string,number?];
 
 export class PoiStore{
  private tiles=new Map<string,Poi[]>();private pending=new Map<string,Promise<void>>();private index?:Promise<Set<string>>;revision=0;
- constructor(private base='./data/seoul-pois/'){}
- private available(){return this.index??=fetch(this.base+'index.json').then(r=>r.ok?r.json():[]).then((k:string[])=>new Set(k)).catch(()=>new Set<string>());}
+ constructor(private base='./data/pois/'){}
+ private async rows<R>(name:string):Promise<R>{const r=await fetch(this.base+name+'.bin');return r.ok?JSON.parse(new TextDecoder().decode(await inflate(await r.arrayBuffer()))):[] as R;}
+ private available(){return this.index??=this.rows<string[]>('index').then(k=>new Set(k)).catch(()=>new Set<string>());}
  /** Loads POI tiles within ~1 km; resolves true when new data arrived. */
  async ensure(x:number,z:number){const keys=await this.available();let added=false;const jobs:Promise<void>[]=[];
   for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){const key=`${Math.floor(x/1000)+dx}_${Math.floor(z/1000)+dz}`;if(!keys.has(key)||this.tiles.has(key))continue;
-   if(!this.pending.has(key))this.pending.set(key,fetch(this.base+key+'.json').then(r=>r.ok?r.json():[]).then((rows:Poi[])=>{this.tiles.set(key,rows);added=true;}).catch(()=>{this.tiles.set(key,[]);}).finally(()=>this.pending.delete(key)));
+   if(!this.pending.has(key))this.pending.set(key,this.rows<Poi[]>(key).then(rows=>{this.tiles.set(key,rows);added=true;}).catch(()=>{this.tiles.set(key,[]);}).finally(()=>this.pending.delete(key)));
    jobs.push(this.pending.get(key)!);}
   await Promise.all(jobs);if(added)this.revision++;
   for(const key of [...this.tiles.keys()]){const [i,j]=key.split('_').map(Number);if(Math.abs(i-Math.floor(x/1000))>2||Math.abs(j-Math.floor(z/1000))>2)this.tiles.delete(key);}

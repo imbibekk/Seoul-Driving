@@ -1,6 +1,7 @@
 import {slipIsland,slipOuterCurb,slipCrossing} from './gwanghwamun-slip';
 import {isGojongPart} from './gojong-layout';
 import {isMapoLandmark} from './mapo-landmarks';
+import {isNativeSite} from './native-sites';
 import * as T from 'three';
 import {jongnoCurbs,jongnoCrossings,overlapsJongno,surveyedWalkWidth} from './jongno-junction';
 import {sajikCurbs,sajikCrossingEnds,onSajikRoad} from './sajik-junction';
@@ -18,14 +19,15 @@ import type {Terrain} from './terrain';
 const metal=new T.MeshStandardMaterial({color:'#414649',roughness:.65,metalness:.6}),wood=new T.MeshStandardMaterial({color:'#72604d',roughness:.9}),paint=new T.MeshStandardMaterial({color:'#b8b7ae',roughness:.8}),yellow=new T.MeshStandardMaterial({color:'#bb9c4d',roughness:1});
 export type WalkSegment={ax:number;az:number;bx:number;bz:number;nx:number;nz:number;width:number;road:Road;distance:number};
 /** Clip each pavement piece against other carriageways and building footprints, including junction mouths. */
-export function walkSegments(roads:Road[],buildings:Building[],x:number,z:number,radius=280){
+export function walkSegments(roads:Road[],buildings:Building[],x:number,z:number,radius=280,includeShoulders=false){
  const index=new RoadIndex(roads,x,z,radius+50),bins=new Map<string,{ring:{x:number;z:number}[];minX:number;maxX:number;minZ:number;maxZ:number}[]>();
  for(const b of buildings){if(b.type==='construction')continue;const minX=Math.min(...b.ring.map(p=>p[0])),maxX=Math.max(...b.ring.map(p=>p[0])),minZ=Math.min(...b.ring.map(p=>p[1])),maxZ=Math.max(...b.ring.map(p=>p[1]));if(maxX<x-radius-20||minX>x+radius+20||maxZ<z-radius-20||minZ>z+radius+20)continue;const box={ring:b.ring.map(p=>({x:p[0],z:p[1]})),minX,maxX,minZ,maxZ};for(let xx=Math.floor(minX/32);xx<=Math.floor(maxX/32);xx++)for(let zz=Math.floor(minZ/32);zz<=Math.floor(maxZ/32);zz++){const key=`${xx}_${zz}`,bin=bins.get(key)||[];bin.push(box);bins.set(key,bin);}}
  const clear=(px:number,pz:number)=>!index.near(px,pz).some(s=>projectToRoad(px,pz,s).distance<s.road.width/2+.08)&&!(bins.get(`${Math.floor(px/32)}_${Math.floor(pz/32)}`)||[]).some(b=>px>=b.minX&&px<=b.maxX&&pz>=b.minZ&&pz<=b.maxZ&&inside({x:px,z:pz},b.ring));
  const result:WalkSegment[]=[],seen=new Set<string>();
- for(const road of roads){if(road.width<7||['footway','path','pedestrian','cycleway','steps','motorway','motorway_link'].includes(road.kind)||(road as Road&{bridge?:boolean}).bridge)continue;let distance=0;for(let i=1;i<road.points.length;i++){const [ax,az]=road.points[i-1],[bx,bz]=road.points[i],len=Math.hypot(bx-ax,bz-az);if(len<.1)continue;const ux=(bx-ax)/len,uz=(bz-az)/len;for(let d=0;d<len;d+=2){const end=Math.min(len,d+2),cx=ax+ux*(d+end)/2,cz=az+uz*(d+end)/2;if(Math.hypot(cx-x,cz-z)>radius)continue;
+ for(const road of roads){const shoulder=includeShoulders&&road.kind==='residential'&&road.width>=5.5&&road.width<7;
+ if(!shoulder&&road.width<7||['footway','path','pedestrian','cycleway','steps','motorway','motorway_link'].includes(road.kind)||(road as Road&{bridge?:boolean}).bridge)continue;let distance=0;for(let i=1;i<road.points.length;i++){const [ax,az]=road.points[i-1],[bx,bz]=road.points[i],len=Math.hypot(bx-ax,bz-az);if(len<.1)continue;const ux=(bx-ax)/len,uz=(bz-az)/len;for(let d=0;d<len;d+=2){const end=Math.min(len,d+2),cx=ax+ux*(d+end)/2,cz=az+uz*(d+end)/2;if(Math.hypot(cx-x,cz-z)>radius)continue;
  for(const side of [-1,1]){const nx=uz*side,nz=-ux*side,offset=road.width/2+.14,pax=ax+ux*d+nx*offset,paz=az+uz*d+nz*offset,pbx=ax+ux*end+nx*offset,pbz=az+uz*end+nz*offset,key=`${Math.round((pax+pbx)*2)}_${Math.round((paz+pbz)*2)}`;if(seen.has(key))continue;
- let width=road.width>15?4:2.4;while(width>=.8&&![[pax,paz],[pbx,pbz],[(pax+pbx)/2,(paz+pbz)/2]].every(([px,pz])=>[0,width/2,width].every(w=>clear(px+nx*w,pz+nz*w))))width-=.4;if(width<.8)continue;seen.add(key);result.push({ax:pax,az:paz,bx:pbx,bz:pbz,nx,nz,width,road,distance:distance+d});}}
+ let width=shoulder?1.65:road.width>15?4:2.4;while(width>=.8&&![[pax,paz],[pbx,pbz],[(pax+pbx)/2,(paz+pbz)/2]].every(([px,pz])=>[0,width/2,width].every(w=>clear(px+nx*w,pz+nz*w))))width-=.4;if(width<.8)continue;seen.add(key);result.push({ax:pax,az:paz,bx:pbx,bz:pbz,nx,nz,width,road,distance:distance+d});}}
  distance+=len;}}
  return result;
 }
@@ -60,7 +62,7 @@ export class Streetscape {
  constructor(private terrain:Terrain,scene:T.Scene){scene.add(this.group);}
  needsUpdate(x:number,z:number,revision:number){return this.revision!==revision||Math.hypot(x-this.lastX,z-this.lastZ)>60;}
  update(x:number,z:number,roads:Road[],buildings:Building[],revision:number){if(!this.needsUpdate(x,z,revision))return;const start=performance.now();this.lastX=x;this.lastZ=z;this.revision=revision;for(const o of [...this.group.children]){this.group.remove(o);if(o instanceof T.Mesh){if(o instanceof T.InstancedMesh)o.dispose();o.geometry.dispose();}}
- const segments=walkSegments(roads,buildings,x,z),tops:number[]=[],jongnoTops:number[]=[],kyoboTops:number[]=[],edges:number[]=[],batch=new Batch(),props=new Set<string>();
+ const segments=walkSegments(roads,buildings,x,z,280,true),shoulders:number[]=[],tops:number[]=[],jongnoTops:number[]=[],kyoboTops:number[]=[],edges:number[]=[],batch=new Batch(),props=new Set<string>();
  const drape=createDraper((x,z)=>this.terrain.height(x,z));
  const quad=(out:number[],a:number[],b:number[],c:number[],d:number[])=>{const lift=a[1]-this.terrain.height(a[0],a[2]);if([b,c,d].every(p=>Math.abs(p[1]-this.terrain.height(p[0],p[2])-lift)<.0001)){drape.append(out,[a[0],a[2]],[c[0],c[2]],[b[0],b[2]],lift);drape.append(out,[a[0],a[2]],[d[0],d[2]],[c[0],c[2]],lift);}else out.push(...a,...c,...b,...a,...d,...c);};
  // Pave the outside of the traced curbs. Lower their lip where a zebra meets the sidewalk.
@@ -119,7 +121,20 @@ export class Streetscape {
    }
   }
  }
- for(const s of segments){if(overlapsJongno((s.ax+s.bx)/2,(s.az+s.bz)/2,3.5)||onSajikRoad((s.ax+s.bx)/2,(s.az+s.bz)/2,3.5))continue;const {ax,az,bx,bz,nx,nz,width}=s,point=(px:number,pz:number,lift:number)=>[px,this.terrain.height(px,pz)+lift,pz],a=point(ax,az,.32),b=point(bx,bz,.32),c=point(bx+nx*width,bz+nz*width,.32),d=point(ax+nx*width,az+nz*width,.32);quad(tops,a,b,c,d);quad(edges,point(ax,az,.12),point(bx,bz,.12),b,a);const curbWidth=.16;quad(edges,a,b,point(bx+nx*curbWidth,bz+nz*curbWidth,.34),point(ax+nx*curbWidth,az+nz*curbWidth,.34));
+ for(const s of segments){if(overlapsJongno((s.ax+s.bx)/2,(s.az+s.bz)/2,3.5)||onSajikRoad((s.ax+s.bx)/2,(s.az+s.bz)/2,3.5))continue;const {ax,az,bx,bz,nx,nz,width}=s;
+ // A flush edge for narrow residential roads, clipped like paving. This is
+ // visual trim only, never a new sidewalk, pedestrian route or furniture site.
+ if(s.road.width<7){
+  const at=(x:number,z:number,w:number,lift:number)=>{
+   const px=x+nx*w,pz=z+nz*w;
+   return [px,this.terrain.height(px,pz)+lift,pz];
+  };
+  quad(shoulders,at(ax,az,-.14,.2),at(bx,bz,-.14,.2),at(bx,bz,width,.2),at(ax,az,width,.2));
+  quad(edges,at(ax,az,width-.14,.22),at(bx,bz,width-.14,.22),at(bx,bz,width,.22),at(ax,az,width,.22));
+  quad(edges,at(ax,az,width,.22),at(bx,bz,width,.22),at(bx,bz,width,0),at(ax,az,width,0));
+  continue;
+ }
+ const point=(px:number,pz:number,lift:number)=>[px,this.terrain.height(px,pz)+lift,pz],a=point(ax,az,.32),b=point(bx,bz,.32),c=point(bx+nx*width,bz+nz*width,.32),d=point(ax+nx*width,az+nz*width,.32);quad(tops,a,b,c,d);quad(edges,point(ax,az,.12),point(bx,bz,.12),b,a);const curbWidth=.16;quad(edges,a,b,point(bx+nx*curbWidth,bz+nz*curbWidth,.34),point(ax+nx*curbWidth,az+nz*curbWidth,.34));
  const ux=(bx-ax)/Math.hypot(bx-ax,bz-az),uz=(bz-az)/Math.hypot(bx-ax,bz-az),yaw=-Math.atan2(uz,ux),cx=(ax+bx)/2,cz=(az+bz)/2;
  // Dark expansion joints and recessed storm drains use measured metre-scale geometry.
  if(Math.floor(s.distance)%8===0)batch.box(cx+nx*.08,this.terrain.height(cx,cz)+.342,cz+nz*.08,.025,.006,.16,metal,yaw);
@@ -137,7 +152,7 @@ export class Streetscape {
  const frontageBins=new Map<string,{id:number;ring:{x:number;z:number}[]}[]>();
  for(const b of buildings){if(b.type==='construction')continue;const xs=b.ring.map(p=>p[0]),zs=b.ring.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minZ=Math.min(...zs),maxZ=Math.max(...zs);if(maxX<x-260||minX>x+260||maxZ<z-260||minZ>z+260)continue;const item={id:b.id,ring:b.ring.map(p=>({x:p[0],z:p[1]}))};for(let xx=Math.floor(minX/32);xx<=Math.floor(maxX/32);xx++)for(let zz=Math.floor(minZ/32);zz<=Math.floor(maxZ/32);zz++){const key=`${xx}_${zz}`,bin=frontageBins.get(key)||[];bin.push(item);frontageBins.set(key,bin);}}
 
- for(const building of buildings){if(isGojongPart(building.id)||isMapoLandmark(building.id)||building.type==='construction'||building.palace||!building.name||building.ring.every(p=>Math.hypot(p[0]-x,p[1]-z)>200))continue;
+ for(const building of buildings){if(isGojongPart(building.id)||isMapoLandmark(building.id)||isNativeSite(building.id)||building.type==='construction'||building.palace||!building.name||building.ring.every(p=>Math.hypot(p[0]-x,p[1]-z)>200))continue;
   const entrance=building.id===KYOBO_ID?kyoboEntrance(building):undefined;
   const ring=building.ring,area=ring.reduce((sum,p,i)=>sum+p[0]*ring[(i+1)%ring.length][1]-ring[(i+1)%ring.length][0]*p[1],0),side=area>0?1:-1;
   for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length],len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(len<8)continue;const ux=(b[0]-a[0])/len,uz=(b[1]-a[1])/len,nx=uz*side,nz=-ux*side,mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2;
@@ -151,6 +166,6 @@ export class Streetscape {
  if(Math.abs(x+12)<330&&Math.abs(z-483)<320)this.group.add(jongnoDrain((px,pz)=>this.terrain.height(px,pz)));
  this.walkingTiles.clear();this.cacheWalkingSurface(tops);this.cacheWalkingSurface(jongnoTops);this.cacheWalkingSurface(kyoboTops);
  const add=(values:number[],mat:T.Material)=>{if(!values.length)return;const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(values,3));const uv:number[]=[];for(let i=0;i<values.length;i+=3)uv.push(values[i]/2,values[i+2]/2);g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();const mesh=new T.Mesh(g,mat);mesh.receiveShadow=true;this.group.add(mesh);};
- paving??=styleMaterial(pavementMaterial(),{surface:true,snowy:true});curb??=styleMaterial(masonry('concrete_wall_006','#bdbeb8',1.5),{surface:true,snowy:true});paving.side=curb.side=T.DoubleSide;add(tops,paving);if(kyoboStone)add(kyoboTops,kyoboStone);if(jongnoTops.length){jongnoStone??=styleMaterial(jongnoPavers(),{surface:true,snowy:true});jongnoStone.side=T.DoubleSide;add(jongnoTops,jongnoStone);}add(edges,curb);batch.flush(this.group);this.buildMs=+(performance.now()-start).toFixed(2);
+ paving??=styleMaterial(pavementMaterial(),{surface:true,snowy:true});curb??=styleMaterial(masonry('concrete_wall_006','#bdbeb8',1.5),{surface:true,snowy:true});paving.side=curb.side=T.DoubleSide;add(tops,paving);add(shoulders,paving);if(kyoboStone)add(kyoboTops,kyoboStone);if(jongnoTops.length){jongnoStone??=styleMaterial(jongnoPavers(),{surface:true,snowy:true});jongnoStone.side=T.DoubleSide;add(jongnoTops,jongnoStone);}add(edges,curb);batch.flush(this.group);this.buildMs=+(performance.now()-start).toFixed(2);
  }
 }

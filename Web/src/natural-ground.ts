@@ -1,3 +1,4 @@
+import {lyingSnowGLSL} from './lying-snow';
 import * as T from 'three';
 import {worldStyle} from './world-style';
 // Seoul is ringed by granite mountains (Bukhansan, Bugaksan, Inwangsan, Namsan, Gwanaksan) whose cover is
@@ -16,7 +17,7 @@ export const groundSeason={snow:{value:0},pine:{value:new T.Color()},broad:{valu
 export function setSeason(month:number){const s=SEASONS[seasonFor(month)];groundSeason.pine.value.set(s.pine);groundSeason.broad.value.set(s.broad);groundSeason.grass.value.set(s.grass);groundSeason.rock.value.set(s.rock);}
 setSeason(new Date(Date.now()+9*3600000).getUTCMonth()+1);
 
-export const NATURAL_GROUND_HEAD=`uniform vec3 uPine,uBroad,uGrass,uRock;uniform float uSnow,uNgNight;float ngNightWater=0.;vec3 ngGlints=vec3(0.);
+export const NATURAL_GROUND_HEAD=lyingSnowGLSL+`uniform vec3 uPine,uBroad,uGrass,uRock;uniform float uSnow,uNgNight;float ngNightWater=0.;vec3 ngGlints=vec3(0.);
 float ngHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float ngNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ngHash(i),ngHash(i+vec2(1,0)),f.x),mix(ngHash(i+vec2(0,1)),ngHash(i+vec2(1,1)),f.x),f.y);}
 float ngFbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*ngNoise(p);p=p*2.03+vec2(17.3,9.1);a*=.5;}return v;}`;
@@ -36,12 +37,17 @@ export function naturalGroundBody(world:string,distant=false){return `{
  vec3 ngTree=mix(uPine,uBroad,smoothstep(.36,.7,ngA))*(.5+.8*ngB)*(.66+.55*ngCanopy);
  float ngRock=smoothstep(.05,.16,ngSlope)*smoothstep(.5,.68,ngFbm(ngP*.025+7.)+ngSlope*.6)*smoothstep(40.,110.,${world}.y);
  ngTree=mix(ngTree,uRock*(.78+.35*ngB),ngRock);
- vec3 ngLawn=uGrass*(.85+.3*ngFbm(ngP*.2));
+ // Turf is never one green: mown and worn patches, drier tips, clover, and blades that dissolve before they shimmer.
+ float ngNear=1.-smoothstep(.12,.5,max(fwidth(ngP.x),fwidth(ngP.y))*4.),ngPatch=ngFbm(ngP*.07+21.),ngTuft=ngFbm(ngP*.9);
+ vec3 ngLawn=mix(uGrass,vec3(dot(uGrass,vec3(.299,.587,.114)))*vec3(1.12,1.,.62),.3+.45*smoothstep(.42,.7,ngPatch));
+ ngLawn*=(.5+.62*ngTuft+.2*ngPatch)*mix(1.,.72+.56*ngNoise(ngP*vec2(23.,17.)),ngNear);
+ ngLawn=mix(ngLawn,ngLawn*vec3(.62,.8,.6),smoothstep(.56,.72,ngFbm(ngP*.31+4.))*.7);
  // Lawns take nearly all their colour from the season (the aerial photo is a summer image): straw-tan zoysia in winter.
  diffuseColor.rgb=mix(mix(ngC,ngLawn,ngGrass*.92),ngTree,ngWild);
  // Lying snow settles on level ground; forest canopy and steep granite stay patchy.
  float ngFlat=smoothstep(.8,.97,dot(normalize(normal),ngUp));
- diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.88,.92)*(.9+.1*ngB),(1.-ngWater)*uSnow*ngFlat*mix(.85,.55+.35*ngCanopy,ngWild)*smoothstep(.15,.45,ngFbm(ngP*.05)+uSnow*.5));
+ vec4 ngSnow=uSnow>.001?snowOver(ngP,.45*(1.-ngWild),uSnow):vec4(0.);
+ diffuseColor.rgb=mix(diffuseColor.rgb,ngSnow.rgb*(.94+.06*ngB),(1.-ngWater)*uSnow*ngFlat*mix(ngSnow.a,1.,ngWild)*mix(.85,.55+.35*ngCanopy,ngWild)*smoothstep(.15,.45,ngFbm(ngP*.05)+uSnow*.5));
  // The Han is a muted grey-green, silt-laden river: dark body colour, low roughness so the live sky and city reflect,
  // and wind ripples from two noise octaves perturbing the normal.
  if(ngWater>.01){vec2 ngQ=ngP*1.1;float ngE=.3;

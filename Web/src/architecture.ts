@@ -1,7 +1,10 @@
+import {isOpenRoof} from './canopies';
 import {isSungnyemunPart} from './sungnyemun-layout';
 import {buildingWindowPlan,type WindowPlan} from './window-lighting';
 import {isGojongPart} from './gojong-layout';
 import {isMapoLandmark} from './mapo-landmarks';
+import {isNativeSite} from './native-sites';
+import {inside} from './simulation';
 import {SEJONG_FACADE_IDS} from './sejong-facade';
 import {pilotFrontage,frontageFacesRoad,PILOT_PIER} from './pilot-frontage';
 import {KYOBO_ID} from './kyobo-facade';
@@ -13,7 +16,7 @@ import {facadeProfile} from './facade-profile';
 import {NumberAtlas,NameAtlas,blockNumber,complexLabel} from './apartment-numbers';
 import {replacementHeight} from './landmarks';
 import {buildingStyle,type Building,type Road} from './city';
-import {RoadIndex} from './road-index';
+import {RoadIndex,projectToRoad} from './road-index';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {masonry} from './materials';
 import type {Terrain} from './terrain';
@@ -24,8 +27,19 @@ const roof=new T.MeshStandardMaterial({color:'#526d60',roughness:.94});
 const canvasMat=new T.MeshStandardMaterial({color:'#ffffff',roughness:1});
 const wood=new T.MeshStandardMaterial({color:'#705542',roughness:.9});
 let palette:T.Material[]|undefined,signMaterial:T.MeshStandardMaterial|undefined,interiorMaterial:T.MeshStandardMaterial|undefined;
+/** Keep projecting canopies out of narrow streets, including the rear camera's sightline. */
+export function awningFits(index:RoadIndex,x:number,z:number,ux:number,uz:number,width:number){
+ for(const d of [-width*.5,0,width*.5]){
+  const px=x+ux*d,pz=z+uz*d;
+  for(const segment of index.near(px,pz)){
+   if(segment.road.bridge)continue;
+   if(projectToRoad(px,pz,segment).distance<segment.road.width*.5+.35)return false;
+  }
+ }
+ return true;
+}
 export function buildingSeed(id:number|string){let seed=0;for(const c of String(id))seed=(seed*31+c.charCodeAt(0))>>>0;return seed;}
-function materials(){return palette??= [trim,dark,glass,roof,masonry('brick_wall_001','#d0b6a5',3),masonry('concrete_wall_006','#d9dad6',3),masonry('concrete_wall_006','#b2aaa0',3),canvasMat,wood];}
+function materials(){return palette??= [trim,dark,glass,roof,masonry('brick_wall_001','#b57a62',1),masonry('concrete_wall_006','#d9dad6',3),masonry('concrete_wall_006','#b2aaa0',3),canvasMat,wood];}
 function shopSigns(){if(signMaterial)return signMaterial;const c=document.createElement('canvas');c.width=4096;c.height=512;const ctx=c.getContext('2d')!;const words=['서울 커피','우리 동네 마트','온누리 약국','김밥 · 분식','공인중개사','크린 세탁','서울 식당','헤어 살롱','베이커리','사진관','치과 의원','한식 백반','수제 버거','열린 문구','안경','꽃집','24시 편의점','돼지갈비','순대국','휴대폰 대리점','태권도장','네일 아트','반찬가게','정육점','떡볶이','한의원','PC방','노래연습장','부동산','세탁소','치킨 호프','과일 야채'],colors=['#292826','#306354','#e5e6da','#973f28','#e0d7bc','#334a61','#613d32','#353138'];words.forEach((word,i)=>{const x=i%8*512,y=Math.floor(i/8)*128;ctx.fillStyle=colors[i%8];ctx.fillRect(x,y,512,128);ctx.fillStyle=i%8===2?'#24764b':i%8===4?'#293b43':'#ece9de';ctx.font='bold 53px sans-serif';ctx.textAlign='center';ctx.fillText(word,x+256,y+68,466);ctx.font='17px sans-serif';ctx.fillText(['COFFEE & DESSERT','OPEN DAILY','건강한 하루','매일 정성껏'][i%4],x+256,y+105,400);ctx.fillStyle='#ffffff12';ctx.fillRect(x,y,512,4);ctx.fillStyle='#00000035';ctx.fillRect(x,y+120,512,8);});const texture=new T.CanvasTexture(c);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=16;signMaterial=new T.MeshStandardMaterial({map:texture,roughness:.7,side:T.DoubleSide,emissive:'#ffffff',emissiveMap:texture,emissiveIntensity:.12});signMaterial.userData.sign=true;return signMaterial;}
 let verticalMaterial:T.MeshStandardMaterial|undefined;
 /** Vertical lightbox signs (돌출간판) of Seoul's mixed-use streets: stacked Hangul on red, blue, white or yellow faces. Generic trades only. */
@@ -36,17 +50,20 @@ function verticalSigns(){if(verticalMaterial)return verticalMaterial;const c=doc
  VERTICAL_WORDS.forEach((word,i)=>{const x=i%VERTICAL_COLS*96,y=Math.floor(i/VERTICAL_COLS)*384,[bg,fg]=faces[(i*5)%faces.length];ctx.fillStyle=bg;ctx.fillRect(x+2,y+2,92,380);ctx.strokeStyle=fg;ctx.lineWidth=3;ctx.strokeRect(x+8,y+8,80,368);
   ctx.fillStyle=fg;const chars=[...word],size=Math.min(74,300/chars.length);ctx.font=`bold ${size}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';chars.forEach((ch,k)=>ctx.fillText(ch,x+48,y+192+(k-(chars.length-1)/2)*size*1.08,84));});
  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;verticalMaterial=new T.MeshStandardMaterial({map:t,roughness:.6,emissive:'#ffffff',emissiveMap:t,emissiveIntensity:.13,side:T.DoubleSide});verticalMaterial.userData.sign=true;return verticalMaterial;}
-function shopInteriors(){if(interiorMaterial)return interiorMaterial;const c=document.createElement('canvas');c.width=1024;c.height=512;const ctx=c.getContext('2d')!;for(let j=0;j<4;j++){const x=j*256;ctx.fillStyle=['#333330','#373938','#4a3d33','#323b3a'][j];ctx.fillRect(x,0,256,512);ctx.fillStyle='#9b9383';ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+256,0);ctx.lineTo(x+215,90);ctx.lineTo(x+40,90);ctx.closePath();ctx.fill();ctx.fillStyle='#59534a';ctx.beginPath();ctx.moveTo(x,512);ctx.lineTo(x+256,512);ctx.lineTo(x+215,380);ctx.lineTo(x+40,380);ctx.closePath();ctx.fill();ctx.fillStyle='#e8dbc0';for(let n=0;n<3;n++)ctx.fillRect(x+52+n*61,28,33,7);for(let row=0;row<4;row++){ctx.fillStyle='#85705b';ctx.fillRect(x+42,145+row*58,170,6);for(let k=0;k<10;k++){ctx.fillStyle=['#aea18a','#beb9a0','#74816e','#bc9f74','#8c6e56'][(k+row+j)%5];ctx.fillRect(x+46+k*16,124+row*58,10,21);}}if(j!==1){ctx.fillStyle=j===0?'#60584d':j===2?'#696358':'#5c625f';ctx.fillRect(x+41,91,175,264);if(j===0){ctx.fillStyle='#242b2b';ctx.fillRect(x+65,110,125,85);ctx.fillStyle='#d4cbb7';ctx.font='14px sans-serif';ctx.fillText('COFFEE',x+85,143);for(let k=0;k<4;k++)ctx.fillRect(x+78,156+k*7,90-k*8,2);ctx.fillStyle='#2f382e';ctx.beginPath();ctx.ellipse(x+190,287,20,32,0,0,Math.PI*2);ctx.fill();}else if(j===2){for(let k=0;k<3;k++){ctx.fillStyle='#e5dac5';ctx.fillRect(x+52+k*52,110,43,90);ctx.fillStyle='#9e6545';ctx.beginPath();ctx.arc(x+74+k*52,148,15,0,Math.PI*2);ctx.fill();ctx.fillStyle='#3b3530';ctx.fillRect(x+59+k*52,179,28,4);}}else{ctx.fillStyle='#9c9e91';for(let k=0;k<22;k++)ctx.fillRect(x+44,100+k*9,170,5);ctx.fillStyle='#3a3f3b';ctx.fillRect(x+100,280,54,65);}}ctx.fillStyle='#716757';ctx.fillRect(x+48,366,160,72);ctx.fillStyle='#b3a38b';ctx.fillRect(x+43,356,170,10);ctx.fillStyle='#202524';ctx.fillRect(x+158,333,31,23);const shade=ctx.createLinearGradient(x,0,x+256,0);shade.addColorStop(0,'#000000b0');shade.addColorStop(.25,'#00000000');shade.addColorStop(.75,'#00000000');shade.addColorStop(1,'#00000099');ctx.fillStyle=shade;ctx.fillRect(x,0,256,512);}const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;interiorMaterial=new T.MeshStandardMaterial({map,roughness:.7,emissiveMap:map,emissive:'#ffffff',emissiveIntensity:.28,side:T.DoubleSide});return interiorMaterial;}
+export function shopInteriors(){if(interiorMaterial)return interiorMaterial;const c=document.createElement('canvas');c.width=1024;c.height=512;const ctx=c.getContext('2d')!;for(let j=0;j<4;j++){const x=j*256;ctx.fillStyle=['#333330','#373938','#4a3d33','#323b3a'][j];ctx.fillRect(x,0,256,512);ctx.fillStyle='#9b9383';ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+256,0);ctx.lineTo(x+215,90);ctx.lineTo(x+40,90);ctx.closePath();ctx.fill();ctx.fillStyle='#59534a';ctx.beginPath();ctx.moveTo(x,512);ctx.lineTo(x+256,512);ctx.lineTo(x+215,380);ctx.lineTo(x+40,380);ctx.closePath();ctx.fill();ctx.fillStyle='#e8dbc0';for(let n=0;n<3;n++)ctx.fillRect(x+52+n*61,28,33,7);for(let row=0;row<4;row++){ctx.fillStyle='#85705b';ctx.fillRect(x+42,145+row*58,170,6);for(let k=0;k<10;k++){ctx.fillStyle=['#aea18a','#beb9a0','#74816e','#bc9f74','#8c6e56'][(k+row+j)%5];ctx.fillRect(x+46+k*16,124+row*58,10,21);}}if(j!==1){ctx.fillStyle=j===0?'#60584d':j===2?'#696358':'#5c625f';ctx.fillRect(x+41,91,175,264);if(j===0){ctx.fillStyle='#242b2b';ctx.fillRect(x+65,110,125,85);ctx.fillStyle='#d4cbb7';ctx.font='14px sans-serif';ctx.fillText('COFFEE',x+85,143);for(let k=0;k<4;k++)ctx.fillRect(x+78,156+k*7,90-k*8,2);ctx.fillStyle='#2f382e';ctx.beginPath();ctx.ellipse(x+190,287,20,32,0,0,Math.PI*2);ctx.fill();}else if(j===2){for(let k=0;k<3;k++){ctx.fillStyle='#e5dac5';ctx.fillRect(x+52+k*52,110,43,90);ctx.fillStyle='#9e6545';ctx.beginPath();ctx.arc(x+74+k*52,148,15,0,Math.PI*2);ctx.fill();ctx.fillStyle='#3b3530';ctx.fillRect(x+59+k*52,179,28,4);}}else{ctx.fillStyle='#9c9e91';for(let k=0;k<22;k++)ctx.fillRect(x+44,100+k*9,170,5);ctx.fillStyle='#3a3f3b';ctx.fillRect(x+100,280,54,65);}}ctx.fillStyle='#716757';ctx.fillRect(x+48,366,160,72);ctx.fillStyle='#b3a38b';ctx.fillRect(x+43,356,170,10);ctx.fillStyle='#202524';ctx.fillRect(x+158,333,31,23);const shade=ctx.createLinearGradient(x,0,x+256,0);shade.addColorStop(0,'#000000b0');shade.addColorStop(.25,'#00000000');shade.addColorStop(.75,'#00000000');shade.addColorStop(1,'#00000099');ctx.fillStyle=shade;ctx.fillRect(x,0,256,512);}const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;interiorMaterial=new T.MeshStandardMaterial({map,roughness:.7,emissiveMap:map,emissive:'#ffffff',emissiveIntensity:.28,side:T.DoubleSide});return interiorMaterial;}
 // Only nearby façades receive depth. Shared instancing keeps the city within a bounded draw-call budget.
 export class NearArchitecture {
  group=new T.Group();lastX=Infinity;lastZ=Infinity;revision=-1;buildMs=0;private builder:Generator<void>|undefined;
  needsUpdate(x:number,z:number,revision:number){return this.builder?(revision!==this.revision||Math.hypot(x-this.lastX,z-this.lastZ)>200):(revision!==this.revision||Math.hypot(x-this.lastX,z-this.lastZ)>=35);}
+ /** Lit shopfronts around the player: position on the pavement and the direction along the wall. */
+ shopLights:{x:number;z:number;yaw:number;w:number;tone:number}[]=[];
  constructor(private terrain:Terrain,private scene:T.Scene,private pois?:PoiStore){scene.add(this.group);}
  /** Korean shop signs are backlit: they glow strongly after dark. */
  setNight(night:boolean){const v=night?1.15:.13;for(const o of this.group.children){const m=(o as T.Mesh).material as T.MeshStandardMaterial|undefined;if(m&&(m.userData?.sign||m.userData?.realSigns)&&m.emissiveIntensity!==v)m.emissiveIntensity=v;}}
  update(x:number,z:number,buildings:Building[],roads:Road[],revision=0){if(!this.needsUpdate(x,z,revision))return;this.builder?.return(undefined);this.builder=this.build(x,z,buildings,roads,revision);this.buildMs=0;}
  get building(){return !!this.builder;}
- pump(){if(!this.builder)return;const start=performance.now();let done=false;do{done=!!this.builder.next().done;}while(!done&&performance.now()-start<3);this.buildMs=Math.max(this.buildMs,+(performance.now()-start).toFixed(2));if(done)this.builder=undefined;}
+ /** Builds for a few milliseconds per frame while driving; the loading screen can afford more. */
+ pump(budget=3){if(!this.builder)return;const start=performance.now();let done=false;do{done=!!this.builder.next().done;}while(!done&&performance.now()-start<budget);this.buildMs=Math.max(this.buildMs,+(performance.now()-start).toFixed(2));if(done)this.builder=undefined;}
  private *build(x:number,z:number,buildings:Building[],roads:Road[],revision:number):Generator<void>{
   const index=new RoadIndex(roads,x,z);this.lastX=x;this.lastZ=z;this.revision=revision;
 
@@ -54,12 +71,14 @@ export class NearArchitecture {
   const poiGrid=new Map<string,Poi[]>();if(this.pois)for(const p of this.pois.near(x,z,320)){const k=`${Math.floor(p[0]/20)}_${Math.floor(p[1]/20)}`;let list=poiGrid.get(k);if(!list)poiGrid.set(k,list=[]);list.push(p);}
   const usedPoi=new Set<string>(),signAtlas=new SignAtlas(),realSigns:T.BufferGeometry[]=[],numberAtlas=new NumberAtlas(),numbers:T.BufferGeometry[]=[],nameAtlas=new NameAtlas(),names:T.BufferGeometry[]=[];
   // Street-level bays take businesses registered on the ground floor (or unknown); upper floors take that floor's tenants.
+  // Native landmarks carry their own signs, so the businesses inside them are not offered to the neighbours.
+  for(const b of buildings)if(isNativeSite(b.id)&&b.ring.some(p=>Math.hypot(p[0]-x,p[1]-z)<330)){const ring=b.ring.map(p=>({x:p[0],z:p[1]}));for(const list of poiGrid.values())for(const p of list)if(inside({x:p[0],z:p[1]},ring))usedPoi.add(p[2]);}
   const pickPoi=(wx:number,wz:number,storey?:number,reach=40)=>{let best:Poi|undefined,bd=reach;const ci=Math.floor(wx/20),cj=Math.floor(wz/20);for(let i=ci-2;i<=ci+2;i++)for(let j=cj-2;j<=cj+2;j++)for(const p of poiGrid.get(`${i}_${j}`)||[]){if(usedPoi.has(p[2]))continue;const f=p[4]??0;if(storey===undefined?f>1:f!==storey)continue;const d=Math.hypot(p[0]-wx,p[1]-wz);if(d<bd){bd=d;best=p;}}if(best)usedPoi.add(best[2]);return best;};
   const leds:T.BufferGeometry[]=[],signs:T.BufferGeometry[]=[],verticals:T.BufferGeometry[]=[],interiors:T.BufferGeometry[]=[],mats=materials(),buckets:{matrix:T.Matrix4;color:T.Color}[][]=mats.map(()=>[]),q=new T.Quaternion();
   const glassPlans:number[]=[];let plan:WindowPlan;
   const box=(type:number,x:number,y:number,z:number,w:number,h:number,d:number,yaw=0,color='#ffffff')=>{if(w<=0||h<=0||d<=0||buckets[type].length>=26000)return;if(type===2)glassPlans.push(...plan);q.setFromAxisAngle(new T.Vector3(0,1,0),yaw);buckets[type].push({matrix:new T.Matrix4().compose(new T.Vector3(x,y,z),q,new T.Vector3(w,h,d)),color:new T.Color(color)});};
-  const seen=new Set<string>();const near=buildings.filter(b=>{const id=String(b.id);if(seen.has(id))return false;seen.add(id);return !isSungnyemunPart(b.id)&&!isGojongPart(b.id)&&!isMapoLandmark(b.id)&&b.id!==KYOBO_ID&&b.type!=='train_station'&&!DDP_IDS.has(String(b.id))&&!SEJONG_FACADE_IDS.has(b.id)&&!replacementHeight(id)&&!b.palace&&!isHanok(b)&&!['roof','bridge','carport','shelter','city_gate','construction'].includes(b.type)&&b.ring.some(p=>Math.hypot(p[0]-x,p[1]-z)<260);}).sort((a,b)=>Math.hypot(a.ring[0][0]-x,a.ring[0][1]-z)-Math.hypot(b.ring[0][0]-x,b.ring[0][1]-z)).slice(0,150);
-  const nextGroup=new T.Group();let installed=false,realMaterial:T.MeshStandardMaterial|undefined,numberMaterial:T.MeshStandardMaterial|undefined,nameMaterial:T.MeshStandardMaterial|undefined;try{
+  const seen=new Set<string>();const near=buildings.filter(b=>{const id=String(b.id);if(seen.has(id))return false;seen.add(id);return !isOpenRoof(b)&&!isSungnyemunPart(b.id)&&!isGojongPart(b.id)&&!isMapoLandmark(b.id)&&!isNativeSite(b.id)&&b.id!==KYOBO_ID&&b.type!=='train_station'&&!DDP_IDS.has(String(b.id))&&!SEJONG_FACADE_IDS.has(b.id)&&!replacementHeight(id)&&!b.palace&&!isHanok(b)&&!['roof','bridge','carport','shelter','city_gate','construction'].includes(b.type)&&b.ring.some(p=>Math.hypot(p[0]-x,p[1]-z)<260);}).sort((a,b)=>Math.hypot(a.ring[0][0]-x,a.ring[0][1]-z)-Math.hypot(b.ring[0][0]-x,b.ring[0][1]-z)).slice(0,150);
+  const shopLights:NearArchitecture['shopLights']=[],nextGroup=new T.Group();let installed=false,realMaterial:T.MeshStandardMaterial|undefined,numberMaterial:T.MeshStandardMaterial|undefined,nameMaterial:T.MeshStandardMaterial|undefined;try{
   for(const b of near){const base=Math.min(...b.ring.map(p=>this.terrain.height(p[0],p[1]))),top=Math.max(...b.ring.map(p=>this.terrain.height(p[0],p[1])))+b.height,h=top-base,profile=facadeProfile(b);plan=buildingWindowPlan(b,base,h,profile.floor);const fh=1/plan[2],floors=Math.round((h-.3)/fh),seed=buildingSeed(b.id),style=profile.family==='curtain'?4:buildingStyle(b)===4?2:buildingStyle(b),wall=profile.brickFace?4:profile.family==='stone-office'?6:5;
    // Painted block number on the two longest walls of a mapped apartment tower.
    const label=b.type==='apartments'&&h>=25?blockNumber(b.name):null,numberSlot=label?numberAtlas.slot(label):-1,lengths=b.ring.map((p,i)=>Math.hypot(b.ring[(i+1)%b.ring.length][0]-p[0],b.ring[(i+1)%b.ring.length][1]-p[1])),numberWalls=new Set(numberSlot>=0?(()=>{
@@ -83,6 +102,7 @@ export class NearArchitecture {
     if(ledWall(b,h,lengths,i,seed)){const w=Math.min(len*.7,22),hh=Math.min(h*.4,w*.6,14);plane(leds,len/2,Math.min(h-hh/2-1.5,Math.max(8+hh/2,h*.62)),.4,w,hh,seed%LED_COLS,LED_COLS,LED_ROWS,(seed>>3)%LED_ROWS);}
     if(numberPlane){numberPlane();numberPlane=undefined;}
     if(shops){
+     const spans=Math.max(1,Math.round(len/14));for(let k=0;k<spans;k++){const u=len*(k+.5)/spans;shopLights.push({x:a[0]+ux*u+nx*1.6,z:a[1]+uz*u+nz*1.6,yaw:Math.atan2(dx,-dz),w:len/spans,tone:(seed*7+i*3+k*5)%6});}
      // Opaque recessed display interiors with physical door frames and handles.
      local(1,len/2,1.8,.06,len,3.6,.1);
      for(let bay=0;bay<bays;bay++){const u=(bay+.5)*bw,id=(seed+bay+i)%16,generic=(seed*13+bay*7+i*3)%32,signW=bw-.28;
@@ -92,7 +112,7 @@ export class NearArchitecture {
       const poi=pickPoi(a[0]+ux*u,a[1]+uz*u),slot=poi?signAtlas.slot(poi):-1;
       const sign=(u2:number,y:number,out:number,w:number,hh:number)=>slot>=0?plane(realSigns,u2,y,out,w,hh,slot%SIGN_COLS,SIGN_COLS,SIGN_ROWS,Math.floor(slot/SIGN_COLS)):plane(signs,u2,y,out,w,hh,generic%8,8,4,Math.floor(generic/8));
       local(1,u,3.65,.34,signW,.85,.4);sign(u,3.65,.56,signW,.82);
-      if(h<35&&(seed+bay)%3!==0){const col=['#39584f','#713f34','#2f434f','#b0a18a'][id%4];local(7,u,3.05,.95,bw-.2,.12,1.65,col);local(7,u,2.91,1.73,bw-.2,.3,.08,col);for(const o of [-.42,.42])local(1,u+o*bw,2.98,.98,.035,.035,1.6);}
+      if(h<35&&(seed+bay)%3!==0&&awningFits(index,a[0]+ux*u+nx*1.78,a[1]+uz*u+nz*1.78,ux,uz,bw-.2)){const col=['#39584f','#713f34','#2f434f','#b0a18a'][id%4];local(7,u,3.05,.95,bw-.2,.12,1.65,col);local(7,u,2.91,1.73,bw-.2,.3,.08,col);for(const o of [-.42,.42])local(1,u+o*bw,2.98,.98,.035,.035,1.6);}
       if(bay===0&&h<35){local(0,u-bw*.4,5,.55,.7,1.55,.6);sign(u-bw*.4,5,.87,.66,1.45);}
      }
      // Upper-floor signboards: in Sinchon, Hongdae and Jongno photographs nearly every floor of a commercial building carries its own
@@ -124,10 +144,12 @@ export class NearArchitecture {
       local(wall,len/2,y0+fh*.12,.22,len,fh*.24,.4);local(wall,len/2,y0+fh*.92,.22,len,fh*.16,.4);
       for(let bay=0;bay<bays;bay++){const u=(bay+.5)*bw,ww=bw*(ribbon?.95:profile.window);
        for(const s of [-1,1])local(wall,u+s*(bw+ww)/4,wy,.22,(bw-ww)/2,fh*.6,.4);
-       local(2,u,wy,.075,ww,wh,.08,['#b4c0c7','#859398','#d1d1c2','#9faeb9'][(seed+floor*7+bay)%4]);
+       // A stable mix per bay avoids diagonal repeats on long elevations.
+       const pane=buildingSeed(b.id+'_'+i+'_'+floor+'_'+bay);
+       local(2,u,wy,.075,ww,wh,.08,['#b4c0c7','#859398','#d1d1c2','#9faeb9'][(pane^(pane>>>5)^(pane>>>11))&3]);
        for(const s of [-1,1]){local(0,u+s*ww/2,wy,.27,.075,wh+.12,.19);local(0,u,wy+s*wh/2,.27,ww+.12,.075,.19);}
        local(0,u,wy,.27,.065,wh,.19);local(0,u,wy-wh/2-.045,.3,ww+.16,.08,profile.family==='stone-office'?.22:.38);
-       if(profile.family!=='civic'&&Math.hypot(mx-x,mz-z)<85&&(seed+floor+bay)%4===0){for(let slat=0;slat<5;slat++)local(7,u,wy+wh/2-.12-slat*.11,.145,ww-.1,.065,.025,'#a69f8c');}
+       if(profile.family!=='civic'&&Math.hypot(mx-x,mz-z)<85&&(pane^(pane>>>4))%5===0){for(let slat=0;slat<5;slat++)local(7,u,wy+wh/2-.12-slat*.11,.145,ww-.1,.065,.025,'#a69f8c');}
        if(profile.family!=='civic'&&profile.family!=='stone-office'&&h<35&&floor<4&&(seed+floor+bay)%3===0){local(0,u+ww*.4,wy-wh/2-.47,.53,.85,.55,.6);local(1,u+ww*.4,wy-wh/2-.47,.85,.62,.39,.025);for(let l=0;l<5;l++)local(0,u+ww*.4,wy-wh/2-.62+l*.07,.87,.6,.025,.035);}
        if(b.type==='apartments'&&floor>0&&(tower||floor<7&&(seed+bay)%2===0)){local(0,u,wy-wh/2-.18,.7,ww+.3,.18,1.1);local(0,u,wy-wh/2+.55,1.2,ww+.25,.05,.05);for(let n=0;n<6;n++)local(0,u-ww/2+n*ww/5,wy-wh/2+.17,1.2,.035,.75,.035);}
       }
@@ -195,7 +217,7 @@ export class NearArchitecture {
   for(let i=0;i<mats.length;i++){if(!buckets[i].length)continue;const mesh=new T.InstancedMesh(new T.BoxGeometry(1,1,1),mats[i],buckets[i].length);if(i===2)mesh.geometry.setAttribute('windowPlan',new T.InstancedBufferAttribute(new Float32Array(glassPlans),3));
    nextGroup.add(mesh);for(let j=0;j<buckets[i].length;j++){const {matrix,color}=buckets[i][j];mesh.setMatrixAt(j,matrix);mesh.setColorAt(j,color);if(j%2000===1999)yield;}mesh.castShadow=mesh.receiveShadow=true;mesh.computeBoundingSphere();yield;}
   for(const o of [...this.group.children]){this.group.remove(o);if(o instanceof T.Mesh){if(o instanceof T.InstancedMesh)o.dispose();o.geometry.dispose();const m=o.material as T.MeshStandardMaterial;if(m.userData?.realSigns){m.map?.dispose();m.dispose();}}}
-  for(const child of [...nextGroup.children])this.group.add(child);installed=true;
+  for(const child of [...nextGroup.children])this.group.add(child);installed=true;this.shopLights=shopLights;
   }finally{for(const g of [...signs,...interiors,...realSigns,...numbers,...names])g.dispose();if(!installed){for(const o of nextGroup.children)if(o instanceof T.Mesh){if(o instanceof T.InstancedMesh)o.dispose();o.geometry.dispose();}if(realMaterial){realMaterial.map?.dispose();realMaterial.dispose();}if(numberMaterial){numberMaterial.map?.dispose();numberMaterial.dispose();}if(nameMaterial){nameMaterial.map?.dispose();nameMaterial.dispose();}}}
  }
 }

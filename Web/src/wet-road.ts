@@ -40,7 +40,9 @@ export class WetRoadReflection{
   const resized=w!==target.width||h!==target.height;
   const cut=this.eye.distanceToSquared(camera.position)>.04||this.direction.angleTo(camera.quaternion)>.03;
   roadFilm.amount.value=film;
-  if(!resized&&!cut&&now-this.last<(detailed?35:65))return;
+  // The film is reprojected each frame, so a moving view tolerates a slightly older image. Only a jump redraws at once.
+  const jumped=this.eye.distanceToSquared(camera.position)>100||this.direction.angleTo(camera.quaternion)>.35;
+  if(!resized&&!jumped&&now-this.last<(cut?(detailed?40:60):(detailed?70:110)))return;
   target.setSize(w,h);
   camera.updateMatrixWorld();
   // Never sample the texture currently attached to the framebuffer, even on

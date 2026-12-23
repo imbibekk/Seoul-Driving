@@ -1,3 +1,6 @@
+import {fieldLights} from './field-light';
+import {signBack} from './sign-back';
+import {wideFile} from './startup';
 import {slipStopPole} from './gwanghwamun-slip';
 import * as T from 'three';
 import {blocked,type Obstacle} from './simulation';
@@ -31,7 +34,7 @@ export class StreetDetails {
  private anchors=new Map<number,StreetFeature>();
  private lenses?:MappedLenses;
  setTime(time:number){this.lenses?.setTime(time);}
- constructor(private terrain:Terrain,scene:T.Scene,private traffic:AmbientTraffic){if(!paint.userData.styled){styleMaterial(paint,{surface:true});paint.userData.styled=true;}scene.add(this.group);void fetch('./data/seoul-street-features.json').then(r=>{if(!r.ok)throw Error('Street features unavailable');return r.json();}).then(rows=>{this.features=rows;this.controllers=crossingControllers(this.features);
+ constructor(private terrain:Terrain,scene:T.Scene,private traffic:AmbientTraffic){if(!paint.userData.styled){styleMaterial(paint,{surface:true});paint.userData.styled=true;}scene.add(this.group);void wideFile('seoul-street-features').then(r=>{if(!r.ok)throw Error('Street features unavailable');return r.json();}).then(rows=>{this.features=rows;this.controllers=crossingControllers(this.features);
    for(const row of this.features){
     const key=this.controllers.get(row[0]);if(key===undefined)continue;
     const previous=this.anchors.get(key);
@@ -74,7 +77,7 @@ export class StreetDetails {
     const c=document.createElement('canvas');c.width=256;c.height=512;const ctx=c.getContext('2d')!;ctx.fillStyle='#e5e7df';ctx.fillRect(0,0,256,512);ctx.fillStyle='#24558a';ctx.fillRect(0,0,256,150);ctx.fillStyle='#ffffff';ctx.font='bold 40px sans-serif';ctx.textAlign='center';ctx.fillText('BUS',128,65);ctx.font='25px sans-serif';ctx.fillText('버스정류장',128,112);ctx.fillStyle='#26353d';ctx.font='bold 25px sans-serif';const stop=this.pilotStops.get(id),label=stop?.name||name||'버스정류장';for(let n=0;n<Math.ceil(label.length/8);n++)ctx.fillText(label.slice(n*8,n*8+8),128,198+n*34,232);const ars=stop?.arsId;
     if(stop?.service){ctx.fillStyle='#285d94';ctx.fillRect(15,260,81,38);ctx.fillStyle='white';ctx.font='bold 31px sans-serif';ctx.fillText(stop.service.number,55,290,76);ctx.fillStyle='#26353d';ctx.font='20px sans-serif';ctx.fillText(stop.service.via+' 방면',170,286,134);}
     if(ars){ctx.fillStyle='#354b55';ctx.font='22px sans-serif';ctx.fillText('정류소 번호',128,322);ctx.font='bold 54px sans-serif';ctx.fillText(ars.slice(0,2)+'-'+ars.slice(2),128,396);}
-    else{ctx.fillStyle='#55766a';for(let n=0;n<6;n++)ctx.fillRect(28,310+n*22,200-n%2*40,4);}const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const mat=new T.MeshStandardMaterial({map:tex,roughness:.7,side:T.DoubleSide});const sign=new T.Mesh(new T.PlaneGeometry(.62,1.14),mat);sign.rotation.y=yaw+(side>0?0:Math.PI);sign.position.set(sx-nx*side*.08,signY,sz-nz*side*.08);sign.userData.temporarySign=true;this.group.add(sign);
+    else{ctx.fillStyle='#55766a';for(let n=0;n<6;n++)ctx.fillRect(28,310+n*22,200-n%2*40,4);}const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const mat=signBack(new T.MeshStandardMaterial({map:tex,roughness:.7,side:T.DoubleSide}),true);const sign=new T.Mesh(new T.PlaneGeometry(.62,1.14),mat);sign.rotation.y=yaw+(side>0?0:Math.PI);sign.position.set(sx-nx*side*.08,signY,sz-nz*side*.08);sign.userData.temporarySign=true;this.group.add(sign);
     if(shelter==='yes'){
      for(const u of [-1.5,1.5])batch.box(bx(u,1),base+1.3,bz(u,1),.07,2.6,.07,pole,yaw);
      batch.box(bx(0,.7),base+2.65,bz(0,.7),3.6,.16,1.5,caseMat,yaw);
@@ -167,7 +170,7 @@ export class StreetDetails {
      const p=(a:number,b:number):[number,number]=>[a0[0]+cnx*a+ux*b,a0[1]+cnz*a+uz*b];drape.append(red,p(-w,-.3),p(w,len+.3),p(w,-.3),.235);drape.append(red,p(-w,-.3),p(-w,len+.3),p(w,len+.3),.235);}}
    if(red.length){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(red,3));g.computeVertexNormals();batch.add(g,redRoad);}}
   const wires=utilityPoles(batch,roads,index,x,z,(px,pz)=>this.terrain.height(px,pz));if(wires.length){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(wires,3));const lines=new T.LineSegments(g,wireMat);lines.name='utility-wires';this.group.add(lines);}
-  this.traffic.setLocalStops(stops);
+  fieldLights.attach(stops);this.traffic.setLocalStops(stops);
   if(faces.length){this.lenses=new MappedLenses(faces);this.lenses.setTime(this.traffic.time);this.group.add(this.lenses);}
   batch.flush(this.group);for(const mesh of this.group.children){if(mesh instanceof T.Mesh&&mesh.material===shelterGlass){mesh.name='Bus shelter glass';mesh.castShadow=false;}}this.buildMs=+(performance.now()-started).toFixed(2);
  }

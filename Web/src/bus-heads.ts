@@ -13,6 +13,17 @@ busFaceMaterial.onBeforeCompile=shader=>{
  shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',
   '#include <emissivemap_fragment>\n totalEmissiveRadiance+=diffuseColor.rgb*.35*busNight;');
 };
+/** Seated passengers and the driver from the native bus: five figures, then the driver, cut above the lap with the head over the origin. */
+const seated:T.BufferGeometry[]=[];
+export const busRiderMaterial=new T.MeshStandardMaterial({roughness:.88});
+busRiderMaterial.onBeforeCompile=busFaceMaterial.onBeforeCompile;
+async function loadSeated(){
+ const [model,map]=await Promise.all([new GLTFLoader().loadAsync('./models/bus-riders.glb'),new T.TextureLoader().loadAsync('./materials/bus-riders.webp')]);
+ map.flipY=false;map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;busRiderMaterial.map=map;
+ for(let i=0;i<6;i++)seated.push((model.scene.getObjectByName('Seated'+i) as T.Mesh).geometry);
+}
+export const busPassenger=(variant:number)=>seated[variant%5]?.clone();
+export const busDriver=()=>seated[5]?.clone();
 let loading:Promise<void>|undefined;
 async function loadAssets(){
  const model=await new GLTFLoader().loadAsync('./models/bus-heads.glb');
@@ -44,7 +55,7 @@ async function loadAssets(){
  }
 }
 export function loadBusHeads(){
- loading??=loadAssets().catch(error=>{loading=undefined;throw error;});
+ loading??=Promise.all([loadAssets(),loadSeated().catch(error=>console.warn('Using simple bus passengers.',error))]).then(()=>{}).catch(error=>{loading=undefined;throw error;});
  return loading;
 }
 export function busHead(variant:number){return faces[variant%4]?.clone();}

@@ -113,10 +113,11 @@ function market(group:T.Group,batch:Batch,b:Building,terrain:Terrain){
   }
  }
 }
+/** The earlier stadium, drawn only if the native model cannot be downloaded. */
+export function plainStadium(terrain:Terrain){const group=new T.Group(),batch=new Batch();stadium(batch,terrain);batch.flush(group);return group;}
 export function makeMapoLandmarks(buildings:Building[],terrain:Terrain){
  const group=new T.Group(),batch=new Batch();
  for(const building of buildings){
-  if(String(building.id)===WORLD_CUP_STADIUM)stadium(batch,terrain);
   if(String(building.id)===MAPO_MARKET)market(group,batch,building,terrain);
  }
  batch.flush(group);group.name='Mapo market and stadium';return group;

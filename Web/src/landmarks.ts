@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {mapFile} from './startup';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import type {Terrain} from './terrain';
 import type {Ring} from './city';
@@ -7,7 +8,7 @@ const activeReplacements=new Set<string>();
 export function replacementHeight(id:string){return activeReplacements.has(id)?replacementHeights[id]:undefined;}
 export const landmarkDestinations=[{name:'Lotte World Tower · 롯데월드타워',center:[11086.765,6841.645]},{name:'N Seoul Tower · 남산서울타워',center:[992.27,2525.45]},{name:'63 Building · 63빌딩',center:[-3242.255,6028.14]},{name:'Mapo market & stadium · 마포농수산물시장',center:[-6874,1180]}];
 export async function makeLandmarks(terrain:Terrain,source?:{id:string;ring:Ring;height:number}[]){
- let records=source;if(!records){const response=await fetch('./data/landmarks.json');if(!response.ok)throw Error('Landmark geometry unavailable');records=await response.json() as {id:string;ring:Ring;height:number}[];}const group=new T.Group();
+ let records=source;if(!records){const response=await mapFile('./data/landmarks.json');if(!response.ok)throw Error('Landmark geometry unavailable');records=await response.json() as {id:string;ring:Ring;height:number}[];}const group=new T.Group();
  const silver=new T.MeshStandardMaterial({color:'#c1c9cb',metalness:.7,roughness:.35}),glass=new T.MeshPhysicalMaterial({color:'#6c98a7',metalness:.55,roughness:.18,clearcoat:1}),white=new T.MeshStandardMaterial({color:'#dddcd4',roughness:.65}),dark=new T.MeshStandardMaterial({color:'#293f48',metalness:.45,roughness:.2}),gold=new T.MeshPhysicalMaterial({color:'#b9a16d',metalness:.75,roughness:.22,clearcoat:1});
  const buckets=new Map<T.Material,T.BufferGeometry[]>();const add=(g:T.BufferGeometry,m:T.Material)=>{const items=buckets.get(m)||[];items.push(g);buckets.set(m,items);};
  const lotte=landmarkDestinations[0].center,base=terrain.height(lotte[0],lotte[1]);const vertices:number[]=[],ribs:T.BufferGeometry[]=[];

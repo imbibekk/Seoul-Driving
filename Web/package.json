@@ -4,9 +4,11 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "play": "node pipeline/field-server.mjs 4796",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "test": "node --import tsx --test tests/*.test.ts",
+    "test:traffic": "node pipeline/check_traffic.mjs",
     "test:routes": "node --import tsx pipeline/validate.ts",
     "preview": "vite preview"
   },

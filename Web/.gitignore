@@ -5,3 +5,5 @@ dist/
 *.log
 pipeline/trips.cpp
 pipeline/trips
+release/
+benchmark/node_modules

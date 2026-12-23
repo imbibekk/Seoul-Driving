@@ -1,0 +1,1 @@
+import {chromium} from 'playwright-core';const b=await chromium.launch({channel:'chrome',headless:true}),p=await b.newPage();await p.setContent('<canvas></canvas>');console.log('empty page fps',await p.evaluate(()=>new Promise(r=>{let n=0,t=performance.now();const f=()=>{n++;performance.now()-t>3000?r((n/3).toFixed(1)):requestAnimationFrame(f)};f();})));await b.close();

@@ -25,3 +25,28 @@
 }
 @media(max-height:520px){#route-bar{top:60px}#trips{padding:15px}#trips h2{display:none}#trips label{margin-top:6px}#trips p{margin:6px 0}}
 @media(max-width:560px){header .brand{display:none}header nav{margin:auto}body.playing #coordinates{display:none}}
+/* Touch screens wider than a phone in portrait: thumb controls instead of keyboard hints. */
+@media(pointer:coarse) and (min-width:601px){
+ body.playing .controls{display:none}
+ body.playing #touch-controls{display:block;position:fixed;inset:0;width:auto;pointer-events:none;z-index:6}
+ #touch-controls>div{display:contents}
+ #touch-controls button{position:absolute;margin:0;width:60px;height:60px;border-radius:16px;pointer-events:auto;touch-action:none;background:#f7faf4d9}
+ #touch-controls [data-key=KeyA]{left:max(16px,env(safe-area-inset-left));bottom:22px}
+ #touch-controls [data-key=KeyD]{left:calc(max(16px,env(safe-area-inset-left)) + 70px);bottom:22px}
+ #touch-controls [data-key=KeyW]{right:max(16px,env(safe-area-inset-right));bottom:92px}
+ #touch-controls [data-key=KeyS]{right:max(16px,env(safe-area-inset-right));bottom:22px}
+ #touch-controls [data-key=Space]{right:calc(max(16px,env(safe-area-inset-right)) + 70px);bottom:22px}
+ #touch-controls #touch-action{right:calc(max(16px,env(safe-area-inset-right)) + 140px);bottom:22px;width:auto;height:44px;padding:0 14px}
+ #touch-controls #touch-pause{right:calc(max(16px,env(safe-area-inset-right)) + 70px);bottom:92px}
+}
+@media(pointer:coarse) and (min-width:601px) and (max-height:520px){
+ body.playing .map-panel{top:66px;bottom:auto;left:auto;right:14px;width:120px}
+ body.playing #minimap{height:78px}
+ body.playing #speedometer{top:auto;bottom:24px;left:46%;right:auto;transform:translateX(-50%)}
+ body.playing #mission-panel#mission-panel{bottom:96px;left:16px}
+ body.playing .map-footer{display:none}
+ body.playing .map-title span+span{display:none}
+}
+
+/* The cabin has its own speedometer and map. */
+body.seated .map-panel,body.seated #speedometer{display:none!important}

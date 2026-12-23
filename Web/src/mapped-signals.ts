@@ -1,3 +1,4 @@
+import {fieldLights} from './field-light';
 import * as T from 'three';
 
 export type StreetFeature=[number,string,number,number,string,string?,string?,number?];
@@ -43,6 +44,7 @@ export function crossingControllers(features:StreetFeature[]){
 
 /** A game clock. Three amber seconds precede a one-second all-red interval. */
 export function mappedAspect(time:number,id:number,axis:number){
+ const reading=fieldLights.aspect(id,axis);if(reading)return reading;
  const t=(((time+id%70-axis*35)%70)+70)%70;
  return t<31?'green':t<34?'amber':'red';
 }

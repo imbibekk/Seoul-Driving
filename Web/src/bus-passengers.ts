@@ -1,6 +1,6 @@
 import * as T from 'three';
 
-import {busHead,busFaceMaterial} from './bus-heads';
+import {busHead,busFaceMaterial,busPassenger,busRiderMaterial} from './bus-heads';
 
 type Add=(g:T.BufferGeometry,color:string,mat?:T.Material)=>void;
 const up=new T.Vector3(0,1,0);
@@ -25,18 +25,21 @@ export function seatedRider(add:Add,x:number,deck:number,z:number,seed:number){
   const g=new T.CylinderGeometry(r2,r1,dir.length(),9).applyQuaternion(new T.Quaternion().setFromUnitVectors(up,dir.normalize()));
   append(g.translate(...start.lerp(end,.5).toArray()),c);
  }
+ const native=busPassenger(variation>>>9);
  // Fitted jacket with a narrow neck and sloping shoulders.
  const profile=[[.01,.15],[.08,.18],[.29,.185],[.42,.211],[.47,.185],[.51,.077]];
  const jacket=new T.LatheGeometry(profile.map(([y,r])=>new T.Vector2(r,y)),14).scale(1,1,.70).rotateX(-lean*.9);
- append(jacket,coat);oval(0,.019,-.019,.177,.10,.16,pants);
+ if(!native)append(jacket,coat);else jacket.dispose();oval(0,.019,-.019,.177,.10,.16,pants);
  for(const side of [-1,1]){
   const hip=[side*.095,.015,-.04],knee=[side*.105,-.025,-.345],ankle=[side*.108,-.36/scale,-.36];
   limb(hip,knee,.090,.073,pants);limb(knee,ankle,.071,.047,pants);
   oval(ankle[0],-.398/scale,-.410,.057,.046,.114,'#353639');
+  if(native)continue;
   const shoulder=[side*.171,.418,-lean*.29],elbow=[side*.197,.174,-.075-lean],wrist=[side*.095,.100,-.248-lean];
   limb(shoulder,elbow,.069,.052,coat);limb(elbow,wrist,.049,.034,coat);
   oval(wrist[0],wrist[1],wrist[2]-.019,.041,.031,.049,skin);
  }
+ if(native){add(native.scale(.94,.94,.94).translate(0,-.015,-.035).applyMatrix4(facing),'#ffffff',busRiderMaterial);return;}
  if(seed%3===1)append(new T.BoxGeometry(.079,.012,.147).rotateX(-.35).translate(.036,.126,-.263-lean),'#30363a');
  oval(0,.466,-.07-lean,.073,.046,.062,shirts[(variation>>>15)%4]);
  oval(0,.534,-lean,.063,.086,.063,skin);

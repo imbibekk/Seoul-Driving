@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import {FarFleet,FleetLayer,fleetKind} from './fleet';
 import {serviceSigns,busServiceKey} from './bus-signs';
 import {busStopPose} from './bus-suspension';
 import * as T from 'three';
@@ -21,6 +22,7 @@ import {taxiLamps,taxiPaint,taxiDisplays,addTaxiDisplay,taxiStatus,taxiPassenger
 import {Traffic} from './traffic';
 import {BusBoarding} from './bus-boarding';
 export class TrafficView {
+ private fleet:FleetLayer;private farFleet:FarFleet;
  readonly boarding:BusBoarding;
  private brakePose=new T.Matrix4();
  private wheels:TrafficWheels;private contact=trafficContact(16);
@@ -39,7 +41,7 @@ export class TrafficView {
  private colors:T.Color[];
 
  cars:T.InstancedMesh[]=[];private vehicles=new Map<number,T.Object3D>();private approachSignals:ApproachSignals;
- constructor(private traffic:Traffic,scene:T.Scene,roads:Road[],colliders:Obstacle[],height:(x:number,z:number)=>number){scene.add(this.contact);this.wheels=new TrafficWheels(scene,16,traffic.agents.filter(a=>a.bus).length);this.lamps=taxiLamps(traffic.agents.length);scene.add(this.lamps);for(const agent of traffic.agents.filter(a=>a.bus)){
+ constructor(private traffic:Traffic,scene:T.Scene,roads:Road[],colliders:Obstacle[],height:(x:number,z:number)=>number){this.fleet=new FleetLayer(scene,16,'Pilot traffic');this.farFleet=new FarFleet(scene,traffic.agents.length,'Pilot traffic');scene.add(this.contact);this.wheels=new TrafficWheels(scene,16,traffic.agents.filter(a=>a.bus).length);this.lamps=taxiLamps(traffic.agents.length);scene.add(this.lamps);for(const agent of traffic.agents.filter(a=>a.bus)){
   const service=agent.route.busStop?.service;
   const bus=seoulBus('#286eb7',true,agent.id,true,service);
   if(service&&!this.farBusSigns.has(busServiceKey(service))){
@@ -107,6 +109,7 @@ export class TrafficView {
   for(const model of this.vehicles.values())model.visible=false;
   for(const patch of this.busContacts.values())patch.visible=false;
   this.wheels.reset();this.plates.reset();for(const seat of this.passengers)seat.count=0;this.displays.count=0;this.contact.count=0;
+  const fleet=this.fleet.begin(),farFleet=this.farFleet.begin();
   for(const {a,d} of sorted){
    if(d>650**2)break;
    position.set(a.pose.x,height(a.pose.x,a.pose.z)+roadSurfaceLift(a.pose.x,a.pose.z),a.pose.z);
@@ -150,7 +153,9 @@ export class TrafficView {
    const paint=this.colors[a.id];
    if(d<95**2&&this.body.count<this.body.instanceMatrix.count){
     sedanRoadMatrix(matrix,a.pose.x,a.pose.z,a.pose.yaw,height);
-    this.contact.setMatrixAt(this.contact.count++,matrix);this.wheels.add(a,a.pose,matrix,false,d);
+    if(this.contact.count<this.contact.instanceMatrix.count)this.contact.setMatrixAt(this.contact.count++,matrix);
+    if(fleet&&this.fleet.add(matrix,a.id%6===2?'taxi':fleetKind(a.id),paint,a.id,a.braking,{id:a,x:a.pose.x,z:a.pose.z,yaw:a.pose.yaw}))continue;
+    this.wheels.add(a,a.pose,matrix,false,d);
     this.reflections.set(this.body.count,a.pose.x,a.pose.z,1-worldStyle.night.value);
     this.plates.add(matrix,a.id,a.id%6===2);
     if(a.id%6===2){
@@ -161,6 +166,7 @@ export class TrafficView {
     for(const m of this.cars)m.setMatrixAt(m.count++,matrix);
     if(a.braking)this.nearBrake.setMatrixAt(this.nearBrake.count++,matrix);
    }else{
+    if(farFleet&&this.farFleet.add(matrix,a.id%6===2?'taxi':fleetKind(a.id),paint)){if(a.braking)this.brake.setMatrixAt(this.brake.count++,matrix);continue;}
     if(a.id%6===2)addTaxiDisplay(this.displays,matrix,a.id,true);
     this.proxy.setColorAt(this.proxy.count,paint);this.proxy.setMatrixAt(this.proxy.count++,matrix);
     if(a.braking)this.brake.setMatrixAt(this.brake.count++,matrix);
@@ -172,7 +178,7 @@ export class TrafficView {
   }
   for(const parts of this.farBusSigns.values())for(const mesh of parts)mesh.instanceMatrix.needsUpdate=true;
   this.plates.finish();for(const seat of this.passengers)seat.instanceMatrix.needsUpdate=true;this.wheels.finish();this.contact.instanceMatrix.needsUpdate=true;
-  this.approachSignals.update(this.traffic); }
+  this.fleet.finish();this.farFleet.finish();this.approachSignals.update(this.traffic); }
 
  visible(p:{x:number;z:number},camera:T.Camera){const v=new T.Vector3(p.x,1,p.z).project(camera);return v.z<1&&v.z>-1&&Math.abs(v.x)<1.3&&Math.abs(v.y)<1.3;}
 }
