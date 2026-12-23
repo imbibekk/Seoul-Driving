@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data credits · 자료 출처 | Seoul Driving Game</title>
+<link rel="icon" href="./seoul-driving-game.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7ef;color:#133932;font:16px/1.58 system-ui,sans-serif}
+main{max-width:800px;padding:28px clamp(18px,4vw,42px) 60px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header a{font-size:14px;font-weight:700}
+h1{font-size:clamp(29px,5vw,44px);letter-spacing:-.045em;margin:30px 0 0;line-height:1.22}
+h2{font-size:20px;line-height:1.35;border-top:1px solid #c6d5ca;padding-top:20px;margin:27px 0 9px}
+p{margin:7px 0}
+:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+p:lang(ko){color:#44635e}
+a{color:#006153;text-underline-offset:3px;overflow-wrap:anywhere}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+nav a{padding:7px 13px;background:#d9edb4;border-radius:18px;font-size:14px;font-weight:650;text-decoration:none}
+a:focus-visible{outline:3px solid #e35321;outline-offset:3px}
+li+li{margin-top:8px}
+ul{padding-left:21px}
+</style>
+</head>
+<body>
+<main>
+<header><img src="./seoul-driving-game.png" width="70" height="70" alt="Seoul Driving Game"><a href="./">Play · <span lang="ko">게임 시작</span> ↗</a></header>
+<h1>Data credits · <span lang="ko">자료 출처</span></h1>
+<p>Seoul Driving Game combines public records with simulated traffic, trains and people. The sources below do not endorse the game. Use it for play and research only.</p>
+<p lang="ko">공공데이터를 가공해 만든 게임으로 차량, 열차, 보행자의 움직임은 시뮬레이션입니다. 자료 제공 기관의 공식 서비스가 아닙니다. 실제 길 안내나 교통 판단에 사용하지 마세요.</p>
+<nav><a href="#map">Map · 지도</a><a href="#city">City · 도시</a><a href="#traffic">Traffic · 교통</a><a href="#weather">Weather · 날씨</a><a href="#data">Downloads · 자료 받기</a></nav>
+
+<h2 id="map">Map and terrain · <span lang="ko">지도와 지형</span></h2>
+<p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. OpenStreetMap data and the derived map database are available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License 1.0</a>. Roads, boundaries, land use, buildings, shops, rail lines and walking routes use <a href="https://download.geofabrik.de/asia/south-korea.html">Geofabrik Korea</a>, Overpass and <a href="https://download.bbbike.org/osm/bbbike/Seoul/">BBBike Seoul</a> extracts. We projected, simplified, matched and tiled the records for gameplay.</p>
+<p lang="ko">OpenStreetMap 기여자들의 도로, 경계, 토지 이용, 건물, 상점, 철도 및 보행로 자료를 좌표 변환하고 단순화한 뒤 다른 자료와 대조해 구역별로 나누었습니다. 원본과 가공한 지도 데이터베이스에는 ODbL 1.0이 적용됩니다.</p>
+<p><a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · USGS SRTM and GMTED2010 · NOAA ETOPO1. Elevation was sampled at 50 m intervals, with adjustments near Gwanghwamun. <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain credits</a></p>
+<p lang="ko">고도를 50m 간격으로 추출하고 광화문 일대의 지면을 조정했습니다.</p>
+
+<h2 id="city">Buildings and streets · <span lang="ko">건물과 거리</span></h2>
+<ul>
+<li>Ministry of Land, Infrastructure and Transport · 국토교통부<br>
+<a href="https://www.data.go.kr/data/15029175/standard.do">전국GIS건물통합정보표준데이터</a> (Seoul AL_D010, 2026-11-09) ·
+<a href="https://www.data.go.kr/data/15081955/fileData.do">전국도로터널정보표준데이터</a> (2025-12-31) ·
+<a href="https://www.kogl.or.kr/info/licenseType1.do">KOGL Type 1 · 공공누리 제1유형 출처표시</a>.
+We matched footprints, floors, heights and tunnel records to the city map. Missing heights, façades and tunnel interiors are modelled.
+<p lang="ko">건물 외곽선, 층수, 높이와 터널 정보를 지도에 맞춰 가공했습니다. 누락된 높이와 외벽, 터널 내부는 추정해 표현했습니다.</p></li>
+<li><a href="https://www.its.go.kr/opendata/opendataList?service=nodelink">국가교통정보센터 · 국가표준노드링크</a> (MOCT_LINK, 2026-12-01). ITS lane counts and speed limits were matched to roads. <span lang="ko">차로 수와 제한속도를 도로에 연결했습니다.</span></li>
+<li>Small Enterprise and Market Service (SEMAS) · <a href="https://www.data.go.kr/data/15083033/fileData.do">소상공인시장진흥공단 · 상가(상권)정보</a> (2026-09). Storefront names, categories and floor numbers combine this business register with OpenStreetMap. Sign placement and design are approximate.
+<p lang="ko">상가 정보와 OpenStreetMap을 결합했습니다. 간판 위치와 디자인은 실제와 다를 수 있습니다.</p></li>
+<li>Seoul Metropolitan Government · <a href="https://data.seoul.go.kr/">서울특별시 열린데이터광장</a>. We use the following inventories for trees, stops and pedestrian routes.
+<p lang="ko"><a href="https://data.seoul.go.kr/dataList/OA-23040/S/1/datasetView.do">가로수 위치 OA-23040</a> ·
+<a href="https://data.seoul.go.kr/dataList/OA-15067/S/1/datasetView.do">버스정류소 위치 OA-15067</a> ·
+<a href="https://data.seoul.go.kr/dataList/OA-22906/S/1/datasetView.do">횡단보도 OA-22906</a> ·
+<a href="https://data.seoul.go.kr/dataList/OA-23081/F/1/datasetView.do">교차로·횡단보도 시설물 OA-23081</a> ·
+<a href="https://data.seoul.go.kr/dataList/OA-21208/S/1/datasetView.do">보행 네트워크 OA-21208</a> ·
+<a href="https://data.seoul.go.kr/dataList/OA-21209/S/1/datasetView.do">주요 도로 횡단보도 OA-21209</a> ·
+<a href="https://data.seoul.go.kr/dataList/OA-15533/S/1/datasetView.do">교통섬 OA-15533</a> ·
+<a href="https://data.seoul.go.kr/dataList/OA-15537/S/1/datasetView.do">차선 OA-15537</a></p></li>
+</ul>
+
+<h2 id="traffic">Traffic and transit · <span lang="ko">교통과 대중교통</span></h2>
+<p>Seoul Metropolitan Government · 서울특별시. Recent readings may be delayed, missing or different from real conditions. The game uses historical speeds and simulated signals where observations expire or cannot be matched.</p>
+<p lang="ko">실시간 정보는 조회 시점의 참고 자료로, 실제 상황과 다르거나 지연될 수 있습니다. 유효한 관측값이 없으면 과거 통계와 모의 신호를 활용합니다.</p>
+<ul>
+<li><a href="https://topis.seoul.go.kr/">Seoul TOPIS</a> · <a href="https://topis.seoul.go.kr/refRoom/openRefRoom_1.do">2025 road speeds · 속도</a> · <a href="https://topis.seoul.go.kr/refRoom/openRefRoom_2.do">traffic counts · 교통량</a> · <a href="https://topis.seoul.go.kr/map/openTrafficMap.do">current road conditions · 소통 정보</a>. We calculate typical speeds by month, day type and hour.</li>
+<li>Seoul Open Data Plaza · <a href="https://data.seoul.go.kr/dataList/OA-15060/F/1/datasetView.do">도로 링크 OA-15060</a> · <a href="https://data.seoul.go.kr/dataList/OA-15061/S/1/datasetView.do">표준 링크 매핑 OA-15061</a> · <a href="https://data.seoul.go.kr/dataList/OA-21285/A/1/datasetView.do">실시간 도시데이터 OA-21285</a> · <a href="https://data.seoul.go.kr/SeoulRtd/">City dashboard</a>. We align speed readings with road segments and directions.</li>
+<li>Seoul T-Data · <a href="https://t-data.seoul.go.kr/dataprovide/trafficdataviewopenapi.do?data_id=10381">C-ITS 신호제어기 신호정보 및 잔여시간 현시 정보</a>. Signal phases and countdowns apply only to matched approaches. Junction and lane geometry · <a href="https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=10144">교차로 10144</a> · <a href="https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=10145">차로 10145</a> · <a href="https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=10146">연결 10146</a> · <a href="https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=10147">노드 10147</a>.</li>
+<li><a href="https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do">Bus stop sequences · 서울시 버스노선별 정류장 OA-1095</a> · <a href="https://topis.seoul.go.kr/map/openBusMap.do">TOPIS bus schedules and GPS · 버스 운행 시간 및 위치</a> · <a href="https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=52">Seoul T-Data BIS</a> (52, 55, 58, 62, 63). The browser displays recent bus reports on maps. Street vehicles and subway trains are simulated. Rail tracks and stations use OpenStreetMap.</li>
+</ul>
+<p lang="ko">도로 구간과 방향에 맞는 속도 정보, 교차로 진입 방향에 맞는 신호만 반영합니다. 버스 GPS는 지도에 표시하며 거리의 차량과 지하철 열차는 시뮬레이션입니다. 선로와 역은 OpenStreetMap을 사용합니다.</p>
+
+<h2 id="weather">Weather and air · <span lang="ko">날씨와 대기질</span></h2>
+<p>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>. Air quality by <a href="https://atmosphere.copernicus.eu/">Copernicus Atmosphere Monitoring Service (CAMS)</a> via <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We translate the Seoul City Hall forecast into light, rain, snow and haze. Solar position uses NOAA equations.</p>
+<p lang="ko">서울시청 좌표의 날씨와 미세먼지 예측값에 따라 조명, 비, 눈, 연무를 표현합니다.</p>
+
+<h2 id="data">Map downloads · <span lang="ko">지도 자료 받기</span></h2>
+<p><a href="./data/gwanghwamun.json" download>Gwanghwamun · 광화문 JSON</a> · <a href="./map-data.json" download>Citywide data index · 서울 전역 데이터 목록</a></p>
+<p>The index lists the downloadable data files and decoding instructions for this build. ODbL covers the OpenStreetMap-derived database. Other source terms remain applicable to their respective materials.</p>
+<p lang="ko">목록에는 현재 버전의 파일 주소와 해독 방법이 들어 있습니다. OpenStreetMap 기반 데이터베이스에는 ODbL이 적용되며, 다른 자료에는 각 제공처의 이용 조건이 적용됩니다.</p>
+<h2>Additional credits · <span lang="ko">기타 출처</span></h2>
+<p><a href="./licenses/browser.txt">Browser assets, software and fonts · 웹 버전 자료 및 라이선스</a> · <a href="./licenses/native.txt">Unreal and film credits · 언리얼 및 영상 자료 출처</a></p>
+<p><a href="./">← Seoul Driving Game</a></p>
+</main>
+</body>
+</html>

@@ -1,3 +1,4 @@
+import {publicCredits} from './pipeline/credits';
 import {rmSync,readdirSync,existsSync} from 'node:fs';
 import {defineConfig,type Plugin} from 'vite';
 /** Source records that players never download: the game reads the packages in data/city made from them (pipeline/pack_city.ts, pipeline/pack_trips.ts). */
@@ -9,4 +10,4 @@ const leaveSources=():Plugin=>({name:'leave-sources',apply:'build',closeBundle()
  rmSync('dist/data/seoul-edges',{recursive:true,force:true});
  rmSync('dist/materials/sky.hdr',{force:true});
 }});
-export default defineConfig({envDir:false,base:'./',worker:{format:'es'},plugins:[leaveSources()],build:{sourcemap:false,rollupOptions:{output:{manualChunks:{three:['three']}}}}});
+export default defineConfig({envDir:false,base:'./',worker:{format:'es'},plugins:[leaveSources(),publicCredits()],build:{sourcemap:false,rollupOptions:{output:{manualChunks:{three:['three']}}}}});

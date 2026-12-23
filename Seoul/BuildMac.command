@@ -27,6 +27,7 @@ if ! [[ -n "$app" && -d "$app" ]]; then
  exit 3
 fi
 echo "Packaged app $app"
+cp CREDITS.md "$(dirname "$app")/CREDITS.md"
 bash VerifyCity.command "$app"
 echo "Checking the cooked Hongdae level and runtime files."
 bash VerifyPlay.command --app "$app"

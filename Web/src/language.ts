@@ -123,31 +123,15 @@ const translations: Record<string, string> = {
   'Gwanghwamun · Starting point':'광화문 · 출발지','Choose a district or click the map to travel to its nearest mapped road.':'자치구를 선택하거나 지도를 누르면 가까운 도로로 이동합니다.',
   'No unobstructed road nearby. Select another map point.':'주변에 진입할 도로가 없어요. 다른 위치를 선택하세요.',
 
-  // Help and attribution text is split at the original links.
-  ". Heights use mapped values where available and estimates elsewhere. Landmark models, fa\u00e7ades, trees, lighting and distant hills are artistic interpretations. Traffic uses simulated signal timing. Seoul Metropolitan Government provides the":
-    ". 건물 높이는 자료가 있는 곳은 기록값을, 그 밖의 곳은 추정값을 사용했습니다. 랜드마크 모형, 외벽, 나무, 조명, 먼 산은 창작 요소입니다. 교통 신호는 시뮬레이션을 사용하며, 서울시가 제공한",
-  "crossing locations":
-    "횡단보도 위치",
-  "and":
-    "및",
-  "junction facility register":
-    "교차로 시설물 대장",
-  ". New entrance piers, planters and square pedestrians are solid; trees and other small street furniture are decorative. Terrain uses Mapzen / USGS elevation data sampled at 50 metres, with a flattened Gwanghwamun starting area. Bridges and interchanges are simplified. Tunnel routes are mapped; their depth, walls and lighting are modelled estimates. Noise tunnels, market arcades and park pavilions follow mapped outlines with inferred frames. This is not a survey or navigation map.":
-    "을 반영했습니다. 진입부 기둥, 화분, 광장 보행자에는 충돌 판정을 적용했고, 나무와 작은 시설물은 장식입니다. 지형은 Mapzen과 USGS의 고도 자료를 50m 간격으로 추출해 만들었으며 광화문 출발 구역은 평탄화했습니다. 다리와 교차로는 단순화했고 터널 경로는 지도에 맞추되 깊이, 벽, 조명은 추정했습니다. 방음터널과 시장 아케이드, 공원 정자는 지도 외곽선에 맞춰 골조를 추정했습니다. 측량이나 실제 길 안내에는 사용할 수 없습니다.",
-  "The":
-    "",
-  "lighting mode places the sun where it actually is over Seoul City Hall right now (NOAA solar equations, Korea Standard Time) and applies the current weather and fine-dust reading from":
-    "모드는 한국 표준시와 NOAA 태양 위치 계산식을 이용해 서울시청 상공의 현재 태양 위치를 재현합니다. 날씨와 초미세먼지 농도는",
-  "(CC BY 4.0; air quality from CAMS). Overcast skies, rain or snow, wet roads and yellow-grey PM2.5 haze follow that reading; only Seoul's fixed coordinates are requested. Mountain cover, granite outcrops and street trees use a palette for the current month. Click the lighting button to switch to fixed Daylight or Evening. Road paint follows Korean convention: yellow separates opposing traffic, blue outlines mapped bus-only lanes.":
-    "자료를 사용합니다(CC BY 4.0, 대기질은 CAMS 제공). 서울의 고정 좌표로만 조회하며, 흐린 하늘과 비, 눈, 젖은 도로, 미세먼지로 인한 연무를 표현합니다. 산과 바위, 가로수의 색은 월별로 바뀝니다. 조명 버튼을 누르면 낮이나 저녁으로 고정할 수 있습니다. 황색 선은 반대편 차로를, 청색 선은 버스 전용차로를 구분합니다.",
-  "Shop signs show the real names of 96,632 businesses mapped in OpenStreetMap (caf\u00e9s, restaurants, clinics, banks, convenience stores\u2026), placed on the shopfront nearest each mapped point; chain colours are approximations without logos, and bays with no mapped business show generic Korean category signs. Hillsides carry modelled Korean red pine and oak forest on mapped woodland, mountain parks and steep high ground. Six central buildings have individually authored roof details; these are interpretations, not surveyed roof models. Terrain clipping is adapted from":
-    "OpenStreetMap에 등록된 카페, 식당, 의원, 은행, 편의점 등 96,632곳의 상호를 가장 가까운 점포에 표시했습니다. 체인점은 로고 없이 비슷한 색상으로 표현했고 상호 정보가 없으면 한글 업종 간판을 달았습니다. 숲과 산지 공원, 가파른 고지대에는 소나무와 참나무를 배치했습니다. 도심 건물 여섯 곳의 옥상은 직접 디자인했습니다. 지형 자르기에는",
-  "Procedural Tokyo by Yong Su":
-    "Yong Su의 Procedural Tokyo",
-  "), which also informed worker streaming and shared light maps. Surface textures and sky lighting:":
-    ")를 응용했으며 워커 기반 데이터 로딩과 공유 라이트맵도 이 프로젝트를 참고했습니다. 표면 질감과 하늘 조명 제공",
-  ". Landmark silhouettes use mapped locations and published heights. Terrain: Mapzen Terrain Tiles, USGS SRTM / GMTED2010 and NOAA ETOPO1. Built with Three.js.":
-    ". 랜드마크 윤곽은 지도상의 위치와 공개된 높이를 반영했습니다. 지형 자료는 Mapzen Terrain Tiles, USGS SRTM / GMTED2010, NOAA ETOPO1을 사용했습니다. Three.js로 제작했습니다.",
+  'Data sources, licenses and map downloads':'자료 출처, 이용 조건 및 지도 다운로드',
+  'Building footprints and heights use Korean government records. We estimate missing heights, façade details and tunnel interiors. Shop signs combine the SEMAS business register with OpenStreetMap. Trains are simulated on mapped tracks.':
+    '건물 외곽선과 높이는 국토교통부 자료를 기반으로 합니다. 미등록 높이, 외벽과 터널 내부는 추정했습니다. 간판은 소상공인시장진흥공단 상가 정보와 OpenStreetMap을 결합했습니다. 열차는 지도상의 선로를 따라 시뮬레이션합니다.',
+  'Traffic uses Seoul TOPIS, Seoul Open Data and C-ITS via Seoul T-Data. Recent reports may differ from actual conditions. For use in the game only.':
+    '교통 상황은 서울시 TOPIS, 서울 열린데이터광장, 서울 T-Data의 C-ITS 정보를 바탕으로 합니다. 조회 시점의 자료는 실제 상황과 다를 수 있습니다. 게임에서만 사용하세요.',
+  'Live Seoul uses the current sun position over Seoul City Hall. Forecasts for that location affect the clouds, road surface and visibility. Select Daylight or Evening for fixed lighting.':
+    '실시간 서울은 서울시청 상공의 현재 태양 위치를 반영합니다. 해당 지역 예보에 따라 구름, 노면, 가시거리가 달라집니다. 조명을 고정하려면 낮이나 저녁을 선택하세요.',
+  'Art, software and font credits':'그래픽, 소프트웨어 및 글꼴 출처',
+  'Seoul · TOPIS · C-ITS':'서울시 · TOPIS · C-ITS',
 };
 
 export function t(text: string): string {

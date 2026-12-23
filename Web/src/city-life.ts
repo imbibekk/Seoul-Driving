@@ -69,16 +69,17 @@ export class CityLife {
   <div class="life-top"><b>서울 &nbsp; / &nbsp; SEOUL</b><button id="language">${t('한국어','English')}</button><button id="life-close" aria-label="${t('Close','닫기')}">×</button></div>
   <div class="life-tabs"><button data-life="traffic">${t('Traffic','교통')}</button><button data-life="bus">${t('Buses','버스')}</button><button data-life="market">${t('Night market','야시장')}</button></div>
   <section id="tab-traffic">
+  <small><a href="./credits.html#traffic" target="_blank" rel="noreferrer">${t('Seoul Metropolitan Government · TOPIS · Seoul Open Data · T-Data / C-ITS','서울특별시 · TOPIS · 열린데이터광장 · T-Data / C-ITS')}</a></small>
   <h2>${t('On the road','도로 현황')}</h2><div id="road-time"></div>
   <p id="road-data"></p><div id="speed-grid"></div><div class="signal"><b id="junction"></b><p id="phase"></p></div>
   <p class="explain">${t('Road comparisons use the named road first, then the nearby area. TOPIS lookups expire in 90 seconds. Time-stamped city readings take priority for up to 10 minutes. Other links use 2025 TOPIS profiles where available. Traffic volume varies by month, day type and hour. Vehicles are simulated.','도로별 비교가 우선이며, 없으면 주변 지역을 표시합니다. TOPIS 조회값은 90초간 유효하며, 관측 시각이 있는 서울시 자료를 최대 10분간 우선 적용합니다. 그 외에는 가능한 경우 2025년 TOPIS 통계를 활용합니다. 차량은 월·요일 유형·시간대별 교통량에 따라 시뮬레이션됩니다.')}</p>
-  <small>${t('C-ITS readings last at most 12 seconds. Only aligned, matched signals control the game. For play only.','C-ITS 관측값은 최대 12초간 유효합니다. 위치와 방향이 일치하는 신호만 게임에 적용합니다. 실제 주행에 사용하지 마세요.')}</small></section>
+  <small>${t('C-ITS readings last at most 12 seconds. Only aligned, matched signals control the game. Readings can differ from actual conditions. For play only.','C-ITS 관측값은 최대 12초간 유효합니다. 위치와 방향이 일치하는 신호만 게임에 적용합니다. 실제 상황과 다를 수 있습니다. 실제 주행에 사용하지 마세요.')}</small></section>
   <section id="tab-bus" hidden>
   <div class="life-select"><label>${t('District','자치구')}<select id="life-gu"></select></label><label>${t('Route','노선')}<select id="life-route"></select></label></div>
   <b id="bus-title"></b><p id="hours"></p>
   <canvas id="line-map" width="960" height="456" aria-label="${t('Bus route and reported positions','버스 노선과 관측 위치')}"></canvas>
   <p id="bus-status"></p><label class="life-pin"><input type="checkbox" id="bus-pin">${t('Show selected line and GPS on minimap','선택한 노선과 GPS 위치를 미니맵에 표시')}</label><details><summary id="stop-count"></summary><ol id="bus-stops"></ol></details>
-  <small>TOPIS · ${t('Service windows','운행 시간')} ${timetableDate} · ${t('Blue lines are mapped sections. Coral dots are recent GPS reports. The white ring marks you. Street buses simulate service and stops.','파란색은 확인된 구간, 주황색 점은 최근 GPS 위치, 흰 원은 내 위치입니다. 게임 속 버스는 운행 시간과 정류장을 기반으로 시뮬레이션됩니다.')}</small></section>
+  <small><a href="./credits.html#traffic" target="_blank" rel="noreferrer">${t('Seoul TOPIS · T-Data BIS · Seoul Open Data','서울시 TOPIS · T-Data BIS · 열린데이터광장')}</a> · ${t('Service windows','운행 시간')} ${timetableDate} · ${t('Blue lines are mapped sections. Coral dots are recent GPS reports. The white ring marks you. Reports may differ from actual positions. Street buses simulate service and stops.','파란색은 확인된 구간, 주황색 점은 최근 GPS 위치, 흰 원은 내 위치입니다. 실제 위치와 다를 수 있습니다. 게임 속 버스는 운행 시간과 정류장을 기반으로 시뮬레이션됩니다.')}</small></section>
   <section id="tab-market" hidden><div class="market-art"><span>광화문광장</span><h2>${t('After sunset','해가 진 뒤')}</h2></div>
   <p>${t('Walk between the lanterns, deliver a warm hotteok and try tuho, a traditional arrow toss. Solve a lantern puzzle at the tea stall. Earn three stamps on this device.','등불 아래를 거닐며 따끈한 호떡을 배달하고 전통 투호 놀이에 도전하세요. 찻집의 등불 퍼즐도 풀고 도장 세 개를 모아 보세요.')}</p>
   <button class="visit" id="visit">${t('Visit Gwanghwamun  ↗','광화문으로 이동  ↗')}</button>

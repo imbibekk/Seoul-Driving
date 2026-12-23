@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {inflate} from './city-pack';
-// Real storefront names from OpenStreetMap (scripts/build_pois.py). Signs show the mapped business nearest to
+// SEMAS business register with supplemental OpenStreetMap shops. Signs show the mapped business nearest to
 // each shopfront bay; unmapped bays keep generic category signs. Brand colours are approximations in text only.
 /** x, z, name, category, floor (1 street level, 2+ upper floors, -1 basement, 0 unknown; register 층정보). */
 export type Poi=[number,number,string,string,number?];

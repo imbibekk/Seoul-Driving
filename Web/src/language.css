@@ -82,3 +82,18 @@ nav button { white-space: nowrap }
   header nav { flex-wrap: wrap; justify-content: center }
   header nav #city-open, header nav #route-open, header nav #atlas-open { padding-inline: 3px !important }
 }
+
+.street-caption a { display:block; width:fit-content; margin:8px auto 0; color:#fff; font-size:12px; letter-spacing:0; text-underline-offset:3px }
+.credits { display:flex; flex-wrap:wrap; width:fit-content; gap:4px 12px; border-radius:8px; padding:4px 9px; background:#112927e6 }
+.credits a, .night .credits a { pointer-events:auto; color:#f2f9ee; font-size:11px; line-height:1.45; text-underline-offset:2px }
+.credits #sources { font-weight:700; color:#dbf496 }
+.source-link { display:block; margin:10px 0 0; font-size:12px }
+@media(max-width:660px) {
+  .credits { margin:auto; justify-content:center; padding:4px 6px; gap:2px 7px }
+  .credits a, .night .credits a { font-size:10px }
+  .credits .traffic-credit { display:none }
+}
+@media(max-width:380px) {
+  footer { padding:0 4px 7px }
+  .credits { padding:3px 4px; gap:2px 5px }
+}

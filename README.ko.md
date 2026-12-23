@@ -70,4 +70,4 @@ npm run dev
 
 ---
 
-지도 데이터 © [OpenStreetMap 기여자](https://www.openstreetmap.org/copyright) 및 서울특별시. [자료 출처 및 라이선스](Seoul/CREDITS.md).
+지도 데이터 © [OpenStreetMap 기여자](https://www.openstreetmap.org/copyright) 및 서울특별시. [웹 자료 출처](Web/ATTRIBUTION.md) · [언리얼 및 영상 자료 출처](Seoul/CREDITS.md).

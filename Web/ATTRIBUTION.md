@@ -1,5 +1,7 @@
 # Data and asset attribution
 
+[Bilingual in-game credits](https://seoul-driving.vercel.app/credits.html) · [Downloadable map index and decoders](https://seoul-driving.vercel.app/map-data.json) · [Native and film sources](../Seoul/CREDITS.md)
+
 ## OpenStreetMap
 
 © OpenStreetMap contributors. Original and derived map data are made available under the Open Database License (ODbL) 1.0.
@@ -36,10 +38,10 @@ motor-vehicle roads by `scripts/merge_nodelink.py`. Pedestrian and cycling segme
 
 ## Street trees, crosswalks and bus stops
 
-Source: 서울 열린데이터광장 (Seoul Open Data Plaza), https://data.seoul.go.kr, 이용허락범위 제한 없음 (no restrictions):
-- 서울시 가로수 위치정보 (OA-23040, 2026): 287,635 registered street trees with species — `scripts/merge_street_trees.py`
-- 서울시 자치구 횡단보도 정보 (OA-22906, 2026): 40,281 crosswalks with pedestrian-signal flags — `scripts/merge_crosswalks_busstops.py`
-- 서울시 버스정류소 위치정보 (OA-15067, 2026-11): 11,215 bus stops with names and types — same script
+Source: 서울 열린데이터광장 (Seoul Open Data Plaza). We match and simplify these records for gameplay. Each linked dataset lists its terms.
+- 서울시 가로수 위치정보 ([OA-23040](https://data.seoul.go.kr/dataList/OA-23040/S/1/datasetView.do), 2026): 287,635 registered street trees with species — `scripts/merge_street_trees.py`
+- 서울시 자치구 횡단보도 정보 ([OA-22906](https://data.seoul.go.kr/dataList/OA-22906/S/1/datasetView.do), 2026): 40,281 crosswalks with pedestrian-signal flags — `scripts/merge_crosswalks_busstops.py`
+- 서울시 버스정류소 위치정보 ([OA-15067](https://data.seoul.go.kr/dataList/OA-15067/S/1/datasetView.do), 2026-11): 11,215 bus stops with names and types — same script
 Source files are kept in work/opendata/ outside the repository.
 
 ## Shop signs (storefront names and floors)
@@ -63,12 +65,12 @@ Visual comparison (not bundled) used Wikimedia Commons photographs, including "S
 Live Seoul mode requests current conditions for Seoul City Hall (37.5665 N, 126.978 E) from Open-Meteo's keyless public APIs at runtime; nothing is bundled.
 
 - Weather data by [Open-Meteo.com](https://open-meteo.com/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
-- Air quality (PM2.5/PM10) via the Open-Meteo Air Quality API, based on Copernicus Atmosphere Monitoring Service (CAMS) forecasts.
+- Air quality (PM2.5/PM10) via the Open-Meteo Air Quality API, based on [Copernicus Atmosphere Monitoring Service (CAMS)](https://atmosphere.copernicus.eu/) forecasts. The game converts readings to visibility, haze and precipitation effects. [Open-Meteo air quality attribution](https://open-meteo.com/en/docs/air-quality-api).
 - Sun position is computed locally with the NOAA solar-position equations; no service is used.
 
 ## Original artwork and code
 
-Except for the vehicles listed under "Vehicles and shaders from the native build", all rendered façades, vehicles, gate geometry, palace roofs, statues, trees, materials, UI and engine sound were generated for this prototype. No models, code, imagery, or textures were extracted from Anywhere, GTA Lisbon, Seoul Atlas, Google Maps, Naver, or Seoul S-Map.
+The team created the game interface, engine sounds and procedural architecture. The asset sections below identify third-party models, textures, fonts and adapted software. No models, code, imagery, or textures were extracted from Anywhere, GTA Lisbon, Seoul Atlas, Google Maps, Naver, or Seoul S-Map.
 
 ## Libraries and fonts
 
@@ -87,7 +89,7 @@ References guide interpretation only; they are not incorporated asset sources.
 
 ## City-wide expansion
 
-Seoul boundary, 25 district polygons, additional roads/buildings and land-use geometry are derived from the Geofabrik South Korea OpenStreetMap extract, downloaded 2026-12-03: https://download.geofabrik.de/asia/south-korea.html. © OpenStreetMap contributors, ODbL 1.0. Original PBF SHA-256 is preserved in `public/data/seoul/manifest.json`. Derived JSON data is distributed with the source and static site under ODbL 1.0. No claim of exhaustive physical-building coverage is made.
+Seoul boundary, 25 district polygons, additional roads/buildings and land-use geometry are derived from the Geofabrik South Korea OpenStreetMap extract, downloaded 2026-12-03: https://download.geofabrik.de/asia/south-korea.html. © OpenStreetMap contributors, ODbL 1.0. Original PBF SHA-256 is preserved in `public/data/seoul/manifest.json`. The OSM-derived database is available under ODbL 1.0. The website serves compressed tiles, route data, an index and decoding instructions. Separate provider terms apply to other inputs. No claim of exhaustive physical-building coverage is made.
 
 Terrain Tiles accessed 2026-12-03 from https://registry.opendata.aws/terrain-tiles/. Mapzen Terrain Tiles; global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey; global ETOPO1 terrain data from the U.S. National Oceanic and Atmospheric Administration. Attribution reference: https://github.com/tilezen/joerd/blob/master/docs/attribution.md. Twelve Terrarium tiles at zoom 11 were decoded and sampled onto a 50 m grid; the core plaza is deliberately flattened.
 
@@ -154,17 +156,21 @@ The boulevard uses Dimitrios Savva’s CC0 Clean Asphalt scan at its published 2
 The two garments, denim, shoes, exposed skin and deform weights in the [editable Blender file](art/seoul-commuters.blend) use MakeHuman's CC0 system assets. The garments are male_casualsuit03 and male_casualsuit05, fitted to two body shapes. Foot placement, articulated grips, clothing color variants and bags were made for Seoul Drive. [MakeHuman system assets](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html) · [MakeHuman default rig and weights](https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/rigs)
 
 
-The Gwanghwamun pilot's 708 and 601 route numbers, stop identities and directions use Seoul Metropolitan Government's bus route stop sequence workbook dated 2 November 2026 (OA-1095). The exterior pixels and artwork on the buses are original. [Seoul data record](https://data.seoul.go.kr/dataList/OA-1095/F/1/datasetView.do)
+The Gwanghwamun pilot's 708 and 601 route numbers, stop identities and directions use Seoul Metropolitan Government's bus route stop sequence workbook dated 2 November 2026 ([OA-1095](https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do)). The exterior pixels and artwork on the buses are original. [Seoul data record](https://data.seoul.go.kr/dataList/[OA-1095](https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do)/F/1/datasetView.do)
 
 ## Browser edition
 
-The city overlays and 286 itineraries come from the Seoul Delivery native project. See [native source notes](../Seoul/README.md), [footways](../Seoul/Footways.md) and the [route data](../Seoul/Reference/Pilot/Junctions/README.md). References to scripts in the original map credits describe the source data preparation. The browser pipeline and final processed data are included here.
+The city overlays and 286 itineraries come from the Seoul Driving Game native project. See [native source notes](../Seoul/README.md), [footways](../Seoul/Footways.md) and the [route data](../Seoul/Reference/Pilot/Junctions/README.md). References to scripts in the original map credits describe the source data preparation. The browser pipeline and final processed data are included here.
 
 The interface fonts DM Sans and Manrope (src/fonts) are licensed under the [SIL Open Font License 1.1](https://openfontlicense.org).
 
+## Walking, roads and transit
+
+The browser imports pedestrian paths, crossings and route corrections from the native project. The [walking inventory](../Seoul/Footways.md#data-sources) credits Seoul Metropolitan Government, Seoul T-GIS, T-Data and OpenStreetMap via BBBike. The [street and transit sources](../Seoul/CREDITS.md#street-and-transit-data) include Seoul T-Data intersection layers 10144–10147 and BIS bus geometry 52, 55, 58, 62 and 63. We project, align, filter and simplify paths. The [road review](../Seoul/CREDITS.md#road-survey-and-junction-review) credits NGII and the KoreaWorld conversion by yj-yu. Kakao Map was a visual comparison for selected routes.
+
 ## Browser traffic and market
 
-- Seoul Metropolitan Government, [TOPIS](https://topis.seoul.go.kr/) 2025 traffic volume and speed series, [Seoul Open Data](https://data.seoul.go.kr/) service link geometry and mapping (OA-15060, OA-15061), and route sequences (OA-1095). Native provenance is recorded under `../Seoul/Reference/Field` and `../Seoul/Reference/Pulse`.
+- Seoul Metropolitan Government, [TOPIS](https://topis.seoul.go.kr/) 2025 traffic volume and speed series, [Seoul Open Data](https://data.seoul.go.kr/) service link geometry and mapping ([OA-15060](https://data.seoul.go.kr/dataList/OA-15060/F/1/datasetView.do), [OA-15061](https://data.seoul.go.kr/dataList/OA-15061/S/1/datasetView.do)), and route sequences ([OA-1095](https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do)). Native provenance is recorded under `../Seoul/Reference/Field` and `../Seoul/Reference/Pulse`.
 - Service windows, intervals and recent bus positions from the [TOPIS Bus Map](https://topis.seoul.go.kr/map/openBusMap.do). Window snapshot dated 2026-12-23.
-- Recent road speeds from [Seoul Real-Time City Data](https://data.seoul.go.kr/dataList/OA-21285/A/1/datasetView.do) and the [city dashboard](https://data.seoul.go.kr/SeoulRtd/). Through phases and countdowns from the C-ITS signal controller service via [Seoul T-Data](https://t-data.seoul.go.kr/). These observations can differ from conditions on the ground.
+- Recent road speeds from [Seoul Real-Time City Data](https://data.seoul.go.kr/dataList/OA-21285/A/1/datasetView.do) and the [city dashboard](https://data.seoul.go.kr/SeoulRtd/). Through phases and countdowns from the C-ITS signal controller service via [Seoul T-Data, C-ITS 10381](https://t-data.seoul.go.kr/dataprovide/trafficdataviewopenapi.do?data_id=10381). These observations can differ from conditions on the ground.
 - [Welcome to Seoul](https://welcometoseoul.itch.io/welcome-to-seoul) inspired a walkable seasonal market with a puzzle and traditional game. This browser edition uses its own scenes, characters, writing, code and chimes.

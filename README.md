@@ -70,4 +70,4 @@ Found a road, building, or landmark that looks wrong? Send a screenshot with the
 
 ---
 
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and Seoul Metropolitan Government. [Credits and licensing](Seoul/CREDITS.md).
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and Seoul Metropolitan Government. [Browser credits](Web/ATTRIBUTION.md) · [Unreal and film credits](Seoul/CREDITS.md).
