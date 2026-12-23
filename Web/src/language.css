@@ -14,13 +14,15 @@
   text-align: center;
 }
 #language-choice::backdrop { background: #081516 }
-.welcome { margin: clamp(24px, 12vh, 180px) auto 0; width: min(92%, 850px) }
-.welcome-title {
-  font: 800 clamp(36px, min(8.3vw, 11vh), 104px)/1.13 Manrope, sans-serif;
-  letter-spacing: -.066em;
-  text-shadow: 0 4px 32px #0006;
+.welcome { margin: 5vh auto 0; width: min(92%, 850px) }
+.welcome-logo {
+  display: block;
+  margin: auto;
+  width: min(28vh, 58vw, 296px);
+  height: auto;
+  filter: drop-shadow(0 6px 16px #0007);
 }
-#language-prompt { margin: 2.8vh 0 2vh; font-size: clamp(14px, 1.3vw, 18px); color: #ebf3ec }
+#language-prompt { margin: 1.9vh 0 1.6vh; text-shadow: 0 1px 6px #000; font-size: clamp(14px, 1.3vw, 18px); color: #ebf3ec }
 #language-prompt span { font-weight: 700; margin-right: .25em }
 .languages { display: flex; justify-content: center; gap: clamp(8px, 1.1vw, 18px) }
 .languages button {
@@ -36,12 +38,14 @@
 .street-caption { position: absolute; bottom: 5%; width: 100%; font-size: 12px; letter-spacing: .13em; text-shadow: 0 1px 5px #000 }
 .street-caption span { color: #d7ee91; font-weight: 700 }
 @media (max-aspect-ratio: 3/4) {
-  .welcome { margin-top: 17vh }
-  .welcome-title { font-size: 11vw }
-  #language-prompt { margin: 3vh 0 }
+  .welcome { margin-top: 9vh }
+  .welcome-logo { width: min(25vh, 53vw) }
+  #language-prompt { margin: 2vh 0 }
 }
 @media (max-height: 510px) {
-  .welcome { margin-top: 5vh }
+  .welcome { margin-top: 3vh }
+  .welcome-logo { width: 24vh }
+  #language-prompt { margin: 1vh 0 }
   .languages button { height: 42px }
   .street-caption { display: none }
 }
@@ -52,7 +56,7 @@ html:lang(ko) #info p { line-height: 1.7 }
 nav button { white-space: nowrap }
 @media (max-width: 1130px) {
   header nav button { padding: 10px 8px; font-size: 12px }
-  header .brand h1 span { display: none }
+  header .brand h1 { font-size: 16px }
 }
 @media (max-width: 960px) {
   header .brand { display: none }

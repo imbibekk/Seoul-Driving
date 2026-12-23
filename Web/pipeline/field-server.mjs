@@ -33,5 +33,5 @@ export function field(req,res,name){
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const server=await serve('release',Number(process.argv[2]||4796),{field});
- console.log('Seoul Delivery · http://127.0.0.1:'+server.address().port);
+ console.log('Seoul Driving Game · http://127.0.0.1:'+server.address().port);
 }

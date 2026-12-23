@@ -19,6 +19,7 @@ export function switchLanguage() {
 
 // IDs, filenames, agent telemetry and the pilot's state machine stay language independent.
 const translations: Record<string, string> = {
+  'Seoul Driving Game':'서울 드라이빙 게임',
   'Gwanghwamun':'광화문','GWANGHWAMUN 광화문':'광화문','GWANGHWAMUN':'광화문','Seoul':'서울',
   'Dobong-gu':'도봉구','Dongdaemun-gu':'동대문구','Dongjak-gu':'동작구','Eunpyeong-gu':'은평구',
   'Gangbuk-gu':'강북구','Gangdong-gu':'강동구','Gangnam-gu':'강남구','Gangseo-gu':'강서구',

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://seoul-delivery-web.vercel.app/"><img src="docs/images/seoul-driving-game.png" width="180" alt="Play Seoul Driving Game"></a>
+  <a href="https://seoul-driving.vercel.app/"><img src="Web/public/seoul-driving-game.png" width="180" alt="Play Seoul Driving Game"></a>
 </p>
 
 <h1 align="center">Seoul Driving Game</h1>
@@ -7,7 +7,7 @@
 <p align="center"><strong>A playable 3D replica of Seoul, built from real-world data.</strong></p>
 
 <p align="center">
-  🎮 <a href="https://seoul-delivery-web.vercel.app/"><strong>Play online</strong></a> ·
+  🎮 <a href="https://seoul-driving.vercel.app/"><strong>Play online</strong></a> ·
   🎬 <a href="https://github.com/imbibekk/Seoul-Driving/releases/tag/seoul-in-game-4k">Watch the 4K cinematic</a> ·
   <a href="README.ko.md">한국어</a>
 </p>

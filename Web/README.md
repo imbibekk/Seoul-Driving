@@ -1,8 +1,8 @@
-# Seoul Delivery in the browser
+# Seoul Driving Game in the browser
 
-[Play in a WebGL 2 browser](https://seoul-delivery-web.vercel.app/) · [Map and asset credits](ATTRIBUTION.md)
+[Play in a WebGL 2 browser](https://seoul-driving.vercel.app/) · [Map and asset credits](ATTRIBUTION.md)
 
-Choose **한국어** or **English** on your first visit. The game remembers your choice in this browser. Use the language button at the top to switch while driving. Direct links open the game in [Korean](https://seoul-delivery-web.vercel.app/?lang=ko) or [English](https://seoul-delivery-web.vercel.app/?lang=en). For automated driving, pass `?lang=en` or `?lang=ko` to skip the prompt.
+Choose **한국어** or **English** on your first visit. The game remembers your choice in this browser. Use the language button at the top to switch while driving. Direct links open the game in [Korean](https://seoul-driving.vercel.app/?lang=ko) or [English](https://seoul-driving.vercel.app/?lang=en). For automated driving, pass `?lang=en` or `?lang=ko` to skip the prompt.
 
 Start at Gwanghwamun, open **Routes** to choose an itinerary, or use **Seoul map** to travel freely. The default drive runs 4.35 km to Yonsei Main Gate. The initial scene downloads detailed city blocks, materials and models. Later blocks load while you drive.
 

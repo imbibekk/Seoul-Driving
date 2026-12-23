@@ -8,7 +8,7 @@ const here=dirname(fileURLToPath(import.meta.url)),args=process.argv.slice(2),en
 for(let i=0;i<args.length;i++)args[i]==='--env'?env.push(args[++i]):out=args[i];
 if(existsSync(out)&&readdirSync(out).length)throw Error(`${out} is not empty. Use a new folder for each release.`);
 const files=d=>readdirSync(d,{withFileTypes:true}).flatMap(f=>f.isDirectory()?files(join(d,f.name)):[join(d,f.name)]),list=files('dist');
-const TYPES=new Set(['.json','.txt','.js','.html','.jpg','.css','.glb','.hdr','.webp','.woff2','.bin']);
+const TYPES=new Set(['.json','.txt','.js','.html','.jpg','.png','.css','.glb','.hdr','.webp','.woff2','.bin']);
 const PATTERNS={'private key':/-----BEGIN [A-Z ]*PRIVATE KEY-----/,'Google key':/AIza[\w-]{35}/,'AWS key':/\bAKIA[A-Z0-9]{16}\b/,'GitHub token':/\bgh[pousr]_[A-Za-z0-9]{36}/,'secret key':/\bsk[-_](?:live|proj|ant|test)?[-_]?[A-Za-z0-9_-]{24,}/,'Slack token':/xox[abpr]-[\w-]{10,}/,'signed token':/eyJ[\w-]{15,}\.eyJ[\w-]{15,}\.[\w-]{15,}/,'key in address':/[?&](?:api_?key|serviceKey|confmKey|access_token|authKey)=[\w%-]{8,}/i,'home folder':/\/Users\/[a-z]|\/home\/[a-z]+\/|[A-Z]:\\Users\\/,'source map':/sourceMappingURL=(?!data:)/};
 const secrets=env.flatMap(f=>readFileSync(f,'utf8').split('\n').map(l=>/^\s*(?:export\s+)?([\w.]+)\s*=\s*["']?(.*?)["']?\s*$/.exec(l)).filter(m=>m&&m[2].length>=8&&!/^https?:\/\/[^?@]*$/.test(m[2])).flatMap(m=>[[m[1],m[2]],[m[1],encodeURIComponent(m[2])]]));
 const problems=[];let bytes=0,unzipped=0;

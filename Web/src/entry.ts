@@ -4,12 +4,12 @@ import './life.css';
 import './language.css';
 import {korean, onLanguageChange, resolveLanguage, setLanguage, switchLanguage, t, type Locale} from './language';
 
-const preference = 'seoul-delivery.language';
+const preference = 'seoul-driving.language';
 const choice = document.querySelector<HTMLDialogElement>('#language-choice')!;
 const toggle = document.querySelector<HTMLButtonElement>('#locale')!;
 const url = new URL(location.href);
 let saved: string | null = null;
-try { saved = localStorage.getItem(preference); } catch { /* Private browsing */ }
+try { saved = localStorage.getItem(preference) ?? localStorage.getItem('seoul-delivery.language'); } catch { /* Private browsing */ }
 
 // Translate the original text nodes without replacing links, controls or event handlers.
 // Game state takes ownership of dynamic labels when it replaces their initial text.
@@ -31,7 +31,7 @@ document.querySelectorAll('[title], [aria-label]').forEach(el => {
 onLanguageChange(() => {
   const lang = korean ? 'ko' : 'en';
   document.documentElement.lang = lang;
-  document.title = korean ? '서울 딜리버리 · Seoul Delivery' : 'Seoul Delivery · 서울';
+  document.title = korean ? '서울 드라이빙 게임 · Seoul Driving Game' : 'Seoul Driving Game · 서울 드라이빙 게임';
   toggle.textContent = korean ? 'English' : '한국어';
   toggle.lang = korean ? 'en' : 'ko';
   toggle.title = korean ? '영어로 전환' : 'Switch to Korean';

@@ -1,7 +1,7 @@
 // Serves a finished build the way the hosts do: production security headers, compression and caching. Usage: node pipeline/serve.mjs [dist] [port]
 import http from 'node:http';import fs from 'node:fs';import path from 'node:path';import zlib from 'node:zlib';import {fileURLToPath} from 'node:url';
 const HEADERS=JSON.parse(fs.readFileSync(new URL('./headers.json',import.meta.url),'utf8'));
-const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.txt':'text/plain','.glb':'model/gltf-binary','.bin':'application/octet-stream','.webp':'image/webp','.jpg':'image/jpeg','.hdr':'application/octet-stream','.woff2':'font/woff2','.wasm':'application/wasm'};
+const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.txt':'text/plain','.glb':'model/gltf-binary','.bin':'application/octet-stream','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.hdr':'application/octet-stream','.woff2':'font/woff2','.wasm':'application/wasm'};
 const SQUEEZE=new Set(['.html','.js','.css','.json','.txt']);
 /** Compressed copies are kept, as a host's edge would. */
 const kept=new Map();
@@ -20,4 +20,4 @@ export function serve(root,port=0,{headers=HEADERS,host='127.0.0.1',field}={}){
  });
  return new Promise((ok,no)=>{server.once('error',no);server.listen(port,host,()=>ok(server));});
 }
-if(process.argv[1]&&fileURLToPath(import.meta.url)===path.resolve(process.argv[1])){const s=await serve(process.argv[2]??'dist',Number(process.argv[3]??4795));console.log(`Seoul Delivery with production headers: http://127.0.0.1:${s.address().port}/`);}
+if(process.argv[1]&&fileURLToPath(import.meta.url)===path.resolve(process.argv[1])){const s=await serve(process.argv[2]??'dist',Number(process.argv[3]??4795));console.log(`Seoul Driving Game with production headers: http://127.0.0.1:${s.address().port}/`);}

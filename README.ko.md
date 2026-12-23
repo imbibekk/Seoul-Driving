@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://seoul-delivery-web.vercel.app/?lang=ko"><img src="docs/images/seoul-driving-game.png" width="180" alt="서울 드라이빙 게임 시작하기"></a>
+  <a href="https://seoul-driving.vercel.app/?lang=ko"><img src="Web/public/seoul-driving-game.png" width="180" alt="서울 드라이빙 게임 시작하기"></a>
 </p>
 
 <h1 align="center">서울 드라이빙 게임</h1>
@@ -7,7 +7,7 @@
 <p align="center"><strong>실제 데이터를 바탕으로 만든 3D 서울을 직접 달려 보세요.</strong></p>
 
 <p align="center">
-  🎮 <a href="https://seoul-delivery-web.vercel.app/?lang=ko"><strong>웹에서 플레이</strong></a> ·
+  🎮 <a href="https://seoul-driving.vercel.app/?lang=ko"><strong>웹에서 플레이</strong></a> ·
   🎬 <a href="https://github.com/imbibekk/Seoul-Driving/releases/tag/seoul-in-game-4k">4K 시네마틱 영상 보기</a> ·
   <a href="README.md">English</a>
 </p>

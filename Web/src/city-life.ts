@@ -26,8 +26,9 @@ const hhmm=(t:number)=>[Math.floor(t/60)%24,t%60].map(i=>String(i).padStart(2,'0
 const date=(t:number)=>new Date(t+32400000).toISOString().slice(11,19);
 const local=location.port==='4796'&&['localhost','127.0.0.1'].includes(location.hostname);
 const hosted=location.protocol==='https:'&&(
+ location.hostname==='seoul-driving.vercel.app'||
  location.hostname==='seoul-delivery-web.vercel.app'||
- /^seoul-delivery-[a-z0-9-]+-bibek-side-projects\.vercel\.app$/.test(location.hostname));
+ /^seoul-driving-[a-z0-9-]+-bibek-side-projects\.vercel\.app$/.test(location.hostname));
 const nearest=<T>(rows:T[],distance:(q:T)=>number,limit=Infinity)=>{
  let hit:T|undefined;
  for(const q of rows){const d=distance(q);if(d<limit){hit=q;limit=d;}}
