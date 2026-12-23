@@ -13,6 +13,8 @@ Seoul Delivery is a playable 3D model of all 25 districts of Seoul. Explore fami
 
 ## Your first drive
 
+Choose **English** or **한국어** when the game opens. You can switch languages during a drive.
+
 1. Choose **Routes → AI drive** for the 4.35 km trip from Gwanghwamun to Yonsei Main Gate. Steer or brake to take over.
 2. Open **City life** or press **V** for road speeds and signal readings. Under **Buses**, select a district and pin a route to see recent bus positions on the minimap.
 3. Open **Seoul map** and find a street you know. If a turn or building looks wrong, [report the location and direction of travel](https://github.com/imbibekk/seoul-delivery/issues/new).

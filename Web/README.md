@@ -2,6 +2,8 @@
 
 [Play in a WebGL 2 browser](https://seoul-delivery-web.vercel.app/) · [Map and asset credits](ATTRIBUTION.md)
 
+Choose **한국어** or **English** on your first visit. The game remembers your choice in this browser. Use the language button at the top to switch while driving. Direct links open the game in [Korean](https://seoul-delivery-web.vercel.app/?lang=ko) or [English](https://seoul-delivery-web.vercel.app/?lang=en). For automated driving, pass `?lang=en` or `?lang=ko` to skip the prompt.
+
 Start at Gwanghwamun, open **Routes** to choose an itinerary, or use **Seoul map** to travel freely. The default drive runs 4.35 km to Yonsei Main Gate. The initial scene downloads detailed city blocks, materials and models. Later blocks load while you drive.
 
 | Control | Action |
@@ -18,7 +20,7 @@ On touchscreens, use the controls at the bottom. In **AI drive**, steering, brak
 
 ## City life
 
-Open **City life** or press **V**. Choose **한국어** for Korean in this panel and the market.
+Open **City life** or press **V**.
 
 - **Traffic** compares current road speeds with 2025 profiles for the same links, month, day type and hour. TOPIS shows the fetch time. Seoul hotspot data shows the measurement time. The panel identifies the observation time and the nearest C-ITS junction. Only a verified game junction and matching direction can change a light. A monitor-only reading is informational.
 - **Buses** lets you choose a district and a route. Inspect service windows, reported intervals, stops in sequence and the verified portions of the route. Coral dots show recent bus positions. Check **Show selected line and GPS on minimap** to keep following the selected service as you drive. Street buses simulate driving, queuing and boarding.

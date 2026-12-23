@@ -1,4 +1,4 @@
 import {chromium} from 'playwright-core';import {serve} from '../../pipeline/serve.mjs';
-const s=await serve(process.argv[2],0),b=await chromium.launch({channel:'chrome'}),p=await b.newPage({viewport:{width:900,height:600}});await p.goto(`http://127.0.0.1:${s.address().port}/?time=day`);await p.waitForFunction(()=>/\d{3}/.test(document.querySelector('#data-stats')?.textContent||''),null,{timeout:60000});
+const s=await serve(process.argv[2],0),b=await chromium.launch({channel:'chrome'}),p=await b.newPage({viewport:{width:900,height:600}});await p.goto(`http://127.0.0.1:${s.address().port}/?lang=en&time=day`);await p.waitForFunction(()=>/\d{3}/.test(document.querySelector('#data-stats')?.textContent||''),null,{timeout:60000});
 for(const [a,z] of [[8,10],[3,5]]){await p.evaluate(([a,z])=>window.SeoulAgent.start(a,z,true),[a,z]);for(let i=0;i<3;i++){await p.waitForTimeout(6000);console.log(a+'-'+z,JSON.stringify(await p.evaluate(()=>{const {points,...q}=window.SeoulAgent.status();return {...q,cue:document.querySelector('#route-cue').textContent,dialog:[...document.querySelectorAll('dialog')].filter(d=>d.open).map(d=>d.id)};})));}}
 await b.close();s.close();

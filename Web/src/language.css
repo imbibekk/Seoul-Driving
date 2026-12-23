@@ -1,0 +1,80 @@
+#language-choice {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  color: #fbfff4;
+  background: linear-gradient(#0614199c, #06141988 37%, #0614190a 65%, #0614197a),
+              url('./sejong-evening.jpg') center 64% / cover #081516;
+  text-align: center;
+}
+#language-choice::backdrop { background: #081516 }
+.welcome { margin: clamp(24px, 12vh, 180px) auto 0; width: min(92%, 850px) }
+.welcome-title {
+  font: 800 clamp(36px, min(8.3vw, 11vh), 104px)/1.13 Manrope, sans-serif;
+  letter-spacing: -.066em;
+  text-shadow: 0 4px 32px #0006;
+}
+#language-prompt { margin: 2.8vh 0 2vh; font-size: clamp(14px, 1.3vw, 18px); color: #ebf3ec }
+#language-prompt span { font-weight: 700; margin-right: .25em }
+.languages { display: flex; justify-content: center; gap: clamp(8px, 1.1vw, 18px) }
+.languages button {
+  background: #f4f7ec; color: #102d2f; font-weight: 700;
+  display: flex; align-items: center; justify-content: space-between;
+  width: min(43vw, 204px); height: clamp(50px, 7vh, 68px);
+  padding: 0 clamp(14px, 1.7vw, 24px); border-radius: 14px;
+  font-size: clamp(16px, 1.5vw, 20px);
+  box-shadow: 0 5px 26px #0003;
+}
+.languages button span { font-size: 1.3em; font-weight: 400 }
+.languages button:is(:focus-visible,:hover,:active) { background: #d7ee91; outline-color: #d7ee91 }
+.street-caption { position: absolute; bottom: 5%; width: 100%; font-size: 12px; letter-spacing: .13em; text-shadow: 0 1px 5px #000 }
+.street-caption span { color: #d7ee91; font-weight: 700 }
+@media (max-aspect-ratio: 3/4) {
+  .welcome { margin-top: 17vh }
+  .welcome-title { font-size: 11vw }
+  #language-prompt { margin: 3vh 0 }
+}
+@media (max-height: 510px) {
+  .welcome { margin-top: 5vh }
+  .languages button { height: 42px }
+  .street-caption { display: none }
+}
+html:lang(ko) { word-break: keep-all; overflow-wrap: anywhere }
+html:lang(ko) #mission-title { letter-spacing: -.055em; line-height: 1.2 }
+html:lang(ko) .eyebrow, html:lang(ko) .map-title { letter-spacing: .04em }
+html:lang(ko) #info p { line-height: 1.7 }
+nav button { white-space: nowrap }
+@media (max-width: 1130px) {
+  header nav button { padding: 10px 8px; font-size: 12px }
+  header .brand h1 span { display: none }
+}
+@media (max-width: 960px) {
+  header .brand { display: none }
+  header nav { margin: auto; gap: 4px }
+}
+@media (max-width: 660px) {
+  header, body.playing header { left: 6px; right: 6px }
+  header nav { gap: 3px }
+  header nav button, header nav #atlas-open, header nav #route-open, header nav #city-open { font-size: 11px; padding: 8px 6px !important }
+  header nav #help { width: 28px; padding: 0 }
+  header nav #audio, header nav button span { display: none }
+}
+@media (max-width: 600px) {
+  html:lang(ko) #camera-mode::after { content: '시점' }
+}
+@media (max-width: 410px) {
+  html:lang(ko) header nav #locale { font-size: 0; padding: 6px 7px !important }
+  html:lang(ko) #locale::after { content: 'EN' }
+}
+@media (max-width: 359px) {
+  html:lang(en) header nav #locale { font-size: 0; padding: 6px 5px !important }
+  html:lang(en) #locale::after { content: '한'; font-size: 12px }
+  header nav { flex-wrap: wrap; justify-content: center }
+  header nav #city-open, header nav #route-open, header nav #atlas-open { padding-inline: 3px !important }
+}

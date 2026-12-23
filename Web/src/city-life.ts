@@ -3,7 +3,7 @@ import {Municipal,serviceWindow,timetableDate,type Trace,type Site,type Zone,typ
 import {fieldLights,type Packet} from './field-light';
 import type {Point} from './simulation';
 import type {Atlas} from './streaming';
-import './life.css';
+import {korean, onLanguageChange, switchLanguage, t as translate} from './language';
 import directory from '../pipeline/topis-roads.json';
 const byLink=new Map<number,{code:number;name:string}>();
 for(const [code,name,ids] of directory as [number,string,number[]][]){
@@ -50,12 +50,12 @@ export class CityLife {
  private tab='traffic';
  private gu=-1;
  private loc={x:24,z:220};
- private lang=document.documentElement.lang==='ko'||new URLSearchParams(location.search).get('lang')==='ko';
- private say=(en:string,ko:string)=>this.lang?ko:en;
+ private say=(en:string,ko:string)=>korean?ko:en;
  constructor(readonly city:Municipal,private atlas:Atlas,private refresh:()=>void,private visit:()=>void){
   fieldLights.configure(city.data.sites);
   el('city-open').onclick=()=>this.show();
   this.build();
+  onLanguageChange(()=>{this.build();if(this.open){this.select(this.tab);el('language').focus()}});
  }
  get open(){return this.panel.open}
  show(){
@@ -63,9 +63,9 @@ export class CityLife {
  }
  private build(){
   const t=this.say;
-  this.panel.lang=this.lang?'ko':'en';
+  this.panel.lang=korean?'ko':'en';
   this.panel.innerHTML=`
-  <div class="life-top"><b>서울 &nbsp; / &nbsp; SEOUL</b><button id="language">${t('한국어','English')}</button><button id="life-close" aria-label="Close">×</button></div>
+  <div class="life-top"><b>서울 &nbsp; / &nbsp; SEOUL</b><button id="language">${t('한국어','English')}</button><button id="life-close" aria-label="${t('Close','닫기')}">×</button></div>
   <div class="life-tabs"><button data-life="traffic">${t('Traffic','교통')}</button><button data-life="bus">${t('Buses','버스')}</button><button data-life="market">${t('Night market','야시장')}</button></div>
   <section id="tab-traffic">
   <h2>${t('On the road','도로 현황')}</h2><div id="road-time"></div>
@@ -75,7 +75,7 @@ export class CityLife {
   <section id="tab-bus" hidden>
   <div class="life-select"><label>${t('District','자치구')}<select id="life-gu"></select></label><label>${t('Route','노선')}<select id="life-route"></select></label></div>
   <b id="bus-title"></b><p id="hours"></p>
-  <canvas id="line-map" width="960" height="456" aria-label="Bus route and reported positions"></canvas>
+  <canvas id="line-map" width="960" height="456" aria-label="${t('Bus route and reported positions','버스 노선과 관측 위치')}"></canvas>
   <p id="bus-status"></p><label class="life-pin"><input type="checkbox" id="bus-pin">${t('Show selected line and GPS on minimap','선택한 노선과 GPS 위치를 미니맵에 표시')}</label><details><summary id="stop-count"></summary><ol id="bus-stops"></ol></details>
   <small>TOPIS · ${t('Service windows','운행 시간')} ${timetableDate} · ${t('Blue lines are mapped sections. Coral dots are recent GPS reports. The white ring marks you. Street buses simulate service and stops.','파란색은 확인된 구간, 주황색 점은 최근 GPS 위치, 흰 원은 내 위치입니다. 게임 속 버스는 운행 시간과 정류장을 기반으로 시뮬레이션됩니다.')}</small></section>
   <section id="tab-market" hidden><div class="market-art"><span>광화문광장</span><h2>${t('After sunset','해가 진 뒤')}</h2></div>
@@ -85,15 +85,14 @@ export class CityLife {
   const pin=el<HTMLInputElement>('bus-pin');pin.checked=this.pinned;
   pin.onchange=()=>{this.pinned=pin.checked;this.display()};
   el('life-close').onclick=()=>this.panel.close();
-  el('language').onclick=()=>{this.lang=!this.lang;this.build();this.select(this.tab)};
+  el('language').onclick=switchLanguage;
   el('visit').onclick=()=>{this.panel.close();this.visit()};
   this.panel.querySelectorAll<HTMLButtonElement>('[data-life]').forEach(b=>b.onclick=()=>this.select(b.dataset.life!));
   const gu=el<HTMLSelectElement>('life-gu');
-  this.city.data.districts.forEach((name,i)=>gu.add(new Option(name,String(i))));
+  this.city.data.districts.forEach((name,i)=>gu.add(new Option(translate(name),String(i))));
   gu.onchange=()=>this.populate(+gu.value);
   el<HTMLSelectElement>('life-route').onchange=e=>this.choose(+(e.target as HTMLSelectElement).value);
  }
- get korean(){return this.lang}
  private select(tab:string){
   this.tab=tab;
   for(const key of ['market','traffic','bus'])el('tab-'+key).hidden=key!==tab;
@@ -168,7 +167,7 @@ export class CityLife {
    shape(q.ring,'#85b3b855',1.4);
    const u=xx(q.center[0]),v=zz(q.center[1]);
    if(u>0&&u<935&&v>25&&v<430){
-    ctx.fillStyle='#c7dddd';ctx.font='bold 18px sans-serif';ctx.fillText(q.name,u-32,v);
+    ctx.fillStyle='#c7dddd';ctx.font='bold 18px sans-serif';ctx.fillText(translate(q.name),u-32,v);
    }
   }
   ctx.strokeStyle='#55cfff';ctx.lineWidth=5;
@@ -253,7 +252,7 @@ export class CityLife {
  }
  private display(){
   const s=this.status(),now=Date.now(),t=this.say;
-  const phases=s.signal.map(([d,v,end])=>['N/S','NE/SW','E/W','SE/NW'][d]+' '+[t('Red','적색'),t('Amber','황색'),t('Green','녹색')][v]+' '+Math.ceil((end-now)/1000)+'s').join('  ·  ');
+  const phases=s.signal.map(([d,v,end])=>['N/S','NE/SW','E/W','SE/NW'][d]+' '+[t('Red','적색'),t('Amber','황색'),t('Green','녹색')][v]+' '+Math.ceil((end-now)/1000)+t('s','초')).join('  ·  ');
   const tag=el('mini-line');
   tag.textContent=this.pinned&&this.line?'● '+this.line[1]+(s.positions?' GPS':''):'N ↑';
   tag.classList.toggle('tracking',this.pinned);

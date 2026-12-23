@@ -73,16 +73,16 @@ export class Market {
   const keys=at('lantern-code');keys.replaceChildren();
   for(const [i,c] of palette.entries()){
    const key=document.createElement('button');
-   key.textContent=(ko?['빨강','금색','청록']:['Red','Gold','Teal'])[i];key.style.background=c;
+   key.style.background=c;
    key.onclick=()=>{
     if(!this.puzzle)return;
     if(i===code[this.entry]){
      this.entry++;
      if(this.entry===code.length){
       this.puzzle=false;this.award(4);
-      this.note=ko?'준  ·  맞았어요! 등불 도장을 받아 가세요.':'Jun  ·  You lit the street! Here’s a lantern stamp.';
-     }else this.note=(ko?'등불  ·  ':'Lanterns  ·  ')+this.entry+'/4';
-    }else{this.entry=0;this.note=ko?'다시 왼쪽부터 등불의 색을 눌러 보세요.':'Try again. Read the lanterns above Tea from left to right.'}
+      this.note=this.ko?'준  ·  맞았어요! 등불 도장을 받아 가세요.':'Jun  ·  You lit the street! Here’s a lantern stamp.';
+     }else this.note=(this.ko?'등불  ·  ':'Lanterns  ·  ')+this.entry+'/4';
+    }else{this.entry=0;this.note=this.ko?'다시 왼쪽부터 등불의 색을 눌러 보세요.':'Try again. Read the lanterns above Tea from left to right.'}
     this.render();
    };
    keys.append(key);
@@ -93,6 +93,13 @@ export class Market {
    if(this.sound){void this.sound.close();this.sound=undefined;}else{this.sound=new AudioContext();this.chime()}
    at('market-sound').textContent=this.sound?'♫ ✓':'♫';
   };
+  this.setLanguage(ko);
+ }
+ setLanguage(ko:boolean){
+  this.ko=ko;
+  this.note='';
+  const colors=ko?['빨강','금색','청록']:['Red','Gold','Teal'];
+  at('lantern-code').querySelectorAll('button').forEach((b,i)=>b.textContent=colors[i]);
   at('leave-market').textContent=ko?'운전하기':'Drive';
   this.render();
  }
@@ -165,6 +172,6 @@ export class Market {
   at('meter').hidden=!this.throwing;
   at('lantern-code').hidden=!this.puzzle;
   const action=at('market-action');action.hidden=this.near<0||this.puzzle;
-  action.textContent=this.throwing?t('Throw · Space','던지기 · Space'):t('Talk','대화')+' · '+['Mina','Jun','Ara'][this.near]+'  [E]';
+  action.textContent=this.throwing?t('Throw · Space','던지기 · Space'):t('Talk','대화')+' · '+(this.ko?['미나','준','아라']:['Mina','Jun','Ara'])[this.near]+'  [E]';
  }
 }
