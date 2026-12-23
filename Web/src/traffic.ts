@@ -8,7 +8,7 @@ export type BusService={number:string;destination:string;via:string};
 export type CorridorRoute={id:string;name:string;points:number[][];speed:number;level:number;busStop?:{distance:number;markerDistance?:number;name:string;osmId?:number;featureId?:number;arsId?:string;service?:BusService;dwell:number}};
 export type CorridorData={version:number;routes:CorridorRoute[];edges:{id:string;start:string;end:string;way:number;name:string;level:number;lanes?:number;oneway?:boolean}[];nodes:Record<string,number[]>};
 export type Route=CorridorRoute&{length:number;distances:number[];sajik?:{entry:number;exit:number;phase:number;turn:boolean};junction?:{entry:number;exit:number};slip?:{bar:number;merge:number;through:string}};
-export type Agent={id:number;route:Route;distance:number;speed:number;active:boolean;wait:number;pullingAway?:boolean;squeeze?:number;pose:Vehicle;bus:boolean;dwell:number;served:boolean;suspension?:BusSuspension;braking?:boolean;committed?:string;yieldTime?:number};
+export type Agent={id:number;route:Route;distance:number;speed:number;active:boolean;wait:number;pullingAway?:boolean;squeeze?:number;pose:Vehicle;bus:boolean;dwell:number;served:boolean;suspension?:BusSuspension;braking?:boolean;committed?:string;yieldTime?:number;/** Metres still to back up, metres backed up, and seconds to wait afterwards. */back?:number;backed?:number;hold?:number};
 export const SIGNALS=[{id:'jongno',x:20,z:420,radius:30},{id:'sajik',x:1,z:-129,radius:36}];
 export function signalState(time:number,phase:number,signal='jongno'):'green'|'amber'|'red'{const cycle=signal==='sajik'?78:52,t=((time%cycle)+cycle)%cycle;const start=phase*26;return t>=start&&t<start+20?'green':t>=start+20&&t<start+23?'amber':'red';}
 export function makeRoute(r:CorridorRoute):Route{let length=0;const distances=[0];for(let i=1;i<r.points.length;i++){length+=Math.hypot(r.points[i][0]-r.points[i-1][0],r.points[i][1]-r.points[i-1][1]);distances.push(length);}return {...r,length,distances};}
@@ -127,8 +127,25 @@ export class Traffic {
    return out;
   };
   for(const a of this.agents){
-   if(!a.active){const p=sample(a.route,8);if(!visible(p)&&ready(p)&&!hits(p,a.bus,nearby(p,18,a),.45)){a.active=true;a.distance=8;a.pose=p;a.speed=0;a.wait=0;a.pullingAway=false;a.served=false;a.dwell=0;if(a.bus)a.suspension=new BusSuspension();a.committed=undefined;a.yieldTime=0;record(a);}continue;}
+   if(!a.active){const p=sample(a.route,8);if(!visible(p)&&ready(p)&&!hits(p,a.bus,nearby(p,18,a),.45)){a.active=true;a.distance=8;a.pose=p;a.speed=0;a.wait=0;a.back=a.hold=0;a.pullingAway=false;a.served=false;a.dwell=0;if(a.bus)a.suspension=new BusSuspension();a.committed=undefined;a.yieldTime=0;record(a);}continue;}
    const fromCell=cell(a.pose);let gap=Infinity,stopLimit=Infinity;
+   // Two cars can meet nose to flank where lanes converge, each in the other's way. One backs up a little and lets the other go first.
+   if(!a.back&&a.wait>50&&a.distance>14){
+    const locked=this.agents.some(b=>b!==a&&b.active&&b.wait>20&&(b.id<a.id||a.wait>110)&&!b.back&&!b.hold&&
+     Math.abs(b.pose.x-a.pose.x)<9&&Math.abs(b.pose.z-a.pose.z)<9&&hits(a.pose,a.bus,hulls.get(b)??[],.35));
+    if(locked){a.back=3.4;a.backed=0;}
+   }
+   if(a.back){
+    const step=Math.min(a.back,.9*dt),next=sample(a.route,a.distance-step),behind=nearby(next,14,a).filter(o=>(o.x-a.pose.x)*Math.sin(a.pose.yaw)-(o.z-a.pose.z)*Math.cos(a.pose.yaw)<-1);
+    // Whoever stands beside it is no closer than before: only what is behind can stop it.
+    if(hits(next,a.bus,behind,.15)||!ready(next))a.back=0;
+    else{a.distance-=step;a.pose=next;a.back-=step;a.backed=(a.backed??0)+step;if(a.back<1e-6)a.back=0;}
+    a.speed=0;a.braking=true;
+    if(!a.back){if((a.backed??0)>.8)a.hold=6;a.wait=0;}
+    if(cell(a.pose)!==fromCell)bins.get(fromCell)?.delete(a);
+    record(a);continue;
+   }
+   if(a.hold){a.hold=Math.max(0,a.hold-dt);stopLimit=0;gap=0;}
    // Follow the actual path around bends, rather than checking only the current heading.
    const look=Math.max(15,a.speed*a.speed/6+12);
    const nearSignal=SIGNALS.some(s=>Math.hypot(s.x-a.pose.x,s.z-a.pose.z)<look+s.radius+16);

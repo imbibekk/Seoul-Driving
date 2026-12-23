@@ -7,5 +7,6 @@ const leaveSources=():Plugin=>({name:'leave-sources',apply:'build',closeBundle()
  rmSync('dist/data/seoul-pois',{recursive:true,force:true});
  rmSync('dist/data/seoul',{recursive:true,force:true});for(const f of ['seoul-skyline','seoul-street-features'])rmSync(`dist/data/${f}.json`,{force:true});
  rmSync('dist/data/seoul-edges',{recursive:true,force:true});
+ rmSync('dist/materials/sky.hdr',{force:true});
 }});
 export default defineConfig({envDir:false,base:'./',worker:{format:'es'},plugins:[leaveSources()],build:{sourcemap:false,rollupOptions:{output:{manualChunks:{three:['three']}}}}});

@@ -80,6 +80,8 @@ The arguments are the origin ID, destination ID and whether to enable the pilot.
 
 [DATA.md](DATA.md) lists what is measured and what is inferred. `pipeline/tunnels.py ../Seoul` exports road tunnels from the Unreal levels. After it, run `buried_ways.ts` (surface roads that really run underground), `viaduct_piers.ts` (metro piers clear of the lanes) and `avenue_ends.ts` (where the city-centre lanes meet the street traffic) with `node --import tsx pipeline/<name>`. `node --import tsx pipeline/drive_traffic.ts 1/40` drives a share of the 286 routes without a browser, through real traffic, and reports contacts and jams.
 
+`pipeline/pack_sky.ts` packs `sky.hdr` into the smaller `sky.bin` that players download, and checks that every pixel is equal. `pipeline/drive_traffic.ts` drives routes through simulated traffic. Set `SEED` and `TRAFFIC_KST` to try other random traffic and other hours, for example `SEED=991 TRAFFIC_KST=2026-12-26T14:00:00+09:00`.
+
 After changing tiles, routes or shop records, run `node --import tsx pipeline/pack_city.ts` and `node --import tsx pipeline/pack_trips.ts`.
 
 WebGL 2 is the only renderer. `benchmark/` compares it with WebGPU on real tiles; WebGPU saved under 1 ms per frame at best on an Apple M4 Pro, and the custom surface shaders have no WebGPU version.

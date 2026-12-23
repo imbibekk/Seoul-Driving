@@ -7,7 +7,7 @@ export class Pilot{
  route?:Trip;
  auto=false; index=0; metres=0; offset=0; seconds=0; impacts=0; takeovers=0; limit=0; cue=''; arrived=false; peakError=0; travel=0;
  /** Seconds spent waiting for others to pass. After a while they let this car in. */
- patience=0;private contact=false;private pause=0;private nudges=0;
+ patience=0;private contact=false;private pause=0;private nudges=0;/** Metres still to back up. */private back=0;private backTime=0;
  begin(route?:Trip,auto=false){Object.assign(this,new Pilot());this.route=route;this.auto=auto&&!!route;}
  /** Recorded height of the road here while the car is on its route. */
  level():number|undefined{return this.route&&!this.arrived&&this.offset<4?this.route.points[this.index]?.[4]:undefined;}
@@ -86,6 +86,18 @@ export class Pilot{
   }
   if(!this.auto)return player;
   if(this.pause>0){this.pause-=dt;this.cue='Traffic ahead';return {throttle:0,steer:0,brake:true};}
+  // Nose to flank with a car that is waiting for this one: back up along the lane just driven, wait, and let it go first.
+  const beside=(c:Circle,from:number,to:number)=>{const dx=c.x-v.x,dz=c.z-v.z,f=dx*Math.sin(v.yaw)-dz*Math.cos(v.yaw);
+   return Math.hypot(f-clamp(f,from,to),dx*Math.cos(v.yaw)+dz*Math.sin(v.yaw))-c.radius;};
+  const forwardOf=(c:Circle)=>(c.x-v.x)*Math.sin(v.yaw)-(c.z-v.z)*Math.cos(v.yaw);
+  const clearBehind=obstacles.every(c=>forwardOf(c)>-.5||beside(c,-3.6,0)>1.25);
+  if(this.back<=0&&this.patience>45&&this.offset<3&&this.metres>8&&beforeTraffic>1.5&&goal<.15&&speed<.1&&clearBehind&&
+     obstacles.some(c=>forwardOf(c)>-.5&&beside(c,-1.6,1.6)<1.9)){this.back=3.2;this.backTime=8;}
+  if(this.back>0){
+   this.back-=speed*dt;this.backTime-=dt;this.cue='Backing up';
+   if(this.back<=0||this.backTime<=0||!clearBehind){this.back=0;this.pause=6;this.patience=10;return {throttle:0,steer:0,brake:true};}
+   return {steer:0,throttle:speed<1?-.4:0,brake:false};
+  }
   // A turn can put the planned centreline across a neighbouring queue
   // while the lane straight ahead remains clear. After a full signal cycle
   // inch straight past it, checking the whole swept width every frame.

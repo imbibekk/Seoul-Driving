@@ -82,5 +82,9 @@ test('a stalled turn never authorizes creeping through a physical obstruction',(
  pilot.begin(trip,true);pilot.index=8126;pilot.patience=95;pilot.cue='Traffic ahead';
  const v={x:5.524,z:-140.7771,yaw:-1.81,speed:0};
  const input=pilot.input(v,{brake:false,throttle:0,steer:0},1/60,[{x:2.7,z:-140.4,radius:1.2}],10);
- assert.ok(input.brake);assert.equal(input.throttle,0);
+ // It may back away from the obstruction, but never push on into it.
+ assert.ok(input.throttle<=0&&(input.brake||input.throttle<0));
+ const boxedIn=new Pilot();boxedIn.begin(trip,true);boxedIn.index=8126;boxedIn.patience=95;boxedIn.cue='Traffic ahead';
+ const held=boxedIn.input({...v},{brake:false,throttle:0,steer:0},1/60,[{x:2.7,z:-140.4,radius:1.2},{x:v.x-Math.sin(v.yaw)*4,z:v.z+Math.cos(v.yaw)*4,radius:1.2}],10);
+ assert.ok(held.brake);assert.equal(held.throttle,0);
 });

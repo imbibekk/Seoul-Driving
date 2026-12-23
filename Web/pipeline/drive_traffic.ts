@@ -35,7 +35,8 @@ const municipalData=(name:string)=>JSON.parse(gunzipSync(readFileSync('public/da
 const time=process.env.TRAFFIC_KST??'2026-12-23T18:00:00+09:00';
 const municipal=new Municipal(municipalData('traffic'),municipalData('buses'),Date.parse(time));
 const TRACE=!!process.env.TRACE;
-export function drive(key:string,seed=17){
+/** SEED and TRAFFIC_KST choose another random traffic pattern and hour. */
+export function drive(key:string,seed=Number(process.env.SEED??17)){
  const route=unpackTrip(gunzipSync(readFileSync(`public/data/trips/${key}.bin`))),inLane=routeLane(route.points);
  const ambient=new AmbientTraffic(140,(x,z)=>Math.abs(x)<700&&Math.abs(z)<900);ambient.municipal=municipal;ambient.setSignals(signals);(ambient as unknown as {seed:number}).seed=seed;
  const traffic=new Traffic(gwanghwamunTrafficData(corridor),seed,carryOnAll(pilotLanes(corridor,core.roads)));traffic.municipal=municipal;traffic.handover=a=>ambient.adopt(a.pose,a.speed,a.id,a.bus);for(let i=0;i<240;i++)traffic.tick(.1,[],()=>false,()=>true);
