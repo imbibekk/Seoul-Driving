@@ -540,6 +540,47 @@ void releaseDriverCycle(int count,int leadIndex){
   next=m.waitFor-1;
  }
 }
+// When a queue circles an entire junction, the last motorist can be
+// waiting on a perpendicular vehicle while keeping their own turn
+// blocked. Close only their excess gap. This never forces a player to
+// move or grants passage through a stripe, signal, person or vehicle.
+void compactJunction(int count,int lead){
+ if(driverWaiting<11.||car.speed>.025||lead<0||lead>=count||!pilotYielding||
+    pilotMode!=PilotMode::Route||!routing()||pilotCrawl.active())return;
+ const auto& self=intents[driverSlot];
+ int slots[driverSlot],n=0;
+ while(lead>=0&&lead<count&&n<count){
+  auto& m=traffic[lead];
+  if(!m.live||m.speed>.035||m.stationary<6.||m.easeBack>0.||m.yieldUntil>signalClock||
+     m.queueUntil>signalClock||!SeoulFlow::sameSurface(m.z,self.z))return;
+  for(int i=0;i<n;i++)if(slots[i]==lead)return;
+  slots[n++]=lead;
+  if(m.waitFor!=-5){lead=m.waitFor-1;continue;}
+  if(n<3||signalClock-m.lastYield<6.||
+     FMath::Abs(xy(m.heading).dot(self.shape.u))>.59||
+     footprint(m).gap(self.shape)<1.63||m.path.length()<m.along+2.6)return;
+  // Approach a stationary, crosswise vehicle in 10 cm increments.
+  // Leave a metre to the other queue, including the predicted heading.
+  double advance=0.;
+  for(int i=1;i<=25;i++){
+   double d=i*.1;
+   auto sample=m.path.at(m.along+d);
+   SeoulFlow::Body body{sample.p,m.path.heading(m.along+d)};
+   if(body.gap(self.shape)<1.05||!motorLaneFree(sample,pt(body.u))||
+      hitsPerson(pt(sample.p),m.point,pt(body.u),m.z))break;
+   bool clear=true;
+   for(int j=0;j<count;j++)if(j!=lead&&traffic[j].live&&
+      SeoulFlow::sameSurface(m.z,traffic[j].z)&&body.gap(footprint(traffic[j]))<.55){clear=false;break;}
+   if(!clear)break;
+   advance=d;
+  }
+  if(advance>=.49){
+   m.lastYield=signalClock;m.queueTo=m.along+advance;m.queueUntil=signalClock+6.4;
+   if(measureCosts)UE_LOG(LogTemp,Display,TEXT("PILOT_COMPACT motor=%d count=%d by=%.2f"),lead,n,advance);
+  }
+  return;
+ }
+}
 // A stopped agent can yield to a car in the next lane without ordering
 // its whole queue to reverse. Limit the grant to one side-by-side pair.
 // Validate 8.4 m of the actual path and recheck the body on every tick.
@@ -676,6 +717,7 @@ void assignCrossings(double dt){
      }
     }
    }
+   compactJunction(vehicles,preceding);
    permitLaneExit(vehicles,preceding);
    if(player.end>.01){releaseDriverCycle(vehicles,preceding);requestTurningRoom(vehicles);}
   }

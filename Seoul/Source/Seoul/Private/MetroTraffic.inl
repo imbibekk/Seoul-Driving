@@ -16,7 +16,7 @@
   std::vector<int> itinerary;
   double along=0,speed=0,z=0,pace=0,nextTry=0;
   unsigned lane=0,serial=0;
-  double checkedTo=0.,mergeFrom=0.,mergeUntil=0.;
+  double checkedTo=0.,bendTried=-1.,mergeFrom=0.,mergeUntil=0.;
   int mergeSign=0;
   int waitFor=0;double stationary=0.;
   SeoulFlow::StripeHold stripe;
@@ -177,7 +177,7 @@
   trafficHeads=b.finish(owner);
  }
  SeoulFlow::ThroughRoads cruiseRoutes;
- std::vector<int> carStreets(int entryRoad,unsigned seed,double length,const Route* past=nullptr)const{
+ std::vector<int> carStreets(int entryRoad,unsigned seed,double length,unsigned variant,const Route* past=nullptr)const{
   // Keep a rolling history at a route splice. Otherwise cars approaching
   // a small roundabout could choose a new lap just after the old route ends.
   std::unordered_set<int> used;
@@ -186,7 +186,8 @@
     used.emplace(network.links[it->id].a);
   }
   auto allowed=[&](int a,int b){
-   return cruiseRoutes.has(b)&&!used.count(network.links[b].b)&&pilotRules.turn(network,a,b);
+   return cruiseRoutes.has(b)&&!used.count(network.links[b].b)&&pilotRules.turn(network,a,b)&&
+          SeoulBend::permits(network,a,b,variant);
   };
   auto seq=originalRoutes?network.cruise(entryRoad,seed,length):
     SeoulFlow::throughPlan(network,entryRoad,seed,length,allowed);
@@ -310,12 +311,60 @@
   }
   return false;
  }
+ // A lateral shift in the instantaneous tangent can still steer into
+ // a shop at a sharp corner. Try a continuous second line through the
+ // same turn and check three body probes against the loaded geometry.
+ bool clearBend(const SeoulRoads::Sample& pose,XY u)const{
+  if(!motorLaneFree(pose,pt(u)))return false;
+  for(double d:{-1.31,1.31}){
+   P p=pt(pose.p+u*d);
+   if(!roadClear(p,.98,terrain(p)+.137,false))return false;
+  }
+  return true;
+ }
+ bool refitBend(Motor& m,double trouble){
+  if(trouble<=m.bendTried)return false;
+  auto bend=SeoulBend::corner(network,m.path,trouble);
+  if(bend.entry<0)return false;
+  m.bendTried=bend.centre+5.1;
+  const bool fitted=SeoulBend::fit(network,m.path,bend,m.along,[&](const auto& pose,XY u){return clearBend(pose,u);});
+  if(measureCosts)UE_LOG(LogTemp,Display,TEXT("PILOT_BEND %d %d %d adjusted=%.2f"),
+   int(&m-traffic.GetData()),bend.entry,bend.exit,bend.distance);
+  return fitted;
+ }
+ // A measured approach can have a clear centre but a front or rear
+ // overhang touching a corner. Inspect the real lane at streaming time.
+ // Never edit a section occupied by an active motorist.
+ bool checkBendApproaches(Route& path,unsigned variant,double driven,double begin,double end){
+  if(originalRoutes)return true;
+  for(size_t i=FMath::Max<size_t>(1,path.upper(begin-6.));i<path.track.size()&&path.track[i].s<end+6.;++i){
+   const int a=path.track[i-1].id,b=path.track[i].id;
+   if(a==b)continue;
+   const auto* hint=SeoulBend::profile(network,a,b);
+   if(!hint||!(hint->inspect&SeoulBend::bit(variant)))continue;
+   const auto vertex=network.nodes[network.links[a].b].p;
+   if(!tiles.Contains(cell(pt(vertex))))continue;
+   const double station=path.track[i].s;
+   double centre=path.nearest(vertex,station-8.,station+8.).s;
+   if(centre<12.||centre+12.>=path.length())continue;
+   for(double d=centre-5.;d<=centre+5.;d+=.19){
+    if(clearBend(path.at(d),path.heading(d)))continue;
+    auto curve=SeoulBend::corner(network,path,d);
+    if(curve.entry!=a||curve.exit!=b||!SeoulBend::fit(network,path,curve,driven,
+       [&](const auto& probe,XY axis){return clearBend(probe,axis);}))return false;
+    if(measureCosts)UE_LOG(LogTemp,Display,TEXT("PILOT_TURN_FIT %d %d variant=%d shift=%.2f"),a,b,int(variant),curve.distance);
+    break;
+   }
+  }
+  return true;
+ }
  void scoutMotor(Motor& m){
   if(originalRoutes||m.checkedTo>m.along+55.)return;
+  checkBendApproaches(m.path,m.lane,m.along,FMath::Max(m.checkedTo,m.along+12.),m.along+88.);
   double limit=FMath::Min(m.path.length(),m.along+88.);
   for(double s=FMath::Max(m.checkedTo,m.along+12.);s<limit;s+=.6){
    if(motorLaneFree(m.path.at(s),pt(m.path.heading(s))))continue;
-   if(mergeMotor(m,s)){m.checkedTo=s+4.;return;}
+   if(refitBend(m,s)||mergeMotor(m,s)){m.checkedTo=s+4.;return;}
    if(measureCosts&&tiles.Contains(cell(pt(m.path.at(s).p))))UE_LOG(LogTemp,Display,TEXT("PILOT_SIGHT %d point=%.2f,%.2f route=%d at=%.1f space=%.1f"),
     int(&m-traffic.GetData()),m.path.at(s).p.x,m.path.at(s).p.y,m.path.at(s).id,s,s-m.along);
    // Do not let an unresolved obstruction obscure hazards further along.
@@ -335,14 +384,14 @@
   if(path.length()-m.along>145.||signalClock<m.nextTry||path.track.empty())return;
   m.nextTry=signalClock+2.;
   int from=path.track.back().id;
-  auto seq=carStreets(from,++m.serial*887u,950.,&path);
+  auto seq=carStreets(from,++m.serial*887u,950.,m.lane,&path);
   // At the city boundary a legal turnaround may rejoin a previous
   // street in the opposite direction. The long, loop-free horizon can
   // rule out *every* continuation there. Try a shorter search while
   // retaining the rolling history and the same access and turn rules.
   if(!originalRoutes&&seq.size()<2){
    for(double horizon:{430.,255.,165.}){
-    seq=carStreets(from,m.serial*887u,horizon,&path);
+    seq=carStreets(from,m.serial*887u,horizon,m.lane,&path);
     if(seq.size()>=2)break;
    }
   }
@@ -372,7 +421,7 @@
    const auto& edge=network.links[sample.id];
    double along=axis.dot(sample.p-network.nodes[edge.a].p);
    if(along<4.||along>edge.len-6.||axis.dot(path.heading(sample.s))<.999)continue;
-   auto seam=pilotRules.mergeRequired(sample.id,m.lane)?pilotRules.position(network,sample.id,along):network.laneAt(sample.id,along,m.lane);
+   auto seam=pilotRules.cruisePosition(network,sample.id,along,m.lane);
    if((seam-sample.p).size2()>.0081)continue;
    auto match=std::find(m.itinerary.rbegin(),m.itinerary.rend(),sample.id);
    if(match==m.itinerary.rend())continue;
@@ -392,7 +441,7 @@
   if(entryRoad==path.track.end())return;
   double shift=entryRoad->s;
   path.track.erase(path.track.begin(),entryRoad);
-  m.along-=shift;m.checkedTo-=shift;m.mergeFrom-=shift;m.mergeUntil-=shift;
+  m.along-=shift;m.checkedTo-=shift;m.bendTried-=shift;m.mergeFrom-=shift;m.mergeUntil-=shift;
   for(auto& s:path.track)s.s-=shift;
   double finalS=path.length();
   auto splice=[&](auto& dest,auto& src){
@@ -476,7 +525,7 @@
    auto& m=traffic[j];if(m.live)continue;
    while(ix<pool.Num()){
     Start a=pool[ix++];auto& e=network.links[a.id];
-    P p=pt(pilotRules.mergeRequired(a.id,a.lane)?pilotRules.position(network,a.id,a.s):network.laneAt(a.id,a.s,a.lane));
+    P p=pt(originalRoutes?network.laneAt(a.id,a.s,a.lane):pilotRules.cruisePosition(network,a.id,a.s,a.lane));
     bool full=false;
     double z=motorHeight(p,a.id,network.zAt(a.id,a.s));
     bool separated=(e.flags&SeoulRoads::Network::gradedFlag)&&FMath::Abs(terrain(p)-z)>2.5;
@@ -496,10 +545,10 @@
     if(service>=0&&FMath::Abs(busZ-z)<2.8&&(busP-p).SizeSquared()<15.*15.)continue;
     if(full||(!separated&&(reserved(p,3.6)||nearCommuter(p,3.)||!openForSpawn(p)))||!roadClear(p,1.05,z+.137,e.flags&2))continue;
     if(++tries>budget)return;
-    auto seq=carStreets(a.id,serial*1709+unsigned(ix)*1237,1060.);
+    auto seq=carStreets(a.id,serial*1709+unsigned(ix)*1237,1060.,a.lane);
     if(seq.empty()||(!originalRoutes&&SeoulFlow::entersPastStop(network,seq,a.s)))continue;
     auto route=motorPath(seq,a.s,a.lane);
-    if(route.length()<710.)continue;
+    if(route.length()<710.||!checkBendApproaches(route,a.lane,0.,0.,795.))continue;
     // A moving vehicle needs room to brake before the first stop line.
     // Otherwise it can appear inside a merge with no approach to yield on.
     double entrySpeed=FMath::Min(8.4,e.speed*.72);
@@ -538,7 +587,7 @@
     }
     claim(route,0.);
     m.courtesyFrom=-1;m.crawlUntil=-1.;
-    m.driver={};m.stripe={};m.checkedTo=checked;m.steerUntil=-1.;m.mergeFrom=m.mergeUntil=0.;m.mergeSign=0;m.waitFor=0;m.stationary=0.;
+    m.driver={};m.stripe={};m.checkedTo=checked;m.bendTried=-1.;m.steerUntil=-1.;m.mergeFrom=m.mergeUntil=0.;m.mergeSign=0;m.waitFor=0;m.stationary=0.;
     m.clearPast=m.easeBack=m.yieldUntil=m.queueReset=m.queueTo=m.queueUntil=0.;m.lastYield=-30.;
     m.lane=a.lane;m.serial=serial*1709+unsigned(ix)*1237;m.nextTry=0.;
     m.path=MoveTemp(route);m.itinerary=MoveTemp(seq);m.along=0;m.point=p;m.heading=pt(m.path.heading(0));

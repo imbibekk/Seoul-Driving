@@ -116,6 +116,14 @@ The launcher places the player near the feature on an available road. Some image
 |57|Seoripul · westbound entrance|
 |58|Seoripul · east exit|
 
+## Turns beside buildings
+
+Background drivers check three points along each car before attempting a tight corner. They can change the curve within the two connected roads. If a lane has no verified clearance they choose a different movement when planning a cruise. The player's map keeps the original road access and turn rules.
+
+[District results](Reference/Pilot/Junctions/Right%20turns.csv) count directed pairs of surface links and their tested traffic lane variants. The review covers right turns with two approaches of at least 15 m, modeled widths from 4.65 to 11.9 m, and enough space to test the steering on both sides. The figures describe in-game clearance. They do not establish the legal status of a real turn.
+
+To repeat the audit, launch the packaged game with `-nullrhi -FieldData -SeoulHour=3056 -BendReview -VerifyBends`. The log reports the results and the game's `Saved/MetroReview` directory contains a new `Bends.csv`. Run `python3 Tools/street_bends.py /path/to/Bends.csv --check` from the Seoul directory to compare the game output with the checked-in table. The script uses the existing Shapely 2 toolchain.
+
 ## What the drives establish
 
 The packaged game completed 286 drives in simulated traffic over a combined 3,825.1 km. They cover 26 starts and 11 destinations, including six previously blocked runs. The farthest stop was 1.218 m from its planned road endpoint. The place pin itself can be another 13.74 m away. An independent graph comparison examined 22,848 starts for Yonsei. The 1,254 trips whose paths changed were replayed to the Yonsei approach. Shared sections count each time they were driven. Traffic, construction, parking access and permitted turns can differ on the street.

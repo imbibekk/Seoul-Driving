@@ -179,6 +179,7 @@ P cityPosition(int& stationID)const{
 #include "MetroSignalMap.inl"
 P cityAim()const{return ferryMap?ferryPiers[focusPier()].point:signalMap?monitored[chosenSite].centre:coachMap?selectedBoarding().point:areaMap?fieldAreas[zoneChoice].centre:platforms[arriveStation].point;}
 void openCity(bool areas,int station=-1){
+ if(!hallLoaded)hallSaved=loadPassport();
  replayMinute=(year25?moment:3056)*60;
  leaveSignals();ferryMap=coachMap=false;areaMap=areas;transitMap=true;leavingCity=false;mapFactor=1.;metroCentre=P(0.,1000.);
  originStation=closestPlatform(here());railDistrict=platforms[originStation].town;
@@ -308,6 +309,12 @@ void cityKeys(APlayerController* pc,double dt){
   if(ferryMap){ferryMap=false;mapFactor=1.;metroCentre=P(0.,1000.);}
   else openFerry(coachMap?selectedBoarding().node:0);
  };
+ if(!areaMap&&!coachMap&&!signalMap&&!ferryMap&&(hit(EKeys::I)||hit(EKeys::R))){
+  int target=hit(EKeys::R)?recentHall():arriveStation;
+  if(visitHall(target)){close();hallCamera();}
+  else transitError=2.;
+  return;
+ }
  if(hit(EKeys::H)){riverView();return;}
  if(hit(EKeys::J)){junctionView();return;}
  if(hit(EKeys::B)){swapView(true);return;}

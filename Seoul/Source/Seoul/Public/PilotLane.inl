@@ -12,6 +12,21 @@ XY position(const Network& net,int id,double s)const{
  }
  return net.laneAt(id,s)+net.dir(id).right()*d;
 }
+// A route extension can start in the middle of a constrained block.
+// Use the same measured free band on both sides of a splice, including
+// when the assigned nominal lane is valid outside the actual obstruction.
+XY cruisePosition(const Network& net,int id,double s,unsigned lane)const{
+ if(!lane||mergeRequired(id,lane))return position(net,id,s);
+ const auto& nominal=net.laneAt(id,s,lane);
+ const auto it=bands.find(id);if(it==bands.end())return nominal;
+ double displacement=0.;
+ for(const auto& band:it->second){
+  double delta=band.delta+net.lateral(id)-net.lateral(id,lane);
+  double d=delta*taper(std::max(band.begin-s,s-band.end),delta);
+  if(std::abs(d)>std::abs(displacement))displacement=d;
+ }
+ return nominal+net.dir(id).right()*displacement;
+}
 Path trace(const Network& net,const std::vector<int>& edges,double begin,double end,unsigned lane=0)const{
  Path base=net.trace(edges,begin,end,lane);
  if(base.length()<3.||base.track.size()<2)return base;
@@ -134,8 +149,8 @@ Path trace(const Network& net,const std::vector<int>& edges,double begin,double 
  }
  std::vector<XY> points(n+1);
  for(int j=0;j<=n;j++)points[j]=samples[j].p+axes[j].right()*adjust[j];
- points[0]=lane&&!mergeRequired(edges.front(),lane)?net.laneAt(edges.front(),begin,lane):position(net,edges.front(),begin);
- points[n]=lane&&!mergeRequired(edges.back(),lane)?net.laneAt(edges.back(),end,lane):position(net,edges.back(),end);
+ points[0]=cruisePosition(net,edges.front(),begin,lane);
+ points[n]=cruisePosition(net,edges.back(),end,lane);
  // Smooth the transition from the actual lane at spawn.
  XY mismatch=points.front()-(samples.front().p+axes.front().right()*adjust.front());
  for(int j=1;j<n&&j*step<12.;j++)points[j]=points[j]+mismatch*(1.-j*step/12.);

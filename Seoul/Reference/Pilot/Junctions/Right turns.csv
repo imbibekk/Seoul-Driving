@@ -1,0 +1,27 @@
+district,pairs,variants,conflicts,fitted,avoided
+Beyond city boundary,2,12,0,0,0
+Dobong-gu,891,5346,180,168,12
+Dongdaemun-gu,1461,8756,262,238,24
+Dongjak-gu,173,1038,0,0,0
+Eunpyeong-gu,1734,10404,352,308,44
+Gangbuk-gu,1356,8136,410,368,42
+Gangdong-gu,2025,12148,162,144,18
+Gangnam-gu,2701,16202,80,80,0
+Gangseo-gu,2100,12600,100,94,6
+Geumcheon-gu,697,4182,22,22,0
+Guro-gu,1105,6630,188,156,32
+Gwanak-gu,708,4248,42,40,2
+Gwangjin-gu,1135,6810,150,138,12
+Jongno-gu,414,2482,96,78,18
+Jung-gu,594,3560,102,102,0
+Jungnang-gu,1213,7278,134,108,26
+Mapo-gu,932,5590,36,30,6
+Nowon-gu,761,4560,60,60,0
+Seocho-gu,2019,12114,58,58,0
+Seodaemun-gu,1140,6838,146,134,12
+Seongbuk-gu,1624,9740,270,228,42
+Seongdong-gu,745,4464,82,70,12
+Songpa-gu,2211,13266,166,128,38
+Yangcheon-gu,1610,9660,84,78,6
+Yeongdeungpo-gu,1171,7026,56,56,0
+Yongsan-gu,500,3000,52,50,2

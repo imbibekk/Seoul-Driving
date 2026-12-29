@@ -2,6 +2,7 @@
 #include "LaneFixture.h"
 #include <iostream>
 #include "StreetFlow.h"
+#include "StreetBend.h"
 #include "PilotDriver.h"
 #include "TrailClearance.h"
 static void trailClearance(){
@@ -456,6 +457,27 @@ int main(int argc,char** argv){
   auto path=rules.trace(net,{688006,160998,161082},0.,net.links[161082].len,0);
   LANE_CHECK(path.nearest(net.nodes[net.links[688006].b].p,0.,path.length()).score<2.5*2.5);
  }
+ // Samyang-ro changes from a long corrected section to two short ones
+ // by the shopfront. Rebuilding a cruise at a boundary must not put a
+ // nominal outside lane back through the surveyed building footprint.
+ {
+  constexpr int splice=442273;
+  LANE_CHECK(net.links[splice].way==519304016&&rules.bands.count(splice));
+  const auto& link=net.links[splice];const double sectionEnd=link.len;
+  const auto target=rules.position(net,splice,sectionEnd);
+  LANE_CHECK((net.laneAt(splice,sectionEnd,1)-target).length()>3.4);
+  for(unsigned lane=1;lane<=6;++lane){
+   const auto incoming=rules.trace(net,{442647,446119,442857,splice},0.,sectionEnd,lane);
+   const auto outgoing=rules.trace(net,{splice,442189},sectionEnd,net.links[442189].len,lane);
+   LANE_CHECK((incoming.track.back().p-target).length()<.01);
+   LANE_CHECK((outgoing.track.front().p-target).length()<.01);
+   for(double s=1.;s<=7.;s+=.10){
+    const auto q=outgoing.at(s).p-net.nodes[link.b].p;
+    LANE_CHECK(net.dir(442189).det(q)<3.43);
+    LANE_CHECK(outgoing.heading(s).dot(net.dir(442189))>.91);
+   }
+  }
+ }
  int merges=0;
  for(int i=0;i<int(net.links.size());i++){
   LANE_CHECK(hazards[i]<64&&!rules.mergeRequired(i,0)&&!rules.mergeRequired(i,7));
@@ -469,6 +491,21 @@ int main(int argc,char** argv){
  for(int i=0;i<int(net.links.size());++i)
   LANE_CHECK((opposingMask(net,rules,i)&~hazards[i])==0);
  ThroughRoads roads;roads.build(net,rules);
+ int inspected=0,declinedChoices=0;
+ for(const auto& entry:SeoulBend::reviewed){
+  int a=entry.entry,b=entry.exit;
+  LANE_CHECK(SeoulBend::profile(net,a,b)==&entry&&net.links[a].b==net.links[b].a);
+  LANE_CHECK(rules.turn(net,a,b)&&roads.has(a)&&roads.has(b));
+  LANE_CHECK(SeoulBend::permits(net,a,b,0));
+  for(int variant=1;variant<=6;++variant){
+   bool allowed=SeoulBend::permits(net,a,b,variant);
+   LANE_CHECK(allowed==!(entry.avoid&(1u<<(variant-1))));
+   if(entry.inspect&(1u<<(variant-1)))++inspected;
+   if(!allowed)++declinedChoices;
+  }
+ }
+ LANE_CHECK(inspected==3290&&declinedChoices==354);
+ LANE_CHECK(!SeoulBend::profile(net,-1,0)&&!SeoulBend::profile(net,0,int(net.links.size())));
  int count=0,restored=0;
  for(int id=0;id<int(net.links.size());id++)if(roads.has(id)){
   LANE_CHECK(rules.accepts(net,id));
@@ -521,7 +558,8 @@ int main(int argc,char** argv){
   if(!full&&k%773)continue;
   for(unsigned run=0;run<2;run++){
    ++tested;
-   auto allow=[&](int a,int b){return roads.has(b)&&rules.turn(net,a,b);};
+   const unsigned variant=1+(k*7u+131u*run)%6u;
+   auto allow=[&](int a,int b){return roads.has(b)&&rules.turn(net,a,b)&&SeoulBend::permits(net,a,b,variant);};
    auto seed=k*1297u+1328u*run;
    auto prior=net.cruise(k,seed,1060.,allow);
    if(std::unordered_set<int>(prior.begin(),prior.end()).size()!=prior.size())++previous;

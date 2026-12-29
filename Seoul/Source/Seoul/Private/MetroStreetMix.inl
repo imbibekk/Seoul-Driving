@@ -20,6 +20,12 @@
   return false;
  }
  void stereoStreet(int16* interleaved,int frames,double pedal,bool brake){
+  if(hallIndex>=0){
+   const double side=(SeoulHall::bar-hallPoint.X)*-sin(hallYaw)/5.;
+   const int arrivalIn=hallTrain<0?3600:hallTrain-(hallMinute%1440)*60-hallSecond;
+   double near=FMath::SmoothStep(9.,24.,hallPoint.X);
+   hallAmbience.mix(interleaved,frames,side,near*(arrivalIn<75?.86:.18));return;
+  }
   int16 mono[1024];check(frames<=1024);streetSound(mono,frames,pedal,brake);
   P listener=here();V axis3=owner->Eye->GetRightVector();
   P right(axis3.X,axis3.Y);right.Normalize();

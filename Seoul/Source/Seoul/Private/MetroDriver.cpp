@@ -23,6 +23,7 @@
 #include "Components/DecalComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Engine/Engine.h"
+#include "InputKeyEventArgs.h"
 #include "EngineUtils.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/SkyLight.h"
@@ -57,11 +58,14 @@ namespace SeoulJongno {
 #include "MetroJongnoData.inl"
 }
 #include "StreetFlow.h"
+#include "StreetBend.h"
 #include "Dom/JsonObject.h"
 #include "Serialization/JsonSerializer.h"
 #include "Misc/App.h"
 #include "RoadLevels.h"
 #include "StreetAcoustics.h"
+#include "StationHall.h"
+#include "StationSound.h"
 #include "MetroSinwolNet.inl"
 #include "MetroSeoripulNet.inl"
 #include "MetroNamsanNet.inl"
@@ -2809,7 +2813,10 @@ struct FMetroScene{
  #include "MetroPilotLive.inl"
  #include "MetroVisitor.inl"
  #include "MetroPilotSpace.inl"
+ #include "MetroBendReview.inl"
  #include "MetroResponse.inl"
+ #include "MetroHall.inl"
+ #include "MetroHallReview.inl"
  void reviewTick(double dt);
 };
 
@@ -2901,6 +2908,12 @@ void AMetroDriver::BeginPlay(){
  s.linkReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("BikeLinks"));
  s.cycleFilm=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("BikeFilm"));
  s.cycleReview=s.linkReview||s.cycleFilm||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("BikeReview")));
+ s.hallAll=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("HallAll"));
+ s.hallPhotos=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("HallPhotos"));
+ s.hallKeyboard=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("HallInput"));
+ s.hallSurvey=s.hallKeyboard||s.hallAll||s.hallPhotos||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("HallReview")));
+ if(s.hallSurvey)FParse::Value(FCommandLine::Get(),TEXT("HallDistrict="),s.hallProbe);
+ s.checking|=s.hallSurvey;
  s.parkFilm=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ParkFilm"));
  s.parkSurvey=IsRunningGame()&&!s.parkFilm&&FParse::Param(FCommandLine::Get(),TEXT("ParkSurvey"));
  s.parkReview=s.parkFilm||s.parkSurvey||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ParkReview")));
@@ -2945,7 +2958,8 @@ void AMetroDriver::BeginPlay(){
   FParse::Value(FCommandLine::Get(),TEXT("PilotGoal="),s.demoGoal);
  }
  s.pilotSpace=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("PilotSpace"));
- s.pilotAudit=s.pilotSpace||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("PilotAudit")));
+ s.bendReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("BendReview"));
+ s.pilotAudit=s.bendReview||s.pilotSpace||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("PilotAudit")));
  s.checking|=s.pilotAudit;
  s.connectionReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ConnectionReview"));
  s.connectionViews=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ConnectionViews"));
@@ -3328,6 +3342,7 @@ void AMetroDriver::Tick(float dt){
  if(s.utilityFrame){s.utilityCapture();return;}
  if(s.crossingFrame>=0){s.crossingCapture();return;}
  if(s.pilotCommute){s.pilotTrip();return;}
+ if(s.bendReview){s.checkBends();return;}
  if(s.pilotSpace){s.pilotClearances();return;}
  if(s.pilotAudit){s.pilotSweep();return;}
  if(s.connectionSurvey){s.connectionSweep();return;}
@@ -3350,6 +3365,7 @@ void AMetroDriver::Tick(float dt){
  if(s.dutyReview){s.dutyCheck(dt);return;}
  if(s.crowdReview){s.crowdTest(dt);return;}
  if(s.coffeeReview){s.coffeeTest(dt);s.lightRoom();return;}
+ if(s.hallSurvey&&!s.hallKeyboard){s.hallCheck(dt);return;}
  if(s.parkReview){s.parkTest(dt);return;}
  if(s.linkReview){s.trialLinks();return;}
  if(s.cycleReview){s.bikeTest(dt);return;}
@@ -3386,8 +3402,12 @@ void AMetroDriver::Tick(float dt){
  if(s.atlasReview){s.districtTest(dt);return;}
  if(s.pulseReview){s.pulseTest(dt);return;}
  if(s.surveyReview){s.surveyTest(dt);return;}
- if(s.checking){s.reviewTick(dt);return;}
- ON_SCOPE_EXIT { if(!s.seatMode())s.hideCab();s.doorTick(dt);s.waterTick(dt);s.skyGrade(dt);
+ if(s.hallKeyboard){
+  if(s.keyWalk(Cast<APlayerController>(GetController())))return;
+ }else if(s.checking){s.reviewTick(dt);return;}
+ if(s.hallIndex>=0){if(auto* localPC=Cast<APlayerController>(GetController()))s.hallKeys(localPC,dt);return;}
+ ON_SCOPE_EXIT { if(s.hallIndex>=0)return;
+  if(!s.seatMode())s.hideCab();s.doorTick(dt);s.waterTick(dt);s.skyGrade(dt);
   if(!s.touring63&&!s.atVenue()){s.cycleYear();s.leafFall(dt);if(s.dateIndex>=0||s.veil->IsVisible())s.rainField(dt);}
   else s.veil->SetVisibility(false); };
  auto* pc=Cast<APlayerController>(GetController());if(!pc)return;
@@ -3632,6 +3652,11 @@ void AMetroDriver::Tick(float dt){
  if(s.car.walking&&!s.aerial&&(press(EKeys::MouseScrollUp)||press(EKeys::MouseScrollDown)))s.zoomed=press(EKeys::MouseScrollUp);
  if(press(EKeys::B))s.hide=!s.hide;
  if(press(EKeys::E)&&!s.aerial){
+  if(s.car.walking&&(down(EKeys::LeftShift)||down(EKeys::RightShift))&&!s.withBus&&!s.job.live()&&!s.routing()){
+   const int nearHall=s.nearestHall(s.here());
+   if(!s.enterHall(nearHall,(s.year25?s.moment:3056)*60))s.flash(TEXT("Walk to a metro entrance or select a station with Shift + M"));
+   return;
+  }
   if(s.car.walking&&s.useLift()){s.camera(0.);return;}
   if(s.car.walking&&s.nearPortal(s.here())){s.enter63();s.visitorCamera();return;}
   if(s.serveCoffee())return;
@@ -3729,6 +3754,7 @@ void AMetroHUD::DrawHUD(){
  #include "MetroRailHUD.inl"
  #include "MetroDispatch.inl"
  #include "MetroTransitMapHUD.inl"
+ #include "MetroHallHUD.inl"
  #include "MetroCurbHUD.inl"
  #include "MetroTaxiHUD.inl"
  #include "MetroTimetable.inl"

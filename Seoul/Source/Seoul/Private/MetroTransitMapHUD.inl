@@ -212,6 +212,8 @@ if(s.transitMap){
   write(TEXT("Enter    Skip ride"),right,626,gray,.97);
  }else{
   bool ready=buses?true:areas?!zones[s.zoneChoice].access.IsEmpty():!s.cityPlan.IsEmpty();
+  if(!buses&&!areas&&!s.signalMap&&!s.ferryMap)
+   write(s.recentHall()>=0?TEXT("I   Visit hall      R   Last station"):TEXT("I    Visit station hall"),right+3,641,mint,.99,334);
   panel(right,569,344,62,ready?mint:sub);
   write(s.transitError>0.?(buses?TEXT("Unavailable for this stop"):TEXT("No accessible entrance")):buses?(s.selectedBoarding().waypoint()?TEXT("Enter     Next street stop"):s.selectedBoarding().terminal()?TEXT("Enter     Winter service"):s.selectedBoarding().leg>=0?TEXT("Enter     Ride this bus"):TEXT("Enter     Walk to stop")):ready?(areas?TEXT("Enter     Walk here"):TEXT("Enter     Ride to station")):TEXT("Preview only"),right+20,588,ready?ocean:gray,1.3,308);
  }

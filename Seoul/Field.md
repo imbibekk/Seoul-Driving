@@ -20,11 +20,21 @@ Drive with **W A S D**, brake with **Space**, press **E** at rest to get out and
 
 | View | How to explore |
 |---|---|
-| Metro | Left and right change district. Up and down change platform. Brackets change departure by 15 minutes. Shift plus brackets moves a day. **Enter** follows the accelerated trip to a walkable exit. |
+| Metro | Left and right change district. Up and down change platform. Brackets change departure by 15 minutes. Shift plus brackets moves a day. **Enter** follows the accelerated trip to a walkable exit. **I** visits the selected concourse. **R** returns to the last one you visited. |
 | **J** junctions | Type a site number or click a pin. **F** filters the map by walk links or recorded speeds. **T** opens the 25-district tour and the arrows change districts. Left and right cycle districts. Up and down cycle sites. **R** changes approach road. Click a bar or use brackets to choose a replay hour. Shift plus brackets moves a day. **Enter** starts a drive. |
 | **B** buses | Left and right change route. Up and down change stop. Type a route number or five-digit ARS stop code. **R** finds the next matched 3D leg. **Enter** starts the displayed action. **W** visits a street stop and **D** drives a supported leg. Virtual points skip to the next street stop. Enter on an older river record opens the winter timetable. |
 | **H** Hangang Bus | Choose departure pier with left and right, destination with up and down, sailing with **[ ]**. You can also click a destination or Shift-click a departure. **Enter** plays a trip on the map, skips to arrival or plans the return. At either end **B** shows the nearest bus stop, **W** puts you on foot there and **V** launches your own boat offshore. |
 | **Tab** city areas | Click a boundary or use arrows to select an area. Left and right skip ten entries. **Enter** places you on foot inside the area. Seoul Grand Park is outside the city mesh and supports preview only. |
+
+### Walk through a metro station
+
+Choose a station with **Shift + M**, then press **I**. On foot, **Shift + E** also works beside a mapped entrance when there is a clear approach and you have no active trip. Walk with **W S**, turn with **A D**, and sidestep with the arrow keys. **M** opens the planner with that station as your origin. **E** does the same past the gates. **Escape** takes you back to the street. **B** hides the overlay and **N** toggles sound.
+
+Each visit uses the station's mapped entrance and service connections. The concourse is a shared interpretation of a station interior. Its depth, gates, furniture and pedestrian movements are modeled. The board advances through the timetable in real time within the selected replay. Measured passenger totals for the arrival hour determine the small crowd. A missing reading leaves the room empty. Visit counts and the most recent station stay on this computer in `Saved/SaveGames/SeoulStations1.dat`.
+
+The [entrance checks](Reference/Field/Station%20halls.csv) cover 326 in-city platforms on lines 1–9. The 15 external platforms remain in the planner. The file records the selected OSM node, distance from that door to a walkable point, next station, seconds after midnight and the recorded 08:00 KST hour on 8 May 2025. Empty counts mean no matched record. See [rail and passenger data credits](CREDITS.md).
+
+### Map controls
 
 Use the mouse wheel or **+ / −** to zoom the street and rail maps. The ferry view keeps all eight piers in frame. **Escape** closes the browser. A selected road sets the preferred approach. If that approach has no suitable starting lane, the car starts nearby and the driving panel reports the actual road under it.
 
