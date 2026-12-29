@@ -482,6 +482,9 @@ void requestTurningRoom(int count){
   auto& m=traffic[index];
   const auto shape=footprint(m);
   const double prior=room(shape);
+  if(measureCosts&&m.waitFor==-5&&driverWaiting<30.)
+   UE_LOG(LogTemp,Display,TEXT("PILOT_ARC id=%d slot=%d gap=%.3f samples=%d lane=%d cue=%d lead=%d back=%.1f"),
+    pilotControl.edge,index,prior,used,laneRoomForCrawl(xy(here()),gpsS),onGuidedTurn(xy(here()),gpsS),int(SeoulFlow::canPass(shape,self,.25)),roomBehind(m,.2)?.2:0.);
   if(prior>=.32)continue;
   double retreat=0.;
   for(int back=1;back<=36;back++){
@@ -646,6 +649,33 @@ void assignCrossings(double dt){
   // window only if the complete turning car fits past the stopped one.
   // Keep the stopped car in the collision scene and reserve its full body.
   if(controlled){
+   // Read the outgoing tangent on the travelled route. At an acute
+   // turn it differs appreciably from today's heading and from the
+   // unsmoothed intersection node. Reserve only the oncoming lane.
+   if(player.end>.01){
+    auto cue=std::lower_bound(gps.cues.begin(),gps.cues.end(),gpsS-6.,
+     [](const auto& c,double s){return c.s<s;});
+    for(;cue!=gps.cues.end()&&cue->s<=gpsS+23.;++cue){
+     if(cue->angle<1.85||cue->angle>2.2||cue->s+9.>=gps.length())continue;
+     const auto gate=gps.at(cue->s),exitPose=gps.at(cue->s+7.5);
+     if(exitPose.id<0)continue;
+     const auto& lane=network.links[exitPose.id];
+     if(lane.flags&(8|SeoulRoads::Network::gradedFlag|SeoulRoads::Network::coveredFlag|SeoulRoads::Network::busOnlyFlag))continue;
+     auto tangent=gps.heading(cue->s+7.5);
+     for(int j=0;j<vehicles;j++){
+      auto& forecast=intents[j];double space=0.;
+      if(!SeoulFlow::sweptExit(forecast,gate.p,tangent,gate.z,lane.width,
+         cue->angle,cue->s-gpsS,player.shape.length,space))continue;
+      const auto& motor=traffic[j];
+      auto pose=motor.path.at(motor.along+space);
+      if(pose.id<0||network.links[pose.id].way!=lane.way)continue;
+      grants[j].set(space,driverSlot);
+      forecast.end=FMath::Min(forecast.end,space);
+      if(measureCosts&&forecast.speed>.28&&space<2.)
+       UE_LOG(LogTemp,Display,TEXT("PILOT_EXIT edge=%d slot=%d approach=%.2f room=%.3f"),exitPose.id,j,cue->s-gpsS,space);
+     }
+    }
+   }
    permitLaneExit(vehicles,preceding);
    if(player.end>.01){releaseDriverCycle(vehicles,preceding);requestTurningRoom(vehicles);}
   }

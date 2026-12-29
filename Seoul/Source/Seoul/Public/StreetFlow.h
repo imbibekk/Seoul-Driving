@@ -599,6 +599,31 @@ inline bool staggerTurn(const Intent& lead,const Intent& other,double& stop){
  }
  return false;
 }
+// A right turn through >106 degrees on an undivided street can put the
+// outer front corner over the centre line before the rear axle unwinds.
+// Hold an approaching car one vehicle length plus the straightening
+// distance ahead of the exit. Do not recall a vehicle already entering,
+// and do not reserve an adjacent road or a crossing on another level.
+inline bool sweptExit(const Intent& opposing,XY exitPoint,XY exitAxis,double exitLevel,
+                      double width,double angle,double toTurn,double length,double& room){
+ if(!opposing.active||angle<1.85||angle>2.2||width<5.8||width>7.4||
+    toTurn< -6.||toTurn>23.||!sameSurface(opposing.z,exitLevel)||
+    opposing.shape.u.dot(exitAxis)>-.974)return false;
+ const XY relative=opposing.shape.p-exitPoint;
+ const double ahead=relative.dot(exitAxis),side=-exitAxis.det(relative);
+ if(side<width*.32||side>width*.64||ahead<4.2||ahead>31.)return false;
+ const double reach=length+opposing.shape.length+std::min(4.5,1.48*length);
+ const double stop=ahead-reach;
+ // Start the hold only if the lead vehicle has room to brake smoothly.
+ // Once stopped, keep it at its line until the crossing is clear.
+ if(stop<-.65||stop+.72<opposing.speed*.145+opposing.speed*opposing.speed/9.2)return false;
+ const int i=std::clamp(int(std::ceil(std::max(0.,stop)/Intent::step)),1,Intent::N-1);
+ if(opposing.axis[i].dot(exitAxis)>-.946||
+    std::abs(exitAxis.det(opposing.future[i]-opposing.shape.p))>.94||
+    !sameSurface(opposing.level[i],exitLevel))return false;
+ room=std::max(0.,stop);
+ return true;
+}
 inline bool narrowTurn(const Intent& lead,const Intent& other,double& follow){
  if(lead.end<6.4||other.end<6.4||lead.speed>2.65||other.speed>6.||
     lead.shape.u.dot(other.shape.u)<.935||
@@ -1021,6 +1046,17 @@ inline double approachGap(const Body& next,const Body& driver,bool slow,bool for
  if(dot>.55){if(behind<=-1.75)return hard;}
  else if(dot<=.25||behind<=-next.length-.68||!(angle*side>0.)||next.u.dot(d)<=0.)return hard;
  return .34+.34*std::abs(angle);
+}
+// Oblique merges can be closer than the normal reservation's sample
+// spacing. Protect the leading vehicle's rear quarter while the other
+// advances. Only one party has the other in front, so the car clearing
+// the junction can still roll away. Never reduce the hard body margin.
+inline double mergeGap(const Body& next,const Body& lead,double speed){
+ const auto delta=lead.p-next.p;
+ const double angle=next.u.dot(lead.u),ahead=next.u.dot(delta);
+ if(speed>4.8||angle<=.25||angle>=.73||ahead<1.7||
+    ahead<=-lead.u.dot(delta)+.22||std::abs(next.u.det(delta))<1.27)return .045;
+ return std::min(.49,approachGap(next,lead,true,true));
 }
 // Reserve the short area where two future paths actually overlap. Vehicles
 // already traversing it have priority. Never stop both drivers for a tie.

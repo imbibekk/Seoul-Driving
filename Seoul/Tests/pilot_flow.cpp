@@ -53,7 +53,39 @@ static void pathSamples(){
  }
 }
 
+static void tightExit(){
+ using namespace SeoulFlow;
+ auto check=[](XY position,XY dir,double height,double speed,double degrees,double from,double width){
+  Intent car;car.set({position,dir},height,speed,nullptr,0.);
+  double gap=1.e6;
+  return sweptExit(car,{0.,0.},{1.,0.},0.,width,degrees*.017453292519943,from,2.365,gap)?gap:-1.;
+ };
+ const XY west{-1.,0.},road{12.,-3.2};
+ // Two skew branches of Wangsan-ro. Keep the converging bumper out
+ // of the through vehicle's swept rear corner, not vice versa.
+ const Body through{{5995.71,-681.21},XY{-1.,.01}.unit()};
+ const Body branch{{5995.20,-684.68},XY{-.45,.89}.unit()};
+ LANE_CHECK(mergeGap(branch,through,0.)>.35);
+ LANE_CHECK(mergeGap(through,branch,0.)==.045);
+ LANE_CHECK(mergeGap(branch,through,6.)==.045);
+ LANE_CHECK(mergeGap(branch,Body{through.p,branch.u},0.)==.045);
+ // Symmetric lanes on a narrow undivided street. The waiting vehicle
+ // must stay out of the bumper arc but keep the road behind it moving.
+ const auto clearance=check(road,west,0.,4.,120.,8.,6.4);
+ LANE_CHECK(clearance>3.8&&clearance<4.);
+ LANE_CHECK(check({8.1,-3.2},west,0.,0.,120.,-3.,6.4)==0.);
+ LANE_CHECK(check({5.,-3.2},west,0.,2.,120.,4.,6.4)<0.);
+ LANE_CHECK(check(road,west,0.,11.,120.,8.,6.4)<0.);
+ LANE_CHECK(check(road,west,4.,0.,120.,8.,6.4)<0.);
+ LANE_CHECK(check(road,west,0.,0.,-120.,8.,6.4)<0.);
+ LANE_CHECK(check(road,west,0.,0.,120.,-6.1,6.4)<0.);
+ LANE_CHECK(check(road,west,0.,0.,90.,8.,6.4)<0.);
+ LANE_CHECK(check(road,west,0.,0.,120.,8.,10.)<0.);
+ LANE_CHECK(check(road,{1.,0.},0.,0.,120.,8.,6.4)<0.);
+ LANE_CHECK(check({12.,3.2},west,0.,0.,120.,8.,6.4)<0.);
+}
 int main(int argc,char** argv){
+ tightExit();
  pathSamples();
  trailClearance();
  using namespace SeoulFlow;

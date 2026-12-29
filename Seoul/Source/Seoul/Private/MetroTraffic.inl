@@ -756,6 +756,8 @@
      if((obstacle.p-next.p).size2()>12.*12.)return false;
      double gap=next.gap(obstacle);
      double clearance=SeoulFlow::approachGap(next,obstacle,slowDriver,progress>0.);
+     if(motorAhead&&progress>0.&&gap<.49&&!motorHasTurn(j,int(motorAhead-traffic.GetData())))
+      clearance=FMath::Max(clearance,SeoulFlow::mergeGap(next,obstacle,motorAhead->speed));
      if(motorAhead&&progress>0.&&gap<1.8&&
         (SeoulFlow::tailSwing(prior,next,intents[motorAhead-traffic.GetData()])||
          (gap<.72&&SeoulFlow::closingCorner(prior,next,obstacle,motorAhead->speed,[&](double step){

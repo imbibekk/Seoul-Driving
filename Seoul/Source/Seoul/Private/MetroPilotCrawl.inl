@@ -112,7 +112,10 @@ void testCrawl(){
    for(int i=0;i<count;i++){
     if(shape.gap(bodies[i])<minimum[i]-1.e-6)return false;
    }
-   if((!laneRoomForCrawl(shape.p,preview.s)&&(candidate.shift!=0.||!onGuidedTurn(shape.p,preview.s)))||preview.errorM>1.71)return false;
+   if((!laneRoomForCrawl(shape.p,preview.s)&&(candidate.shift!=0.||!onGuidedTurn(shape.p,preview.s)))||preview.errorM>1.71){
+    if(measureCosts&&driverWaiting<24.&&candidate.shift==0.)UE_LOG(LogTemp,Display,TEXT("PILOT_CRAWL_LANE edge=%d lane=%.3f,%.3f s=%.2f error=%.2f"),pilotControl.edge,point.X,point.Y,preview.s,preview.errorM);
+    return false;
+   }
    if(!within(point)||!tiles.Contains(cell(point))||reserved(point,shape.length,axis)||
       hitsDock(point,.92)||islandOverlap(point,shape.length,axis))return false;
    double z=terrain(point)+.137;
