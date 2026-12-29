@@ -50,6 +50,23 @@ int main(){
   LANE_CHECK((rules.properties[e]&NoStart)&&!(rules.properties[e]&Unverified));
  }
  LANE_CHECK(rules.turn(net,304639,304637)&&rules.turn(net,304636,304640));
+ LANE_CHECK(mappedEastJunction(net));
+ int ends=0,slopes=0;
+ for(const auto& strip:levels.strips)if(strip.way==684691948ULL){
+  RoadLevels::Hit hit;hit.road=&strip;
+  for(int k=1;k<int(strip.samples.size());k++){
+   const auto& a=strip.samples[k-1];const auto& b=strip.samples[k];
+   const bool open=eastJunction(strip,k),slope=!open&&eastJunction(strip,k+1);
+   ends+=open;slopes+=slope;
+   for(double side:{-12.2,-9.85,0.,9.85,11.08,12.2})for(int i=0;i<=19;++i){
+    const double f=(i+.5)/20.;
+    const XY p=(a.p+a.n*side)*(1.-f)+(b.p+b.n*side)*f;
+    LANE_CHECK(eastJunction(hit,p)==open);
+    LANE_CHECK(std::abs(approachFraction(hit,p)-(open?0.:(slope?1.-f:1.)))<.002);
+   }
+  }
+ }
+ LANE_CHECK(ends==3&&slopes==1);
  int samples=0;
  auto check=[&](int id){
   const auto& e=net.links[id];

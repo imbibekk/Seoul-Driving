@@ -105,7 +105,7 @@ bool seoriReview(){
  for(int i:{402381,402383,429869,430697})if(!carLane(i))return false;
  const double priorLevel=lastZ;
  const bool wasWalking=car.walking;
- car.walking=true;int stepsOnPath=0;
+ car.walking=true;int stepsOnPath=0,openings=0;
  for(const auto& r:levels.strips)if(SeoulSeoripul::part(r.way)){
   for(int i=1;i<int(r.samples.size());i++){
    const auto& a=r.samples[i-1];const auto& v=r.samples[i];
@@ -114,21 +114,42 @@ bool seoriReview(){
     P p=FMath::Lerp(planar(a.p),planar(v.p),f),normal=FMath::Lerp(planar(a.n),planar(v.n),f);
     const double h=FMath::Lerp(a.z,v.z,f)+.137;
     if(!pilotStream(p))return false;
+    // Test both directions of the new surface opening independently
+    // of the old closed barriers. Keep the full barrier suite upstream.
+    const bool open=SeoulSeoripul::eastJunction(r,i);
+    if(open){
+     for(double side:{-11.08,-9.85,0.,9.85,11.08}){
+      P check=p+normal*side;
+      if(!roadClear(check,.89,h,true)){
+       UE_LOG(LogTemp,Error,TEXT("SEORI_OPENING_HOLD joint=%d side=%.2f"),i,side);return false;
+      }
+      ++openings;
+     }
+    }else{
     if(roadClear(p,.9,h,true)||roadClear(p+normal*9.85,.24,h,true)||
-       roadClear(p+normal*11.08,.89,h,true))return false;
+       roadClear(p+normal*11.08,.89,h,true)){
+     UE_LOG(LogTemp,Error,TEXT("SEORI_CLOSED way=%llu joint=%d j=%d"),(unsigned long long)r.way,i,j);return false;
+    }
     barriers+=3;
+    }
     // Test the same height-selection logic as the walking player. Move
     // from one grade to the next without snapping to the park above.
     if(!stepsOnPath)lastZ=h+.21;
     const P at=p+normal*11.08;
     bool onPath=false;
     const double nextHeight=surface(at,onPath);
+    const double rise=open?0.:.21*(SeoulSeoripul::eastJunction(r,i+1)?1.-f:1.);
     if(!onPath||!within(at)||FMath::Abs(nextHeight-lastZ)>.12||
-       FMath::Abs(nextHeight-h-.21)>.065||!roadClear(at,.24,nextHeight,true))return false;
+       FMath::Abs(nextHeight-h-rise)>.065||!roadClear(at,.24,nextHeight,true)){
+     UE_LOG(LogTemp,Error,TEXT("SEORI_RAMP way=%llu joint=%d j=%d hold=%d deck=%d prev=%.3f next=%.3f want=%.3f"),
+       (unsigned long long)r.way,i,j,!roadClear(at,.24,nextHeight,true),onPath,lastZ,nextHeight,h+rise);return false;
+    }
     lastZ=nextHeight;stepsOnPath++;
     for(double x:{10.32,11.08,11.81}){
      P q=p+normal*x;
-     if(!gallery(seoriLayer(q,h+.21),.24)||!roadClear(q,.24,h+.21,true))return false;
+     if(!gallery(seoriLayer(q,h+rise),.24)||!roadClear(q,.24,h+rise,true)){
+      UE_LOG(LogTemp,Error,TEXT("SEORI_GALLERY joint=%d j=%d side=%.2f"),i,j,x);return false;
+     }
      footSamples++;
     }
    }
@@ -137,7 +158,8 @@ bool seoriReview(){
  lastZ=priorLevel;car.walking=wasWalking;
  for(int i:SeoulSeoripul::isu)if(!pilotRules.accepts(network,i))return false;
  UE_LOG(LogTemp,Display,TEXT("SEORI_CLEAR total=%d covered=%d cut=%d pedestrian=%d barriers=%d failed=%d path=%d"),seoriSamples,covered,cuts,footSamples,barriers,failed,stepsOnPath);
- return !failed&&covered>5500&&cuts>5100&&footSamples>6300&&stepsOnPath*3==footSamples;
+ UE_LOG(LogTemp,Display,TEXT("SEORI_EAST open=%d"),openings);
+ return !failed&&openings==150&&covered>5500&&cuts>5100&&footSamples>6300&&stepsOnPath*3==footSamples;
 }
 
 // June 2026 street observations show a pale ribbed vault, linear lamp
@@ -172,6 +194,11 @@ void seoriStrip(Builder& b,Tile& t,const RoadLevels::Strip& r,int k){
  };
  // The road is always six lanes. Keep transverse seams level with
  // the native driving surfaces at both original approach intersections.
+ if(SeoulSeoripul::eastJunction(r,k)){
+  // Flush asphalt across the cut in the four-way junction. No transverse
+  // rails or painted median across the turns, and no holes beside the cut.
+  band(Road,0.,25.,0.);b.color=saved;return;
+ }
  band(Road,0.,19.47,0.);
  for(double sign:{-1.,1.}){
   band(Paint,9.46*sign,.124,.015);
@@ -193,10 +220,18 @@ void seoriStrip(Builder& b,Tile& t,const RoadLevels::Strip& r,int k){
  band(Concrete,0.,.46,.57);
  band(Concrete,-11.074,2.83,.239);
  band(Concrete,9.776,.232,.24);
- band(ParkTrail,11.08,2.4,.21);
+ // Bring the footway flush with the intersection over the last span.
+ const bool slope=SeoulSeoripul::eastJunction(r,k+1);
+ auto galleryBand=[&](int slot,double x,double w,double height){
+  if(!slope){band(slot,x,w,height);return;}
+  const double end=height-.21;
+  b.face(slot,A(x-w*.5,height),B(x-w*.5,end),B(x+w*.5,end),A(x+w*.5,height),
+   P(a.s*.32,0),P(v.s*.32,w*.32),false,true);
+ };
+ galleryBand(ParkTrail,11.08,2.4,.21);
  band(Concrete,12.386,.212,.236);
- band(Paint,10.035,.054,.218);
- band(Paint,12.13,.054,.218);
+ galleryBand(Paint,10.035,.054,.218);
+ galleryBand(Paint,12.13,.054,.218);
  // The gallery is on the south side only. Its rail and the vehicle
  // stop use the same local transverse positions in seoriClear.
  if(tube){

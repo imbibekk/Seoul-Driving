@@ -449,6 +449,7 @@ bool roadClear(P p,double radius,double h,bool deck)const{
  }
  if(seoripulActive&&nearSeori(p)){
   const auto local=seoriLayer(p,h);
+  if(SeoulSeoripul::eastJunction(local,{p.X,p.Y}))return free(p,radius,false);
   if(local.road)return seoriClear(local,radius)&&tiles.Contains(cell(p));
  }
  auto hit=layerAt(p,h,1.12,.86);

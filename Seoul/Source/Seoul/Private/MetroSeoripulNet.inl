@@ -8,10 +8,43 @@ inline constexpr int isu[]={304636,304640,304642,304645,304647,304649,304639,304
 inline bool part(uint64_t way){
  return way==tunnel||way==523141749ULL||way==684691948ULL;
 }
+// The east cut meets Donggwang-ro (6.4 m) and Myeongdal-ro (13.8 m)
+// at a single surface node. The wider south leg is oblique, so its
+// upstream corner is 9.45 m from the node at the outer gallery edge.
+// End the cut walls at the first full mesh section outside that corner.
+inline bool eastJunction(const RoadLevels::Strip& r,int k){
+ if(r.way!=684691948ULL||k<1||k>=int(r.samples.size()))return false;
+ const auto& tip=r.samples.back();
+ if((tip.p-SeoulRoads::XY{2414.858,9260.878}).size2()>.022*.022)return false;
+ return tip.s-r.samples[k].s<9.65;
+}
+// Test the transverse joint in plan. At a standing start on a slope,
+// choosing a strip by altitude alone can pick the seam behind the player.
+inline double approachFraction(const RoadLevels::Hit& h,SeoulRoads::XY p){
+ if(!h.road||h.road->way!=684691948ULL)return 1.;
+ const auto& r=*h.road;
+ int i=int(r.samples.size())-1;
+ while(i>0&&eastJunction(r,i))--i;
+ if(i<1||i==int(r.samples.size())-1)return 1.;
+ const auto& seam=r.samples[i];
+ const double d=(seam.p-r.samples[i-1].p).det(seam.n);
+ if(std::abs(d)<1.e-6)return 1.;
+ return std::clamp((seam.p-p).det(seam.n)/d,0.,1.);
+}
+inline bool eastJunction(const RoadLevels::Hit& h,SeoulRoads::XY p){
+ return approachFraction(h,p)<=1.e-7;
+}
+inline bool mappedEastJunction(const SeoulRoads::Network& n){
+ if(n.links.size()<=430697)return false;
+ const auto& north=n.links[429870];const auto& south=n.links[429868];const auto& cut=n.links[430697];
+ return north.way==37400162ULL&&south.way==604536613ULL&&cut.way==684691948ULL&&
+  north.b==cut.b&&south.a==cut.b&&n.links[429867].a==cut.b&&n.nodes[cut.b].signal==205&&
+  std::abs(north.width-6.4)<.01&&std::abs(south.width-13.8)<.01;
+}
 inline bool connect(SeoulRoads::Network& net,SeoulPilot::Rules& rules,RoadLevels::Map& levels){
  using namespace SeoulPilot;
  using namespace SeoulRoads;
- if(net.links.size()!=first||net.nodes.size()!=base||rules.properties.size()!=first||
+ if(!mappedEastJunction(net)||net.links.size()!=first||net.nodes.size()!=base||rules.properties.size()!=first||
     (!rules.trafficMasks.empty()&&rules.trafficMasks.size()!=first))return false;
  for(int i:{402381,402383,429869,430697}){
   const auto& v=net.links[i];

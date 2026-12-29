@@ -2407,7 +2407,9 @@ struct FMetroScene{
  double surface(P p,bool& deck,bool snap=false)const{
   if(!snap&&car.walking&&seoripulActive&&nearSeori(p)){
    const auto path=seoriLayer(p,lastZ);
-   if(gallery(path,0.)){deck=true;return path.level+.347;}
+   if(gallery(path,0.)){
+    deck=true;return path.level+.137+.21*SeoulSeoripul::approachFraction(path,{p.X,p.Y});
+   }
   }
   double bridgeZ=0.;
   if(!snap&&car.walking&&seatPins()&&onRefuge(p,lastZ,bridgeZ)){deck=true;return bridgeZ;}
