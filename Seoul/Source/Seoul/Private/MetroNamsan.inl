@@ -133,6 +133,42 @@ bool isuSupport(P p,double h,double radius,double& z,bool follow)const{
  }
  return false;
 }
+// The graph and the visible surface use the same cross sections. Preserve
+// the existing underpass (including the collision tests on its median).
+void itaewonStreet(Tile& t,Builder& b,P a,P end,int sign,int limit,int mesh,int leg)const{
+ using namespace SeoulRoads::ItaewonSplit;
+ const FColor saved=b.color;
+ const double length=(end-a).Size();
+ const int pieces=FMath::Max(1,FMath::CeilToInt(length/1.4));
+ auto sample=[&](int j){return section(xy(a+(end-a)*(double(j)/pieces)),sign);};
+ auto at=[&](const Ribbon& r,double across,double rise){
+  const P q=planar(r.p+r.outer*across);return pos(q,terrain(q)+.134+rise);
+ };
+ for(int j=0;j<pieces;j++){
+  const auto from=sample(j),to=sample(j+1);
+  const P p=planar(from.p),q=planar(to.p);
+  const double low=from.half,high=to.half;
+  if((q-p).Size()<.01)continue;
+  t.roads.Add({p,q,(low+high)*.5,terrain(p),terrain(q),false,false,true,low+high>5.72?2:1,limit});
+  auto stripe=[&](int material,double lo,double hi,double l2,double h2,double dz){
+   b.face(material,at(from,lo,dz),at(to,l2,dz),at(to,h2,dz),at(from,hi,dz),
+          P(length*j/pieces*.31,0.),P(length*(j+1)/pieces*.31,FMath::Max(.04,(hi-lo)*.31)),false,true);
+  };
+  // Roads 20 and 123 diverge from the same side of 16. Draw only the
+  // outermost borders while this length of pavement is still shared.
+  const bool stem=(mesh==20||mesh==123)&&leg==1;
+  stripe(Road,-low,low,-high,high,stem&&mesh==20?.003:0.);
+  if(mesh!=123||j*length/pieces>30.)stripe(Paint,-low+.04,-low+.16,-high+.04,-high+.16,.016);
+  if(mesh!=20||j*length/pieces>42.)stripe(Gold,low-.19,low-.07,high-.19,high-.07,.018);
+  if(low+high>5.72&&j%5<=1)stripe(Paint,-.055,.055,-.055,.055,.02);
+  if((mesh==16||mesh==126)&&j%5==1){
+   V post=at(from,-low+.043,.011);
+   b.beam(Metal,P(post.X,post.Y),(q-p).GetSafeNormal(),post.Z,.064,.064,.42);
+   b.beam(Gold,P(post.X,post.Y),(q-p).GetSafeNormal(),post.Z+.33,.073,.073,.052);
+  }
+ }
+ b.color=saved;
+}
 // The two bores have tiled linings and individual roofs. Itaewon has
 // one continuous deck on piers, with a median on both open approaches.
 void thirdStrip(Builder& b,Tile& t,const RoadLevels::Strip& r,int k){

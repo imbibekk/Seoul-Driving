@@ -23,6 +23,7 @@ struct XY{
  XY unit()const{return *this*(1./std::max(1.e-9,length()));}
 };
 #include "SeochoSplit.inl"
+#include "ItaewonSplit.inl"
 // Stop distances are from the vehicle reference point in metres.
 inline constexpr double DriverStop=2.52;
 inline constexpr double MotorStop=4.98;
@@ -149,7 +150,7 @@ class Network{
  std::unordered_map<int,std::vector<int>> bins;
  public:
  StreetSurvey survey;
- bool separateSeocho=false;
+ bool separateSeocho=false,separateItaewon=false;
  // Only active on the measured approach before a divided carriageway
  // splits. The road centre shifts without moving the shared junction IDs.
  struct ThroughLane {double from,to;};
@@ -187,6 +188,8 @@ class Network{
    return SeochoSplit::centre(SeochoSplit::extent(side)*(side>0?t:1.-t),side);
   }
   double offset=lateral(id,lane);
+  if(separateItaewon)if(const int arm=ItaewonSplit::side(id))
+   return ItaewonSplit::guide(nodes[e.a].p+dir(id)*s,arm,offset);
   if(extra.first&&id>=extra.first){
    const auto& fade=extra.easing[id-extra.first];
    offset*=fade.first+(fade.second-fade.first)*std::clamp(s/e.len,0.,1.);
@@ -337,12 +340,22 @@ class Network{
  Path trace(const std::vector<int>& ids,double begin,double end,unsigned lane=0)const{
   Path path;if(ids.empty())return path;
   double previous=begin;
+  int linkIndex=0;
+  auto trackAt=[&](int id,double s){
+   const XY p=laneAt(id,s,lane);
+   if(separateItaewon){
+    if(id==298095&&linkIndex+1<int(ids.size())&&ids[linkIndex+1]==298134)return ItaewonSplit::approach(p,1);
+    if(id==298133&&linkIndex>0&&ids[linkIndex-1]==299242)return ItaewonSplit::approach(p,-1);
+   }
+   return p;
+  };
   auto add=[&](int id,double s){
    // Densify measured profiles before path interpolation. On a long
    // link a straight line between the portals misses the bottom of a cut.
-   if(survey.spans(links[id].way)||approachGrades.count(id)||profileFor(id)||(separateSeocho&&SeochoSplit::arm(id)))
-    for(double d=previous+3.;d<s-1.;d+=3.)path.add(laneAt(id,d,lane),zAt(id,d),id);
-   path.add(laneAt(id,s,lane),zAt(id,s),id);
+   if(survey.spans(links[id].way)||approachGrades.count(id)||profileFor(id)||(separateSeocho&&SeochoSplit::arm(id))||
+      (separateItaewon&&(ItaewonSplit::side(id)||id==298095||id==298133)))
+    for(double d=previous+3.;d<s-1.;d+=3.)path.add(trackAt(id,d),zAt(id,d),id);
+   path.add(trackAt(id,s),zAt(id,s),id);
   };
   add(ids.front(),begin);
   for(int j=1;j<int(ids.size());j++){
@@ -351,10 +364,11 @@ class Network{
    double angle=std::atan2(u.det(v),u.dot(v));
    double reach=std::clamp(2.3+std::abs(angle)*4.+std::abs(lateral(i,lane)-lateral(k,lane)),2.3,11.);
    double before=std::min(reach,(e.len-(j==1?begin:0.))*.44),after=std::min(reach,(j+1==int(ids.size())?end:h.len)*.44);
-   XY a=laneAt(i,e.len-before,lane),b=laneAt(k,after,lane);
+   linkIndex=j-1;XY a=trackAt(i,e.len-before);
+   linkIndex=j;XY b=trackAt(k,after);
    XY c=(a+u*before+b-v*after)*.5;
    double za=zAt(i,e.len-before),zb=zAt(k,after);
-   add(i,e.len-before);previous=after;
+   linkIndex=j-1;add(i,e.len-before);linkIndex=j;previous=after;
    int group=nodes[e.b].signal;
    if(group>=0&&(path.stops.empty()||group!=path.stops.back().group||path.length()-path.stops.back().s>100.)){
     // A measured stripe may lie several short links before this pole.

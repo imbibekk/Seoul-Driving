@@ -210,21 +210,46 @@ void releaseGridlock(int start,int n){
  }while(index!=start);
  if(len<2)return;
  // Cars alongside each other can oscillate between reversing and
- // resuming their turn. Where exactly one full swept path fits, hold
- // the other driver in place long enough to clear it at walking speed.
+ // resuming their turn. Test the swept path before the generic grant
+ // resets both stop timers. The rear vehicle yields if both paths fit.
  {int j=ring[0],k=ring[1];const auto& a=traffic[j];
- if(len==2&&FMath::Max(a.stationary,traffic[k].stationary)>=15.&&
+ if(len==2&&FMath::Min(a.stationary,traffic[k].stationary)>=4.8&&
     (a.heading|traffic[k].heading)>.76&&
     FMath::Abs(cross(a.heading,traffic[k].point-a.point))>1.7){
   const bool one=clearMotorTurn(j,k),two=clearMotorTurn(k,j);
-  if(one!=two){
-   int moving=one?j:k,held=one?k:j;
+  if(measureCosts)UE_LOG(LogTemp,Display,TEXT("PILOT_SWEEP pair=%d,%d clear=%d,%d gap=%.2f"),j,k,int(one),int(two),footprint(a).gap(footprint(traffic[k])));
+  if(one||two){
+   bool chooseA=one&&(!two||((a.point-traffic[k].point)|a.heading)>=0.);
+   int moving=chooseA?j:k,held=chooseA?k:j;
    auto& lead=traffic[moving];
    lead.courtesyFrom=held;lead.crawlUntil=signalClock+8.8;
    traffic[held].yieldUntil=signalClock+9.1;intents[held].end=0.;
    lead.lastYield=signalClock;return;
   }
  }
+ }
+ // After a failed grant, test whether a short, clear retreat makes
+ // room for the crossing car. Do not keep granting a turn whose first
+ // few centimetres would sweep a bumper through a stationary vehicle.
+ if(len==2){
+  for(int r=0;r<len;r++){
+   const int back=ring[r],passing=ring[1-r];
+   auto& m=traffic[back];auto& lead=traffic[passing];
+   if(m.stationary<11.||lead.stationary<11.||signalClock-m.lastYield>10.||
+      (m.heading|lead.heading)>.84||footprint(m).gap(footprint(lead))>.6)continue;
+   for(int v=1;v<=14;v++){
+    const double retreat=.14*v;
+    if(!roomBehind(m,retreat))break;
+    if(v<3)continue;
+    SeoulFlow::Body behind{m.path.at(m.along-retreat).p,m.path.heading(m.along-retreat)};
+    if(behind.gap(footprint(lead))<.26||!SeoulFlow::canPass(behind,intents[passing],.20))continue;
+    m.easeBack=retreat;m.lastYield=signalClock;
+    m.yieldUntil=signalClock+8.+retreat/.82;intents[back].end=0.;
+    lead.yieldUntil=signalClock+retreat/.82+.15;
+    if(measureCosts)UE_LOG(LogTemp,Display,TEXT("PILOT_CORNER back=%d pass=%d retreat=%.2f"),back,passing,retreat);
+    return;
+   }
+  }
  }
  SeoulFlow::ClearTurn priority;
  for(int r=0;r<len;r++){
@@ -338,9 +363,59 @@ void releaseCoachCycle(int count){
    }
    auto& crossingMotor=traffic[coachBlock];
    if(signalClock-crossingMotor.lastYield<8.||!SeoulFlow::sameSurface(crossingMotor.z,busZ,true))return;
-   for(int r=1;r<length;r++){
-    int held=slots[r];
-    traffic[held].yieldUntil=signalClock+4.7;
+   // The first vehicle may be at the back of a long queue. Give
+   // priority to a member whose full path clears all occupied bodies,
+   // with the bus held in place. No stop bar or crossing is released.
+   int advancing=coachBlock;
+   if(length>=3&&crossingMotor.stationary>12.){
+    for(int r=length-1;r>=0;r--){
+     int candidate=slots[r];const auto& intent=intents[candidate];
+     if(!SeoulFlow::canPass(intents[coachSlot].shape,intent,.22))continue;
+     bool open=true;
+     for(int other=0;other<driverSlot+1;other++){
+      const auto& obstacle=intents[other];
+      if(other==candidate||!obstacle.active||!SeoulFlow::sameSurface(intent.z,obstacle.z)||
+         (obstacle.shape.p-intent.shape.p).size2()>20.*20.)continue;
+      if(!SeoulFlow::canPass(obstacle.shape,intent,.19)){open=false;break;}
+     }
+     if(!open)continue;
+     advancing=candidate;coachPassing=advancing;coachResume=signalClock+9.5;
+     coachPassEnd=traffic[advancing].along+8.3;intents[coachSlot].end=0.;
+     break;
+    }
+    if(coachPassing<0){
+     // A closed junction may have no car with a clear exit. Open room
+     // at the first crossing pair rather than advancing a follower into
+     // a stationary queue. Recheck the entire reversing arc at 14 cm.
+     for(int r=0;r<length-1;r++){
+      const int approach=slots[r],turn=slots[r+1];
+      auto& waitingCar=traffic[turn];
+      const double dot=waitingCar.heading|traffic[approach].heading;
+      if(dot>.78||SeoulFlow::canPass(footprint(waitingCar),intents[approach],.22))continue;
+      double back=0.;bool enough=false;
+      for(int q=1;q<=28;q++){
+       const double rollback=.14*q;
+       if(!roomBehind(waitingCar,rollback))break;
+       const auto pose=waitingCar.path.at(waitingCar.along-rollback);
+       SeoulFlow::Body reversed{pose.p,waitingCar.path.heading(waitingCar.along-rollback)};
+       back=rollback;
+       if(SeoulFlow::canPass(reversed,intents[approach],.25)){enough=true;break;}
+      }
+      if(measureCosts)UE_LOG(LogTemp,Display,TEXT("PILOT_UNWIND lead=%d tail=%d angle=%.2f retreat=%.2f enough=%d"),approach,turn,dot,back,int(enough));
+      if(!enough){
+       if(openQueue(turn,4,3.5,4))break;
+       continue;
+      }
+      waitingCar.easeBack=back;waitingCar.lastYield=signalClock;
+      waitingCar.yieldUntil=signalClock+8.+back/.82;
+      advancing=approach;break;
+     }
+    }
+    if(measureCosts)UE_LOG(LogTemp,Display,TEXT("PILOT_COACH_TURN n=%d first=%d last=%d pass=%d hold=%d"),length,coachBlock,next,advancing,coachPassing);
+   }
+   for(int r=0;r<length;r++){
+    int held=slots[r];if(held==advancing)continue;
+    traffic[held].yieldUntil=FMath::Max(traffic[held].yieldUntil,signalClock+4.7);
     intents[held].end=0.;
    }
    crossingMotor.lastYield=signalClock;
@@ -507,6 +582,31 @@ void permitLaneExit(int vehicles,int by){
  if(checking)UE_LOG(LogTemp,Display,TEXT("PARALLEL_RELEASE %d min=%.4f at=%.2f,%.2f"),by,least,m.point.X,m.point.Y);
 }
 
+// A car waiting behind a stopped driver can leave its rear across a
+// junction. Predict an extra short roll into the existing following gap.
+// Keep at least a metre in front, all stop bars, and all live-body tests.
+bool closeQueueGap(int index,int vehicles,const SeoulFlow::Intent& player){
+ auto& m=traffic[index];
+ if(m.speed>.025||m.along+2.6>m.path.length()||footprint(m).gap(player.shape)<1.72)return false;
+ for(int k=0;k<vehicles;k++){
+  const auto& blocked=traffic[k];
+  if(!blocked.live||blocked.waitFor!=index+1||blocked.stationary<8.||
+     FMath::Abs(blocked.heading|m.heading)>.76||!SeoulFlow::sameSurface(blocked.z,m.z)||
+     (m.point-blocked.point).SizeSquared()>11.*11.||SeoulFlow::canPass(footprint(m),intents[k],.21))continue;
+  for(int j=1;j<=25;j++){
+   double d=.1*j;
+   auto sample=m.path.at(m.along+d);
+   SeoulFlow::Body body{sample.p,m.path.heading(m.along+d)};
+   if(body.gap(player.shape)<1.||body.gap(footprint(blocked))<.19||
+      !motorLaneFree(sample,pt(body.u))||hitsPerson(pt(sample.p),m.point,pt(body.u),m.z))break;
+   if(!SeoulFlow::canPass(body,intents[k],.24))continue;
+   m.lastYield=signalClock;m.queueTo=m.along+d;m.queueUntil=signalClock+5.6;
+   if(measureCosts)UE_LOG(LogTemp,Display,TEXT("PILOT_ADVANCE motor=%d by=%d d=%.2f space=%.2f"),index,k,d,body.gap(player.shape));
+   return true;
+  }
+ }
+ return false;
+}
 double queueCourtesyUntil=-1.;
 void assignCrossings(double dt){
  coachWaiting=service>=0&&trip.velocity<.15?coachWaiting+dt:0.;
@@ -567,11 +667,16 @@ void assignCrossings(double dt){
     // A rolling car needs no courtesy pause. If the same two stopped
     // cars hold each other's future path, let one go first while the
     // other stays put. Physical, crossing and light checks remain active.
-    const bool paired=preceding==j&&SeoulFlow::parallelWait(player,intents[j],driverWaiting,m.stationary);
+    // At a skew crossing both drivers can have a physically clear
+    // exit but each claims the same future space. A safely held car
+    // then gives the other the first turn, even when not parallel.
+    const bool paired=preceding==j&&(SeoulFlow::parallelWait(player,intents[j],driverWaiting,m.stationary)||
+     (driverWaiting>9.&&m.stationary>8.&&occupied.gap(player.shape)>.28&&roomBeside(occupied)));
     // A lane-centre forecast alone cannot relax clearance. Check the
     // actual steering sweep if the nominal path lacks 25 cm of space.
     if(!SeoulFlow::canPass(occupied,player,.25)&&!(paired&&roomBeside(occupied)))continue;
     if(!paired&&SeoulFlow::canPass(player.shape,intents[j],.27))continue;
+    if(!paired&&driverWaiting>12.&&closeQueueGap(j,vehicles,player))continue;
     m.lastYield=signalClock;m.yieldUntil=signalClock+8.;
     intents[j].end=0.;
    }

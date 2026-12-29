@@ -150,6 +150,11 @@ inline bool connect(SeoulRoads::Network& net,SeoulPilot::Rules& rules,RoadLevels
    ++ties;
   }
  }
+ if(net.links[298134].way!=229955892||net.links[298163].way!=516163753||
+    net.links[299242].way!=516166430||net.links[298095].b!=net.links[298134].a||
+    net.links[299242].b!=net.links[298133].a||
+    (net.nodes[net.links[298134].a].p-SeoulRoads::ItaewonSplit::spine[0]).length()>.02)return false;
+ net.separateItaewon=true;
  return ties==8&&SeoulNodeul::connect(net,rules)&&SeoulSlips::apply(net,rules)&&SeoulMarket::fit(net,rules);
 }
 }

@@ -411,6 +411,24 @@ Path trace(const Network& net,const std::vector<int>& edges,double begin,double 
      q=q+u.right()*(std::clamp(y,-margin,margin)-y);
    }
   }
+  // At the south portal of the Jungnangyeok-ro rail underpass the
+  // mapped connector is only 3 m long. A sharp turn towards 378574905
+  // receives the connector ID while the car is still *inside* the tube.
+  // Keep its approach in the 3.2 m half-width until it clears the lip.
+  if((p.id==713655||p.id==630004||p.id==629542||p.id==629540)&&net.links.size()>713655&&
+     net.links[713655].way==468219628&&net.links[630004].way==1077846893){
+   const auto u=net.dir(713655),v=q-net.nodes[net.links[713655].b].p;
+   const double along=v.dot(u),side=u.det(v);
+   if(along> -6.&&along<3.6&&side>1.72&&side<9.){
+    // Keep the turn on the far side of the corner post. The second
+    // arc has its own link id even before its samples leave the mouth.
+    const double edge=1.86+std::max(0.,along+1.4)*.46;
+    const double through=std::clamp((side-1.72)/.9,0.,1.);
+    const double outside=std::clamp((9.-side)/3.4,0.,1.);
+    const double across=std::min(0.,edge-side)*std::clamp((4.5-side)*.5,0.,1.);
+    q=q+u.right()*across+u*(std::max(0.,1.54-along)*through*outside);
+   }
+  }
   out.add(q,p.z,p.id);distance[j]=out.length();
  }
  auto mapS=[&](double s){

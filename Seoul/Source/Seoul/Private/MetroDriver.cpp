@@ -1276,6 +1276,15 @@ struct FMetroScene{
       t.entryFootprints.Add({a,end,.5*width,0.,0.,false,false,oneway,lanes,design.limit});
      distance+=length;a=end;ya=yb;previousNormal=P(0,0);continue;
     }
+    if(namsanActive&&key==FIntPoint(0,4))if(int branch=SeoulRoads::ItaewonSplit::surface(i,j)){
+     if(foot||deck||!oneway||FMath::Abs(width-6.4)>.02||lanes!=2||
+        (i==16&&(xy(a)-SeoulRoads::ItaewonSplit::spine[0]).length()>.02)||
+        (i==126&&j==nodes-1&&(xy(end)-SeoulRoads::ItaewonSplit::spine[0]).length()>.02)){
+      UE_LOG(LogTemp,Error,TEXT("ITAEWON_MISMATCH mesh=%d leg=%d lanes=%d width=%.2f"),i,j,lanes,width);co_return false;
+     }
+     itaewonStreet(t,b,a,end,branch,design.limit,i,j);
+     distance+=length;a=end;ya=yb;previousNormal=P(0,0);continue;
+    }
     if(seoripulActive&&key==FIntPoint(1,9)&&i==135&&(j==1||j==nodes-1)){
      const int forkSide=j==1?1:-1;
      if(foot||deck||!oneway||nodes!=21||lanes!=2||

@@ -21,7 +21,7 @@
   int waitFor=0;double stationary=0.;
   SeoulFlow::StripeHold stripe;
   SeoulDynamics::Response driver;
-  double clearPast=0.,easeBack=0.,yieldUntil=0.,lastYield=-30.,queueReset=0.;
+  double clearPast=0.,easeBack=0.,yieldUntil=0.,lastYield=-30.,queueReset=0.,queueTo=0.,queueUntil=0.;
   int tailSlot=-1;bool lit=false;
   int courtesyFrom=-1;double crawlUntil=-1.,steerUntil=-1.;
   bool live=false,braking=false;
@@ -539,7 +539,7 @@
     claim(route,0.);
     m.courtesyFrom=-1;m.crawlUntil=-1.;
     m.driver={};m.stripe={};m.checkedTo=checked;m.steerUntil=-1.;m.mergeFrom=m.mergeUntil=0.;m.mergeSign=0;m.waitFor=0;m.stationary=0.;
-    m.clearPast=m.easeBack=m.yieldUntil=m.queueReset=0.;m.lastYield=-30.;
+    m.clearPast=m.easeBack=m.yieldUntil=m.queueReset=m.queueTo=m.queueUntil=0.;m.lastYield=-30.;
     m.lane=a.lane;m.serial=serial*1709+unsigned(ix)*1237;m.nextTry=0.;
     m.path=MoveTemp(route);m.itinerary=MoveTemp(seq);m.along=0;m.point=p;m.heading=pt(m.path.heading(0));
     m.z=z;m.speed=entrySpeed;m.pace=.71+.039*(j%7);
@@ -675,7 +675,17 @@
     for(double x:{-4.,-2.,0.,2.,4.})follow(busP+busU*x,trip.velocity*FMath::Max(0.,busU|m.heading),5.2);
     }
    }
-   if(!riding&&SeoulFlow::sameSurface(lastZ-.137,m.z))follow(here(),FMath::Max(0.,car.speed*(m.heading|P(cos(car.heading),sin(car.heading)))),car.walking?3.7:5.3,-5);
+   const bool roll=m.queueUntil>signalClock&&m.along+.011<m.queueTo&&
+     pilotMode==PilotMode::Route&&driverWaiting>5.&&FMath::Abs(car.speed)<.055&&!car.walking;
+   if(roll){
+    // This is only a shorter following gap to the stopped player. A
+    // new crossing claim, a person or a signal can still end it early.
+    const auto& self=intents[driverSlot];
+    auto at=m.path.at(m.queueTo);
+    if(self.active&&SeoulFlow::Body{at.p,m.path.heading(m.queueTo)}.gap(self.shape)>=1.){
+     goal=FMath::Min(goal,.62);hardGap=FMath::Min(hardGap,m.queueTo-m.along);
+    }else{m.queueUntil=0.;hardGap=0.;}
+   }else if(!riding&&SeoulFlow::sameSurface(lastZ-.137,m.z))follow(here(),FMath::Max(0.,car.speed*(m.heading|P(cos(car.heading),sin(car.heading)))),car.walking?3.7:5.3,-5);
    if(!withBus&&car.walking&&FMath::Abs(terrain(parked)-m.z)<3.)follow(parked,0.,5.4);
    for(int k=0;k<traffic.Num();k++){
     const auto& other=traffic[k];if(k==j||!other.live||!SeoulFlow::sameSurface(other.z,m.z))continue;
