@@ -56,6 +56,8 @@ void hallCamera(){
   FRotator(FMath::RadiansToDegrees(hallPitch),FMath::RadiansToDegrees(yaw),0.));
  owner->Eye->SetFieldOfView(78.);
  owner->Eye->PostProcessSettings.AutoExposureBias=-.397f;
+ owner->Eye->PostProcessSettings.bOverride_ColorGammaShadows=false;
+ owner->Eye->PostProcessSettings.bOverride_ColorCorrectionShadowsMax=false;
 }
 // Only use a nearby entrance on the player's side of the road for
 // spontaneous walk-ins. Interchanges prefer the closest platform centre.

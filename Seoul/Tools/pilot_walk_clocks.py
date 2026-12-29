@@ -132,7 +132,7 @@ def build(data,log):
               'divided' if int(prior)==-1 else 'lane end')
         proof.append((int(k),int(group),int(phase),int(site),mode))
     doc=assemble(data,proof)
-    if (doc['count'],doc['divided'],doc['groups'])!=(1695,55,1309):
+    if (doc['count'],doc['divided'],doc['groups'])!=(1747,55,1341):
         raise ValueError('Check the captured gate test output and the Banks.bin revision')
     (data/'WalkClocks.json').write_text(json.dumps(doc,ensure_ascii=False,separators=(',',':'))+'\n')
     print('Validated',len(verify(data)),'walks in',doc['groups'],'groups including',doc['divided'],'divided-road approaches')

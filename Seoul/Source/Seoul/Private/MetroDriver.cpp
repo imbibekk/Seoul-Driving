@@ -2717,7 +2717,15 @@ struct FMetroScene{
    }
   }
   woodlandEV=dt>0.?FMath::Lerp(woodlandEV,shadeTarget,1.-exp(-dt*3.)):shadeTarget;
-  owner->Eye->PostProcessSettings.AutoExposureBias=roadEV+woodlandEV;
+  auto& viewGrade=owner->Eye->PostProcessSettings;
+  viewGrade.AutoExposureBias=roadEV+woodlandEV;
+  // Keep the white point on the sky and the sunlit paving. Only the
+  // deepest shadows need adaptation when passing under mapped crowns.
+  double shelter=FMath::Clamp(woodlandEV/1.11,0.,1.);
+  viewGrade.bOverride_ColorGammaShadows=shelter>.001;
+  viewGrade.bOverride_ColorCorrectionShadowsMax=shelter>.001;
+  viewGrade.ColorCorrectionShadowsMax=.17f;
+  viewGrade.ColorGammaShadows=FVector4(1.,1.,1.,1.+.24*shelter);
   if(seatMode()&&showCab(dt))return;
   hideCab();
   if(dutyMode){if(dutyView==1)dutyCab(dt);else{stowDutyCab();dutyCam();}return;}

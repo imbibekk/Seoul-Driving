@@ -77,6 +77,53 @@ struct WalkClock {
    int prior=bar->second.upstream;
    int lane=k;
    double remainder=0.;
+   // A district centre can fall one segment before the controlled
+   // node. Match request timing only, never infer wider paint. Require
+   // an exact pin, a measured A058 line on that same link and clear
+   // room at the vehicle waiting point. In particular, the paint and
+   // pin at 06-0000002844 are only 0.78 m apart on the map.
+   const bool district=siteRecord>=0&&siteRecord<Network::crossingRecordCount&&
+      std::abs(width-3.12)<.001&&std::abs(2.*half-edge.width)<.02&&
+      !(edge.flags&(8|Network::busOnlyFlag));
+   if(district&&bar->second.mark>=0&&prior>=0&&prior!=k&&prior<int(net.links.size())&&
+      end.signal>=0&&edge.way&&net.activeLink(prior)&&net.nodes[edge.a].signal<0){
+    const auto& lead=net.links[prior];
+    auto u=net.dir(prior),axis=net.dir(k),offset=net.nodes[lead.b].p-centre;
+    const double dot=u.dot(normal);
+    if(lead.b==edge.a&&lead.way==edge.way&&lead.lanes==edge.lanes&&std::abs(lead.width-edge.width)<.02&&
+       !(lead.flags&(2|8|Network::gradedFlag|Network::coveredFlag|Network::busOnlyFlag))&&
+       u.dot(axis)>.998&&std::abs(dot)>.999&&std::abs(u.det(offset))<.1&&
+       net.phase(end.signal,u)==net.phase(end.signal,axis)){
+     double here=normal.dot(offset)/dot;
+     double space=bar->second.setback-edge.len-here;
+     if(here>1.&&here+space<lead.len&&here+edge.len<=32.&&space>=.6&&space<=10.5&&
+        space+SeoulRoads::MotorStop>=5.48){
+      const int phase=net.phase(end.signal,axis);
+      if(extended.group>=0&&(extended.group!=end.signal||extended.phase!=phase))extendedConflict=true;
+      extended={end.signal,phase};
+     }
+    }
+   }
+   // A registered crossing can straddle the node of a divided road.
+   // A single straight projection to its midpoint misses the stop
+   // bar on either side. Require an A058 line on this exact approach,
+   // the entire carriageway inside the stripe, and room between the
+   // measured bar and the first edge of the paint.
+   if(siteRecord<0&&prior==k&&bar->second.mark>=0&&end.signal>=0&&
+      (edge.flags&8)&&!(edge.flags&Network::busOnlyFlag)&&edge.lanes>=2&&
+      half>=7.5&&width>=4.5&&width<=12.&&bar->second.setback<=edge.len+.05){
+    XY axis=net.dir(k),to=end.p-centre;
+    const double dot=axis.dot(normal);
+    if(std::abs(dot)>=.993&&std::abs(axis.det(to))+edge.width*.5<=half*std::abs(dot)+.05){
+     const double here=normal.dot(to)/dot,radius=width*.5/std::abs(dot);
+     const double room=bar->second.setback-here-radius;
+     if(std::abs(here)<radius&&room>=1.15&&room<=8.5){
+      int phase=net.phase(end.signal,axis);
+      if(extended.group>=0&&(extended.group!=end.signal||extended.phase!=phase))extendedConflict=true;
+      extended={end.signal,phase};
+     }
+    }
+   }
    // A058 stop lines can precede one or two short links on the
    // SAME carriageway (e.g. Olympic-ro at 06-0000010810). Use the
    // registered width and the measured hold. A nearby signal alone
@@ -149,7 +196,11 @@ struct WalkClock {
      const double station=normal.dot(offset)/dot;
      const double space=mark.setback-station;
      if(station<3.2||station>32.||station>edge.len||mark.setback>edge.len+.05||
-        space<3.||space>10.5)return;
+        space>10.5)return;
+     // A short setback can still leave a full metre in front of
+     // the near paint edge at an exactly aligned district pin.
+     if(space<3.&&!(district&&std::abs(dot)>.999&&std::abs(u.det(offset))<.1&&
+                    space>=width*.5+1.))return;
      int phase=net.phase(end.signal,u);
      if(found.group>=0&&(found.group!=end.signal||found.phase!=phase))ambiguous=true;
      found={end.signal,phase};

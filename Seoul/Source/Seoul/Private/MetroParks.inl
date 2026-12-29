@@ -21,7 +21,7 @@ void parkTest(double dt){
   UE_LOG(LogTemp,Error,TEXT("WOOD_FAIL %d %s"),shot,fault);stage=9;FPlatformMisc::RequestExit(false);
  };
  constexpr int clips[]={10,17,13,12,24};
- if(shot>=(parkFilm?5:25)){
+ if(shot>=(parkFilm?5:FParse::Param(FCommandLine::Get(),TEXT("ParkQuick"))?1:25)){
   if(parkFilm&&(frame!=720||!FFileHelper::SaveArrayToFile(pcm,*(review/TEXT("Street.pcm"))))){fail(TEXT("audio"));return;}
   UE_LOG(LogTemp,Display,TEXT("WOOD_OK %d %d %s"),shot,frame,*review);stage=9;FPlatformMisc::RequestExit(false);return;
  }

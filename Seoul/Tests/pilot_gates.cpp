@@ -142,6 +142,32 @@ int main(){
       LANE_CHECK(SeoulFlow::WalkClock::match(net,p,u,3.2,width,record).group<0);
     }
    }
+   if(site==259||site==3444){
+    // Each queue formerly missed every green. A controlled district
+    // centre, a shared axis and the actual holding method are required.
+    const bool shortLink=site==259;
+    int k=shortLink?14912:238901;
+    LANE_CHECK(record==(shortLink?1048:13248));
+    LANE_CHECK(full.group==(shortLink?1308:2960)&&full.phase==(shortLink?1:0));
+    auto& ink=net.stopBars.at(k);
+    LANE_CHECK(ink.mark==(shortLink?230606:-23869));
+    auto find=[&](){return SeoulFlow::WalkClock::match(net,p,u,half,width,record);};
+    LANE_CHECK(SeoulFlow::WalkClock::match(net,p,u*-1.,half,width,record).group==full.group);
+    LANE_CHECK(SeoulFlow::WalkClock::match(net,p,u,half,width,-1).group<0);
+    LANE_CHECK(SeoulFlow::WalkClock::match(net,p+XY{-u.y,u.x}*.32,u,half,width,record).group<0);
+    LANE_CHECK(SeoulFlow::WalkClock::match(net,p,u,half-.31,width,record).group<0);
+    auto originalInk=ink;
+    ink.setback-=.38;
+    LANE_CHECK(find().group<0);
+    ink=originalInk;
+    if(shortLink){
+     auto& approach=net.links.at(ink.upstream);auto way=approach.way;
+     approach.way++;
+     LANE_CHECK(find().group<0);
+     approach.way=way;
+    }
+    LANE_CHECK(find().group==full.group);
+   }
    audit(site,p,u,half,width,record,full,-2);
    if(full.group>=0)++active;
    if(site==600){
@@ -151,6 +177,7 @@ int main(){
     LANE_CHECK(SeoulFlow::WalkClock::match(net,p+XY{0.,2.},u,half,width,record).group<0);
    }
   }
+  LANE_CHECK(active==222);
   std::cout<<"Legacy pins with a matching phase "<<active<<"\n";
   auto& arm=net.stopBars.at(165618);
   Reader matches{file("PilotWalkLinks.bin")};
@@ -179,7 +206,7 @@ int main(){
    ++older;
   }
   LANE_CHECK(older==55&&remaining==876);
-  int before=0,after=0,delta=0,divided=0,extensions=0;
+  int before=0,after=0,delta=0,divided=0,extensions=0,straddling=0;
   for(int j=0;j<extra;j++){
    XY p{rawBanks.f(),rawBanks.f()},u{rawBanks.f(),rawBanks.f()};
    double half=rawBanks.f();rawBanks.cursor+=12;
@@ -222,7 +249,20 @@ int main(){
     }
     LANE_CHECK(witnesses<=1);
     if(witnesses)++extensions;
-    else ++divided;
+    else if(j+n==10884||j+n==11191){
+     const bool west=j+n==11191;
+     int k=west?56604:618472;
+     auto& line=net.stopBars.at(k);
+     LANE_CHECK(full.group==(west?431:1588)&&full.phase==0);
+     LANE_CHECK(line.upstream==k&&line.mark==(west?134230:193079));
+     LANE_CHECK(SeoulFlow::WalkClock::match(net,p,u*-1.,half,width).group==full.group);
+     LANE_CHECK(SeoulFlow::WalkClock::match(net,p,u,half,3.12).group<0);
+     LANE_CHECK(SeoulFlow::WalkClock::match(net,p,u,4.8,width).group<0);
+     auto originalLine=line;line.setback=.05;
+     LANE_CHECK(SeoulFlow::WalkClock::match(net,p,u,half,width).group<0);
+     line=originalLine;
+     ++straddling;
+    }else ++divided;
    }
    audit(j+n,p,u,half,width,-1,full,current.group);
    auto saved=arm;arm.mark=-1;
@@ -238,7 +278,7 @@ int main(){
   LANE_CHECK(delta==1&&before+1==after);
   // Seoul 06-0000005152, T-Data site 10. Its 11.19 m crossing
   // covers both eastbound traffic lanes and the measured bar precedes it.
-  LANE_CHECK(divided==55&&extensions==123);
+  LANE_CHECK(divided==55&&extensions==123&&straddling==2);
   // Olympic-ro: the measured stop is two upstream segments from the
   // pole. A different road, estimated width or mark across the far
   // side of the crossing must not produce this match.
