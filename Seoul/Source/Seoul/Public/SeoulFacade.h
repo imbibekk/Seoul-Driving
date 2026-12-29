@@ -10,6 +10,9 @@ struct Profile {
  bool valid()const{
   return family<6 && bay>=24 && bay<=50 && glass>=40 && glass<=90 && floor>=28 && floor<=44 && brick<=1 && landmark<=1 && apartments<=1;
  }
+ // Keep the vertex attribute in percent. The material unpacks alpha
+ // by multiplying the byte / 255 by 2.55, with 255 reserved for old meshes.
+ std::uint8_t glassByte()const{return glass;}
  int pattern(bool lobby,bool end)const{return family+brick*8+apartments*16+int(lobby)*32+int(end)*64;}
  bool endWall(double length,double height,double diagonal)const{
   return apartments&&height>21&&diagonal>27&&length<.445*diagonal&&length<17.2;

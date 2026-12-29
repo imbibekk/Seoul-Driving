@@ -1651,7 +1651,11 @@ struct FMetroScene{
        b.color=FColor::White;
       }else if(foot&&trailColor&&!deck){
         b.ink(trailColor);
-        b.face(Heritage,pt(from-.04,l,-.022),pt(to+.04,l,-.022),pt(to+.04,r,-.022),pt(from-.04,r,-.022),P(0,0),P(1,1),false,true);
+        // Only the atlas' masonry and hard paving codes take joints.
+        // Keep asphalt, sand, earth, timber and turf continuous.
+        const bool masonry=trailColor==0xb5a698||trailColor==0x958e85||trailColor==0x8c877e||
+                           trailColor==0xb6b2a7||trailColor==0x999895;
+        b.face(masonry?CivicStone:Heritage,pt(from-.04,l,-.022),pt(to+.04,l,-.022),pt(to+.04,r,-.022),pt(from-.04,r,-.022),P(0,0),P(1,1),false,true);
         if(trailColor==0xb5a698&&band==0&&r-l>.62){
          b.ink(0x8e8478);ribbon(Heritage,l,l+.092,-.016,.02);
          if(bands==1)ribbon(Heritage,r-.092,r,-.016,.02);

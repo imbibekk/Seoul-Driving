@@ -6,3 +6,15 @@ float dirt=(1.-smoothstep(.12,.73,edge))*saturate(.43+grain.r-.81*grain.g+patch.
 float wearMask=LightPass*bounded*(1.-smoothstep(9.,39.,distanceM))*(1.-disk)*(1.-drain);
 colour*=1.-wearMask*(.47*splitLine+.25*dirt+.09*track);
 rough+=wearMask*(.1*dirt-.08*track)*(1.-Wet);
+// Fine, discontinuous binder wear. Keep the same road masks, surveyed
+// markings and inspection lids. Follow the local lanes rather than XY.
+float nearAsphalt=wearMask*(1.-saturate(paint+ring+yellow))*(1.-smoothstep(9.,24.,distanceM));
+float2 swirl=float2(chain,b)+float2(.07*grain.b,.11*patch.r);
+float brushed=.5+.5*cos(swirl.x*.68+sin(swirl.y*7.11)*2.71);
+float fibre=step(.669,grain.b)*step(.573,grain.g);
+float abrasion=lerp(.87,1.07,saturate(grain.b+brushed*.38));
+colour*=lerp(1.,abrasion,nearAsphalt);
+colour+=nearAsphalt*fibre*(1.-Wet*.8)*.018;
+float erodedLip=(1.-smoothstep(.069,.235,edge))*(1.-drain);
+colour*=1.-.35*nearAsphalt*erodedLip;
+rough=lerp(rough,max(.132,rough*.812),nearAsphalt*track*(.61+.39*brushed));

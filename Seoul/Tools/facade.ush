@@ -39,7 +39,8 @@ float3 posM=Location*.01;
 float3 V=normalize(Eye);
 float facing=max(.031,dot(V.xy,norm));
 float2 incoming=float2(-dot(V.xy,u),-V.z)/facing;
-float w=glassTower?.88:stone?.52:publicHall?.4:shop?.69:flat?.64:.5;
+float defaultGlass=glassTower?.88:stone?.52:publicHall?.4:shop?.69:flat?.64:.5;
+float w=GlassRatio>=.399&&GlassRatio<=.901?clamp(GlassRatio,.4,.9):defaultGlass;
 float2 margin=lobby?float2(.099,.14):float2(.5-.5*w,glassTower?.094:stone?.18:publicHall?.222:shop?.149:apt?.119:.205)*size;
 if(!glassTower&&!lobby)margin.y=clamp(margin.y,.315,.86);
 if(terrace){w=.938;margin=float2(.079,.144);}
@@ -245,7 +246,21 @@ if(terrace){
  through*=.84+.27*frac(insetPane*.447+suite*.764);
  reflectance*=.78;
 }
+// Use metric distances from the pane's inner edge for seal, dust and
+// reflected double-glazing. Nothing projects beyond the fitted bay.
+float paneMetres=min(frac(uv.x*panes),1.-frac(uv.x*panes))*span.x/panes;
+float paneEdge=min(min(paneMetres,inside),header);
+float rubber=(1.-smoothstep(.043,.066+aa,paneEdge))*fadeGrid;
+float perimeter=(1.-smoothstep(.074,.168+aa,paneEdge))*fadeGrid;
+float sillDust=(1.-smoothstep(.014,.19+aa,shifted.y))*fadeGrid;
+float3 spacer=metal*(.79+.47*grain);
+float reflectedRim=perimeter*(1.-rubber)*(.08+.36*fresnel);
+reflection+=reflectedRim*lerp(spacer,sky,saturate(ray.z));
 float3 glass=lerp(through,reflection*glaze,reflectance);
+float grime=saturate(.19+grain*.71+stain*.29);
+glass*=1.-perimeter*.18-sillDust*grime*.24;
+glass=lerp(glass,float3(.017,.019,.022),rubber*.71);
+glass+=float3(.024,.021,.017)*sillDust*grime;
 float variation=lerp(.83,1.09,frac(furnishing*4.67+floorKey*.3));
 glass*=variation;
 if(!lobby&&glassTower)glass*=lerp(.86,1.05,hue);

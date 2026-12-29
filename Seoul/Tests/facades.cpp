@@ -18,6 +18,8 @@ int main(){
    assert(std::abs(a.origin+a.levels*a.storey-h)<1e-6);
    assert(std::abs(a.bay*a.count-w)<1e-6);
    assert(a.pane<a.bay&&a.pane>0.&&a.sill*2<a.storey);
+   const double decoded=double(p.glassByte())/255.*2.55;
+   assert(std::abs(decoded*a.bay-a.pane)<1.e-6);
    assert(a.lobby==(h>=5.6&&shop));
   }
  }

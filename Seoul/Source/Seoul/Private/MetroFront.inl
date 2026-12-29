@@ -16,6 +16,7 @@ void panel(Builder& b,const Block& block,P a,P d,double az,double dz,double top,
  if(vertices.Num()-begin!=4)return;
  for(int corner=0;corner<4;corner++){
   auto& vert=vertices[begin+corner];
+  vert.Color.A=profile.glassByte(); // 40..90 percent for the same bays as Front::fit.
   vert.UV0=P((corner==1||corner==2)?bays:0,corner<2?(top-(corner?dz:az))/pitch:0.);
   vert.UV1=direction*edgeScale;
   vert.UV2=P((d-a).Size()/bays,pitch);

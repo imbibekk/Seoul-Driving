@@ -1,0 +1,19 @@
+// The area masks come from the mapped surface, path and exclusion
+// records. Off the mapped footway no assumed kerb, pavers or access lane.
+float3 bed=Texture2DSample(RoadTex,RoadTexSampler,metres/6.2).rgb;
+soil=lerp(soil,(bed*.9+.004)*float3(.925,.949,.98),asphaltCover*(1.-range));
+float detailRange=1.-smoothstep(1900.,5900.,ViewDistance);
+float2 cellPaver=floor(tile);
+float paverVar=frac(52.982*frac(dot(cellPaver,float2(.06711056,.00583715))));
+float patina=saturate(.16+3.4*stone.r+fleck*.22);
+float joint=front*detailRange*granite;
+float stainPaver=(.58+.42*patina)*(1.-.73*kerf);
+soil*=lerp(1.,stainPaver*(.925+.17*paverVar),joint*.76);
+float apron=1.-smoothstep(.08,1.25,dw);
+float curbShadow=(1.-smoothstep(.04,.69,dr))*front;
+soil*=1.-detailRange*(.25*apron+.16*curbShadow);
+float splashZone=front*(1.-smoothstep(.07,1.1,dr));
+soil=lerp(soil,soil*float3(.76,.699,.617),splashZone*(.31+patina*.56));
+float fescue=Texture2DSample(Lawn,LawnSampler,metres*.084+float2(.17,.43)).g;
+float nearTurf=plants*detailRange*saturate(1.-asphaltCover-front);
+soil=lerp(soil,soil*lerp(float3(.74,.79,.68),float3(1.27,1.16,.89),saturate(.31+2.8*(fescue-.13))),nearTurf);
