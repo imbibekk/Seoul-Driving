@@ -485,6 +485,7 @@ struct FMetroScene{
  #include "MetroSkyArchitecture.inl"
  #include "MetroShopFrames.inl"
  #include "MetroStreetKit.inl"
+ #include "MetroApproach.inl"
  #include "MetroStreets.inl"
  #include "MetroShoes.inl"
  #include "MetroPeople.inl"
@@ -2613,6 +2614,7 @@ struct FMetroScene{
   auto stopDrive=[&](const TCHAR* why){lastDriveBlock=why;return false;};
   car.Step(dt,keys,[&](double x,double y){
    P p(x,y);bool deck=false;double h=surface(p,deck);
+   if(!deck&&car.walking&&approachBlocked(p,.24))return stopDrive(TEXT("kerb"));
    if(!deck&&hitsDock(p,car.walking?.24:.89))return stopDrive(TEXT("dock"));
    if((FMath::Abs(h-busZ)<2.7&&(car.walking?busBlock(p,.25):busCarContact(p,P(cos(car.heading),sin(car.heading)))))||FMath::Abs(h-lastZ)>.85||!within(p)||!roadClear(p,car.walking?.24:.92,h,deck))return stopDrive(TEXT("surface"));
    if(!car.walking&&hitsPerson(p,here(),P(cos(car.heading),sin(car.heading)),h))return stopDrive(TEXT("walker"));
@@ -2909,6 +2911,7 @@ void AMetroDriver::BeginPlay(){
  s.omitRegister=s.noDistricts||FParse::Param(FCommandLine::Get(),TEXT("BeforeRegister"));
  s.checkAllLanes=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("LaneStarts"));s.checking|=s.checkAllLanes;
  s.registerTest=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("LaneReview"));s.checking|=s.atlasReview||s.registerTest;
+ s.viewReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ApproachReview"));
  s.soundSurvey=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("SoundSurvey"));
  s.studyLight=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("LightStudy"));
  s.skyTest=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("SkyStudy"));
@@ -2938,7 +2941,7 @@ void AMetroDriver::BeginPlay(){
  s.connectionReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ConnectionReview"));
  s.connectionViews=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ConnectionViews"));
  s.connectionSurvey=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ConnectionSurvey"));
- s.checking|=s.connectionSurvey||s.connectionViews||s.connectionReview||s.medianReview||s.pavementReview||s.siteReview||s.callReview||s.travelReview||s.fieldReview||s.checkingStops||s.rideTest||s.curbTest||s.captureSky||s.skyTest||s.soundSurvey||s.studyLight||s.surveyReview||s.pulseReview;
+ s.checking|=s.connectionSurvey||s.connectionViews||s.connectionReview||s.medianReview||s.pavementReview||s.siteReview||s.callReview||s.travelReview||s.fieldReview||s.checkingStops||s.rideTest||s.curbTest||s.captureSky||s.skyTest||s.soundSurvey||s.viewReview||s.studyLight||s.surveyReview||s.pulseReview;
  s.checking|=FParse::Param(FCommandLine::Get(),TEXT("SinwolReview"))||FParse::Param(FCommandLine::Get(),TEXT("SeoriReview"))||FParse::Param(FCommandLine::Get(),TEXT("NamsanReview"));
  s.checking|=FParse::Param(FCommandLine::Get(),TEXT("ShelterReview"))||FParse::Param(FCommandLine::Get(),TEXT("SamilReview"))||FParse::Param(FCommandLine::Get(),TEXT("JongnoReview"));
  s.oldFeet=FParse::Param(FCommandLine::Get(),TEXT("OriginalShoes"));
@@ -3332,6 +3335,7 @@ void AMetroDriver::Tick(float dt){
  if(s.curbTest){s.rideProbe(dt);return;}
  if(s.captureSky){s.skySample(dt);return;}
  if(s.skyTest){s.skyStudy(dt);return;}
+ if(s.viewReview){s.viewReviewTick();return;}
  if(s.soundSurvey){s.soundSurveyTick();return;}
  if(s.studyLight){s.lightStudyTick(dt);return;}
  if(s.dutyReview){s.dutyCheck(dt);return;}

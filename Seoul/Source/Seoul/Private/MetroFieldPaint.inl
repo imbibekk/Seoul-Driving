@@ -84,6 +84,14 @@ bool sheetFor(FIntPoint key,int pieces,FieldSheet& sheet){
   if(row.mesh>=pieces)return false;
   sheet.pieces.FindOrAdd(row.mesh).directions.Add(row);
  }
+ // The 2026 northbound Gwanghwamun view shows a fifth, right-only
+ // marking. Do not give this field observation a municipal record id.
+ if(key==FIntPoint(0,-1)&&pieces>342&&sheet.pieces.Contains(342)){
+  auto& glyphs=sheet.pieces.FindChecked(342).directions;
+  const P centre(25.543,-89.63);
+  if(!glyphs.ContainsByPredicate([&](const DirectedPaint& r){return (r.centre-centre).Size()<1.65;}))
+   glyphs.Add({342,-1,4,centre,P(-.02719,-.99963),5.});
+ }
  for(const auto& r:BusStencil::rows){
   if(r.action<1||r.tx!=key.X||r.ty!=key.Y)continue;
   if(r.mesh<0||r.mesh>=pieces||r.n<1||r.n>8)return false;
@@ -290,7 +298,24 @@ void measuredPaint(Tile& t,Builder& b,const FieldPiece& item,int firstRoad){
    }
   });
   if(drawn){
-   if(pilotSpace){
+   if(symbol.row<0){
+    // Paint a small cycle just behind the corresponding turn arrow.
+    const P cycle=symbol.centre-u*5.315;
+    auto line=[&](P a,P end){
+     const P d=(end-a).GetSafeNormal();
+     burn((a+end)*.5,(end-a)*.52,P(-d.Y,d.X)*.046,P(0.,0.),P(0.,0.),0,false,-1);
+    };
+    const P rear=cycle-v*.541-u*.278,front=rear+v*1.082;
+    for(P at:{rear,front}){
+     auto wheel=[&](double theta){return at+u*(.363*sin(theta))+v*(.326*cos(theta));};
+     for(int spoke=0;spoke<16;++spoke)line(wheel(spoke*PI/8.),wheel((spoke+1)*PI/8.));
+    }
+    const P seat=rear+u*.59+v*.214,hub=rear+v*.491,bar=front+u*.661-v*.124;
+    line(rear,seat);line(rear,hub);line(hub,seat);line(seat,bar);
+    line(hub,bar);line(bar,front);line(bar,bar+u*.225+v*.245);
+    line(seat-v*.168,seat+v*.138);
+   }
+   if(pilotSpace&&symbol.row>=0){
     if(expectedArea>.01&&area>=.97*expectedArea&&area<=1.03*expectedArea)fittedMarks[symbol.row]=1;
     else UE_LOG(LogTemp,Display,TEXT("PILOT_CLIPPED %d area=%.4f full=%.4f"),symbol.row,area,expectedArea);
    }

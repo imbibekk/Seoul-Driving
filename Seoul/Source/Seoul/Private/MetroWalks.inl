@@ -136,7 +136,7 @@ bool inReservation(P p)const{
  int bit=y*1024+x;
  return t->noWaiting.IsValidIndex(bit/8)&&(t->noWaiting[bit/8]&(1u<<(bit%8)));
 }
-bool walkSpace(P p,double lastFoot=-1.e6)const{return !inReservation(p)&&clearOfTraffic(p,.28,lastFoot)&&!hitsDock(p,.31)&&free(p,.31);}
+bool walkSpace(P p,double lastFoot=-1.e6)const{return !inReservation(p)&&clearOfTraffic(p,.28,lastFoot)&&!hitsDock(p,.31)&&!approachBlocked(p,.31)&&free(p,.31);}
 void stepWalker(Local& w,double dt2,double range){
  // Look ahead around the bend. Pass on the right, and give way when following.
  const P centre=trackAt(w,w.s),side(-w.u.Y,w.u.X);

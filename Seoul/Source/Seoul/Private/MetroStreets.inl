@@ -271,7 +271,8 @@
   }
   nearbyWalls.Sort([](const CandidateWall& a,const CandidateWall& c){return a.distance<c.distance;});
   for(const auto& candidate:nearbyWalls)fittings(b,*candidate.block,p);
-  if(count||b.parts[Heritage].ProcVertexBuffer.Num())shops=b.finish(owner);
+  approachDetail(b,p);
+  if(count||b.parts[Heritage].ProcVertexBuffer.Num()||approachEdges.Num()||approachCount[2])shops=b.finish(owner);
   if(checking)UE_LOG(LogTemp,Display,TEXT("STREET_DETAIL %d"),count);
  }
  bool roadNames(const Tile& t,Builder& b,FIntPoint key){
