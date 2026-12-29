@@ -38,6 +38,18 @@ inline ShopBand store(const Profile& skin,double datum,double roof,int floors,bo
  if(top<=pavement+.85||low>roof)return {};
  return {low,std::min({top-.055,roof-.095,low+3.54}),measured};
 }
+// A small service box fits on a solid pier between two window bays.
+// This is an inferred fitting. Never attach it to a shop or to an
+// unsurveyed wall, even if the generic texture resembles masonry.
+struct Riser {double x=0,width=0;};
+inline Riser servicePier(const Profile& p,const Layout& l,double height,
+                         int stamp,int material,bool reserved){
+ if(reserved||height<4.3||height>=24.||p.apartments||p.family<2||
+    l.lobby||l.count<2||(!stamp&&material!=0)||material==2)return {};
+ const double pier=l.bay-l.pane;
+ if(pier<.49||l.bay*(.5*l.count-1.)<1.88)return {};
+ return {l.bay*(1.-.5*l.count),std::min(.45,pier-.15)};
+}
 struct Finish {
  bool early,newer,brick,steel,wood;
  unsigned edge,plinth;

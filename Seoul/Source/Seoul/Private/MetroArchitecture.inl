@@ -1,4 +1,5 @@
 #include "MetroBalconies.inl"
+#include "MetroMasonry.inl"
 // Street-scale fittings. Coordinates in metres, +v points out of the wall.
  void fittings(Builder& b,const Block& block,P eye){
   if(block.place!=SeoulPlaces::Generic||block.overStreet||block.underGarage||block.onRailDeck||block.districtModel>=0||block.special||!block.ends.Num()||block.usage==4||block.usage==5)return;
@@ -28,13 +29,16 @@
     double off=.5*w-.25;
     part(trim,off,.072,-.3,.101,.138,h+.33,MetalTint);
     for(double q=1.4;q<FMath::Min(13.,h-.5);q+=3.2)part(0x484b4d,off,.074,q,.152,.18,.061,MetalTint);
-    if(!shop&&h<24&&dist<88.*88.){
+    if(!shop&&h<24&&block.skin.family>=2&&!block.painted(i)&&dist<88.*88.){
+     const bool fine=dist<62.*62.&&intakes<32;
+     if(dist<56.*56.)wallMeter(b,block,mid,u,v,w,z,h,i);
      // Compressor case on a steel bracket, intake and slats.
      double dx=off-.74,high=FMath::Min(3.02,h-1.07);
      part(0x474b51,dx,.24,high-.1,1.04,.54,.093,MetalTint);
      part(0xd3d3c6,dx,.226,high,.92,.412,.62);
      part(0x474f50,dx-.086,.439,high+.059,.61,.022,.49);
-     for(int k=0;k<8;k++)part(0x9ca4a2,dx-.086,.46,high+.078+k*.061,.62,.03,.022,MetalTint);
+     if(fine)condenser(b,mid,u,v,dx,z+high);
+     for(int k=0;k<8;k++)part(0x9ca4a2,dx-.086,fine?.488:.46,high+.078+k*.061,.62,.03,fine?.014:.022,MetalTint);
      part(0x325b8c,dx+.314,.443,high+.44,.16,.03,.079);
     }
    }

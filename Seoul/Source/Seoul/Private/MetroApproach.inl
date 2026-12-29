@@ -259,6 +259,9 @@ void viewReviewTick(){
   turn+=int((arrow.Key-P(25.543,-89.63)).Size()<.16);
  UE_LOG(LogTemp,Display,TEXT("APPROACH id=%d left=%d right=%d divider=%d edges=%d arrow=%d"),
   shot,approachCount[0],approachCount[1],approachCount[2],approachEdges.Num(),turn);
+ UE_LOG(LogTemp,Display,TEXT("APPROACH_FIT id=%d trims=%d meters=%d fans=%d treeWells=%d"),
+  shot,detailsDrawn,meterBoxes,intakes,wellsDrawn);
+ valid&=meterBoxes<=28&&intakes<=32;
  if(!valid||(shot==0&&turn!=1)){
   ++approachFailures;
   UE_LOG(LogTemp,Error,TEXT("APPROACH_FAIL placement %d"),shot);

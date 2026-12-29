@@ -244,7 +244,7 @@
  #include "MetroFlotsam.inl"
  void details(P p){
   if((focus-p).SizeSquared()<38.*38.)return;
-  localStops.Reset();focus=p;detailsDrawn=0;wellsDrawn=0;foundScraps=0;verandas=compressors=0;localPoles=localSpans=localDrops=localLamps=0;
+  localStops.Reset();focus=p;detailsDrawn=0;wellsDrawn=0;foundScraps=0;meterBoxes=intakes=0;verandas=compressors=0;localPoles=localSpans=localDrops=localLamps=0;
   if(shops){shops->ClearAllMeshSections();shops->DestroyComponent();shops=nullptr;}
   Builder b(pos(p,0));int count=0;
   // A facade 20 m from the car can be 58 m from the last refresh.
