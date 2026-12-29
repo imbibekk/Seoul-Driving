@@ -240,10 +240,11 @@
   b.color=FColor::White;
  }
 #include "MetroArchitecture.inl"
+#include "MetroUnderstorey.inl"
  P focus=P(1.e7,1.e7);UProceduralMeshComponent* shops=nullptr;
  #include "MetroFlotsam.inl"
  void details(P p){
-  if((focus-p).SizeSquared()<38.*38.)return;
+  if((focus-p).SizeSquared()<38.*38.&&groundStage==growthStage())return;
   localStops.Reset();focus=p;detailsDrawn=0;wellsDrawn=0;foundScraps=0;meterBoxes=intakes=0;verandas=compressors=0;localPoles=localSpans=localDrops=localLamps=0;
   if(shops){shops->ClearAllMeshSections();shops->DestroyComponent();shops=nullptr;}
   Builder b(pos(p,0));int count=0;
@@ -272,6 +273,7 @@
   nearbyWalls.Sort([](const CandidateWall& a,const CandidateWall& c){return a.distance<c.distance;});
   for(const auto& candidate:nearbyWalls)fittings(b,*candidate.block,p);
   approachDetail(b,p);
+  understorey(b,p);
   if(count||b.parts[Heritage].ProcVertexBuffer.Num()||approachEdges.Num()||approachCount[2])shops=b.finish(owner);
   if(checking)UE_LOG(LogTemp,Display,TEXT("STREET_DETAIL %d"),count);
  }

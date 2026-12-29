@@ -3,7 +3,7 @@ struct ParkEntry{P at;double heading;};
 const ParkEntry greens[25]={
  #include "MetroParkList.inl"
 };
-bool parkReview=false,parkFilm=false;
+bool parkReview=false,parkFilm=false,parkSurvey=false;
 bool parkStart(int district){
  if(district<0||district>=25)return false;
  const auto& entry=greens[district];
@@ -61,14 +61,33 @@ void parkTest(double dt){
   if(FMath::Abs(oldRise)>.23&&FMath::Abs(riseNow)>.036){fail(TEXT("bank"));return;}
   UE_LOG(LogTemp,Display,TEXT("WOOD_SITE %d %d %d %.3f %.3f"),district,localStems,patches,car.x,car.y);
   if(!localStems||!patches){fail(TEXT("landscape"));return;}
+  if(parkSurvey){
+   for(int which:{2,4,7}){
+    setHour(outings[which].at);cycleYear(true);
+    focus=P(1.e8,1.e8);details(entry.at);
+    UE_LOG(LogTemp,Display,TEXT("GROVE id=%d season=%d stage=%d tufts=%d leaves=%d grade=%.4f"),
+     district,which,groundStage,groundTufts,groundLeaves,worstRoot);
+    if(groundTufts<=0||groundTufts>groundLimit||groundLeaves>groundTufts*5||
+       (groundStage!=1&&groundLeaves)||worstRoot>.65||!FMath::IsFinite(worstRoot)){
+      fail(TEXT("ground cover"));return;
+    }
+   }
+  }
   hide=true;stage=1;clock=0.;return;
  }
  clock+=FMath::Min(dt,.09);
- if(clock<(stage==1?.48:.18)&&!(parkFilm&&stage==2))return;
+ if(!parkSurvey&&clock<(stage==1?.48:.18)&&!(parkFilm&&stage==2))return;
  const double t=1./24.;
  auto stepWalk=[&](){
   Hongdae::Input keys;keys.drive=1.;drive(t,keys);stream(here());cycleYear();bustle(t);footfall(t);camera(t);rainField(t);leafFall(t);
  };
+ if(parkSurvey){
+  for(int i=0;i<160;i++)stepWalk();
+  const double trailDistance=(here()-entry.at).Size();
+  UE_LOG(LogTemp,Display,TEXT("GROVE_WALK id=%d metres=%.4f"),district,trailDistance);
+  if(trailDistance<12.87){fail(TEXT("travel"));return;}
+  ++shot;stage=0;return;
+ }
  if(parkFilm){
   stage=2;headView=shot%2==1;stepWalk();
   int16 samples[1000];streetSound(samples,1000,0.,false);pcm.Append(reinterpret_cast<uint8*>(samples),sizeof(samples));

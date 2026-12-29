@@ -351,6 +351,7 @@ struct Tile{
  UProceduralMeshComponent* stripes=nullptr;
  struct Bough{P at;int species;double scale;double span=0.;};
  TArray<Bough> boughs;
+ TArray<uint32> greenCells; // 1 m land cells accepted by the fern mask.
  int streetTrees=0;
  struct TreeBed{P p,u;bool stone,pine;double radius;};
  TArray<TreeBed> beds;
@@ -2018,6 +2019,7 @@ struct FMetroScene{
    auto axis=V(-tiltX,-tiltY,1.).GetSafeNormal();
    auto turn=FQuat::FindBetweenNormals(V::UpVector,axis)*FQuat(V::UpVector,(mix%360)*PI/180.);
    herbs.Emplace(turn,pos(at,publicLevel(at)+.011)*100.,V(scale,scale,scale*.86));
+   t.greenCells.Add(uint32(sy*1000+sx));
   }
   if(namsanActive&&key==FIntPoint(-3,6))olympicPlanting(herbs);
   if(samilActive&&key==FIntPoint(1,1))greenOverpass(herbs);
@@ -2900,7 +2902,8 @@ void AMetroDriver::BeginPlay(){
  s.cycleFilm=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("BikeFilm"));
  s.cycleReview=s.linkReview||s.cycleFilm||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("BikeReview")));
  s.parkFilm=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ParkFilm"));
- s.parkReview=s.parkFilm||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ParkReview")));
+ s.parkSurvey=IsRunningGame()&&!s.parkFilm&&FParse::Param(FCommandLine::Get(),TEXT("ParkSurvey"));
+ s.parkReview=s.parkFilm||s.parkSurvey||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ParkReview")));
  s.coffeeFilm=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("CoffeeFilm"));
  s.coffeeReview=s.coffeeFilm||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("CoffeeReview")));
  s.crowdFilm=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("CrowdFilm"));
