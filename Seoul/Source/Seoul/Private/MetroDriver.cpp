@@ -61,6 +61,7 @@ namespace SeoulJongno {
 #include "Serialization/JsonSerializer.h"
 #include "Misc/App.h"
 #include "RoadLevels.h"
+#include "StreetAcoustics.h"
 #include "MetroSinwolNet.inl"
 #include "MetroSeoripulNet.inl"
 #include "MetroNamsanNet.inl"
@@ -2628,7 +2629,16 @@ struct FMetroScene{
     P f(cos(car.heading),sin(car.heading));
     double nose=personal.model==2?1.17:1.49;
     if(!deck&&islandOverlap(p,bounds.length,f)&&!islandOverlap(here(),bounds.length,f))return stopDrive(TEXT("island"));
-    if(!roadClear(p+f*nose,.85,h,deck)||!roadClear(p-f*nose,.85,h,deck))return stopDrive(TEXT("bumper"));
+    if(!roadClear(p+f*nose,.85,h,deck)||!roadClear(p-f*nose,.85,h,deck)){
+     if(measureCosts&&checks.bumpers<2)for(double d:{-nose,nose}){
+      P testP=p+f*d;
+      auto stripHit=layerAt(testP,h,1.12,.86);
+      UE_LOG(LogTemp,Display,TEXT("PILOT_PROBE d=%.2f p=%.4f,%.4f,%.4f yaw=%.5f deck=%d clear=%d edge=%d rail=%d bridge=%d fork=%d cut=%d strip=%d way=%lld level=%.3f half=%.3f lateral=%.3f why=%s"),
+       d,testP.X,testP.Y,h,car.heading,int(deck),int(roadClear(testP,.85,h,deck)),int(edgeHit(testP,.85,h)),int(railwayHit(testP,.85,h)),int(bridgeSolid(testP,.85,h)),int(forkCushion(testP,.85,h)),
+       int(levels.aboveCut(xy(testP),h-.137,.85)),stripHit.strip,stripHit.road?(long long)stripHit.road->way:-1LL,stripHit.level,stripHit.half,stripHit.lateral,pilotObstacle(testP,.85,deck,h));
+     }
+     return stopDrive(TEXT("bumper"));
+    }
    }else if(!withBus&&!job.live()&&!Hongdae::VehicleVolume{parked.X,parked.Y,0.,parkYaw,bounds.length,bounds.width,bounds.height}.outside(p.X,p.Y,.245))return stopDrive(TEXT("parked"));
    lastZ=h;return true;
   });
@@ -2733,6 +2743,7 @@ struct FMetroScene{
  #include "MetroDriveReview.inl"
  #include "MetroLight.inl"
  #include "MetroLightStudy.inl"
+ #include "MetroAcousticReview.inl"
  #include "MetroWeather.inl"
  #include "MetroSeasons.inl"
  #include "MetroLeafFall.inl"
@@ -2889,6 +2900,7 @@ void AMetroDriver::BeginPlay(){
  s.omitRegister=s.noDistricts||FParse::Param(FCommandLine::Get(),TEXT("BeforeRegister"));
  s.checkAllLanes=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("LaneStarts"));s.checking|=s.checkAllLanes;
  s.registerTest=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("LaneReview"));s.checking|=s.atlasReview||s.registerTest;
+ s.soundSurvey=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("SoundSurvey"));
  s.studyLight=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("LightStudy"));
  s.skyTest=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("SkyStudy"));
  s.captureSky=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("SkyFilm"));
@@ -2917,7 +2929,7 @@ void AMetroDriver::BeginPlay(){
  s.connectionReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ConnectionReview"));
  s.connectionViews=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ConnectionViews"));
  s.connectionSurvey=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ConnectionSurvey"));
- s.checking|=s.connectionSurvey||s.connectionViews||s.connectionReview||s.medianReview||s.pavementReview||s.siteReview||s.callReview||s.travelReview||s.fieldReview||s.checkingStops||s.rideTest||s.curbTest||s.captureSky||s.skyTest||s.studyLight||s.surveyReview||s.pulseReview;
+ s.checking|=s.connectionSurvey||s.connectionViews||s.connectionReview||s.medianReview||s.pavementReview||s.siteReview||s.callReview||s.travelReview||s.fieldReview||s.checkingStops||s.rideTest||s.curbTest||s.captureSky||s.skyTest||s.soundSurvey||s.studyLight||s.surveyReview||s.pulseReview;
  s.checking|=FParse::Param(FCommandLine::Get(),TEXT("SinwolReview"))||FParse::Param(FCommandLine::Get(),TEXT("SeoriReview"))||FParse::Param(FCommandLine::Get(),TEXT("NamsanReview"));
  s.checking|=FParse::Param(FCommandLine::Get(),TEXT("ShelterReview"))||FParse::Param(FCommandLine::Get(),TEXT("SamilReview"))||FParse::Param(FCommandLine::Get(),TEXT("JongnoReview"));
  s.oldFeet=FParse::Param(FCommandLine::Get(),TEXT("OriginalShoes"));
@@ -3311,6 +3323,7 @@ void AMetroDriver::Tick(float dt){
  if(s.curbTest){s.rideProbe(dt);return;}
  if(s.captureSky){s.skySample(dt);return;}
  if(s.skyTest){s.skyStudy(dt);return;}
+ if(s.soundSurvey){s.soundSurveyTick();return;}
  if(s.studyLight){s.lightStudyTick(dt);return;}
  if(s.dutyReview){s.dutyCheck(dt);return;}
  if(s.crowdReview){s.crowdTest(dt);return;}
