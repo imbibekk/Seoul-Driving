@@ -32,6 +32,7 @@
 #include "Components/ExponentialHeightFogComponent.h"
 #include "Components/SpotLightComponent.h"
 #include "StreetMotion.h"
+#include "WalkingPace.h"
 #include "CityRoutes.h"
 #include "CoveredAccess.h"
 #include "CanopyRoads.h"
@@ -2258,6 +2259,11 @@ struct FMetroScene{
   reportLoad(TEXT("light"));
   t.mesh->RegisterComponent();
   reportLoad(TEXT("register"));
+  // A teleport can overtake a pending skyline replacement. Retire it
+  // even if the outer batch for this camera cell has already settled.
+  if(auto* skyline=outer.Find(key)){
+   (*skyline)->ClearAllMeshSections();(*skyline)->DestroyComponent();outer.Remove(key);
+  }
   tiles.Add(key,MoveTemp(t));co_return true;
  }
  // A 480 m look-ahead keeps both sides of a tile seam resident before crossing.
@@ -2899,6 +2905,7 @@ void AMetroDriver::BeginPlay(){
  s.pilotCommute=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("PilotTraffic"));
  if(s.pilotCommute){
   s.measureCosts=FParse::Param(FCommandLine::Get(),TEXT("PilotCosts"));
+  s.summaryOnly=FParse::Param(FCommandLine::Get(),TEXT("PilotSummary"));
   s.pilotFleet=FParse::Param(FCommandLine::Get(),TEXT("PilotFleet"))&&
     (FParse::Param(FCommandLine::Get(),TEXT("nullrhi"))||FParse::Param(FCommandLine::Get(),TEXT("RenderOffscreen")));
   FParse::Value(FCommandLine::Get(),TEXT("PilotOrigin="),s.demoStart);

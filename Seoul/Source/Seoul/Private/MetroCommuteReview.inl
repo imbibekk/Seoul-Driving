@@ -60,6 +60,9 @@ void stopReview(){
    bustle(delta);fastDuty=k%5!=0;footfall(delta);fastDuty=false;
    if(service<0||clock>86.){fail(TEXT("approach"));return;}
    if(trip.phase==SeoulBus::Pickup&&trip.dwell>1.6){
+    auto activity=trip.exchange;
+    if(activity.boardPerHour!=lineVolume||activity.boardPerHour<0||FMath::Abs(trip.duration-activity.pickup())>.001){fail(TEXT("demand"));return;}
+    UE_LOG(LogTemp,Display,TEXT("COMMUTE_EXCHANGE district=%d line=%d board=%d exits=%d pickup=%.2f drop=%.2f"),shot,lines[service].line,activity.boardPerHour,activity.exitAtStopPerHour,trip.duration,activity.drop());
     if(trip.velocity>.001||trip.doors()<.97||!boardBus()){fail(TEXT("board"));return;}
     stage=3;ticks=0;viewBus=2;hide=true;break;
    }

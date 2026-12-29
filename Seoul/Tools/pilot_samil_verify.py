@@ -1,4 +1,9 @@
-"""Run each changed route in a separate Unreal fleet with normal traffic and verify the route fingerprints."""
+"""Replay any subset or the full Yonsei origin table with normal Unreal traffic.
+
+With --summary only the periodic position trace is suppressed. Paths, queue
+failures, guard contacts and stop-line checks are still emitted. Bind saved
+logs to the exact UE executable, input table, batch size and launcher.
+"""
 from pathlib import Path
 import os, re, subprocess as sp, csv, hashlib, json, time, argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -22,6 +27,8 @@ def replay(u,trial,args,batch):
     if not args.verify and ('PILOT_FLEET_END' not in original or late_shutdown(original,len(rows))):
         call=['bash',str(args.runner),label,'-nullrhi','-PilotTraffic','-PilotFleet','-VisitorCases','-PilotGoal=1',
               '-PilotCases=' + '+'.join(r['start']for r in rows)]
+        if args.summary:
+            call.append('-PilotSummary')
         for attempt in range(2):
             if f.exists():
                 previous=f.with_suffix('.interrupted-'+str(time.time_ns())+'.txt')
@@ -71,8 +78,24 @@ def main():
     p.add_argument('--jobs',type=int,default=4)
     p.add_argument('--size',type=int,default=25)
     p.add_argument('--verify',action='store_true')
+    p.add_argument('--summary',action='store_true')
     args=p.parse_args()
+    if args.size<1 or args.jobs<1 or not re.fullmatch(r'[A-Za-z0-9_-]+',args.label):
+        p.error('Use a simple label and positive batch size and job count')
     with args.changes.open()as f:rows=list(csv.DictReader(f))
+    if not rows:raise ValueError('No driving starts in the selected table')
+    provenance=dict(executable=digest(args.app/'Contents/MacOS/Seoul'),table=digest(args.changes),
+                    runner=digest(args.runner),size=args.size,summary=args.summary)
+    args.logs.mkdir(parents=True,exist_ok=True)
+    marker=args.logs/(args.label+'-inputs.json')
+    if marker.exists():
+        if json.loads(marker.read_text())!=provenance:
+            raise ValueError('A different build or input used this label. Choose a new label.')
+    elif not args.verify:
+        if any(args.logs.glob(args.label+'-y*.log')):
+            raise ValueError('Unbound log files. Choose a new label to run the fleet.')
+        with marker.open('x') as out:
+            out.write(json.dumps(provenance,sort_keys=True,indent=2)+'\n')
     if len(set(r['start']for r in rows))!=len(rows):raise ValueError('Duplicate starts')
     groups=list(enumerate(rows[i:i+args.size] for i in range(0,len(rows),args.size)))
     batch=[]
@@ -82,6 +105,8 @@ def main():
             try:batch.append(t.result())
             except Exception as ex:print('Failed',ex,flush=True)
     if len(batch)!=len(groups):raise ValueError('Some replays have incomplete logs')
+    if digest(args.app/'Contents/MacOS/Seoul')!=provenance['executable'] or digest(args.changes)!=provenance['table']:
+        raise ValueError('Build or input changed while running')
     checks=[r for part,key,sig in batch for r in part]
     passed=sum(r['passed']for r in checks)
     doc=dict(start_count=len(checks),passed=passed,arrived=sum(r['status']=='arrived'for r in checks),
@@ -93,6 +118,11 @@ def main():
     with (args.output/'Yonsei replays.csv').open('w')as f:
         w=csv.DictWriter(f,fieldnames=checks[0].keys());w.writeheader();w.writerows(checks)
     (args.output/'Yonsei replays.json').write_text(json.dumps(doc,ensure_ascii=False,indent=2)+'\n')
+    with (args.output/'Unresolved starts.csv').open('w') as f:
+        w=csv.DictWriter(f,fieldnames=rows[0].keys())
+        w.writeheader()
+        for record in checks:
+            if not record['passed']:w.writerow({k:record[k] for k in rows[0]})
     if passed!=len(checks):raise ValueError('Check the reported stops')
 if __name__=='__main__':main()
 

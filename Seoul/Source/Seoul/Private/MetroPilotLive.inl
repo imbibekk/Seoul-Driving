@@ -660,7 +660,7 @@ void pilotInbox(APlayerController* pc){
 // streamed detail and the ordinary player input callback on each fixed step.
 // Headless multi-trip test. Start each journey with an empty queue at the selected
 // point. Reuse static tiles. Keep moving vehicles, lights, buses and walkers active.
-bool pilotCommute=false,pilotFleet=false;
+bool pilotCommute=false,pilotFleet=false,summaryOnly=false;
 int32 demoGoal=1,demoStart=0,fleetCursor=0;
 double demoWaiting=0.,demoNotice=0.;
 // Allow a full second cycle for a queue that starts behind the light.
@@ -768,6 +768,7 @@ void pilotTrip(){
   if(!pilotFleet)camera(dt);else{parked=here();parkYaw=car.heading;}
   if(pilotControl.duration>=demoNotice||pilotStatus==TEXT("blocked")||demoWaiting>queueTimeout){
    auto env=pilotSense();
+   if(!summaryOnly||!pilotFleet||measureCosts||demoWaiting>queueTimeout||pilotStatus==TEXT("blocked"))
    UE_LOG(LogTemp,Display,TEXT("PILOT_TRAVEL %.2f %s %.2f %.2f %.2f %.2f %.2f %.2f %d %d %d %d"),pilotControl.duration,*pilotStatus,car.x,car.y,
     car.speed,pilotControl.s,env.sensors.gap,env.distance,env.lamp,pilotControl.edge,env.cars,env.people);
    if((measureCosts&&demoWaiting>18.)||(!pilotFleet&&demoWaiting>1.25)||demoWaiting>queueTimeout||pilotStuck>1.){

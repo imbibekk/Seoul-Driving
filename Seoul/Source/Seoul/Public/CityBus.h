@@ -4,7 +4,28 @@
 
 namespace SeoulBus {
 enum Phase { Inbound, Pickup, Running, Drop, Leaving, Gone };
+// 2025 OA-12913 contains monthly counts by hour, not measured doors-open
+// durations or a timetable. Line boardings and total stop exits have
+// different denominators. Keep each separate, never invent a trip manifest.
+struct Exchange {
+ int boardPerHour=-1,exitAtStopPerHour=-1;
+ double wet=0.;
+ double boardingWork()const{
+  if(boardPerHour<0)return 0.;
+  const double load=std::sqrt(std::min(400.,double(boardPerHour)));
+  return std::clamp(4.6+.57*load+wet*.74,4.6,16.);
+ }
+ double pickup()const{
+  // Keep a reasonable interaction window for a player approaching on foot.
+  return boardPerHour<0?13.:std::clamp(6.2+boardingWork(),10.8,22.);
+ }
+ double drop()const{
+  if(exitAtStopPerHour<0)return 6.;
+  return std::clamp(4.95+.237*std::sqrt(double(exitAtStopPerHour))+.58*wet,4.95,12.5);
+ }
+};
 struct Service {
+ Exchange exchange;
  Phase phase=Gone;
  double along=0,velocity=0,dwell=0,duration=0,first=0,last=0,end=0,travel=0;
  bool aboard=false,bell=false;
@@ -23,7 +44,9 @@ struct Service {
  }
  bool board(){
   if(phase!=Pickup||doors()<.98||aboard)return false;
-  aboard=true;duration=std::min(duration,dwell+2.6);return true;
+  aboard=true;
+  // A player tapping in must not close the door on the rest of the line.
+  duration=std::min(duration,std::max(dwell+2.6,exchange.boardingWork()));return true;
  }
  double target()const{return phase==Inbound?first:phase==Leaving?end:last;}
  void step(double dt,double clearance,double cap,bool onward){
@@ -45,7 +68,7 @@ struct Service {
   if(phase==Leaving){phase=Gone;return;}
   bool pickup=phase==Inbound;
   phase=pickup?Pickup:Drop;dwell=velocity=0;
-  duration=pickup?13.:6.;
+  duration=pickup?exchange.pickup():exchange.drop();
   if(!pickup){count++;if(!onward||bell)aboard=false;}
  }
 };

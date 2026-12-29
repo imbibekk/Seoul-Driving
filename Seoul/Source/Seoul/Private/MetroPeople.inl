@@ -2,6 +2,9 @@
 // The clips and clothing are shared with the authored Hongdae level.
  struct Local {
   Pair pair;
+  SeoulWalking::Step step;
+  SeoulWalking::Attention glance;
+  double nextGlance=0.;
   UProceduralMeshComponent* mesh=nullptr;
   int outfit=0,grip=-1;
   UStaticMeshComponent* umbrella=nullptr;
@@ -27,6 +30,13 @@
   auto& w=people.people[person.outfit];
   auto gaze=Hongdae::StreetAttention::pose(people.clips[w.cycle],person.phase,person.blend,person.outfit,animationTime,
    Hongdae::FootPoint{person.p.X,person.p.Y,0.,person.yaw});
+  // Head leads the turn. Keep the original clip's small eye-line and
+  // breathing variations, including when a pedestrian is holding a canopy.
+  if(person.live&&!init&&(person.glance.yaw!=0.||person.glance.pitch!=0.)){
+   const double angle=FMath::Clamp(atan2(gaze.sy,gaze.cy)+person.glance.yaw,-1.09,1.09);
+   const double tiltAngle=FMath::Clamp(atan2(gaze.sp,gaze.cp)+person.glance.pitch,-.37,.25);
+   gaze.sy=sin(angle);gaze.cy=cos(angle);gaze.sp=sin(tiltAngle);gaze.cp=cos(tiltAngle);
+  }
   // A short look toward an approaching courier, without changing mapped walking paths.
   if(person.live&&runPhase==RunPhase::Ride&&car.speed>1.){
    P d=here()-person.p;
@@ -52,6 +62,14 @@
    if(feet)person.support=-1.;
    clip.sample(person.phase,[&](uint32 i,double x,double y,double z,double nx1,double ny1,double nz1){
     gaze.apply(clip.rest(i),x,y,z,nx1,ny1,nz1);
+    if(feet&&FMath::Abs(person.glance.lean)>.0001){
+     // Roll around the waist, fading to zero below the hips. Feet remain
+     // anchored to the same paved triangle and normals turn with the body.
+     double angle=person.glance.lean*FMath::SmoothStep(.72,1.31,z);
+     double c=cos(angle),s=sin(angle),priorY=y,normalY=ny1;
+     y=priorY*c+(z-.86)*s;z=.86+(z-.86)*c-priorY*s;
+     ny1=c*normalY+s*nz1;nz1=c*nz1-s*normalY;
+    }
     if((&person==&skipper||&person==&barista)&&section==0&&clip.count==uint32(armWeight.Num())){
      // Pivot each arm forward from the shoulder and flex at the elbow.
      double liftArm=&person==&barista?.16+.89*baristaReach:.34;

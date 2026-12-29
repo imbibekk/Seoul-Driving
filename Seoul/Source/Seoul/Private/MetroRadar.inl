@@ -194,6 +194,29 @@
    q.phase==SeoulBus::Pickup&&q.doors()>.97?TEXT("Y   Board     /     U   Change line"):TEXT("U   Another bus     /     E   Car");
   line(text,left+18*f,58*f,white,1.29*f);line(hint,left+18*f,93*f,gray,1.02*f);
   box(left+5*f,125*f,342*f*FMath::Clamp((q.along-l.a)/(l.b-l.a),0.,1.),4*f,mint);
+  // F6. This is the monthly hourly average from the stop registry,
+  // distinct from the simulated bus timer above and any live feed.
+  if(s.fieldInfo&&s.year25&&!s.showKeys){
+   const auto* ref=s.statsByNode.Find(arrived||s.riding?l.to:l.from);
+   if(ref){
+    int peak=1,data[24][2];const int hour=s.moment%24;
+    for(int hh=0;hh<24;hh++)for(int kind=0;kind<2;kind++){
+     data[hh][kind]=s.stopFlow(*ref,s.moment-hour+hh,kind);peak=FMath::Max(peak,data[hh][kind]);
+    }
+    box(left,137*f,347*f,83*f,dark);
+    line(FString::Printf(TEXT("ARS %05d    2025 avg.    %02d:00 KST"),s.stopStats[*ref].ars,hour),left+17*f,143*f,gray,.91*f);
+    for(int hh=0;hh<24;hh++){
+     const double xbar=left+(17+hh*13.)*f;
+     if(hh==hour)box(xbar-1*f,164*f,12*f,29*f,FLinearColor(1.,1.,1.,.17));
+     for(int kind=0;kind<2;kind++){
+      double height=27.*data[hh][kind]/peak;
+      if(height>.01)box(xbar+5.5*kind*f,(192.-height)*f,4.5*f,height*f,kind?hot:mint);
+     }
+    }
+    line(FString::Printf(TEXT("%d boarding / h"),data[hour][0]),left+17*f,197*f,mint,.93*f);
+    line(FString::Printf(TEXT("%d alighting / h"),data[hour][1]),left+176*f,197*f,hot,.93*f);
+   }
+  }
  }
  if(s.entryDoor()>=0&&!s.showKeys){
   box(w*.5-125*f,h-90*f,250*f,44*f,dark);line(TEXT("E    Use revolving door"),w*.5-104*f,h-78*f,mint,1.19*f);

@@ -51,6 +51,7 @@ P facingAt(const Local& w,double s)const{
  return (trackAt(w,s+.39)-trackAt(w,s-.39)).GetSafeNormal()*w.sign;
 }
 void placeWalker(Local& w,int id,P a,P b,double along,double sign){
+ w.step={};w.glance={};w.nextGlance=0.;
  w.pathId=id;w.a=a;w.axis=(b-a).GetSafeNormal();w.sign=sign;w.s=along;
  w.length=id>=0?walks[id].metres:(b-a).Size();
  w.walkFirst=0.;w.walkLast=w.length;
@@ -165,6 +166,21 @@ void stepWalker(Local& w,double dt2,double range){
  double remaining=w.sign>0?w.walkLast-w.s:w.s-w.walkFirst;
  bool ring=w.pathId>=0&&walks[w.pathId].circular;
  if(!ring)scale=FMath::Min(scale,.16+.84*FMath::SmoothStep(0.,.84,remaining));
+ if(w.pathId>=0){
+  w.nextGlance-=dt2;
+  if(w.nextGlance<=0.){
+   const double nextS=w.s+w.sign*FMath::Min(1.86,ring?1.86:remaining);
+   const P sight=trackAt(w,nextS);
+   const P heading=facingAt(w,nextS);
+   const double angle=atan2(cross(w.u,heading),w.u|heading);
+   const auto weather=pavement(false);
+   w.step.sense(pavementLevel(sight)-pavementLevel(centre),(sight-centre).Size(),angle,weather.wet,weather.snow);
+   w.nextGlance=.24+.021*(w.outfit%6);
+  }
+  const double walkWeight=w.pause>0.?0.:w.blend;
+  w.glance.advance(dt2,w.step.turn*.49*walkWeight,w.step.grade*.51-.027,w.step.bank*walkWeight);
+  scale*=w.step.factor;
+ }
  double desired=w.pause>0?0.:scale*w.pace;
  w.velocity+=FMath::Clamp(desired-w.velocity,-dt2*4.6,dt2*2.4);
  double s=w.s+w.sign*(w.pause>0.?0.:w.velocity*dt2);

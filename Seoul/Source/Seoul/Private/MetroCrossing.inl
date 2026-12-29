@@ -275,6 +275,13 @@
     // Forecast the actual move, including a short final step. Never
     // report a resting pedestrian as walking into the next traffic lane.
     q.velocity=dt>1.e-6?leg.metres/dt:0.;
+    // Look both ways from the kerb. The signal and occupancy check
+    // remain the only authorities to enter the crossing.
+    if(old!=leg.state)q.nextGlance=0.;
+    q.nextGlance+=dt;
+    const bool atKerb=leg.waiting();
+    const double scan=atKerb?.84*sin((q.nextGlance+.33*n)*2.85):0.;
+    q.glance.advance(dt,scan,atKerb?-.035:0.,0.);
     double goal=atan2(q.u.Y,q.u.X);
     q.yaw+=FMath::Clamp(std::remainder(goal-q.yaw,2.*PI),-dt*6.,dt*6.);
     q.phase+=leg.metres/people.clips[people.people[q.outfit].cycle].stride;

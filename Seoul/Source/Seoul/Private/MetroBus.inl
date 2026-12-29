@@ -338,13 +338,19 @@ void stopSpeech(bool next){
  CurbVoice(TCHAR_TO_UTF8(*text));
 }
 SeoulFlow::StripeHold busStripe;
+void passengerExchange(const Leg& l){
+ lineVolume=year25?routeCount(l.from,l.line,moment):-1;
+ const auto* destinationCode=year25?statsByNode.Find(l.to):nullptr;
+ const int exits=destinationCode?stopFlow(*destinationCode,moment,1):-1;
+ trip.exchange={lineVolume,exits,FMath::Clamp(damp(),0.,1.)};
+}
 void setService(int i){
  busStripe={};
  coachPassing=-1;
  service=i;const auto& l=lines[i];trip.start(l.a,l.b,l.path.length()-.25);
  busP=l.at(trip.along);busU=l.axis(trip.along);busYaw=atan2(busU.Y,busU.X);
  busZ=serviceFloor(l,trip.along,busP)+.14;viewBus=0;doorSound=bellSound=9.;
- lineVolume=year25?routeCount(l.from,l.line,moment):-1;
+ passengerExchange(l);
  extraBoarder=lineVolume>=28&&free(l.landing(l.a)-l.axis(l.a)*1.44,.29);
  fitPassenger(rider,(l.from+moment/24)%walkers.Num());
  if(extraBoarder){
@@ -561,7 +567,8 @@ void transitTick(double dt){
  if(old==Drop&&trip.phase==Running){
   grants[coachSlot]={};reservationIn=0.;
   service=l.next;auto& leg=lines[service];
-  trip.connect(leg.a,leg.b,leg.path.length()-.25);markLane();letterBus();focus=P(1.e7,1.e7);
+  trip.connect(leg.a,leg.b,leg.path.length()-.25);passengerExchange(leg);
+  markLane();letterBus();focus=P(1.e7,1.e7);
   if(riding)stopSpeech(true);
  }
  auto& road=lines[service];
