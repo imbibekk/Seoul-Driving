@@ -73,11 +73,13 @@ struct Controller {
   double steer=std::clamp(std::atan(curve*car.wheelbase)/maxAngle,-1.,1.);
   target=std::min(double(limits[std::min(size_t(s*.5),limits.size()-1)]),surroundings.ceiling);
   // Braking includes the front bumper. At the destination stop the vehicle centre on the pin.
-  target=std::min(target,SeoulRoads::safeVelocity(surroundings.gap,.7,3.1));
-  target=std::min(target,SeoulRoads::safeVelocity(remaining,1.15,2.65));
+  target*=car.contact.caution();
+  const double allowance=std::min(1.,car.contact.braking()/7.);
+  target=std::min(target,SeoulRoads::safeVelocity(surroundings.gap,.7,3.1*allowance));
+  target=std::min(target,SeoulRoads::safeVelocity(remaining,1.15,2.65*allowance));
   if(remaining<1.25||surroundings.gap<.84)target=0.;
   bool brake=target<.1||v>target+.62;
-  double gas=brake?0.:std::clamp(.65*(target-v)+(.28+.004*v*v)/4.7,0.,1.);
+  double gas=brake?0.:std::clamp(.65*(target-v)+(.28+.004*v*v+car.contact.gravity()+.12*car.contact.wet+.25*car.contact.snow)/4.7,0.,1.);
   return {gas,steer,brake};
  }
 };

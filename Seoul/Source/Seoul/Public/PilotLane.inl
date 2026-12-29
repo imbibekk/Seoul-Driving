@@ -150,9 +150,13 @@ Path trace(const Network& net,const std::vector<int>& edges,double begin,double 
  // A car on an outer lane can cut across the corner even if the
  // primary lane is clear. Fit a smooth inward adjustment constrained by
  // the two adjoining directed roads. Keep endpoints, poles and curbs fixed.
- if(lane)for(const auto& arc:arcs){
+ // On a bridge, the player's usual lane needs the same clearance as
+ // ambient traffic. Both the wall and upper rail follow the inside edge.
+ // Do not change ordinary surface turns or move a road to fit the car.
+ for(const auto& arc:arcs){
   const auto& incoming=net.links[arc.entry];
   const auto& outgoing=net.links[arc.exit];
+  if(!lane&&!((incoming.flags|outgoing.flags)&2))continue;
   XY across=(arc.u+arc.v).unit().right();
   auto room=[&](int id,XY u,XY q){
    const auto& road=net.links[id];XY d=q-net.nodes[road.a].p;
@@ -362,6 +366,31 @@ Path trace(const Network& net,const std::vector<int>& edges,double begin,double 
     mix*=ease(std::min(j,n-j)*step/13.);
     points[j]=points[j]+right*(mix*(target-d.dot(right)));
    }
+  }
+ }
+ // A shared graph endpoint is not the centre of either surface arm.
+ // Start peeling away in the outer lane while both roads are still level.
+ // Guide the opposite direction back onto its own carriageway. Never
+ // change a movement that stays on the tunnel approach.
+ if(net.separateSeocho){
+  using namespace SeoulRoads::SeochoSplit;
+  for(int j=0;j<=n;){
+   const int side=arm(samples[j].id);
+   if(!side){++j;continue;}
+   int endIndex=j;
+   while(endIndex<n&&samples[endIndex+1].id==samples[j].id)++endIndex;
+   const auto forward=axis(),normal=forward.right();
+   for(int k=std::max(0,j-int(95./step));k<=std::min(n,endIndex+int(95./step));k++){
+    const auto id=samples[k].id;
+    if(id!=samples[j].id&&id!=(side>0?402036:402380)&&id!=(side>0?402032:402035)
+      &&id!=(side>0?402384:401969)&&!(side>0&&id==402302))continue;
+    const auto q=points[k]-SeoulRoads::SeochoSplit::fork;
+    const double x=forward.dot(q);
+    if(x< -84.||x>extent(side)+16.)continue;
+    const double amount=smooth((x+84.)/44.)*smooth((extent(side)+16.-x)/16.);
+    points[k]=points[k]+normal*((offset(x,side)-normal.dot(q))*amount);
+   }
+   j=endIndex+1;
   }
  }
  Path out;out.track.reserve(n+1);

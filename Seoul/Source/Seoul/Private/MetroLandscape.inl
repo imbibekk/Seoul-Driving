@@ -170,15 +170,25 @@
  TMap<FIntPoint,TArray<uint8>> backdrop;
  TMap<FIntPoint,UProceduralMeshComponent*> outer;
  FIntPoint lastOuter=FIntPoint(100000,100000);
- void outerRing(FIntPoint mid){
-  lastOuter=mid;
+ void outerRing(FIntPoint mid,int allowance=0){
+  // A second crossing can interrupt the previous batch, so lastOuter
+  // identifies a fully settled ring only.
+  lastOuter=FIntPoint(100000,100000);
+  int built=0;
   auto wanted=[&](FIntPoint k){
    int r=FMath::Max(FMath::Abs(k.X-mid.X),FMath::Abs(k.Y-mid.Y));
    return r>4&&r<=9&&available.Contains(k);
   };
-  for(auto it=outer.CreateIterator();it;++it)if(!wanted(it.Key())){it.Value()->ClearAllMeshSections();it.Value()->DestroyComponent();it.RemoveCurrent();}
+  for(auto it=outer.CreateIterator();it;++it)if(!wanted(it.Key())){
+   const auto k=it.Key();
+   if(allowance&&!far.Contains(k)&&!tiles.Contains(k)&&
+      FMath::Max(FMath::Abs(k.X-mid.X),FMath::Abs(k.Y-mid.Y))<=4)continue;
+   it.Value()->ClearAllMeshSections();it.Value()->DestroyComponent();it.RemoveCurrent();
+  }
   for(int j=-9;j<=9;j++)for(int i=-9;i<=9;i++){
    FIntPoint k=mid+FIntPoint(i,j);if(!wanted(k)||outer.Contains(k))continue;
+   if(allowance&&built>=allowance)return;
+   ++built;
    Builder b(V(k.X*K,k.Y*K,0));
    const auto& land=backdrop.FindChecked(k);
    for(int y=0;y<25;y++)for(int x=0;x<25;x++){
@@ -197,4 +207,5 @@
    distantVenues(b,k,2);
    outer.Add(k,b.finish(owner,false));
   }
+  lastOuter=mid;
  }

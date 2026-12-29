@@ -22,6 +22,7 @@ struct XY{
  double length()const{return std::sqrt(size2());}
  XY unit()const{return *this*(1./std::max(1.e-9,length()));}
 };
+#include "SeochoSplit.inl"
 // Stop distances are from the vehicle reference point in metres.
 inline constexpr double DriverStop=2.52;
 inline constexpr double MotorStop=4.98;
@@ -148,6 +149,7 @@ class Network{
  std::unordered_map<int,std::vector<int>> bins;
  public:
  StreetSurvey survey;
+ bool separateSeocho=false;
  // Only active on the measured approach before a divided carriageway
  // splits. The road centre shifts without moving the shared junction IDs.
  struct ThroughLane {double from,to;};
@@ -180,6 +182,10 @@ class Network{
  }
  XY laneAt(int id,double s,unsigned lane=0)const{
   const Link& e=links[id];
+  if(separateSeocho)if(const int side=SeochoSplit::arm(id)){
+   const double t=std::clamp(s/e.len,0.,1.);
+   return SeochoSplit::centre(SeochoSplit::extent(side)*(side>0?t:1.-t),side);
+  }
   double offset=lateral(id,lane);
   if(extra.first&&id>=extra.first){
    const auto& fade=extra.easing[id-extra.first];
@@ -191,6 +197,13 @@ class Network{
   }
   if(id>=throughStart)offset+=centreShift(id,s/e.len);
   XY f=dir(id),raw=nodes[e.a].p+f*s+f.right()*offset;
+  // The inside westbound surface lane passes the outer lip before
+  // its original centre-line junction. The 1.44 m offset overlaps the
+  // 12.5 m cut at that endpoint. Keep the car's full width on asphalt.
+  if(separateSeocho&&id==401969&&e.way==SeochoSplit::way){
+   const auto n=SeochoSplit::axis().right();
+   return raw+n*std::min(0.,-14.03-(raw-SeochoSplit::fork).dot(n));
+  }
   if(!survey.spans(e.way))return raw;
   int track=std::clamp(int((.5-lateral(id,lane)/e.width)*3),0,2);
   return survey.adjust(raw,f.x>0.,track);
@@ -327,7 +340,7 @@ class Network{
   auto add=[&](int id,double s){
    // Densify measured profiles before path interpolation. On a long
    // link a straight line between the portals misses the bottom of a cut.
-   if(survey.spans(links[id].way)||approachGrades.count(id)||profileFor(id))
+   if(survey.spans(links[id].way)||approachGrades.count(id)||profileFor(id)||(separateSeocho&&SeochoSplit::arm(id)))
     for(double d=previous+3.;d<s-1.;d+=3.)path.add(laneAt(id,d,lane),zAt(id,d),id);
    path.add(laneAt(id,s,lane),zAt(id,s),id);
   };

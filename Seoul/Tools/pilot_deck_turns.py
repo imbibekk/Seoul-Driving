@@ -234,6 +234,44 @@ def attachments(turns,by_arc,mouths,A,B):
                     if k<q:forks.add((n,k,q))
     return straight,forks
 
+def deck_contacts(A,B,elevated):
+    """Find short chains of raised *mesh* spans at a real pavement junction.
+
+    Some tapers have no legal turn of their own, so they have no entry
+    in the directed movement list. Crossing their bounding box, or being
+    near a parallel carriageway, is insufficient. Follow coincident 3D
+    endpoints only. Bound both subdivision count and walk length.
+    """
+    ids=np.flatnonzero(elevated)
+    ends=np.vstack([A[ids],B[ids]])
+    tree=s.STRtree(s.points(ends[:,:2]))
+    adjacent={}
+    def neighbours(k):
+        if k not in adjacent:
+            links=set()
+            for p in (A[k],B[k]):
+                for i in tree.query(s.Point(p[:2]),predicate='dwithin',distance=.026):
+                    q=int(ids[i%len(ids)])
+                    if q!=k and abs(ends[i,2]-p[2])<=.14:links.add(q)
+            adjacent[k]=sorted(links)
+        return adjacent[k]
+    def connected(k,q):
+        if k==q or not elevated[k] or not elevated[q]:return False
+        frontier={k:0.}
+        seen={}
+        for _ in range(8):
+            following={}
+            for span,distance in frontier.items():
+                for nb in neighbours(span):
+                    if nb==q:return True
+                    total=distance+np.linalg.norm(A[nb]-B[nb])
+                    if total<=70. and total<seen.get(nb,1e10):
+                        seen[nb]=following[nb]=total
+            if not following:break
+            frontier=following
+        return False
+    return connected
+
 def openings(turns,bad,bars,slabs,first,last,A,B,keys,mouths,joints,by_arc,limit=.65):
     straight,forks=attachments(turns,by_arc,mouths,A,B)
     lengths=np.linalg.norm(A[:,:2]-B[:,:2],axis=1)
@@ -330,6 +368,31 @@ def openings(turns,bad,bars,slabs,first,last,A,B,keys,mouths,joints,by_arc,limit
             for left,right in spans:
                 candidate[k,side].append((left,right))
                 proof[k,side].append((left,right,q,min(witness[k,q])))
+    # Catch an interior rail on an adjacent taper omitted by the routing
+    # graph. It must actually intersect a permitted path *and* lie over
+    # that exact path's raised pavement. Do not open up a road on the
+    # basis of proximity, nor infer new driving permissions.
+    connected=deck_contacts(A,B,slabs[first,4]!=0)
+    tested={}
+    extra=set()
+    for pair,hits in sorted(bad.items()):
+        for r,station,dz,_,_ in hits:
+            if abs(dz)>limit:continue
+            k=keys[tuple(bars[r,:4])]
+            side=int(bars[r,5])
+            if any(u<=station<=v for u,v in candidate.get((k,side),())):continue
+            for arc in pair:
+                q=by_arc.get(arc)
+                if q is None or q==k:continue
+                token=k,side,q
+                if token not in tested:
+                    tested[token]=overlap(slabs,first,last,k,side,q,limit) if connected(k,q) else []
+                for u,v in tested[token]:
+                    if not u<=station<=v or (token,u,v) in extra:continue
+                    candidate[k,side].append((u,v))
+                    proof[k,side].append((u,v,q,turns[pair]['node']))
+                    extra.add((token,u,v))
+    audits['connected_taper']=len(extra)
     cuts=filter_windows(candidate,bars,slabs,first,last,keys)
     return cuts,proof,pins,audits
 
@@ -454,6 +517,7 @@ def plan(base,folder,target):
                 unique_sides=len(cuts),horizontal_metres=round(length,3),junctions=len(nodes),
                 districts=dict(sorted(by_name.items())),outside=outside,script=Path(__file__).name,
                 axis_tolerance_m=.026,contact_z_m=.65,candidate_z_m=1.15,
+                connected_taper_candidates=audits['connected_taper'],
                 sources={f.name:digest(f) for f in [folder/'Deck links.csv',folder/'Drive turns.bin',
                     base/'Parapets.bin',base/'Carriageways.bin',out]})
     (target/'Deck coverage.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')

@@ -8,7 +8,9 @@ UMaterialInstanceDynamic* displays[4]{};
 UMaterialInstanceDynamic* interiorStrip[2]{};
 UMaterialInstanceDynamic* paintUnderGlass=nullptr;
 USceneCaptureComponent2D* backGlass=nullptr;
-int rearFrames=0,mapFrames=0;
+USceneCaptureComponent2D* wingGlass=nullptr;
+int rearFrames=0,mapFrames=0,wingFrames=0;
+double refreshWing=0.,refreshCluster=0.;
 bool setupCab(){
  if(backGlass)return true;
  const TCHAR* parts[]={TEXT("Cockpit"),TEXT("CarSteering"),TEXT("CarBonnet"),TEXT("WindscreenArm"),TEXT("WindscreenArm")};
@@ -29,22 +31,28 @@ bool setupCab(){
  if(!glassDrops||!paintUnderGlass||!interiorStrip[0]||!interiorStrip[1])return false;
  const TCHAR* feedNames[]={TEXT("M_DashCluster"),TEXT("M_DashMap"),TEXT("M_DashMirror"),TEXT("M_DashWing")};
  for(int j=0;j<4;j++){
-  if(j!=3){
+  {
    auto* rt=NewObject<UTextureRenderTarget2D>(owner);owner->SeatScreens.Add(rt);
    rt->RenderTargetFormat=RTF_RGBA8_SRGB;
    rt->ClearColor=FLinearColor::Black;rt->TargetGamma=2.2;
-   rt->InitAutoFormat(j==2?672:640,j==0?260:j==1?360:320);rt->UpdateResourceImmediate(true);
+   rt->InitAutoFormat(j==3?480:j==2?672:640,j==0?260:j==1?360:j==3?260:320);rt->UpdateResourceImmediate(true);
   }
   displays[j]=instance(0,feedNames[j]);if(!displays[j])return false;
-  displays[j]->SetTextureParameterValue(TEXT("Feed"),owner->SeatScreens[FMath::Min(2,j)]);
+  displays[j]->SetTextureParameterValue(TEXT("Feed"),owner->SeatScreens[j]);
  }
- backGlass=NewObject<USceneCaptureComponent2D>(owner);
- backGlass->TextureTarget=owner->SeatScreens[2];backGlass->CaptureSource=ESceneCaptureSource::SCS_FinalColorLDR;
- backGlass->FOVAngle=94;backGlass->bCaptureEveryFrame=false;backGlass->bCaptureOnMovement=false;
- backGlass->bAlwaysPersistRenderingState=true;backGlass->MaxViewDistanceOverride=35000;
- backGlass->ShowFlags.SetMotionBlur(false);backGlass->ShowFlags.SetDynamicShadows(false);
- for(auto* m:panels)backGlass->HideComponent(m);
- backGlass->HideComponent(veil);backGlass->RegisterComponent();
+ auto mirror=[&](int index,float fov,float farCm){
+  auto* capture=NewObject<USceneCaptureComponent2D>(owner);
+  capture->TextureTarget=owner->SeatScreens[index];
+  capture->CaptureSource=ESceneCaptureSource::SCS_FinalColorLDR;
+  capture->FOVAngle=fov;capture->bCaptureEveryFrame=false;capture->bCaptureOnMovement=false;
+  capture->bAlwaysPersistRenderingState=true;capture->MaxViewDistanceOverride=farCm;
+  capture->ShowFlags.SetMotionBlur(false);capture->ShowFlags.SetDynamicShadows(false);
+  for(auto* m:panels)capture->HideComponent(m);
+  capture->HideComponent(veil);capture->RegisterComponent();
+  return capture;
+ };
+ backGlass=mirror(2,94.f,35000.f);
+ wingGlass=mirror(3,82.f,16500.f);
  return true;
 }
 void hideCab(){
@@ -79,6 +87,15 @@ void dial(int screen,FLinearColor ink){
    for(int j=0;j<32;j++)stroke(ring(j),ring(j+1),6.,assistLimit?ink:signal);
    word(FString::FromInt(roadLimit),424,128,1.66,ice);
   }else word(TEXT("--"),424,128,1.66,ice);
+  if(car.contact.wet>.22||car.contact.snow>.05)
+   word(car.contact.snow>.05?TEXT("SNOW"):TEXT("WET"),454,78,.91,FLinearColor(1.,.61,.16));
+  const int indicator=blinker.output();
+  for(int side:{-1,1})if(indicator==side||indicator==2){
+   P q(320+side*170.,113.);
+   const FLinearColor active(.15,1.,.32);
+   stroke(q-P(side*17.,0.),q,4.,active);
+   for(int k:{-1,1})stroke(q-P(side*9.,k*8.),q,4.,active);
+  }
   stroke(P(136,188),P(231,188),2.6,ink);stroke(P(409,188),P(504,188),2.6,ink);
  }else{
   mapFrames++;
@@ -116,7 +133,7 @@ bool showCab(double dt){
  auto ink=accents[model];
  if(!cabVisible){
   for(auto* m:panels)m->SetVisibility(true);
-  refreshRear=refreshNav=0.;driverHead=MotorSeat::Head{};driverHead.last=car.speed;cabVisible=true;
+  refreshRear=refreshNav=refreshWing=refreshCluster=0.;driverHead=MotorSeat::Head{};driverHead.last=car.speed;cabVisible=true;
  }
  auto* shell=owner->CarBody.Get();auto pose=shell->GetComponentQuat();
  V base=shell->GetComponentLocation()+pose.RotateVector(sockets[model])*100.;
@@ -142,15 +159,25 @@ bool showCab(double dt){
   panels[3+i]->SetWorldLocationAndRotation(local(V(.965,.224+.715*i,-.194)),pose*sweepPose);
  }
  for(int j=0;j<4;j++)displays[j]->SetScalarParameterValue(TEXT("Gain"),(j<2?1.18:.8)*(1.-.72*dim));
- dial(0,ink);
+ refreshCluster-=dt;
+ if(refreshCluster<=0.){dial(0,ink);refreshCluster=.033;}
  refreshNav-=dt;if(refreshNav<=0){dial(1,ink);refreshNav=.11;}
- refreshRear-=dt;
- if(refreshRear<=0){
+ // One secondary view per frame. The left glass looks from its door,
+ // not through a crop of the camera behind the bumper. Its existing UV
+ // window is right of centre on the (mirrored) render target.
+ refreshRear-=dt;refreshWing-=dt;
+ if(refreshRear<=0&&(refreshRear<=refreshWing||refreshWing>0.)){
   backGlass->SetWorldLocationAndRotation(local(V(-CityFleet::chassis[model].length-sockets[model].X-.03,.25,0)),pose*FRotator(-4,180,0).Quaternion());
-  backGlass->CaptureScene();rearFrames++;refreshRear=.061;
+  backGlass->CaptureScene();rearFrames++;refreshRear=.065;
+ }else if(refreshWing<=0.){
+  wingGlass->SetWorldLocationAndRotation(local(V(.778,-.735,-.045)),pose*FRotator(-6.,162.,0.).Quaternion());
+  wingGlass->CaptureScene();wingFrames++;refreshWing=.091;
  }
- auto aim=FRotator(-7.8+driverHead.pitch+FMath::Clamp(tilt*52.,-22.,18.),2.+FMath::Clamp(orbit*57.296,-79.,79.),driverHead.side*37.);
- owner->Eye->SetWorldLocationAndRotation(local(V(0,driverHead.side,driverHead.bounce())),pose*aim.Quaternion());
- owner->Eye->SetFieldOfView(99);
+ const double freeLook=1.-FMath::Clamp(FMath::Abs(orbit)*1.35,0.,1.);
+ auto aim=FRotator(-7.8+seatRide.pitch+FMath::Clamp(tilt*52.,-22.,18.),
+     2.+seatRide.yaw*freeLook+FMath::Clamp(orbit*57.296,-79.,79.),seatRide.roll);
+ const V head(0,seatRide.lean,driverHead.bounce()+seatRide.jounce);
+ owner->Eye->SetWorldLocationAndRotation(local(head),pose*aim.Quaternion());
+ owner->Eye->SetFieldOfView(99.f+float(2.2*FMath::SmoothStep(8.,23.,FMath::Abs(car.speed))));
  return true;
 }

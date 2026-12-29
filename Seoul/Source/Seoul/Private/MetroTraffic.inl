@@ -20,6 +20,7 @@
   int mergeSign=0;
   int waitFor=0;double stationary=0.;
   SeoulFlow::StripeHold stripe;
+  SeoulDynamics::Response driver;
   double clearPast=0.,easeBack=0.,yieldUntil=0.,lastYield=-30.,queueReset=0.;
   int tailSlot=-1;bool lit=false;
   int courtesyFrom=-1;double crawlUntil=-1.,steerUntil=-1.;
@@ -537,7 +538,7 @@
     }
     claim(route,0.);
     m.courtesyFrom=-1;m.crawlUntil=-1.;
-    m.stripe={};m.checkedTo=checked;m.steerUntil=-1.;m.mergeFrom=m.mergeUntil=0.;m.mergeSign=0;m.waitFor=0;m.stationary=0.;
+    m.driver={};m.stripe={};m.checkedTo=checked;m.steerUntil=-1.;m.mergeFrom=m.mergeUntil=0.;m.mergeSign=0;m.waitFor=0;m.stationary=0.;
     m.clearPast=m.easeBack=m.yieldUntil=m.queueReset=0.;m.lastYield=-30.;
     m.lane=a.lane;m.serial=serial*1709+unsigned(ix)*1237;m.nextTry=0.;
     m.path=MoveTemp(route);m.itinerary=MoveTemp(seq);m.along=0;m.point=p;m.heading=pt(m.path.heading(0));
@@ -559,6 +560,7 @@
   timingMark(7,tickAt);
   assignCrossings(dt);
   timingMark(8,tickAt);
+  const auto localRoad=pavement(false);
   for(int j=0;j<traffic.Num();j++){
    auto& m=traffic[j];if(!m.live)continue;
    if((m.point-here()).SizeSquared()>264.*264.){m.retire();continue;}
@@ -568,6 +570,9 @@
    auto currentStep=path.scan(m.along,cursor);
    double goal=FMath::Min(network.links[currentStep.id].speed*m.pace,16.7);
    if(year25)goal=vehicleCeiling(m.point,m.heading,goal,currentStep.id);
+   auto tyreState=localRoad;
+   if(network.links[currentStep.id].flags&Network::coveredFlag)tyreState={};
+   goal*=tyreState.caution();
    if(m.crawlUntil>signalClock)goal=FMath::Min(goal,1.05);
    double hardGap=path.length()-m.along;
    m.waitFor=hardGap<.5?-1:0;
@@ -589,6 +594,7 @@
     goal=FMath::Min(goal,4.25+FMath::Max(0.,gap-4.)*.25);break;
    }
    const auto priorStripe=m.stripe;
+   bool waitingForGreen=false;
    m.stripe={};
    for(auto& stop:path.stops){
     double gap=stop.s-m.along;
@@ -606,7 +612,7 @@
     Lamp state=observedLight(stop.group,stop.phase);
     if(state==Lamp::Red||(state==Lamp::Amber&&gap>m.speed*.73)){
      hardGap=FMath::Min(hardGap,FMath::Max(0.,gap-SeoulRoads::MotorStop));
-     if(gap<8&&m.speed<.35){redWaits++;m.waitFor=-3;}
+     if(gap<8&&m.speed<.35){redWaits++;m.waitFor=-3;waitingForGreen=true;}
     }else if(auto next=priorStripe.motor(stop,gap,zebraLimit,m.speed);next.held()){
      m.stripe=next;
      hardGap=FMath::Min(hardGap,FMath::Max(0.,gap-SeoulRoads::MotorStop));
@@ -614,6 +620,9 @@
     }
     break;
    }
+   // Traffic at the stop bar recognises a new green before the queue
+   // starts to accelerate. A reserved crossing or a bus still has priority.
+   if(m.driver.pause(waitingForGreen,m.speed,dt,m.serial)){goal=0.;m.waitFor=-3;}
    auto follow=[&](P other,double speed,double gap,int who=-4){
     P d=other-m.point;double ahead=d|m.heading;
     if(ahead<1.||ahead>40.||FMath::Abs(cross(m.heading,d))>2.08)return;
@@ -638,7 +647,7 @@
     }
     if(ahead-gap<1.75&&speed<.4)m.waitFor=who;
     hardGap=FMath::Min(hardGap,FMath::Max(0.,ahead-gap));
-    goal=FMath::Min(goal,FMath::Max(0.,speed+(ahead-gap-1.65-m.speed*.92)*.72));
+    goal=FMath::Min(goal,FMath::Max(0.,speed+(ahead-gap-1.65-m.speed*(.92+.32*tyreState.wet+.45*tyreState.snow))*.72));
    };
    if(service>=0&&FMath::Abs(m.z-busZ)<2.8){
     if(passingCoach(j)&&j<driverSlot&&intents[j].active&&
@@ -674,8 +683,10 @@
     double same=other.heading|m.heading;
     if(same>.68)follow(other.point,other.speed*same,5.2,k+1);
    }
-   goal=FMath::Min(goal,safeVelocity(hardGap,0.));
-   double old=m.speed;m.speed=approach(old,goal,dt);m.braking=(goal+.45<old||m.speed<.45);
+   goal=FMath::Min(goal,safeVelocity(hardGap,0.,3.85*tyreState.grip()));
+   double old=m.speed;
+   m.speed=m.driver.next(old,goal,hardGap,dt,tyreState);
+   m.braking=m.driver.acceleration<-.84||m.speed<.45;
    double progress=FMath::Min(hardGap,dt*(old+m.speed)*.5);
    if(m.easeBack>0.||m.yieldUntil>signalClock){
     m.braking=true;m.speed=0.;turnSignal=0;
@@ -695,7 +706,15 @@
      for(const auto& cue:path.cues)if(FMath::Abs(cue.s-m.along)<10.){turningAcross=true;break;}
     if(!turningAcross||reserved(p,2.54,m.heading,true)){progress=0.;m.waitFor=-6;}
    }
-   if(!roadClear(p,.92,height+.137,deck)){progress=0.;m.waitFor=-8;}
+   if(!roadClear(p,.92,height+.137,deck)){
+    if(measureCosts&&m.waitFor!=-8&&m.stationary<.15){
+     const auto h=height+.137;
+     const auto test=layerAt(p,h,1.12,.86);
+     UE_LOG(LogTemp,Display,TEXT("PILOT_CONTACT motor=%d id=%d support=%d x=%.3f y=%.3f z=%.3f field=%.3f ground=%.3f edge=%d rail=%d bridge=%d fork=%d free=%d upper=%d strip=%d d=%.2f half=%.2f level=%.2f trench=%d"),
+      j,target.id,support,p.X,p.Y,height,target.z,terrain(p),int(edgeHit(p,.92,h)),int(railwayHit(p,.92,h)),int(bridgeSolid(p,.92,h)),int(forkCushion(p,.92,h)),int(free(p,.92)),int(free(p,.92,true)),test.strip,test.distance,test.half,test.level,int(levels.aboveCut(target.p,height,.92)));
+    }
+    progress=0.;m.waitFor=-8;
+   }
    else if(hitsPerson(p,m.point,m.heading,height)){progress=0.;m.waitFor=-9;}
    if(progress<0.&&!roomBehind(m,-progress))progress=0.;
    P bearing=m.heading;

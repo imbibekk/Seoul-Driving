@@ -2,29 +2,29 @@
   "movements": 36805,
   "source": {
     "raw": 1024,
-    "trace": 1066,
-    "either": 1082
+    "trace": 1063,
+    "either": 1079
   },
   "observed": {
-    "raw": 203,
-    "trace": 303,
-    "either": 317
+    "raw": 147,
+    "trace": 153,
+    "either": 167
   },
   "expected": {
-    "raw": 196,
-    "trace": 304,
-    "either": 313
+    "raw": 139,
+    "trace": 154,
+    "either": 162
   },
   "unchanged_slab_count": 2581258,
   "matched_regions": {
-    "upper": 691,
-    "wall": 1368
+    "upper": 710,
+    "wall": 1396
   },
   "raw_prior": 379923,
-  "raw_current": 376276,
-  "unmodified_channels": 119303,
+  "raw_current": 376214,
+  "unmodified_channels": 119256,
   "new_candidates": 0,
-  "covered_junctions": 363,
+  "covered_junctions": 393,
   "sample_paths": 621801,
-  "after_sha256": "0e91bfcd999c9353b6a6439369dbd1e11a0a2ba7a7dcf1ef704f6b7bbead2c9f"
+  "after_sha256": "a9ca6f2e05a4697dfddda4e24d3dfdc9e598b6e412ca59e2d7b55151a051078f"
 }

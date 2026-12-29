@@ -19,8 +19,68 @@ static bool seoriClear(const RoadLevels::Hit& hit,double radius){
  if(radius<.5&&gallery(hit,radius))return true;
  return FMath::Abs(hit.lateral)>=.245+radius&&FMath::Abs(hit.lateral)+radius<=9.67;
 }
+void seoriStreet(Tile& t,Builder& b,int sign,int limit)const{
+ using namespace SeoulRoads::SeochoSplit;
+ const FColor saved=b.color;
+ const auto n=axis().right();
+ // Both travel directions meet the through street before the cut.
+ // Connect the original arm endpoints without filling the shared path
+ // or moving the surveyed deck, footway, portal or retaining walls.
+ const double length=extent(sign);
+ const int pieces=FMath::CeilToInt((length+40.)/1.8);
+ for(int j=0;j<pieces;j++){
+  double a=-40.+(length+40.)*j/pieces,e=-40.+(length+40.)*(j+1)/pieces;
+  const P from=planar(centre(a,sign)),to=planar(centre(e,sign));
+  const double w=radius(a,sign),v=radius(e,sign);
+  if(sign>0)t.roads.Add({from,to,(v+w)*.5,terrain(from),terrain(to),false,false,true,1,limit});
+  else t.roads.Add({to,from,(v+w)*.5,terrain(to),terrain(from),false,false,true,1,limit});
+  auto at=[&](double x,double side,double height){
+   const auto p=planar(centre(x,sign)+n*(side*sign));
+   return pos(p,terrain(p)+.133+height);
+  };
+  auto paint=[&](int slot,double l,double r,double d,double f,double z){
+   b.face(slot,at(a,l,z),at(e,d,z),at(e,f,z),at(a,r,z),P(a*.29,0.),P(e*.29,1.),false,true);
+  };
+  paint(Road,-w,w,-v,v,0.);
+  if(a> -29.)paint(Gold,w-.21,w-.092,v-.21,v-.092,.012);
+  if(a> -19.)paint(Paint,-w+.092,-w+.21,-v+.092,-v+.21,.014);
+  // Zinc rails along the upper lip, leaving the painted taper open.
+  if(a>=0.&&e<length-4.){
+   b.ink(0x989fa0);
+   for(double rise:{.39,.68})railBeam(b,MetalTint,at(a,-w+.015,rise),at(e,-v+.015,rise),.093,.11);
+   if(j%2==0){V p=at(a,-w+.015,0.);b.box(Metal,P(p.X,p.Y),p.Z-.07,.088,.088,.88);}
+   b.color=saved;
+  }
+ }
+}
+bool splitCheck(){
+ if(!network.separateSeocho||!namsanActive)return false;
+ const std::vector<std::vector<int>> routes={
+  {402032,402036,402382,402384,402302},
+  {401969,402402,402380,402035},
+  {126124,125994},
+  {126124,719057}
+ };
+ int failures=0,traces=0;
+ for(auto& ids:routes)for(int lane=0;lane<4;lane++){
+  auto path=pilotRules.trace(network,ids,0.,network.links[ids.back()].len,lane);
+  if(path.length()<30.)return false;
+  for(double d=.1;d<path.length();d+=.32){
+   const auto hit=path.at(d);
+   const auto q=planar(hit.p);
+   if(!pilotStream(q))return false;
+   ++traces;
+   double z=terrain(q)+.137;
+   if(!roadClear(q,1.025,z,false)){
+    if(++failures<=8)UE_LOG(LogTemp,Display,TEXT("FORK_BLOCK id=%d lane=%d s=%.2f x=%.3f y=%.3f z=%.3f edge=%d cut=%d"),hit.id,lane,d,q.X,q.Y,z,int(edgeHit(q,1.025,z)),int(levels.aboveCut(hit.p,z-.137,1.025)));
+   }
+  }
+ }
+ UE_LOG(LogTemp,Display,TEXT("FORK_CLEAR traces=%d failed=%d"),traces,failures);
+ return !failures;
+}
 bool seoriReview(){
- if(!seoripulActive||!pilotLoad())return false;
+ if(!seoripulActive||!pilotLoad()||!splitCheck())return false;
  int seoriSamples=0,failed=0,cuts=0,covered=0,footSamples=0,barriers=0;
  auto carLane=[&](int id){
   const auto& link=network.links[id];

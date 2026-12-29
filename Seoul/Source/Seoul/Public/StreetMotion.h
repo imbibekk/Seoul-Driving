@@ -1,11 +1,13 @@
 #pragma once
 #include <algorithm>
 #include <cmath>
+#include "CityDynamics.h"
 namespace Hongdae {
 struct Input { double drive=0,turn=0; bool brake=false,run=false; };
 struct Motion {
  double x=-51,y=-6,heading=0,speed=0,steer=0;
  bool walking=false,metropolitan=false;
+ SeoulDynamics::Contact contact{};
  double wheelbase=2.86,steerRate=7.,lateralLimit=8.3;
  void lookOnFoot(double pixels){
   if(walking)heading=std::remainder(heading+pixels*(.16*3.141592653589793/180.),6.283185307179586);
@@ -20,13 +22,11 @@ struct Motion {
     heading+=keys.turn*dt*2.45;
     speed=keys.drive*(keys.run?5.2:1.94);
    }else{
-    const double a=keys.drive*(keys.drive*speed<0?7.4:4.7);
-    speed+=dt*(a-.004*speed*std::abs(speed));
-    const double drag=keys.brake?10.8:keys.drive==0?1.3:.28;
-    speed=std::copysign(std::max(0.,std::abs(speed)-drag*dt),speed);
-    speed=std::clamp(speed,-6.2,24.);
+    const double was=speed;
+    speed=contact.advance(speed,keys.drive,keys.brake,dt);
+    const auto side=contact.lateral(lateralLimit,(speed-was)/dt,speed);
     steer+=(keys.turn-steer)*(1-std::exp(-dt*steerRate));
-    const double limit=std::min(.52,std::atan(wheelbase*lateralLimit/std::max(1.,speed*speed)));
+    const double limit=std::min(.52,std::atan(wheelbase*side/std::max(1.,speed*speed)));
     heading+=dt*speed*std::tan(steer*limit)/wheelbase;
    }
    double X=x+dt*speed*std::cos(heading),Y=y+dt*speed*std::sin(heading);

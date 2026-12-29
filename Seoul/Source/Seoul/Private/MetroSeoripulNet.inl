@@ -10,6 +10,7 @@ inline bool part(uint64_t way){
 }
 inline bool connect(SeoulRoads::Network& net,SeoulPilot::Rules& rules,RoadLevels::Map& levels){
  using namespace SeoulPilot;
+ using namespace SeoulRoads;
  if(net.links.size()!=first||net.nodes.size()!=base||rules.properties.size()!=first||
     (!rules.trafficMasks.empty()&&rules.trafficMasks.size()!=first))return false;
  for(int i:{402381,402383,429869,430697}){
@@ -63,6 +64,15 @@ inline bool connect(SeoulRoads::Network& net,SeoulPilot::Rules& rules,RoadLevels
    ++ties;
   }
  }
- return ties==4;
+ if(ties!=4)return false;
+ for(int id:{SeochoSplit::outbound,SeochoSplit::inbound}){
+  const auto& v=net.links[id];const int branch=SeochoSplit::arm(id);
+  if(v.way!=SeochoSplit::way||v.lanes!=2||v.flags!=8||
+     (net.nodes[branch>0?v.a:v.b].p-SeochoSplit::fork).length()>.018||
+     (net.nodes[branch>0?v.b:v.a].p-SeochoSplit::join(branch)).length()>.018)return false;
+ }
+ if(net.links[401969].way!=SeochoSplit::way||net.links[401969].b!=net.links[SeochoSplit::inbound].a)return false;
+ net.separateSeocho=true;
+ return true;
 }
 }

@@ -137,7 +137,12 @@ void rampDetail(Tile& t,Builder& b,int arm,uint64 way,const SeoulOlympic::Fit* o
  }else if(arm==33){
   if(mid>193.){
    line(-1.);
-   if(mid<242.){guard(half+.24);line(1.);}
+   // OSM node 13698704131 at station 193.86 is also the start
+   // of mesh 17 (the right exit). Its 3.2 m road and the continuing
+   // ramp separate at 31 degrees. Resume the barrier beyond the fork,
+   // using the same interval for collision, steel and edge paint.
+   if(mid>203.8&&mid<242.){guard(half+.24);line(1.);}
+   if(mid>202.5&&mid<222.)post(half-.08,2.46,.2,true);
    if(mid>207.)guard(-half-.24);
   }
  }else if(arm==32){

@@ -28,7 +28,9 @@ void checkCab(double dt){
  clock+=dt;
  if(stage==1&&(clock<1.2||rearFrames<20)){bustle(t);footfall(t);camera(t);rainField(t);leafFall(t);return;}
  if(stage==1){
-  for(int j=0;j<3;j++){
+  if(!wingFrames||wingGlass==backGlass||wingGlass->TextureTarget==backGlass->TextureTarget||
+     FVector::Dist(wingGlass->GetComponentLocation(),backGlass->GetComponentLocation())<100.){fail(TEXT("mirror baseline"));return;}
+  for(int j=0;j<4;j++){
    TArray<FColor> rgba;
    auto* resource=owner->SeatScreens[j]->GameThread_GetRenderTargetResource();
    if(!resource->ReadPixels(rgba)||!rgba.Num()){fail(TEXT("readback"));return;}

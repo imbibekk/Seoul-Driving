@@ -1274,6 +1274,14 @@ struct FMetroScene{
       t.entryFootprints.Add({a,end,.5*width,0.,0.,false,false,oneway,lanes,design.limit});
      distance+=length;a=end;ya=yb;previousNormal=P(0,0);continue;
     }
+    if(seoripulActive&&key==FIntPoint(1,9)&&i==135&&(j==1||j==nodes-1)){
+     const int forkSide=j==1?1:-1;
+     if(foot||deck||!oneway||nodes!=21||lanes!=2||
+        (xy(j==1?a:end)-SeoulRoads::SeochoSplit::fork).length()>.018||
+        (xy(j==1?end:a)-SeoulRoads::SeochoSplit::join(forkSide)).length()>.018)co_return false;
+     seoriStreet(t,b,forkSide,design.limit);
+     distance+=length;a=end;ya=yb;previousNormal=P(0,0);continue;
+    }
     bool skipWalk=false;
     if(foot&&!replaceOverpass(b,key,i,j,nodes,flags,width,a,end,skipWalk))co_return false;
     if(skipWalk){distance+=length;a=end;ya=yb;previousNormal=P(0,0);continue;}
@@ -2255,6 +2263,15 @@ struct FMetroScene{
  // A 480 m look-ahead keeps both sides of a tile seam resident before crossing.
  bool stream(P p,bool full=false){
   FIntPoint mid=cell(p);TSet<FIntPoint> need;
+  const bool spread=!full&&!checking&&!aerial&&!pilotFleet&&!pilotAudit;
+  // Prefer the next cell along the actual velocity (including reverse)
+  // to the diagonal tile across the junction. Never drop the current cell.
+  const P prediction=p+P(cos(car.heading),sin(car.heading))*FMath::Clamp(car.speed*5.,-50.,100.);
+  auto cellDistance=[&](FIntPoint k){
+   const P q=prediction-P((k.X+.5)*K,(k.Y+.5)*K);
+   return FMath::Square(FMath::Max(0.,FMath::Abs(q.X)-500.))+
+          FMath::Square(FMath::Max(0.,FMath::Abs(q.Y)-500.));
+  };
   for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){
    FIntPoint k=mid+FIntPoint(i,j);
    double dx=FMath::Max(0.,FMath::Abs(p.X-(k.X+.5)*K)-500.);
@@ -2262,33 +2279,55 @@ struct FMetroScene{
    const double reach=aerial?990.:480.;
    // Keep a small overlap for U-turns and for driving parallel to a seam.
    const double extra=!full&&!aerial&&tiles.Contains(k)?65.:0.;
-   if(available.Contains(k)&&FMath::Max(dx,dy)<reach+extra)need.Add(k);
+   if(available.Contains(k)&&(FMath::Max(dx,dy)<reach+extra||
+       (spread&&cellDistance(k)<reach*reach)))need.Add(k);
   }
   for(auto it=tiles.CreateIterator();it;++it)if(!need.Contains(it.Key())){it.Value().clear();it.RemoveCurrent();}
   if(!build(mid)){UE_LOG(LogTemp,Error,TEXT("CITY_TILE_BAD %d %d"),mid.X,mid.Y);return false;}
   if(pendingStreet.handle&&!need.Contains(pendingKey))pendingStreet.cancel();
   // Refresh only during normal driving. A teleport, audit or imminent
   // crossing must have collision data ready before any motion can use it.
-  const bool spread=!full&&!checking&&!aerial&&!pilotFleet&&!pilotAudit;
-  if(pendingStreet.handle&&spread){
-   if(!build(pendingKey,true))return false;
+  if(spread){
+   FIntPoint next=pendingKey;
+   double nearest=1.e20;
+   for(auto k:need)if(!tiles.Contains(k)){
+    double d=cellDistance(k);
+    if(d<nearest){nearest=d;next=k;}
+   }
+   // Finish a started tile unless another edge is within three seconds
+   // at top speed. Cancelling every time the steering changes starves seams.
+   if(pendingStreet.handle&&(nearest>72.*72.||cellDistance(pendingKey)<86.*86.))next=pendingKey;
+   if(nearest<1.e20&&!build(next,true))return false;
   }else for(auto k:need)if(!tiles.Contains(k)){
-   if(!build(k,spread)){UE_LOG(LogTemp,Error,TEXT("CITY_TILE_BAD %d %d"),k.X,k.Y);return false;}
-   if(spread)break;
+   if(!build(k,false)){UE_LOG(LogTemp,Error,TEXT("CITY_TILE_BAD %d %d"),k.X,k.Y);return false;}
   }
   auto inRange=[&](FIntPoint k,int radius){return FMath::Abs(k.X-mid.X)<=radius&&FMath::Abs(k.Y-mid.Y)<=radius;};
   for(auto it=far.CreateIterator();it;++it)if(tiles.Contains(it.Key())||!inRange(it.Key(),4)){
    it.Value()->ClearAllMeshSections();it.Value()->DestroyComponent();it.RemoveCurrent();
   }
   for(auto it=stands.CreateIterator();it;++it)if(!inRange(it.Key(),2)){it.Value().clear();it.RemoveCurrent();}
+  // At a diagonal boundary up to 17 middle-distance tiles and 37
+  // skyline cells can change at once. Build the nearest missing stand or
+  // shell first. Retain the old skyline until its replacement is ready.
+  bool missing=false;FIntPoint nearest=mid;double best=1.e20;
   for(int j=-4;j<=4;j++)for(int i=-4;i<=4;i++){
    auto k=mid+FIntPoint(i,j);
    if(!available.Contains(k))continue;
    bool treesNeeded=inRange(k,2)&&!stands.Contains(k);
    bool district=!tiles.Contains(k)&&!far.Contains(k);
-   if((treesNeeded||district)&&!middleDistance(k,treesNeeded,district))return false;
+   if(!treesNeeded&&!district)continue;
+   if(!spread){if(!middleDistance(k,treesNeeded,district))return false;continue;}
+   double d=cellDistance(k);
+   if(d<best){nearest=k;best=d;missing=true;}
   }
-  if(lastOuter!=mid)outerRing(mid);
+  if(missing){
+   if(!middleDistance(nearest,inRange(nearest,2)&&!stands.Contains(nearest),
+        !tiles.Contains(nearest)&&!far.Contains(nearest)))return false;
+   if(auto* background=outer.Find(nearest)){
+    (*background)->ClearAllMeshSections();(*background)->DestroyComponent();outer.Remove(nearest);
+   }
+  }
+  if(lastOuter!=mid)outerRing(mid,spread?3:0);
   railGeometry(p);
   if(checking&&full){
    int total=0;for(auto& entry:stands)for(auto* c:entry.Value.trees)if(c)total+=c->GetInstanceCount();
@@ -2511,23 +2550,40 @@ struct FMetroScene{
   car.x=goal.X;car.y=goal.Y;car.heading=angle;orbit=0;tilt=0;first=cabRequested&&!checking;if(aerial)frameLandmark(selected);
   for(auto& m:traffic)m.retire();
   resetZebras();refill=0;generation=0;postCentre=P(1.e8,1.e8);resetPeople();
-  parked=goal;parkYaw=angle;personal.motion={};blinker={};tracking=0;
+  parked=goal;parkYaw=angle;personal.motion={};seatRide={};blinker={};tracking=0;
   locate();reset=selected>=0?selected:current>=0?current:12;
   bool deck=false;lastZ=spawnHeight+.137;lastZ=surface(goal,deck);stream(goal,true);readLimit();
   if(auto* pc=Cast<APlayerController>(owner->GetController()))if(pc->PlayerCameraManager)pc->PlayerCameraManager->SetGameCameraCutThisFrame();
   return true;
  }
+ SeoulDynamics::ViewMotion seatRide;
+ SeoulDynamics::Contact pavement(bool sheltered)const{
+  SeoulDynamics::Contact tyre;
+  if(dateIndex<0||archive.IsEmpty())return tyre;
+  const auto& sample=archive[dateIndex];
+  tyre.wet=damp();
+  // A covered roadway is sheltered from fresh precipitation. Its
+  // approaches can still carry a little tracked-in moisture.
+  const bool covered=sheltered;
+  if(covered)tyre.wet*=.18;
+  if(!covered&&sample.flurries())tyre.snow=.32+.68*sample.strength();
+  return tyre;
+ }
  const TCHAR* lastDriveBlock=TEXT("none");
  void drive(double dt,Hongdae::Input keys){
   lastDriveBlock=TEXT("none");
   CityFleet::tune(bayIndex>=0?0:personal.model,car,keys);
+  const double startLevel=lastZ;
+  const double previousGrade=car.contact.grade;
+  car.contact=car.walking||bayIndex>=0?SeoulDynamics::Contact{}:pavement(passage.slot>=0);
+  if(!car.walking&&bayIndex<0)car.contact.grade=previousGrade;
   if(!car.walking){
    if((here()-limitSample).SizeSquared()>1.44||FMath::Abs(car.heading-limitAngle)>.19)readLimit();
    keys.drive=SeoulBoulevard::throttle(dt,car.speed,keys.drive,roadLimit,assistLimit,keys.brake);
   }
   if(!car.walking&&car.speed>=0.&&keys.drive>=0.){
    double gap=stopBeforeStripes(here(),P(cos(car.heading),sin(car.heading)),lastZ,car.speed);
-   if(gap<car.speed*car.speed/18.+car.speed*FMath::Min(dt,.15)+.38){keys.brake=true;keys.drive=0.;}
+   if(gap<car.speed*car.speed/(2.*FMath::Min(9.,car.contact.braking()*.88))+car.speed*FMath::Min(dt,.15)+.38){keys.brake=true;keys.drive=0.;}
   }
   if(keys.brake!=driverBrake){
    driverBrake=keys.brake;
@@ -2576,6 +2632,13 @@ struct FMetroScene{
    double curve=FMath::Abs(distance)>.0001?std::remainder(car.heading-oldHeading,2.*PI)/distance:tan(car.steer*.52)/car.wheelbase;
    blinker.update(dt,car.steer);
    personal.roll(distance,curve,dt,car.speed,priorSpeed);
+   const double rise=lastZ-startLevel;
+   if(bayIndex<0)car.contact.observe(distance,rise);
+   if(dt>1.e-5&&!pilotFleet){
+    const double rate=std::remainder(car.heading-oldHeading,2.*PI)/dt;
+    seatRide.advance(dt,car.speed,(car.speed-priorSpeed)/dt,rate,car.contact.grade,
+                     rise-car.contact.grade*distance);
+   }
   }
  }
  double woodlandEV=0.;
