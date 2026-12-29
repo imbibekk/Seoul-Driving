@@ -179,7 +179,7 @@ int main(){
    ++older;
   }
   LANE_CHECK(older==55&&remaining==876);
-  int before=0,after=0,delta=0,divided=0;
+  int before=0,after=0,delta=0,divided=0,extensions=0;
   for(int j=0;j<extra;j++){
    XY p{rawBanks.f(),rawBanks.f()},u{rawBanks.f(),rawBanks.f()};
    double half=rawBanks.f();rawBanks.cursor+=12;
@@ -210,7 +210,19 @@ int main(){
    auto full=SeoulFlow::WalkClock::match(net,p,u,half,width);
    if(full.group!=current.group||full.phase!=current.phase){
     LANE_CHECK(current.group<0&&full.group>=0);
-    ++divided;
+    int witnesses=0;
+    for(int id:net.controlledApproaches.at(full.group)){
+     const auto& ink=net.stopBars.at(id);
+     if(ink.mark<0||ink.upstream==id||net.phase(full.group,net.dir(id))!=full.phase)continue;
+     auto saved=ink;
+     net.stopBars.erase(id);
+     auto without=SeoulFlow::WalkClock::match(net,p,u,half,width);
+     net.stopBars[id]=saved;
+     if(without.group<0)++witnesses;
+    }
+    LANE_CHECK(witnesses<=1);
+    if(witnesses)++extensions;
+    else ++divided;
    }
    audit(j+n,p,u,half,width,-1,full,current.group);
    auto saved=arm;arm.mark=-1;
@@ -226,7 +238,27 @@ int main(){
   LANE_CHECK(delta==1&&before+1==after);
   // Seoul 06-0000005152, T-Data site 10. Its 11.19 m crossing
   // covers both eastbound traffic lanes and the measured bar precedes it.
-  LANE_CHECK(divided==55);
+  LANE_CHECK(divided==55&&extensions==123);
+  // Olympic-ro: the measured stop is two upstream segments from the
+  // pole. A different road, estimated width or mark across the far
+  // side of the crossing must not produce this match.
+  {
+   const XY centre{12925.35254,3909.97815},normal{.36533878,-.93087463};
+   auto paired=[&](){return SeoulFlow::WalkClock::match(net,centre,normal,11.944602,6.141458);};
+   LANE_CHECK(paired().group==97&&paired().phase==0);
+   LANE_CHECK(SeoulFlow::WalkClock::match(net,centre,normal*-1.,11.944602,6.141458).group==97);
+   LANE_CHECK(SeoulFlow::WalkClock::match(net,centre,normal,11.944602,3.12).group<0);
+   LANE_CHECK(SeoulFlow::WalkClock::match(net,centre,normal,3.2,6.141458).group<0);
+   auto& approach=net.links[341278];auto way=approach.way;
+   approach.way++;
+   LANE_CHECK(paired().group<0);
+   approach.way=way;
+   auto& bar=net.stopBars.at(342206);auto prior=bar;
+   bar.setback=13.;
+   LANE_CHECK(paired().group<0);
+   bar=prior;
+   LANE_CHECK(paired().group==97);
+  }
   {
    const XY p{-5453.78369,10719.68164},u{.99058859,-.13687307};
    auto joined=SeoulFlow::WalkClock::match(net,p,u,5.59657,6.44986);

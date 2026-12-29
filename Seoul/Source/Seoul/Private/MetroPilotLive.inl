@@ -855,6 +855,14 @@ void pilotTrip(){
       double view=0.;
       while(view<7.19&&roomBehind(motor,view+.2))view+=.2;
       if(measureCosts&&j<driverSlot){
+       if(motor.stationary>5.)for(const auto& bar:motor.path.stops){
+        const double gap=bar.s-motor.along;if(gap< -2.||gap>29.)continue;
+        SeoulFlow::StripeHold::Limit governing;
+        double walkGap=stopBeforeStripes(motor.point,motor.heading,motor.z,motor.speed,&governing);
+        UE_LOG(LogTemp,Display,TEXT("PILOT_MOTOR_LIGHT %d t=%.2f id=%d phase=%d clock=%d ahead=%.2f mark=%d color=%d zebra=%.2f walk=%d/%d hold=%d"),
+         j,signalClock,bar.group,bar.phase,junctionClock.forGroup(bar.group),gap,bar.mark,int(observedLight(bar.group,bar.phase)),
+         walkGap,governing.clock.group,governing.clock.phase,motor.stripe.group);
+       }
        auto active=personalSpace(here(),P(cos(car.heading),sin(car.heading)));
        auto obstacle=footprint(motor);
        UE_LOG(LogTemp,Display,TEXT("PILOT_CONFLICT %d physical=%.2f mine=%d theirs=%d yield=%.1f ago=%.1f active=%.1f"),

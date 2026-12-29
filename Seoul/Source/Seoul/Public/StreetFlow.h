@@ -63,8 +63,8 @@ struct WalkClock {
   }
  }
  static WalkClock match(const Network& net,XY centre,XY normal,double half=0.,double width=0.,int siteRecord=-1){
-  WalkClock found;
-  bool ambiguous=false;
+  WalkClock found,extended;
+  bool ambiguous=false,extendedConflict=false;
   net.around(centre,39.,[&](int k){
    auto bar=net.stopBars.find(k);
    if(bar==net.stopBars.end()||!net.activeLink(k))return;
@@ -77,6 +77,46 @@ struct WalkClock {
    int prior=bar->second.upstream;
    int lane=k;
    double remainder=0.;
+   // A058 stop lines can precede one or two short links on the
+   // SAME carriageway (e.g. Olympic-ro at 06-0000010810). Use the
+   // registered width and the measured hold. A nearby signal alone
+   // does not establish the pedestrian phase.
+   if(bar->second.mark>=0&&prior>=0&&prior!=k&&prior<int(net.links.size())&&
+      siteRecord<0&&width>=3.5&&width<=12.&&end.signal>=0&&edge.way&&
+      net.dir(k).dot(end.p-centre)>=edge.len&&
+      2.*half>=edge.width-.35&&2.*half<=edge.width+5.){
+    const auto& lead=net.links[prior];
+    const XY axis=net.dir(k),to=net.nodes[edge.b].p-centre;
+    auto sameRoad=[&](int id){
+     const auto& approach=net.links[id];
+     return net.activeLink(id)&&approach.way==edge.way&&approach.lanes==edge.lanes&&
+      std::abs(approach.width-edge.width)<.18&&net.dir(id).dot(axis)>.991&&
+      !(approach.flags&(2|Network::gradedFlag|Network::coveredFlag|Network::busOnlyFlag))&&
+      net.phase(end.signal,net.dir(id))==net.phase(end.signal,axis);
+    };
+    const double dot=normal.dot(axis);
+    if(!sameRoad(k)||!sameRoad(prior)||std::abs(dot)<.978||
+       net.nodes[lead.b].signal>=0||net.nodes[edge.a].signal>=0)return;
+    double chain=edge.len;
+    if(lead.b!=edge.a){
+     int join=-1,count=0;
+     net.outgoing(lead.b,[&](int next){
+      if(net.links[next].b==edge.a&&sameRoad(next)){join=next;++count;}
+     });
+     if(count!=1)return;
+     chain+=net.links[join].len;
+    }
+    const double setback=bar->second.setback;
+    const double at=normal.dot(to)/dot;
+    if(chain>setback+.05||setback>chain+lead.len+.05||at<=2.||at>32.||
+       std::abs(axis.det(to)/dot)>.5+half-edge.width*.5)return;
+    const auto hold=net.nodes[lead.b].p-net.dir(prior)*(setback-chain);
+    const double space=-std::copysign(1.,dot)*normal.dot(hold-centre)-width*.5;
+    if(space<1.15||space>8.5||std::abs(normal.det(hold-centre))>half-1.)return;
+    const int phase=net.phase(end.signal,axis);
+    if(extended.group>=0&&(extended.group!=end.signal||extended.phase!=phase))extendedConflict=true;
+    extended={end.signal,phase};return;
+   }
    if(bar->second.mark<0){
     // Two independently indexed Godeok pins have a reviewed crossing
     // estimate derived from the identical district record. The record
@@ -166,7 +206,10 @@ struct WalkClock {
    if(found.group>=0&&(found.group!=end.signal||found.phase!=phase))ambiguous=true;
    found={end.signal,phase};
   });
-  return ambiguous?WalkClock{}:found;
+  // A measured direct approach outranks an extension on a parallel
+  // or opposing arm. An ambiguous direct pairing stays unassigned.
+  if(ambiguous)return {};
+  return found.group>=0||extendedConflict?found:extended;
  }
  bool due(double now,double after,bool observed,const SignalClocks& clocks)const{
   // The live controller and task checks run in crossStreet. The phase

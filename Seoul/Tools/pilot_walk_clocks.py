@@ -128,11 +128,11 @@ def build(data,log):
         if not line.startswith('MATCHED '):
             continue
         _,site,x,y,half,width,group,phase,prior,k,mark=line.split()
-        mode=(('crosswalk' if int(prior)==-3 else 'district pin') if int(mark)<=-1000002 else 'divided' if int(prior)==-1 else
-              'paint' if int(mark)>=0 else 'lane end')
+        mode=(('crosswalk' if int(prior)==-3 else 'district pin') if int(mark)<=-1000002 else 'paint' if int(mark)>=0 else
+              'divided' if int(prior)==-1 else 'lane end')
         proof.append((int(k),int(group),int(phase),int(site),mode))
     doc=assemble(data,proof)
-    if (doc['count'],doc['divided'],doc['groups'])!=(1572,55,1228):
+    if (doc['count'],doc['divided'],doc['groups'])!=(1695,55,1309):
         raise ValueError('Check the captured gate test output and the Banks.bin revision')
     (data/'WalkClocks.json').write_text(json.dumps(doc,ensure_ascii=False,separators=(',',':'))+'\n')
     print('Validated',len(verify(data)),'walks in',doc['groups'],'groups including',doc['divided'],'divided-road approaches')
