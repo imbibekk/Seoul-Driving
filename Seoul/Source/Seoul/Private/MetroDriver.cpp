@@ -428,7 +428,7 @@ struct FMetroScene{
  }
  double terrain(P p)const{
   double level=samilGrade(p,parkApron(p,levels.joinTerrain({p.X,p.Y},sampledTerrain(p))));
-  return namsanActive?level+SeoulNamsan::bank(p.X,p.Y):level;
+  return namsanActive?level+SeoulNamsan::bank(p.X,p.Y)+(gyoActive?SeoulGyo::lift(p.X,p.Y):0.):level;
  }
  #include "MetroSurvey.inl"
  #include "MetroAtlas.inl"
@@ -576,7 +576,8 @@ struct FMetroScene{
    if(changes&&changes->cut.contains(x+y*100))continue;
    P a=t.origin+P(10*x,10*y);auto site=[&](int i,int j){P pt=a+P(i*10,j*10);return pos(pt,riverFloor(pt,samilGrade(pt,parkApron(pt,levels.joinTerrain({pt.X,pt.Y},t.grid[x+i+101*(y+j)])))));};
    P uv=P(x*10+12,y*10+12)/1024.;
-   if(namsanActive&&key==FIntPoint(0,4)&&x>=87&&x<=97&&y>=16&&y<=42)
+   if(namsanActive&&((key==FIntPoint(0,4)&&x>=87&&x<=97&&y>=16&&y<=42)||
+      (gyoActive&&SeoulGyo::region(a.X,a.Y,10.))))
     nokCell(b,a,uv,site(0,0),site(1,0),site(1,1),site(0,1));
    else b.face(GroundField,site(0,0),site(1,0),site(1,1),site(0,1),uv,uv+P(10.,10.)/1024.);
   }
@@ -1223,6 +1224,17 @@ struct FMetroScene{
      width=stalls?(j==8?5.76:SeoulMarket::paved):SeoulMarket::sideWidth(j);
      lanes=1;
     }
+    const int gyoBranch=gyoActive?SeoulGyo::branch(key.X,key.Y,i,j):-1;
+    if(gyoBranch>=0){
+     const auto& ga=SeoulGyo::entry[gyoBranch];
+     const auto& gb=SeoulGyo::entry[gyoBranch+1];
+     if((a-P(ga.x,ga.y)).Size()>.018||(end-P(gb.x,gb.y)).Size()>.018||
+        flags!=(gyoBranch<5?8:10)||lanes!=(gyoBranch<5?2:1)||FMath::Abs(width-(gyoBranch<5?6.4:2.24))>.015){
+      UE_LOG(LogTemp,Error,TEXT("GYO_ENTRY_MISMATCH s=%d width=%.3f flags=%d"),gyoBranch,width,flags);
+      co_return false;
+     }
+     width=3.2;lanes=1;design.limit=30;
+    }
     const bool viaToegye=slip&&slip->way==783692390ULL;
     const int rampPoint=viaToegye?(key.X?4:0)+j:0;
     if(viaToegye){
@@ -1313,6 +1325,15 @@ struct FMetroScene{
      deck=bool(flags&2);
      double ha=deck&&ya>-1000?ya:terrain(a),hb=deck&&yb>-1000?yb:terrain(end);
      if(network.deckAt(key.X,key.Y,i,j,xy(a),xy(end),ha,hb))deck=true;
+     // Isu. The 1 m stream raster extends two metres beyond the
+     // recorded abutment of 801469261, onto the 4.47 m joining span
+     // 801469259. Carry the paved contact to its previous road joint.
+     // Keep water below the same surface and the viaduct well above.
+     if(namsanActive&&key==FIntPoint(0,8)&&i==123&&j==2){
+      if(deck||foot||!oneway||lanes!=1||FMath::Abs(width-3.2)>.012||
+         (a-P(742.35,8282.35)).Size()>.012||(end-P(742.31,8277.88)).Size()>.012)co_return false;
+      deck=true;
+     }
      const uint64 upper=key==FIntPoint(2,7)&&network.separatedDecks?
        SeoulRoads::Terminal::heightAt(i,j,xy(a),xy(end),ha,hb):0;
      if(upper==SeoulRoads::Terminal::Mismatch){
@@ -1378,6 +1399,11 @@ struct FMetroScene{
       t.roads.Add({end,a,half,hb,ha,false,false,true,1,design.limit});
       if(j==1)marketSign(t,b,a,dir);
      }else if(!inset)t.roads.Add({a,end,half,ha,hb,deck,foot,oneway,lanes,design.limit});
+     if(gyoBranch>=0){
+      if(!deck)co_return false;
+      gyoEntrySlab(b,key,i,j,gyoBranch,distance,design);
+      distance+=length;a=end;ya=yb;previousNormal=P(0,0);continue;
+     }
      if(verifyGrade&&slip&&slip->width<slip->original){
       if(foot||deck||pocket||inset||FMath::Abs(half-.5*slip->width)>.007)co_return false;
       formerEdges.Add({a,delta,.5*slip->original,half,slip->way});
@@ -1485,6 +1511,8 @@ struct FMetroScene{
       (network.nearJoin(xy(a),24.)||network.nearJoin(xy(end),24.)||network.nearJoin(xy((a+end)*.5),24.));
      const bool collegeThroat=samilActive&&key==FIntPoint(-5,-2)&&i==0&&(j==4||j==5);
      int cuts=FMath::Max(1,FMath::CeilToInt(length/(collegeThroat?.68:nearRamp?1.12:crest?.76:capJoint?1.05:pocket&&pocket->split?1.:landing?1.15:woodPath?1.58:deck?2.25:5.)));
+     if(gyoActive&&!deck&&(SeoulGyo::region(a.X,a.Y,8.)||SeoulGyo::region(end.X,end.Y,8.)))
+      cuts=FMath::Max(cuts,FMath::CeilToInt(length/.88));
      if(hillLane||(namsanActive&&key==FIntPoint(0,4)&&i==61))cuts=FMath::Max(cuts,FMath::CeilToInt(length/.91));
      if(namsanActive&&key==FIntPoint(-9,3)&&
         fan)cuts=FMath::Max(cuts,FMath::CeilToInt(length/.44));
@@ -1797,10 +1825,11 @@ struct FMetroScene{
          if(refuge)continue;
          SeoulDeckJoin::solid(interchange,sign,distance,from,to,[&](double partA,double partB){
           SeoulOpenings::remain(gapIndex,sign,partA,partB,[&](double u,double v){
+          if(gyoActive&&sign>0.&&!gyoOuterRail(key,i,j,u,v))return;
           if(barrierReview)recordRail(key,i,j,false,sign,u,v,pt(u,l,0.),pt(v,l,0.));
           b.face(Concrete,pt(v,l,-.05),pt(u,l,-.05),pt(u,l,.55),pt(v,l,.55));
           b.face(Concrete,pt(u,l,-.05),pt(v,l,-.05),pt(v,l,.55),pt(u,l,.55));
-          if(!interchange&&gapIndex<0){ribbon(Metal,l-.14,l+.14,.55,.015);return;}
+          if(!interchange&&gapIndex<0&&v==partB){ribbon(Metal,l-.14,l+.14,.55,.015);return;}
           b.face(Metal,pt(u,l-.14,.55),pt(v,l-.14,.55),pt(v,l+.14,.55),pt(u,l+.14,.55));
           // Keep a narrow edge line and an outside parapet on the
           // formerly unsupported one-lane slab. Never paint the join shut.
@@ -1847,6 +1876,10 @@ struct FMetroScene{
        if(pocket)post=a+delta*k+side*pocket->across(k*length,sign*(half+.37));
        if(inset)post=a+delta*k+fittedAxis(k)*fitSpan(*inset,k,half).across(sign*(half+.37),half);
        if(onSquare)post.X=squareX(a+delta*k,width+approach(post.Y)+.54);
+       if(gyoActive&&!deck&&key.X==-6&&(key.Y==5||key.Y==6)){
+        const P relative=underGyo(post);
+        if(relative.X>-19.&&relative.X<39.&&FMath::Abs(relative.Y)<10.9)continue;
+       }
        double z=terrain(post);
        if(deck)z=deckProfile(z,a,end,ha,hb,k,post);
        bool surveyedLamp=false;
@@ -1876,12 +1909,16 @@ struct FMetroScene{
         surveyedLamp=overlap!=0||sinnaeEnclosed(post);
        }
        if(!surveyedLamp&&(!deck||j%4==0)&&!(fan&&i==205)){
+       if(gyoActive&&deck&&key==FIntPoint(-6,5)&&(i==68||i==70))
+        gyoLamp(b,post,dir,-side*sign,z);
+       else{
        b.box(Metal,post,z,.146,.146,8.25);
        b.box(Slate,post,z,.28,.28,.81);
        b.box(Concrete,post,z+.66,.295,.295,.102);
        b.beam(Metal,post-side*sign*1.2,side,z+8.09,2.65,.13,.18);
        b.beam(Slate,post-side*sign*2.36,side,z+7.94,1.16,.43,.2);
        b.beam(Light,post-side*sign*2.36,side,z+7.885,1.04,.39,.072);
+       }
        if(samilActive&&deck&&z-terrain(post)>2.35){
         FIntPoint low=t.bin(post-P(2.,2.)),high=t.bin(post+P(2.,2.));
         for(int x=low.X;x<=high.X;x++)for(int y=low.Y;y<=high.Y;y++)
@@ -1913,6 +1950,7 @@ struct FMetroScene{
          }
          auto drawRail=[&](double partA,double partB){
           SeoulOpenings::remain(gapIndex,rail,partA,partB,[&](double u,double v){
+          if(gyoActive&&rail>0.&&!gyoOuterRail(key,i,j,u,v))return;
           if(v-u<.008)return;
           if(barrierReview)recordRail(key,i,j,true,rail,u,v,pos(at+dir*u,FMath::Lerp(ha,hb,u/length)),
                                                         pos(at+dir*v,FMath::Lerp(ha,hb,v/length)));
@@ -2025,6 +2063,7 @@ struct FMetroScene{
    herbs.Emplace(turn,pos(at,publicLevel(at)+.011)*100.,V(scale,scale,scale*.86));
    t.greenCells.Add(uint32(sy*1000+sx));
   }
+  if(gyoActive&&key==FIntPoint(-6,5))gyoStructure(b,herbs);
   if(namsanActive&&key==FIntPoint(-3,6))olympicPlanting(herbs);
   if(samilActive&&key==FIntPoint(1,1))greenOverpass(herbs);
   if(sliceExpired())co_await std::suspend_always{};
@@ -2065,6 +2104,13 @@ struct FMetroScene{
     if(verifyGrade&&FMath::Abs(soil-terrain(p))>.02)++gradeStats.corrected;
     auto scaleTree=pulseSize(p,species,size,false);
     double headingTree=(j*113)%360;
+    // A source pin at the Itaewon split falls outside the two correct
+    // branches but inside the original straight chord. The source stays
+    // at its original coordinate. Only the clearance decision changed.
+    if(verifyGrade&&namsanActive&&key==FIntPoint(0,4)&&j==1){
+     if(species!=0||(p-P(857.60,4234.10)).GetAbsMax()>.012)co_return false;
+     ++gradeStats.recovered;
+    }
     // Mirror the old building clearance test. Count a recovered tree
     // only when its original position was actually inside that obstacle.
     if(verifyGrade&&treeMargin>0.)for(const auto& site:formerBases)if(site.hit(p,.38)){
@@ -2274,6 +2320,7 @@ struct FMetroScene{
   if(decals&&!finishStripes(t,b,*decals,key,crossingGroups)){t.clear();co_return false;}
   railway(b,key,true);
   reportLoad(TEXT("paint"));
+  if(gyoReview)gyoPavement(b,key);
   t.mesh=b.finish(owner,true,material,true);
   reportLoad(TEXT("mesh"));
   transferLight(t,key,material);
@@ -2402,7 +2449,8 @@ struct FMetroScene{
    double aLift=FMath::Max(0.,za-terrain(a)),bLift=FMath::Max(0.,zb-terrain(b));
    return SeoulRoads::expressHeight(landZ,aLift,bLift,length*u,length);
   }
-  if(network.separatedDecks&&SeoulRoads::Terminal::rampFoot(xy(a),xy(b)))return FMath::Lerp(za,zb,u);
+  if((network.separatedDecks&&SeoulRoads::Terminal::rampFoot(xy(a),xy(b)))||
+     (gyoActive&&SeoulGyo::landing(a.X,a.Y,b.X,b.Y)))return FMath::Lerp(za,zb,u);
   const double rise=FMath::Lerp(za,zb,u)-landZ;
   if(rise<=0.)return landZ;
   if(run<.05)return landZ+rise;
@@ -2789,6 +2837,8 @@ struct FMetroScene{
  #include "MetroAddresses.inl"
  #include "MetroSeasonReview.inl"
  #include "MetroParks.inl"
+ #include "MetroSeoulBridge.inl"
+ #include "MetroGyoStructure.inl"
  #include "MetroCoffeeReview.inl"
  #include "MetroCrowdReview.inl"
  #include "MetroSkyReview.inl"
@@ -2822,6 +2872,7 @@ struct FMetroScene{
  #include "MetroVisitor.inl"
  #include "MetroPilotSpace.inl"
  #include "MetroBendReview.inl"
+ #include "MetroSpanReview.inl"
  #include "MetroResponse.inl"
  #include "MetroHall.inl"
  #include "MetroHallReview.inl"
@@ -2924,6 +2975,9 @@ void AMetroDriver::BeginPlay(){
  s.checking|=s.hallSurvey;
  s.parkFilm=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ParkFilm"));
  s.parkSurvey=IsRunningGame()&&!s.parkFilm&&FParse::Param(FCommandLine::Get(),TEXT("ParkSurvey"));
+ s.gyoReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("GyoReview"));
+ s.previousGyo=s.gyoReview&&FParse::Param(FCommandLine::Get(),TEXT("BaseBridge"));
+ s.checking|=s.gyoReview;
  s.parkReview=s.parkFilm||s.parkSurvey||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ParkReview")));
  s.coffeeFilm=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("CoffeeFilm"));
  s.coffeeReview=s.coffeeFilm||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("CoffeeReview")));
@@ -2967,7 +3021,8 @@ void AMetroDriver::BeginPlay(){
  }
  s.pilotSpace=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("PilotSpace"));
  s.bendReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("BendReview"));
- s.pilotAudit=s.bendReview||s.pilotSpace||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("PilotAudit")));
+ s.spanReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("SpanReview"));
+ s.pilotAudit=s.spanReview||s.bendReview||s.pilotSpace||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("PilotAudit")));
  s.checking|=s.pilotAudit;
  s.connectionReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ConnectionReview"));
  s.connectionViews=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ConnectionViews"));
@@ -3350,6 +3405,7 @@ void AMetroDriver::Tick(float dt){
  if(s.utilityFrame){s.utilityCapture();return;}
  if(s.crossingFrame>=0){s.crossingCapture();return;}
  if(s.pilotCommute){s.pilotTrip();return;}
+ if(s.spanReview){s.checkSpanPairs();return;}
  if(s.bendReview){s.checkBends();return;}
  if(s.pilotSpace){s.pilotClearances();return;}
  if(s.pilotAudit){s.pilotSweep();return;}
@@ -3374,6 +3430,7 @@ void AMetroDriver::Tick(float dt){
  if(s.crowdReview){s.crowdTest(dt);return;}
  if(s.coffeeReview){s.coffeeTest(dt);s.lightRoom();return;}
  if(s.hallSurvey&&!s.hallKeyboard){s.hallCheck(dt);return;}
+ if(s.gyoReview){s.gyoTest(dt);return;}
  if(s.parkReview){s.parkTest(dt);return;}
  if(s.linkReview){s.trialLinks();return;}
  if(s.cycleReview){s.bikeTest(dt);return;}

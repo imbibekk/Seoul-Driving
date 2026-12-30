@@ -366,7 +366,7 @@ void nokCell(Builder& b,P cellOrigin,P uv,V a,V c,V d,V e){
   const P p=cellOrigin+P(i,j);
   const double base=x>y?a.Z*(1.-x)+c.Z*(x-y)+d.Z*y:
                        a.Z*(1.-y)+e.Z*(y-x)+d.Z*x;
-  return pos(p,base+SeoulNamsan::bank(p.X,p.Y));
+  return pos(p,base+SeoulNamsan::bank(p.X,p.Y)+(gyoActive?SeoulGyo::lift(p.X,p.Y):0.));
  };
  for(int j=0;j<10;j++){
   V front=point(0,j),rear=point(0,j+1);

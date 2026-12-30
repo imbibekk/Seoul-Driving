@@ -402,7 +402,7 @@ Path trace(const Network& net,const std::vector<int>& edges,double begin,double 
     const auto q=points[k]-SeoulRoads::SeochoSplit::fork;
     const double x=forward.dot(q);
     if(x< -84.||x>extent(side)+16.)continue;
-    const double amount=smooth((x+84.)/44.)*smooth((extent(side)+16.-x)/16.);
+    const double amount=smooth((x+84.)/(84.+beginStation(side)))*smooth((extent(side)+16.-x)/16.);
     points[k]=points[k]+normal*((offset(x,side)-normal.dot(q))*amount);
    }
    j=endIndex+1;

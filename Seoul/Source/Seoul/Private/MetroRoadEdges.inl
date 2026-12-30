@@ -291,14 +291,16 @@ bool onRefuge(P p,double z,double& result)const{
  return best<1.e6;
 }
 
-// Only the two verified ground-level courtyards, plus the false solid
-// over the Jeungsan stair head. No rule based on the OSM layer alone.
+// Reviewed ground-level courtyards and the erroneous Jeungsan stair
+// enclosure. The large Gaebong area overlaps 201 and both roads under
+// its bridge. Tower 201 itself is a separate building (tile index 76).
 struct EstateBaseFit{int x,y,id,kind,n;double x0,y0,x1,y1;};
 static const EstateBaseFit* courtyardBase(FIntPoint key,int i){
  static constexpr EstateBaseFit records[]={
   {3,-3,619,3,22,3021.06,-3082.92,3252.64,-2863.65},
   {-12,8,26,0,22,-11595.69,8649.86,-11273.52,8791.44},
-  {-7,-1,1228,0,6,-6738.34,-144.19,-6727.51,-128.98}
+  {-7,-1,1228,0,6,-6738.34,-144.19,-6727.51,-128.98},
+  {-11,8,1450,3,16,-10915.61,8496.12,-10560.23,8808.09}
  };
  for(const auto& r:records)if(r.id==i&&key==FIntPoint(r.x,r.y))return &r;
  return nullptr;
@@ -428,8 +430,8 @@ bool checkCourtyards(){
   contacts+=seen;
   if(!seen)return false;
  }
- for(const FIntPoint& tile:{FIntPoint(-12,8),FIntPoint(3,-3),FIntPoint(-7,-1)}){
-  int index=tile.X==-12?26:tile.X==3?619:1228;
+ for(const FIntPoint& tile:{FIntPoint(-12,8),FIntPoint(3,-3),FIntPoint(-7,-1),FIntPoint(-11,8)}){
+  int index=tile.X==-12?26:tile.X==3?619:tile.X==-11?1450:1228;
   const auto* r=courtyardBase(tile,index);
   if(!r||!pilotStream(P((r->x0+r->x1)*.5,(r->y0+r->y1)*.5)))return false;
   const auto* t=tiles.Find(tile);
@@ -439,7 +441,7 @@ bool checkCourtyards(){
  car=oldCar;lastZ=prior;
  UE_LOG(LogTemp,Display,TEXT("COURT_CLEAR legs=%d steps=%d stops=%d grade=%d sites=%d seats=%d contacts=%d holds=%d"),
         legs,steps,blocked,stepJumps,walls,landings,contacts,other);
- return !blocked&&!stepJumps&&!other&&walls==3&&legs==16&&steps>6000&&landings==11&&contacts>80;
+ return !blocked&&!stepJumps&&!other&&walls==4&&legs==16&&steps>6000&&landings==11&&contacts>80;
 }
 
 // Diagnostic surface evidence. Keep data in the isolated review directory.

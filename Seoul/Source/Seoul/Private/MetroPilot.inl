@@ -24,7 +24,8 @@ bool pilotLoadRules(){
      if(!SeoulSeoripul::connect(network,pilotRules,levels))return false;
      seoripulActive=true;
      if(!FParse::Param(FCommandLine::Get(),TEXT("PriorNamsan"))){
-      if(!SeoulNamsan::connect(network,pilotRules,levels))return false;
+      if(!SeoulNamsan::connect(network,pilotRules,levels,!previousGyo))return false;
+      gyoActive=!previousGyo;
       namsanActive=true;
      }
     }

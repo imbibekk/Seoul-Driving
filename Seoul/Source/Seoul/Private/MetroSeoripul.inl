@@ -27,9 +27,10 @@ void seoriStreet(Tile& t,Builder& b,int sign,int limit)const{
  // Connect the original arm endpoints without filling the shared path
  // or moving the surveyed deck, footway, portal or retaining walls.
  const double length=extent(sign);
- const int pieces=FMath::CeilToInt((length+40.)/1.8);
+ const double approach=beginStation(sign);
+ const int pieces=FMath::CeilToInt((length-approach)/(sign<0?.86:1.8));
  for(int j=0;j<pieces;j++){
-  double a=-40.+(length+40.)*j/pieces,e=-40.+(length+40.)*(j+1)/pieces;
+  double a=approach+(length-approach)*j/pieces,e=approach+(length-approach)*(j+1)/pieces;
   const P from=planar(centre(a,sign)),to=planar(centre(e,sign));
   const double w=radius(a,sign),v=radius(e,sign);
   if(sign>0)t.roads.Add({from,to,(v+w)*.5,terrain(from),terrain(to),false,false,true,1,limit});
@@ -42,10 +43,27 @@ void seoriStreet(Tile& t,Builder& b,int sign,int limit)const{
    b.face(slot,at(a,l,z),at(e,d,z),at(e,f,z),at(a,r,z),P(a*.29,0.),P(e*.29,1.),false,true);
   };
   paint(Road,-w,w,-v,v,0.);
-  if(a> -29.)paint(Gold,w-.21,w-.092,v-.21,v-.092,.012);
+  if(sign<0&&a>=-37.&&e<=45.){
+   // The tree verge separates the red approach from the frontage
+   // access. Keep the existing tree pits and their measured spacing.
+   auto planter=[&](double s,double d,double dz){
+    P q=planar(SeoulRoads::SeochoSplit::fork+axis()*s-n*d);
+    return pos(q,terrain(q)+.139+dz);
+   };
+   const double farA=-offset(a,sign)-w-.11,farB=-offset(e,sign)-v-.11;
+   double edgeA=FMath::Min(13.24,farA-.12),edgeB=FMath::Min(13.24,farB-.12);
+   b.ink(0x6b614a);
+   b.face(Heritage,planter(a,edgeA,.014),planter(e,edgeB,.014),planter(e,farB,.014),planter(a,farA,.014),P(a*.24,0.),P(e*.24,1.),false,true);
+   for(int rim=0;rim<2;++rim){
+    double s=rim?farA:edgeA,t1=rim?farB:edgeB;
+    railBeam(b,Concrete,planter(a,s,.048),planter(e,t1,.048),.15,.146);
+   }
+   b.color=saved;
+  }
+  if(a> (sign<0?-39.:-29.))paint(Gold,w-.21,w-.092,v-.21,v-.092,.012);
   if(a> -19.)paint(Paint,-w+.092,-w+.21,-v+.092,-v+.21,.014);
   // Zinc rails along the upper lip, leaving the painted taper open.
-  if(a>=0.&&e<length-4.){
+  if(a>=(sign<0?-38.:0.)&&e<length-4.){
    b.ink(0x989fa0);
    for(double rise:{.39,.68})railBeam(b,MetalTint,at(a,-w+.015,rise),at(e,-v+.015,rise),.093,.11);
    if(j%2==0){V p=at(a,-w+.015,0.);b.box(Metal,P(p.X,p.Y),p.Z-.07,.088,.088,.88);}

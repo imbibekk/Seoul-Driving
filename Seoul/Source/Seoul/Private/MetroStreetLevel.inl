@@ -184,7 +184,10 @@ bool auditStreetLevel(){
    treeOrigins,sampledTrunks.Num()/10,gradeStats.recovered,gradeStats.obstructed,gradeStats.pruned);
   const int inputs=treeOrigins+gradeStats.recovered;
   if(treeApplied!=treeChecks||sampledTrunks.Num()!=10*inputs||inputs-treeHeld-gradeStats.obstructed!=gradeStats.trees||
-     sampledPlacement.Num()!=11*gradeStats.trees)return false;
+     sampledPlacement.Num()!=11*gradeStats.trees){
+   UE_LOG(LogTemp,Error,TEXT("AVENUE_MISMATCH rules=%d/%d sources=%d/%d held=%d visible=%d placed=%d"),treeApplied,treeChecks,sampledTrunks.Num()/10,inputs,treeHeld,gradeStats.trees,sampledPlacement.Num()/11);
+   saveGradeSamples();return false;
+  }
   UE_LOG(LogTemp,Display,TEXT("AVENUE_OK rules=%d omitted=%d visible=%d"),treeApplied,treeHeld,gradeStats.trees);
  }
  if(!saveGradeSamples()||towns!=25||entrySeen!=25||!gradeStats.pits||!gradeStats.lowered||!gradeStats.dated||!gradeStats.trees)return false;

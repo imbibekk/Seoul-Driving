@@ -1,0 +1,3 @@
+district,location,view_month,reference,observation,game_use
+Guro-gu,개봉로 하부,2026-08,"https://map.kakao.com/link/roadview/37.4954607,126.8563134",Open road and parking under steel girders with visible supports. Separate apartment entrances on the north side.,Reject the parcel-wide solid overlapping both levels. Preserve the mapped crossing and structures.
+Guro-gu,개봉동 주상복합 앞,2026-08,"https://map.kakao.com/link/roadview/37.4953529,126.8569821",Daylight between individual buildings. Active shopfronts and a two-way road.,Check against the distinct 201 building at tile -11_8 index 76. The encompassing outline is not a single building.

@@ -151,7 +151,10 @@ bool loadLevels(){
  return true;
 }
 RoadLevels::Hit layerAt(P p,double h,double slack=.42,double tolerance=1.08)const{
- return levels.find({p.X,p.Y},h-.137,slack,tolerance);
+ auto layer=levels.find({p.X,p.Y},h-.137,slack,tolerance);
+ if(gyoActive&&layer.road&&SeoulGyo::merge(layer.road->way,p.X,p.Y))
+  layer.level=terrain(p);
+ return layer;
 }
 static P planar(SeoulRoads::XY p){return P(p.x,p.y);}
 void cutGround(const RoadLevels::Tile& part,Tile& tile,Builder& b){
@@ -161,7 +164,22 @@ void cutGround(const RoadLevels::Tile& part,Tile& tile,Builder& b){
   };
   auto& vertices=b.parts[GroundField].ProcVertexBuffer;
   int firstVertex=vertices.Num();
-  b.tri(GroundField,nodeAt(0),nodeAt(3),nodeAt(6));
+  const V v0=nodeAt(0),v1=nodeAt(3),v2=nodeAt(6);
+  if(gyoActive&&SeoulGyo::region(v0.X,v0.Y,16.)){
+   // The stored terrain cut clips around the ramp. A single triangle
+   // can have its tip on the upper bank and span three expressway lanes.
+   // Follow the same metre spacing as nokCell while preserving that cut.
+   const auto lift=[&](int i,int j){
+    V v=v0+(v1-v0)*(.1*i)+(v2-v0)*(.1*j);
+    v.Z+=SeoulGyo::lift(v.X,v.Y);
+    return v;
+   };
+   for(int i=0;i<10;++i)for(int j=0;j<10-i;++j){
+    const V right=lift(i+1,j),bottom=lift(i,j+1);
+    b.tri(GroundField,lift(i,j),right,bottom);
+    if(i+j<9)b.tri(GroundField,right,lift(i+1,j+1),bottom);
+   }
+  }else b.tri(GroundField,v0,v1,v2);
   for(int k=firstVertex;k<vertices.Num();k++){
    V w=vertices[k].Position*.01+b.base;
    vertices[k].UV0=(P(w.X,w.Y)-tile.origin+P(12,12))/1024.;
@@ -174,6 +192,10 @@ void cutGround(const RoadLevels::Tile& part,Tile& tile,Builder& b){
   if(samilActive&&((p-plazaEdge()-18.*plazaAxis()).Size()<45.||(p-P(234.97,2219.43)).Size()<29.)){
    a[6]=samilGrade(p,a[6]);a[7]=samilGrade(q,a[7]);
   }
+  if(gyoActive){
+   a[6]+=SeoulGyo::lift(p.X,p.Y);a[7]+=SeoulGyo::lift(q.X,q.Y);
+  }
+  if(gyoActive&&gyoShoulder((p+q)*.5))continue;
   double len=(q-p).Size(),z=a[4]+.137,h=a[5]+.137;
   double up=FMath::Max(z+.11,double(a[6])+.12),end=FMath::Max(h+.11,double(a[7])+.12);
   double foot=FMath::Min(z-.28,double(a[6])-.28),toe=FMath::Min(h-.28,double(a[7])-.28);
@@ -233,6 +255,20 @@ void gradedSpan(Builder& b,Tile& t,const RoadLevels::Strip& r,int k,const Bytes&
  // pavement edges. Continue the surface here, with no parapet across it.
  bool apron=r.apron(k);
  t.roads.Add({p,q,r.localLane()?half*(n.Size()+m.Size())*.5:half,a.z,v.z,r.kind==Viaduct&&!apron,false,r.one,r.lanes,r.limit,0.,apron?0:r.kind+1});
+ // The last portion of the feeder shares the existing 5-lane
+ // pavement. Close its outer shoulder, without laying a raised
+ // second ribbon down the middle of the expressway.
+ if(gyoActive&&SeoulGyo::merge(r.way,p.X,p.Y)){
+  if(underGyo(p).Y>3.7){
+   auto apronPoint=[&](P root,P normal,double offset){
+    P at=root+normal*offset;
+    return pos(at,terrain(at)+.083);
+   };
+   b.face(Boulevard,apronPoint(p,n,-2.5),apronPoint(q,m,-2.5),apronPoint(q,m,2.49),apronPoint(p,n,2.49),
+          P(a.s*.44,0.),P(v.s*.44,2.2));
+  }
+  return;
+ }
  if(namsanActive&&SeoulNamsan::part(r.way)){
   thirdStrip(b,t,r,k);return;
  }
@@ -434,6 +470,7 @@ bool plazaSideRoad(FIntPoint key,int index)const{
                           (key==FIntPoint(0,-1)&&(index==307||index==308)));
 }
 bool roadClear(P p,double radius,double h,bool deck)const{
+ if(gyoActive&&gyoBarrier(p,radius,h))return false;
  if((samilActive&&nearScreen(p,radius))||samilObstacle(p,radius,h)||(deck&&samilActive&&elevatedLamp(p,radius,h)))return false;
  double upperZ=0.;
  if(car.walking&&deck&&upperWalk(p,h,0.,upperZ))return upperWalk(p,h,radius,upperZ)&&tiles.Contains(cell(p));

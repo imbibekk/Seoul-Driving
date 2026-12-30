@@ -1,0 +1,4 @@
+district,location,view_month,reference,observation,game_use
+Seocho-gu,서초대로,2026-06,"https://map.kakao.com/link/roadview/37.4886874,126.9963248",Frontage access and through road separated by trees and a low curb rail.,Keep source trees and place the surface lane to the outside of the tree line. Width and taper are estimates.
+Seocho-gu,서초대로 북측,2026-06,"https://map.kakao.com/link/roadview/37.4887413,126.9964835",Raised tree strip beside a separate paved access with shop entrances.,Keep original pins 376 through 388 on tile 1_9 in place. Align the service opening with the gap in the row.
+Yongsan-gu,녹사평대로 이태원로 접근로,2026-09,"https://map.kakao.com/link/roadview/37.5359646,126.9867202",Roadside tree line on the Noksapyeong-daero approach to Itaewon-ro.,Retain tile 0_4 pin 1 where it clears the corrected fork. No inferred tree locations.
