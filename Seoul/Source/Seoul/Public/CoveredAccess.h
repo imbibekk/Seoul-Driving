@@ -22,7 +22,35 @@ inline const Parcel* parcel(int x,int y,int id){
 inline bool fits(const Parcel& record,int count,XY lo,XY hi){
  return record.vertices==count&&(lo-record.lo).length()<.026&&(hi-record.hi).length()<.026;
 }
+// Two short parking aisles over the through lane, not part of it.
+// Apply their doors to the retail podium only. No route is promoted
+// to the public driving graph by the building cut.
+struct Aisle {
+ XY start,end;
+ int first,last;
+ bool contains(XY p,double radius)const{
+  const XY d=end-start;
+  const double t=std::clamp((p-start).dot(d)/d.size2(),0.,1.);
+  return radius>=0.&&radius<Edge&&(p-start-d*t).size2()<=std::pow(Edge-radius,2);
+ }
+};
+inline constexpr Aisle aisles[]={
+ {{3968.25,362.26},{3969.87,386.02},457026,457030},
+ {{3881.48,385.13},{3883.99,367.46},455836,457032}
+};
+inline bool upperBay(XY p,double radius){
+ for(const auto& bay:aisles)if(bay.contains(p,radius))return true;
+ return false;
+}
 inline bool bind(const Network& roads){
+ for(const auto& bay:aisles){
+  if(bay.last>=int(roads.links.size()))return false;
+  const auto& a=roads.links[bay.first];const auto& e=roads.links[bay.last];
+  if(a.way!=(bay.first==457026?909257146ULL:909257147ULL)||a.way!=e.way||
+     a.lanes!=1||e.lanes!=1||!(a.flags&2)||!(e.flags&2)||
+     (bay.start-roads.nodes[a.a].p).length()>.015||
+     (bay.end-roads.nodes[e.b].p).length()>.015)return false;
+ }
  for(size_t k=0;k<std::size(links);++k){
   int id=links[k];
   if(id<0||id>=int(roads.links.size()))return false;
@@ -49,7 +77,7 @@ inline bool inside(XY p,double radius){
 // Intersect a facade with the swept road width. The end discs close
 // the wedge between adjacent spans on the inside and outside of a bend.
 using Cut=std::pair<double,double>;
-inline std::vector<Cut> openings(XY a,XY b){
+inline std::vector<Cut> openings(XY a,XY b,bool parking=false){
  constexpr double radius=Edge+.035;
  std::vector<Cut> parts;
  auto ab=b-a;
@@ -58,8 +86,9 @@ inline std::vector<Cut> openings(XY a,XY b){
   if(hi>lo+1.e-8)parts.emplace_back(lo,hi);
  };
  if(ab.size2()<1.e-8)return {};
- for(size_t j=0;j<std::size(centre);++j){
-  auto p=a-centre[j];
+ auto path=[&](const auto& contour){
+ for(size_t j=0;j<std::size(contour);++j){
+  auto p=a-contour[j];
   double foot=-ab.dot(p)/ab.size2();
   double r=radius*radius-(p+ab*foot).size2();
   if(r>0.){
@@ -67,7 +96,7 @@ inline std::vector<Cut> openings(XY a,XY b){
    add(foot-ds,foot+ds);
   }
   if(!j)continue;
-  auto v=centre[j-1]-centre[j],axis=v.unit();
+  auto v=contour[j-1]-contour[j],axis=v.unit();
   double lo=0.,hi=1.;
   auto clip=[&](double x,double slope,double mn,double mx){
    if(std::abs(slope)<1.e-9)return x>=mn&&x<=mx;
@@ -77,6 +106,12 @@ inline std::vector<Cut> openings(XY a,XY b){
   };
   if(clip(axis.dot(p),axis.dot(ab),0.,v.length())&&
      clip(axis.det(p),axis.det(ab),-radius,radius))add(lo,hi);
+ }
+ };
+ path(centre);
+ if(parking)for(const auto& bay:aisles){
+  const XY approach[]={bay.start,bay.end};
+  path(approach);
  }
  std::sort(parts.begin(),parts.end());
  std::vector<Cut> result;
@@ -90,11 +125,11 @@ inline std::vector<Cut> openings(XY a,XY b){
 // parcel wall. Intersect the entire 1.1 m extrusion, not just the anchor.
 // A projected bay is thinner than the swept diameter, so if a road
 // touches the inside, one of these four sides must also be touched.
-inline bool frontage(XY p,XY axis,double width){
+inline bool frontage(XY p,XY axis,double width,bool parking=false){
  auto front=XY{axis.y,-axis.x}*1.10;
  auto l=p-axis*(width*.5+.045),r=p+axis*(width*.5+.045);
- return !openings(l,r).empty()||!openings(l+front,r+front).empty()||
-        !openings(l,l+front).empty()||!openings(r,r+front).empty();
+ return !openings(l,r,parking).empty()||!openings(l+front,r+front,parking).empty()||
+        !openings(l,l+front,parking).empty()||!openings(r,r+front,parking).empty();
 }
 } // namespace SeoulRoads::Venezia
 

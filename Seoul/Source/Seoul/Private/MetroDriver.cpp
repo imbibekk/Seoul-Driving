@@ -244,7 +244,7 @@ struct Segment{P a,b;double w,za,zb;bool bridge,foot,one;int count=1,posted=0;do
 #include "StreetSurvey.inl"
 struct Block{
  SeoulPlaces::Model place=SeoulPlaces::Generic;
- int cover=0;uint8 highestSign=0;bool hip=false,overStreet=false,onRailDeck=false,coveredAccess=false,underGarage=false;
+ int cover=0;uint8 highestSign=0;bool hip=false,overStreet=false,onRailDeck=false,coveredAccess=false,parkingPodium=false,underGarage=false;
  bool mappedDoor=false;int districtModel=-1;uint8 yearStamp=0,structure=3;
  const CoffeeSite* coffee=nullptr;
  bool skyPad=false,plantFitted=false,civicCap=false;
@@ -256,6 +256,7 @@ struct Block{
   if(underGarage&&upper)return false;
   if(p.X<lo.X-r||p.Y<lo.Y-r||p.X>hi.X+r||p.Y>hi.Y+r)return false;
   if(coveredAccess&&SeoulRoads::Venezia::inside({p.X,p.Y},r))return false;
+  if(upper&&parkingPodium&&SeoulRoads::Venezia::upperBay({p.X,p.Y},r))return false;
   int start=0;bool in=false;
   for(int end:ends){
    for(int j=start,k=end-1;j<end;k=j++){
@@ -682,6 +683,8 @@ struct FMetroScene{
     if(!SeoulRoads::Venezia::fits(*lot,np,{block.lo.X,block.lo.Y},{block.hi.X,block.hi.Y})||
        block.ends.Num()!=1||h<12.)co_return false;
     block.coveredAccess=true;
+    block.parkingPodium=namsanActive&&key==FIntPoint(3,0)&&i==95;
+    if(block.parkingPodium)parkingAisles(b);
    }
    // The GIS ring covers both lanes for 77 m at the west end of the
    // Eunpyeong tunnel. CanopySites contains its roof at the graded road
@@ -779,6 +782,15 @@ struct FMetroScene{
      for(int n=0;n<estate->count;n++)selectedHome.codes[selectedHome.numbers+n]=estate->glyphs[n];
      addedNames++;
     }
+   }
+   if(namsanActive&&cropSite(key,i)){
+    if(garage||openStreet||portalRoof||venue||hall||residence||kind!=0||np!=4||nr!=1||fitted||
+       block.districtModel>=0||block.coveredAccess||FMath::Abs(h-3.2)>.021){
+     UE_LOG(LogTemp,Error,TEXT("CROP_SOURCE_CHANGED id=%d height=%.3f kind=%d"),i,h,kind);co_return false;
+    }
+    for(int j=0;j<ni;j++)if(!block.poly.IsValidIndex(file.i()))co_return false;
+    if(!cropHouses(b,block,i))co_return false;
+    t.blocks.Add(MoveTemp(block));continue;
    }
    if(openBase){
     // All index-based metadata, including the apartment register, was
@@ -2839,6 +2851,7 @@ struct FMetroScene{
  #include "MetroParks.inl"
  #include "MetroSeoulBridge.inl"
  #include "MetroGyoStructure.inl"
+ #include "MetroCrops.inl"
  #include "MetroCoffeeReview.inl"
  #include "MetroCrowdReview.inl"
  #include "MetroSkyReview.inl"

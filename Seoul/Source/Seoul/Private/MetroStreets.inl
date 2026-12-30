@@ -38,7 +38,7 @@
    // frontage or ground-level lintel on the road below it.
    if(t.blocks[block].place!=SeoulPlaces::Generic||t.blocks[block].overStreet||t.blocks[block].underGarage||t.blocks[block].onRailDeck)continue;
    if(t.blocks[block].coveredAccess&&s.level==1&&
-      SeoulRoads::Venezia::frontage({s.p.X,s.p.Y},{s.axis.X,s.axis.Y},s.width))continue;
+      SeoulRoads::Venezia::frontage({s.p.X,s.p.Y},{s.axis.X,s.axis.Y},s.width,namsanActive))continue;
    auto* room=t.blocks[block].coffee;
    if(room&&room->sign==i){
     if(s.level!=1||s.type!=1||(room->origin()-s.p).Size()>.012)return false;

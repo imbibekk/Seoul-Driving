@@ -1,7 +1,45 @@
+// Parking portals of the retail podium. The active way below receives
+// no access to these short, unmapped-interior parking destinations.
+// Model the lintels and louvres only as far as the recorded aisle end.
+void parkingAisles(Builder& b)const{
+ const auto saved=b.color;
+ for(const auto& aisle:SeoulRoads::Venezia::aisles){
+  const bool eastBay=aisle.first==457026;
+  const P inner=pt(eastBay?aisle.start:aisle.end);
+  const P out=pt(eastBay?aisle.end:aisle.start);
+  const P axis=(out-inner).GetSafeNormal(),side(-axis.Y,axis.X);
+  const double threshold=eastBay?12.47:.36;
+  const double h=eastBay?-18.16:-18.77;
+  const P mouth=inner+axis*threshold;
+  b.ink(0xd6cebd);b.beam(Heritage,mouth,side,h+3.42,4.77,.45,.36);
+  b.ink(0x44565a);b.beam(MetalTint,mouth+axis*.22,side,h+3.434,4.22,.088,.303);
+  for(double s:{-1.,1.}){
+   const P corner=mouth+side*(2.256*s);
+   b.ink(0xbdb9ad);b.beam(Heritage,corner,side,h-.32,.215,.55,3.89);
+   for(int k=0;k<4;++k){
+    b.beam(k%2?Gold:Slate,corner+axis*.3,side,h+.24*k,.212,.082,.245);
+   }
+   b.ink(0x516264);
+   for(int k=0;k<7;k++)b.beam(MetalTint,corner+side*s*.96+axis*.285,side,h+1.1+k*.18,1.72,.093,.145);
+   if(!eastBay)continue;
+   P wallCentre=(mouth+inner)*.5+side*(s*2.157);
+   b.ink(0xc2beb4);b.beam(Heritage,wallCentre,axis,h-1.33,threshold,.129,4.82);
+   b.ink(0x477e72);b.beam(Heritage,wallCentre-side*(s*.074),axis,h+1.035,threshold,.032,.319);
+  }
+  if(!eastBay)continue;
+  b.ink(0x86877f);b.beam(Heritage,(inner+mouth)*.5,axis,h+3.46,threshold,4.34,.186);
+  for(int k=0;k<4;k++){
+   P rail=inner+axis*(1.5+3.02*k);
+   b.beam(Metal,rail,side,h+3.32,4.19,.212,.14);
+   b.beam(Light,rail+axis*.29,side,h+3.327,1.422,.118,.06);
+  }
+ }
+ b.color=saved;
+}
 // Open only wall intervals intersecting the two mapped covered ways. The
 // rest of each tower and the mall stay on their surveyed footprint.
 bool accessWall(Builder& b,const Block& site,P a,P d,double az,double dz){
- auto cuts=SeoulRoads::Venezia::openings({a.X,a.Y},{d.X,d.Y});
+ auto cuts=SeoulRoads::Venezia::openings({a.X,a.Y},{d.X,d.Y},site.parkingPodium);
  if(cuts.empty())return false;
  double width=(d-a).Size(),sill=-1.e8;
  for(auto cut:cuts){
@@ -14,6 +52,14 @@ bool accessWall(Builder& b,const Block& site,P a,P d,double az,double dz){
     auto u=network.nodes[link.a].p,v=network.nodes[link.b].p;
     auto s=FMath::Clamp((xy(p)-u).dot(v-u)/(v-u).size2(),0.,1.);
     if((xy(p)-u-(v-u)*s).size2()<5.1)road=FMath::Max(road,network.zAt(id,s*link.len));
+   }
+   if(site.parkingPodium&&SeoulRoads::Venezia::upperBay(xy(p),0.)){
+    for(int id:{457026,457028,457030,455836,457032}){
+     const auto& segment=network.links[id];
+     const auto start=network.nodes[segment.a].p,axis=network.dir(id);
+     const double s=FMath::Clamp((xy(p)-start).dot(axis),0.,double(segment.len));
+     if((xy(p)-start-axis*s).size2()<5.5)road=FMath::Max(road,network.zAt(id,s));
+    }
    }
    sill=FMath::Max(sill,road+.137+SeoulRoads::Venezia::Ceiling+.17);
   }

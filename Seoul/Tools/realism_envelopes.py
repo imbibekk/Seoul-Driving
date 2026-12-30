@@ -15,7 +15,7 @@ from connection_build import DB, raw
 from pilot_samil import meshes
 
 
-def footprints(tile):
+def footprints(tile, *, all_sizes=False):
     data = raw(DB / (tile + '.bin'))
     n = 50816
     count, = struct.unpack_from('<i', data, n)
@@ -27,7 +27,7 @@ def footprints(tile):
         n += 4*rings + 8*points + 4*indices
         ends = np.frombuffer(data, '<i4', rings, start)
         coords = np.frombuffer(data, '<f4', 2*points, start+4*rings).reshape(-1, 2)
-        if height < 15 and np.ptp(coords, axis=0).prod() < 2200:
+        if not all_sizes and height < 15 and np.ptp(coords, axis=0).prod() < 2200:
             continue
         shape = g.Polygon(coords[:ends[0]], [coords[a:b] for a,b in zip(ends, ends[1:])])
         if not shape.is_valid:

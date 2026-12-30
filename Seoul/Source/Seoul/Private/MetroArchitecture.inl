@@ -15,7 +15,7 @@
    if(dist>151.*151.)continue;
    if(block.coffee&&block.coffee->edge==i)continue;
    if(block.painted(i)&&block.top-block.datum>21&&w<=21.4)continue;
-   if(block.coveredAccess&&SeoulRoads::Venezia::frontage({mid.X,mid.Y},{u.X,u.Y},w))continue;
+   if(block.coveredAccess&&SeoulRoads::Venezia::frontage({mid.X,mid.Y},{u.X,u.Y},w,block.parkingPodium))continue;
    gallery(b,block,a,d,eye);mouldings(b,block,a,d,eye);b.color=FColor::White;
    double z=publicLevel(mid),h=block.top-z;
    if(h<2.65)continue;

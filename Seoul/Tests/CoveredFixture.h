@@ -6,6 +6,20 @@
 static void accessTests(SeoulRoads::Network& net,const RoadLevels::Map& world){
  namespace V=SeoulRoads::Venezia;
  LANE_CHECK(V::bind(net));
+ // Upper parking access is local to the podium. The lower through
+ // lane has its own clearance envelope, even where the two coincide.
+ for(const auto& bay:V::aisles){
+  const auto dir=(bay.end-bay.start).unit();const SeoulRoads::XY right{-dir.y,dir.x};
+  for(double s=0;s<=(bay.end-bay.start).length();s+=.05){
+   const auto point=bay.start+dir*s;
+   LANE_CHECK(V::upperBay(point,.92)&&V::upperBay(point+right*1.1,.91));
+   LANE_CHECK(!V::upperBay(point+right*1.49,.91));
+   LANE_CHECK(!V::openings(point-right*3.,point+right*3.,true).empty());
+  }
+ }
+ LANE_CHECK(!V::upperBay({3909.46,367.88},.91));
+ LANE_CHECK(!V::inside({3969.06,374.2},.91));
+ LANE_CHECK(V::frontage({3969.06,374.2},{1.,0.},4.4,true));
  for(int k:V::links){
   auto& e=net.links[k];
   auto before=e;
