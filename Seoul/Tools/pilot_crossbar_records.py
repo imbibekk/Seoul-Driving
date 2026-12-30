@@ -21,7 +21,20 @@ REVIEWED = {
     242311: ('06-0000004026', '2', 'city pin', 393461234, 1469, (242311,)),
     436995: ('06-0000020737', '1', 'A004_A', 379537218, 132, (436995,436997,436999,439042)),
     438003: ('06-0000015150', '2', 'district pin', 635356834, 132, (438003,438005)),
+    # Jamwon-ro at Sinbanpo-ro 33-gil. The district record, city polygon
+    # and June 2026 street view corroborate this oblique crossing. The
+    # foot crossing itself is unsignalized. Keep the vehicle signal.
+    426544: ('06-0000006760', '1', 'A004_A', 418110858, 3543, (426544,)),
 }
+
+
+def registration(edge):
+    return 'district' if edge == 426544 else 'both'
+
+
+def reviewed_skew(edge):
+    # Apply the wider angle only to the corroborated side street.
+    return .38 if edge == 426544 else .25
 
 
 def corroborated(item, source):
@@ -47,7 +60,7 @@ def encode(doc):
         d=row['setback_m']
         if (not last<i<n or not 0<=j<n or not 0<=record<40281 or record in used or
             not 0<row['osm_way']<2**63 or not 0<=row['node'] or not 0<=row['signal'] or
-            not 0<=row['crossing_edge']<n or not 0.<=row['skew']<=(.2501 if row.get('method')=='reviewed arm' else .2251) or
+            not 0<=row['crossing_edge']<n or not 0.<=row['skew']<=(reviewed_skew(i)+.0001 if row.get('method')=='reviewed arm' else .2251) or
             not 7.<=row['baseline_m']<=13. or not row['baseline_m']+2.5<=d<=42. or
             not 0.<row['crossing_m']<row['near_m'] or
             not abs(d-row['near_m']-3.)<=.0011 or
@@ -89,7 +102,7 @@ def verify(data,inputs=None,*,metro=None,context=None):
         if item is None:continue
         if (not corroborated(item,source) or
             item['source']!=source['source'] or item['register']!=source['register'] or
-            source['match']!='both'):
+            source['match']!=registration(item['edge'])):
             raise ValueError('Changed pedestrian crossing')
     if keys:raise ValueError('Unmatched pedestrian crossing')
     return found

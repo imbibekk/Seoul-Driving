@@ -1009,9 +1009,22 @@ inline bool leaveGap(const Intent& priority,const Intent& joining,double& hold){
   auto coming=joining.shape;
   coming.p=joining.future[j];coming.u=joining.axis[j];
   if(!canPass(coming,priority,.48)){
-   double space=std::max(0.,(j-1)*Intent::step-1.3);
-   if(space+.15<joining.speed*joining.speed/6.5)return false;
-   hold=space;
+   // A reservation is renewed several times per second. Quantising the
+   // remaining distance to 1.6 m let it jump from 1.9 m to 0.3 m in
+   // one frame. The braking test then withdrew the invitation entirely.
+   // Refine the collision interval before computing a stop line. Judge
+   // stopping distance at the actual protected envelope, so a following
+   // driver can keep braking as the comfort buffer runs out.
+   double before=0.,after=1.;
+   for(int k=0;k<5;++k){
+    const double t=(before+after)*.5;
+    coming.p=joining.future[j-1]*(1.-t)+joining.future[j]*t;
+    coming.u=(joining.axis[j-1]*(1.-t)+joining.axis[j]*t).unit();
+    if(canPass(coming,priority,.52))before=t;else after=t;
+   }
+   const double safe=(j-1+before)*Intent::step;
+   if(safe+.15<joining.speed*joining.speed/6.5)return false;
+   hold=std::max(0.,safe-2.24);
    return true;
   }
  }

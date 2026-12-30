@@ -1,0 +1,4 @@
+district,location,view_month,reference,observation,game_use
+Seocho-gu,신반포로33길,2026-06,"https://map.kakao.com/link/roadview/37.5141365,127.0077950",One lane each way. The crossing and stop line are upstream of the corner. The side arm has a turn restriction sign.,A004_A 06-0000006760 anchors the near edge. Estimated vehicle hold on inbound way 418110858. No pedestrian signal assignment.
+Seocho-gu,잠원로 교차로,2026-06,"https://map.kakao.com/link/roadview/37.5142174,127.0077270",The crossing follows the oblique curb on Jamwon-ro. A separate bicycle lane runs parallel to the avenue.,Keep the original crossing orientation and motor vehicle lanes.
+Seocho-gu,신반포로33길 북측,2026-06,"https://map.kakao.com/link/roadview/37.5139120,127.0079651",Narrow residential street with a yellow centre line and one lane in either direction.,Keep the recorded width and fix the stop instead of widening the approach.

@@ -122,7 +122,7 @@ def reviewed_arms(nodes,edges,excluded):
     along the final 24 m of Arirang-ro 18-gil misses the bend just before it.
     Do not introduce new traffic lights or change any pedestrian phases.
     """
-    from pilot_crossbar_records import REVIEWED
+    from pilot_crossbar_records import REVIEWED, registration, reviewed_skew
     pts=nodes['p'].astype(float)
     book={r['register']:(i,r) for i,r in enumerate(rows(CROSSINGS))}
     output=[]
@@ -142,7 +142,7 @@ def reviewed_arms(nodes,edges,excluded):
             span=float(main['width'])*.5
         target=int(main['b'])
         w=float(main['width'])
-        if (nodes[target]['signal']!=group or r['match']!='both' or r['source']!=family
+        if (nodes[target]['signal']!=group or r['match']!=registration(k) or r['source']!=family
                 or r['signal']!=signal or abs(np.linalg.norm(across)-1.)>.005 or
                 abs(w-span*2)>.4 or not 2.7<=float(r['width'])<=7.):
             raise ValueError(f'Changed crosswalk or traffic light on {code}')
@@ -176,7 +176,7 @@ def reviewed_arms(nodes,edges,excluded):
                     continue
                 cover=lane.intersection(band)
                 if (centre.geom_type!='Point' or cover.geom_type!='LineString' or
-                        skew>.25 or cover.length<float(r['width'])*.48):
+                        skew>reviewed_skew(k) or cover.length<float(r['width'])*.48):
                     raise ValueError(f'Unconfirmed crossing on {code}')
                 near=pos+lane.project(g.Point(cover.coords[-1]))
                 if near>=pos+length-.05:

@@ -67,6 +67,30 @@ int main(){
   LANE_CHECK(checked);
  }
  LANE_CHECK(net.loadCrossbars(walks.data(),walks.size())&&offsets==net.controlledApproaches);
+ // Jamwon-ro. Stop the incoming car before the oblique A004_A
+ // crossing, leaving room for the opposite right turn. Only the
+ // side street uses the estimate. The main road keeps its own stripe.
+ {
+  const auto& line=net.stopBars.at(426544);
+  LANE_CHECK(net.links[426544].way==418110858ULL&&line.upstream==426544);
+  LANE_CHECK(line.mark==Network::firstCrossbar-25632&&std::abs(line.setback-19.686)<.002);
+  LANE_CHECK(net.stopBars.at(426471).mark==161111&&!net.stopBars.count(426474));
+  const auto approach=net.trace({426544,426473},0.,24.);
+  LANE_CHECK(!approach.stops.empty());
+  const auto& wait=approach.stops.front();
+  LANE_CHECK(wait.group==3543&&wait.mark==line.mark);
+  const double metres=net.links[426544].len-wait.s;
+  LANE_CHECK(std::abs(metres-line.setback)<.02&&metres-16.686>=2.99);
+  const auto at=approach.at(wait.s);
+  LANE_CHECK((at.p-XY{2711.807,6653.368}).length()<.03);
+  const auto turn=net.trace({426471,426474},0.,45.);
+  SeoulFlow::Body parked{approach.at(wait.s-MotorStop).p,net.dir(426544)};
+  for(double d=0.;d<=turn.length();d+=.10){
+   const auto pt=turn.at(d);
+   SeoulFlow::Body passing{pt.p,turn.heading(d),2.365,1.02};
+   LANE_CHECK(parked.gap(passing)>.3);
+  }
+ }
  // A short segment splits the stop location and the junction.
  {
   XY site{-4471.71,-209.05},normal=XY{-.82,.58}.unit();
@@ -696,6 +720,19 @@ int main(){
  otherIn.set({{-12.,0.},{1.,0.}},0.,2.,&west,0.);
  firstIn.set({{0.,-5.},{0.,1.}},0.,0.,&south,0.);
  LANE_CHECK(SeoulFlow::leaveGap(firstIn,otherIn,gap)&&gap>=1.);
+ // The invited driver should see a single stable stop position as
+ // telemetry updates, even as the occupied body crosses sample bins.
+ const double stop=gap;
+ for(int i=1;i<=42;++i){
+  const double distance=.10*i;
+  otherIn.set({{-12.+distance,0.},{1.,0.}},0.,1.90,&west,distance);
+  LANE_CHECK(SeoulFlow::leaveGap(firstIn,otherIn,gap));
+  LANE_CHECK(std::abs(stop-(gap+distance))<=.08);
+ }
+ otherIn.set({{-5.2,0.},{1.,0.}},0.,6.30,&west,6.8);
+ LANE_CHECK(!SeoulFlow::leaveGap(firstIn,otherIn,gap)); // already braking too late
+ otherIn.set({{-12.,0.},{1.,0.}},6.,1.90,&west,0.);
+ LANE_CHECK(!SeoulFlow::leaveGap(firstIn,otherIn,gap)); // different deck
  otherIn.set({{-1.,0.},{1.,0.}},0.,0.,&west,11.);
  LANE_CHECK(!SeoulFlow::leaveGap(firstIn,otherIn,gap));
  auto data=file("PilotRules.bin");

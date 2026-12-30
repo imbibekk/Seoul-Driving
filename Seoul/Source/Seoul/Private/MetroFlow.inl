@@ -246,6 +246,11 @@ void releaseGridlock(int start,int n){
     m.easeBack=retreat;m.lastYield=signalClock;
     m.yieldUntil=signalClock+8.+retreat/.82;intents[back].end=0.;
     lead.yieldUntil=signalClock+retreat/.82+.15;
+    // Keep the invitation until the passing driver has actually exited.
+    // A retreat alone allowed the same two cars to resume together.
+    // motorHasTurn rechecks every 6 cm of the leader's departure once
+    // the yielding vehicle has stopped, and expires with this grant.
+    lead.courtesyFrom=back;lead.crawlUntil=m.yieldUntil-.25;
     if(measureCosts)UE_LOG(LogTemp,Display,TEXT("PILOT_CORNER back=%d pass=%d retreat=%.2f"),back,passing,retreat);
     return;
    }
