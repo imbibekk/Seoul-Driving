@@ -48,23 +48,81 @@ static void spun(Builder& b,int m,P p,double z,double lower,double upper,double 
   b.tri(m,pos(p,z+h),at(j,upper,h),at(j+1,upper,h));
  }
 }
-static void shrub(Builder& b,P p,P u,double z,double w,double depth,double h,int seed){
- // Tuck the darker lower crown under a broken, lighter canopy.
+// The ceramic pots, continuous hedges and raised beds use the surveyed
+// street side and clearance envelope. Keep the fine shoots inside that
+// envelope even on a steep footway. Only the crown shape is procedural.
+static void shrub(Builder& b,P p,P u,double z,double w,double depth,double h,int seed,double grade=0.){
  const P v(-u.Y,u.X);
- const uint32 tones[]={0x304c28,0x415a29,0x526a32,0x456032,0x39552e,0x65803e};
- for(int i=0;i<3;++i){
-  const int n=seed*53+i*17+161;
-  const P mid=p+u*((i-1)*w*.277)+v*(depth*((n%9)*.014-.05));
-  const double top=z+h*(.91+(n%7)*.016);
-  auto rim=[&](int j,bool upper){
-   const double theta=j*PI/4.,s=(upper?.84:1.)*(1.+.08*sin(n+(j%8)*23.));
-   return pos(mid+(u*(cos(theta)*w*.237)+v*(sin(theta)*depth*.52))*s,
-      upper?top-h*(.085+.04*cos(j*PI*.5+n)):z-h*.04);
-  };
-  for(int j=0;j<8;++j){
-   b.ink(tones[(n+7*j)%5]);
-   b.face(Heritage,rim(j,false),rim(j+1,false),rim(j+1,true),rim(j,true));
-   b.ink(tones[2+(n+j)%4]);b.tri(Heritage,rim(j,true),rim(j+1,true),pos(mid,top));
+ const V up(0.,0.,1.),lengthAxis(u.X,u.Y,grade),widthAxis(v.X,v.Y,0.);
+ const V centre=pos(p,z);
+ const bool pot=w<.60;
+ const double halfDepth=depth*.5, halfLength=w*.5;
+ const bool fine=(centre-b.base).SizeSquared2D()<FMath::Square(85.);
+ uint32 state=uint32(seed)*0x9e3779b9u+0x79d15055u;
+ auto next=[&](){state=state*1664525u+1013904223u;return (state>>8)/16777216.;};
+ // Cache the sRGB conversion. A complete hedge can have thousands of shoots.
+ const uint32 tones[]={0x1d2e19,0x20391d,0x274321,0x33502c,0x375928,0x3f6228,0x507132,0x608036,0x749043,0x8c9e49};
+ FColor palette[UE_ARRAY_COUNT(tones)];
+ for(int i=0;i<int(UE_ARRAY_COUNT(tones));++i){b.ink(tones[i]);palette[i]=b.color;}
+ // Rounded trapezoid section, with a scalloped top and a recessed base.
+ constexpr double side[]={-.58,-.86,-.86,-.69,-.34,.09,.55,.8,.88,.75,.55};
+ constexpr double rise[]={-.045,.21,.56,.776,.862,.883,.829,.698,.434,.091,-.04};
+ const int last=UE_ARRAY_COUNT(side)-1;
+ const int slices=FMath::Clamp(FMath::CeilToInt(w/.158),5,20);
+ V previous[UE_ARRAY_COUNT(side)];
+ auto vertex=[&](double x,double y,double height){
+  return centre+lengthAxis*x+widthAxis*y+up*height;
+ };
+ for(int i=0;i<=slices;++i){
+  const double f=double(i)/slices,x=w*(f-.5);
+  double taper=1.-(pot?.37:.195)*FMath::Square(FMath::Square(f*2.-1.));
+  double crown=h*taper*(.992+.087*next());
+  V ring[UE_ARRAY_COUNT(side)];
+  for(int j=0;j<=last;++j){
+   const double lift=rise[j]*crown*(.93+.099*next());
+   ring[j]=vertex(x*(.93-.048*rise[j]),side[j]*halfDepth*taper*(.954+.056*next()),lift);
+   if(i&&j){
+    b.color=palette[FMath::Clamp(int((rise[j]+rise[j-1])*2.1+next()*2.),0,5)];
+    b.face(Heritage,previous[j-1],ring[j-1],ring[j],previous[j]);
+   }
+  }
+  if(i==0||i==slices){
+   const V core=vertex(x*.94,0.,.34*crown);
+   for(int j=0;j<last;++j){
+    b.color=palette[int(1.+next()*2.)];
+    V a=ring[j],e=ring[j+1];
+    b.face(Heritage,core,i?a:e,i?e:a,core,P(0.,0.),P(1.,1.),true);
+   }
+  }
+  for(int j=0;j<=last;++j)previous[j]=ring[j];
+ }
+ if(!fine)return;
+ // Place short sprays on the shoulders as well as on top. Each has an
+ // alternate pair of blades, one younger leaf and a dark side in the crown.
+ const int sprays=FMath::CeilToInt(w*(64.+69.*h));
+ for(int i=0;i<sprays;++i){
+  const double f=(i+next())/sprays, x=(f-.5)*w*.97;
+  const double taper=1.-(pot?.37:.195)*FMath::Square(FMath::Square(f*2.-1.));
+  const double lane=next(),sgn=lane<.5?-1.:1.;
+  double y=2.*FMath::Abs(lane-.5),lift;
+  if(y>.62){lift=.17+.6*next();y=.81+.041*next();}
+  else lift=.853-.285*y*y;
+  const double tip=FMath::Min(.106,h*.21)*(.66+.61*next());
+  const V root=vertex(x,y*sgn*taper*halfDepth,h*(lift-.063)*taper);
+  const double aim=(next()-.5)*2.;
+  const double degree=.33+.77*next();
+  const int tone=int(2.+lift*3.+next()*2.);
+  for(int j=-1;j<=1;++j){
+   const double dx=FMath::Clamp(x+tip*(aim*.45+j*.719),-halfLength,halfLength)-x;
+   const double out=FMath::Min((1.-taper*y)*halfDepth,tip*(.47+.27*next()));
+   const V axis=lengthAxis*dx+widthAxis*(sgn*out)+up*(tip*(degree+(j==0?.36:-.266*next())));
+   const V top=root+axis, node=root+axis*.556;
+   const double rx=FMath::Min(.38*out,halfLength-FMath::Abs(x+.556*dx));
+   const double ry=FMath::Min(.38*FMath::Abs(dx),(1.-taper*y)*halfDepth-.556*out);
+   const V fold=lengthAxis*rx-widthAxis*(dx*sgn<0.?-ry:ry);
+   const V down=node-up*(tip*.135);
+   b.color=palette[tone];b.tri(Heritage,root,down-fold,top);
+   b.color=palette[tone+1+(j==0)];b.tri(Heritage,root,top,down+fold);
   }
  }
 }
@@ -143,7 +201,8 @@ static void kerbFeature(Builder& b,Detail kind,V start,V finish,bool cap,int num
  }else if(kind==Detail::pot){
   b.ink(seq%2?0x9e6048:0x926446);spun(b,Heritage,mid,z-.044,.146,.215,.367);
   b.ink(0xb8734d);spun(b,Heritage,mid,z+.297,.226,.226,.063);
-  shrub(b,mid,u,z+.345,.52,.49,.488,seq);
+  b.ink(0x392a20);spun(b,Heritage,mid,z+.349,.198,.198,.009);
+  shrub(b,mid,u,z+.353,.426,.421,.392,seq);
  }else if(kind==Detail::red){
   b.ink(0xa93732);railBeam(b,Heritage,start+Z*.029,finish+Z*.029,.215,.169);
  }else if(kind==Detail::planter||kind==Detail::brick||kind==Detail::lowHedge||kind==Detail::hedge||kind==Detail::bush){
@@ -162,7 +221,13 @@ static void kerbFeature(Builder& b,Detail kind,V start,V finish,bool cap,int num
    }
   }
   b.ink(tub?0x807065:0xb3b3a3);run(h,.588,.044);
-  shrub(b,mid,u,z+h,w*(tub?.74:.993),.581,kind==Detail::lowHedge?.394:tub?.39:.669,seq);
+  if(tub){
+   b.ink(0x382d28);run(.086,.565,.056);
+   for(int j=1;j<=5;++j)run(.106+.068*j,.563,.009);
+   b.ink(0x423a34);run(h-.061,.572,.047);
+  }
+  b.ink(0x372b21);run(h+.02,.491,.012);
+  shrub(b,mid,u,z+h+.02,w*(tub?.74:1.),.58,kind==Detail::lowHedge?.394:tub?.39:.669,seq,(finish.Z-start.Z)/FMath::Max(.01,w));
  }else{
   localRail(b,kind,start,finish,u,cap,number);
  }

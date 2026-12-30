@@ -280,6 +280,23 @@ int main(int argc,char** argv){
   shuttle.z=0.;shuttle.end=0.;
   LANE_CHECK(oncomingCoach(shuttle,arriving)>1.e5);
  }
+ // Left turn from the side street on Bogungmun-ro. Hold only if the
+ // coach is waiting, and only while its swept path is currently clear.
+ {
+  Intent arriving,shuttle;
+  shuttle.set({{0.,0.},{1.,0.},5.38,1.33},0.,0.,nullptr,0.);
+  arriving.set({{11.,7.},{0.,-1.}},0.,1.5,nullptr,0.);
+  arriving.hasProfile=true;
+  for(int j=4;j<arriving.N;j++)
+   arriving.future[j]={11.-(j-4)*arriving.step,std::max(-3.2,7.-j*arriving.step)};
+  arriving.orient();
+  LANE_CHECK(oncomingCoach(shuttle,arriving)>1.e5);
+  LANE_CHECK(oncomingCoach(shuttle,arriving,true)<4.);
+  arriving.z=7.;
+  LANE_CHECK(oncomingCoach(shuttle,arriving,true)>1.e5);
+  arriving.z=0.;arriving.axis[7]={1.,0.};
+  LANE_CHECK(oncomingCoach(shuttle,arriving,true)>1.e5);
+ }
  Intent coach,north;
  coach.set({{959.52,410.64},{-1.,.03},5.38,1.33},0.,0.,nullptr,0.);
  north.set({{954.31,416.22},{-.16,-.99}},0.,0.,nullptr,0.);

@@ -612,13 +612,22 @@ struct ClearTurn {
 // turn across one of the arriving lanes. Only reserve the approach while
 // the coach is committed and the waiting car can still leave a clear path.
 // At 6 m/s a driver needs several metres of notice before the bus nose.
-inline double oncomingCoach(const Intent& bus,const Intent& car){
+inline double oncomingCoach(const Intent& bus,const Intent& car,bool queued=false){
  const double none=1.e6;
  if(!bus.active||!car.active||!car.hasProfile||bus.end<9.5||car.end<3.||
-    bus.shape.u.dot(car.shape.u)>-.56||!sameSurface(bus.z,car.z,true))return none;
+    !sameSurface(bus.z,car.z,true))return none;
  const XY delta=bus.shape.p-car.shape.p;
- if(delta.size2()>28.*28.||delta.dot(car.shape.u)<7.2||
-    delta.dot(bus.shape.u)>-5.6||std::abs(car.shape.u.det(delta))>11.2)return none;
+ if(queued){
+  // A side street turning left across a waiting coach can feed a queue
+  // indefinitely. Give the coach one clear turn before the next driver
+  // commits. Only protect turns entering the opposing lane of this road.
+  if(car.shape.u.det(bus.shape.u)<.77||delta.dot(car.shape.u)<.65||
+     -delta.dot(bus.shape.u)<5.5||-delta.dot(bus.shape.u)>19.||
+     delta.size2()>23.*23.||bus.shape.u.dot(car.axis[7])>-.74||
+     bus.shape.u.dot(bus.axis[7])<.93)return none;
+ }else if(bus.shape.u.dot(car.shape.u)>-.56||delta.size2()>28.*28.||
+    delta.dot(car.shape.u)<7.2||delta.dot(bus.shape.u)>-5.6||
+    std::abs(car.shape.u.det(delta))>11.2)return none;
  // Test occupied space along 14.4 m of the coach's actual next curve.
  // A parallel oncoming lane is unaffected. Use a half-step on both paths.
  Body swept[19];int count=0;

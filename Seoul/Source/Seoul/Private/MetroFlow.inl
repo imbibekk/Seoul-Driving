@@ -430,7 +430,11 @@ void releaseCoachCycle(int count){
       if(continuous&&roomBehind(m,distance))retreatSpace=distance;
       else continuous=false;
       SeoulFlow::Body pose{m.path.at(m.along-distance).p,m.path.heading(m.along-distance)};
-      if(xy(m.heading).dot(pose.u)<.78)break;
+      // Look for the clear pose beyond the start of a curved turn.
+      // roomBehind still requires the next segment to stay within 39
+      // degrees of the current heading. Stop and reassess before taking
+      // the second segment, with the vehicles and walkers in their new poses.
+      if(xy(m.heading).dot(pose.u)<.30)break;
       if(SeoulFlow::canPass(pose,curve,.25)){needed=distance;break;}
      }
      if(needed>.01){
@@ -873,10 +877,10 @@ void assignCrossings(double dt){
  if(intents[coachSlot].active&&service>=0)
   openings[coachSlot].observe(network,lines[service].path,trip.along,intents[coachSlot],true);
  if(service>=0&&intents[coachSlot].active&&openings[coachSlot].entry.group<0&&
-    !trip.stopped()&&coachWaiting<3.&&coachPassing<0){
+    !trip.stopped()&&(coachWaiting<3.||coachBlock>=0)&&coachPassing<0){
   for(int j=0;j<vehicles;j++){
    if(openings[j].entry.group>=0||openings[j].occupied.group>=0||traffic[j].easeBack>0.)continue;
-   double stop=SeoulFlow::oncomingCoach(intents[coachSlot],intents[j]);
+   double stop=SeoulFlow::oncomingCoach(intents[coachSlot],intents[j],coachWaiting>=3.);
    if(stop>=intents[j].end)continue;
    grants[j].set(stop,coachSlot);
    intents[j].end=stop;
