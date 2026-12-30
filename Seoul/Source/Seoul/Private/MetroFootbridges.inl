@@ -1,17 +1,26 @@
 // Match the original flat footway polylines before replacing them.
 // Elevations and materials are reconstructed from the published clearance,
 // the surveyed ends, terrain, and on-site photographs. All dimensions in m.
+// Dorimcheon-ro footbridge (OSM 552128775). It connects to the
+// station concourse between the train floor and two elevated road decks.
+// The width, heights, glass, supports and tread spacing are modeled.
+// Keep this independent of the five posted clearances in the city file.
+static constexpr int guroPass=5;
+static const SeoulOverpass::Span& walkSpan(int id){
+ static constexpr SeoulOverpass::Span entry={-7,9,173,-6688.63,9820.80,-6727.95,9892.41,3.18,-15.973,4.5};
+ return id==guroPass?entry:SeoulOverpass::spans[id];
+}
 struct Boardwalk {
  int index;
  P a,b,u,v;
  double length,top,width,cap;
  explicit Boardwalk(int id):index(id){
-  const auto& s=SeoulOverpass::spans[id];
+  const auto& s=walkSpan(id);
   a=P(s.ax,s.ay);b=P(s.bx,s.by);u=(b-a).GetSafeNormal();v=P(-u.Y,u.X);
   length=(b-a).Size();top=s.top;width=s.width;
-  cap=id==0?.57:id==1?1.146:id==3?1.22:id==4?.88:.97;
+  cap=id==0?.57:id==1?1.146:id==3?1.22:id==4?.88:id==guroPass?1.114:.97;
  }
- int entries()const{return index==0?1:index==2||index==4?4:2;}
+ int entries()const{return index==0?1:index==2||index==4||index==guroPass?4:2;}
  P anchor(bool atSecondLanding)const{return atSecondLanding?b:a;}
  P metres(double d,double across=0.)const{return a+u*d+v*across;}
  bool nearby(P p)const{
@@ -22,9 +31,10 @@ struct Flight{
  P toe,knee,head;
  double start,finish,wide,first,run;
  int steps;
- void init(){
+ double inclined=0.;
+ void init(bool flatHead=false){
   first=(knee-toe).Size();
-  run=first+(head-knee).Size();
+  run=first+(head-knee).Size();inclined=flatHead?first:run;
   steps=FMath::Max(1,FMath::CeilToInt((finish-start)/.177));
  }
  P at(double t)const{
@@ -33,7 +43,7 @@ struct Flight{
  }
  P heading(double t)const{return (at(FMath::Min(run,t+.47))-at(FMath::Max(.0,t-.47))).GetSafeNormal();}
  double height(double d)const{
-  const int stair=FMath::Clamp(FMath::CeilToInt(d*steps/run),0,steps);
+  const int stair=FMath::Clamp(FMath::CeilToInt(d*steps/inclined),0,steps);
   return FMath::Lerp(start,finish,double(stair)/steps);
  }
  double along(P p,double& side)const{
@@ -69,6 +79,13 @@ Flight stair(const Boardwalk& s,int j)const{
  }else if(s.index==3){
   toe=atSecondLanding?P(17280.87,3085.27):P(17225.28,3047.36);
   upper+=s.v*(atSecondLanding?-1.59:1.59);width=2.15;
+ }else if(s.index==guroPass){
+  // Ways 552128773 / 764 / 766 / 770. A short, level return
+  // on 552128772 and 552128768 connects each pair of stairs.
+  const P toes[]={P(-6703.61,9812.96),P(-6747.31,9882.50),P(-6673.90,9828.42),P(-6711.63,9901.64)};
+  const P heads[]={P(-6693.14,9818.23),P(-6732.32,9890.23),P(-6682.89,9823.72),P(-6725.05,9893.92)};
+  toe=toes[j];bend=heads[j];width=1.94;
+  upper+=s.v*(j<2?1.44:-1.44);
  }else{
   // The hospital overpass has four descending arms. The pair toward the
   // hospital turn around the lift shaft on the raised hospital sidewalk.
@@ -81,9 +98,9 @@ Flight stair(const Boardwalk& s,int j)const{
   }else if(j==0)upper=s.a+s.v*1.93;
   else upper=s.a+s.u*.77-s.v*1.87;
  }
- if(s.index!=0&&!(s.index==4&&j==2))bend=toe;
+ if(s.index!=0&&s.index!=guroPass&&!(s.index==4&&j==2))bend=toe;
  Flight f{toe,bend,upper,terrain(toe)+.137,s.top,width,0.,0.,0};
- f.init();return f;
+ f.init(s.index==guroPass);return f;
 }
 struct BridgePost {P centre;double radius;bool glass;};
 static int supports(const Boardwalk& s,BridgePost* out){
@@ -102,8 +119,10 @@ static int supports(const Boardwalk& s,BridgePost* out){
   post(s.a-s.v*2.93,1.16,true);post(s.b+s.v*2.93,1.16,true);
  }else{
   post(s.a,.43);post(s.b,.43);
-  post(P(-3211.72,1466.18),1.22,true);
-  post(P(-3172.80,1505.69),1.22,true);
+  if(s.index!=guroPass){
+   post(P(-3211.72,1466.18),1.22,true);
+   post(P(-3172.80,1505.69),1.22,true);
+  }
  }
  return n;
 }
@@ -116,6 +135,7 @@ static int nearBridge(P p){
  if((p-P(7938.,-511.)).GetAbsMax()<38.)return 2;
  if((p-P(17253.,3064.)).GetAbsMax()<55.)return 3;
  if((p-P(-3194.,1488.)).GetAbsMax()<52.)return 4;
+ if((p-P(-6708.,9857.)).GetAbsMax()<56.)return guroPass;
  return -1;
 }
 bool upperWalk(P p,double previous,double radius,double& z)const{
@@ -163,6 +183,44 @@ bool bridgeSolid(P p,double radius,double z)const{
  }
  return false;
 }
+// Silver roof and green glazed screens. Keep both stair openings on
+// each end landing and the approach to the concourse free of uprights.
+static void guroGlass(Builder& b,P a,P d,double lo,double hi,double half){
+ const FColor saved=b.color;
+ const P u=(d-a).GetSafeNormal(),v(-u.Y,u.X);
+ const double length=(d-a).Size();
+ const bool flat=FMath::Abs(lo-hi)<.02;
+ const bool landing=flat&&length>14.;
+ const int n=FMath::Max(1,FMath::RoundToInt(length/2.18));
+ auto point=[&](double t,double off,double h){
+  return pos(FMath::Lerp(a,d,t)+v*off,FMath::Lerp(lo,hi,t)+h);
+ };
+ auto span=[&](int mat,double off,double up,double w,double h,uint32 col){
+  b.ink(col);railBeam(b,mat,point(0.,off,up),point(1.,off,up),w,h);
+ };
+ span(Heritage,0.,2.748,half*2.+.30,.123,0xc6c8c0);
+ span(Heritage,0.,2.637,half*2.-.13,.091,0xa3b9b9);
+ for(double sign:{-1.,1.}){
+  const double y=sign*(half+.009);
+  span(MetalTint,sign*(half+.104),2.661,.162,.216,0x91a3a5);
+  span(MetalTint,y,2.474,.131,.121,0x507270);
+  for(int i=0;i<n;++i){
+   // The two large spans run north-south. Their outer ends share
+   // a flat, unpartitioned landing with the east-west stair arms.
+   const double f=double(i)/n,g=double(i+1)/n;
+   if(landing&&((a.Y<9835.&&i==0)||(d.Y>9888.&&i+1==n)))continue;
+   b.ink(0x508581);
+   b.face(AtriumPane,point(f,y,.168),point(g,y,.168),point(g,y,2.422),point(f,y,2.422),P(0.,0.),P(1.,1.),false,true);
+   const V base=point(f,y,.097);
+   b.ink(0x62878a);
+   b.beam(MetalTint,P(base.X,base.Y),u,base.Z,.079,.095,2.52);
+   b.ink(0xb2c1c4);
+   railBeam(b,MetalTint,point(f,y,.286),point(g,y,.286),.078,.059);
+   if(sign>0.)b.beam(Heritage,FMath::Lerp(a,d,f),v,base.Z+2.402,half*2.,.084,.11);
+  }
+ }
+ b.color=saved;
+}
 void drawBridge(Builder& b,int site){
  const Boardwalk s(site);
  const FColor saved=b.color;
@@ -194,7 +252,10 @@ void drawBridge(Builder& b,int site){
    b.beam(Metal,at,dir,FMath::Lerp(lo,hi,f)-.045,.078,.078,height+.13);
    if(!stairs)b.beam(Concrete,at,dir,FMath::Lerp(lo,hi,f)+height+.064,.088,.088,.065);
   }
-  if(site==4||site==3){
+  if(site==guroPass){
+   // Low edge and tubular rail. The separate assembly supplies the glass.
+   slope(Metal,a,d,lo+.56,hi+.56,.039,.053);
+  }else if(site==4||site==3){
    for(int j=1;j<=3;j++)
     slope(Metal,a,d,lo+.143+j*.203,hi+.143+j*.203,.039,.041);
   }else{
@@ -265,6 +326,11 @@ void drawBridge(Builder& b,int site){
  }
  if(site!=0)for(double cap:{tail,end})rail(s.metres(cap,-w),s.metres(cap,w),z,z,false);
  if(roofed)shade(s.a,s.b,z,z,w-.042);
+ if(site==guroPass){
+  // Split the roof where the station's existing slab fits over it.
+  guroGlass(b,s.metres(tail),s.metres(28.74),z,z,w);
+  guroGlass(b,s.metres(46.77),s.metres(end),z,z,w);
+ }
  if(site==0||site==3){
   int lamps=site==0?1:2;
   for(int j=1;j<=lamps;++j){
@@ -278,12 +344,16 @@ void drawBridge(Builder& b,int site){
   auto f=stair(s,j);
   // The treads and the contact solver use the same discrete rise.
   for(int k=0;k<f.steps;k++){
-   const double d0=f.run*k/f.steps,d1=f.run*(k+1.)/f.steps;
+   const double d0=f.inclined*k/f.steps,d1=f.inclined*(k+1.)/f.steps;
    double y=f.height(.5*(d0+d1));
    P a=f.at(d0),d=f.at(d1),u=(d-a).GetSafeNormal();
    double len=(d-a).Size();
    b.beam(Concrete,(a+d)*.5,u,y-.244,len+.016,f.wide,.244);
    b.beam(Metal,a+u*.012,u,y+.001,.038,f.wide-.092,.007);
+  }
+  if(f.inclined<f.run){
+   const P dir=(f.head-f.knee).GetSafeNormal();
+   b.beam(Floor,(f.knee+f.head)*.5,dir,z-.253,f.run-f.inclined+.042,f.wide,.253);
   }
   auto part=[&](P a,P d,double lo,double hi){
    const P u=(d-a).GetSafeNormal(),v(-u.Y,u.X);
@@ -294,6 +364,7 @@ void drawBridge(Builder& b,int site){
     rail(a+v*side,d+v*side,lo+.097,hi+.097,true);
    }
    if(roofed)shade(a,d,lo,hi,.5*f.wide-.032);
+   if(site==guroPass)guroGlass(b,a,d,lo,hi,.5*f.wide);
   };
   if(f.first>.1){
    double mid=f.height(f.first);
@@ -364,6 +435,22 @@ void drawBridge(Builder& b,int site){
 bool replaceOverpass(Builder& b,FIntPoint key,int mesh,int section,int points,int flags,double width,P a,P end,bool& skip){
  skip=false;
  if(!namsanActive||flags!=1)return true;
+ if(key==FIntPoint(-7,9)&&mesh>=171&&mesh<=173){
+  static constexpr SeoulOverpass::Piece piecesGuro[]={
+   {guroPass,171,1,3,-6732.32,9890.23,-6727.95,9892.41},
+   {guroPass,171,2,3,-6727.95,9892.41,-6725.05,9893.92},
+   {guroPass,172,1,3,-6682.89,9823.72,-6688.63,9820.80},
+   {guroPass,172,2,3,-6688.63,9820.80,-6693.14,9818.23},
+   {guroPass,173,1,2,-6688.63,9820.80,-6727.95,9892.41}
+  };
+  for(const auto& q:piecesGuro)if(q.mesh==mesh&&section==q.section){
+   if(points!=q.count||FMath::Abs(width-2.24)>.012||
+      (a-P(q.ax,q.ay)).Size()>.02||(end-P(q.bx,q.by)).Size()>.02)return false;
+   if(mesh==173)drawBridge(b,guroPass);
+   skip=true;return true;
+  }
+  return false;
+ }
  for(const auto& piece:SeoulOverpass::removed){
   const auto& s=SeoulOverpass::spans[piece.site];
   if(s.x!=key.X||s.y!=key.Y||piece.mesh!=mesh||piece.section!=section)continue;
@@ -455,7 +542,7 @@ bool reviewOverpasses(){
  auto problem=[&](int site,int arm,P p,int code,double actual,double target){
   if(++failures<=32)UE_LOG(LogTemp,Display,TEXT("FOOT_HOLD site=%d stair=%d at=%.2f,%.2f reason=%d value=%.3f expected=%.3f"),site,arm,p.X,p.Y,code,actual,target);
  };
- for(int id=0;id<5;id++){
+ for(int id=0;id<=guroPass;id++){
   Boardwalk s(id);
   if(!pilotStream(s.a))return false;
   auto probeWalk=[&](P p,double wanted,int arm){
@@ -514,7 +601,7 @@ bool reviewOverpasses(){
    }
    if(!entry)problem(id,j,f.toe,10,0.,1.);
   }
-  if(id!=2)for(int k=0;k<(id==0?1:2);k++){
+  if(id!=2&&id!=guroPass)for(int k=0;k<(id==0?1:2);k++){
    P upper=s.anchor(k==1)+s.u*(k==1?-.62:.62);
    LiftTrip bottom,top;
    if(!bridgeLift(upper,s.top,bottom)||!bottom.down||!bridgeLift(bottom.place,bottom.z,top)||
@@ -527,6 +614,31 @@ bool reviewOverpasses(){
   }
   car.walking=false;
   double minimum=1.e6;int onStreet=0;
+  if(id==guroPass){
+   // The original five surveys cross local streets. Here the upper
+   // decks are the limiting case, so test the fitted lane field too.
+   int raisedTests=0;double gap=1.e8;
+   for(double a=0.;a<=s.length+.05;a+=.125){
+    for(double side:{-.5,0.,.5}){
+     const P at=s.metres(a,s.width*side);
+     const auto p=xy(at);
+     network.around(p,14.,[&](int link){
+      const auto& row=network.links[link];
+      if(!network.activeLink(link)||row.len<.02||row.flags&1)return;
+      const auto u=network.dir(link),delta=p-network.nodes[row.a].p;
+      const double along=FMath::Clamp(delta.dot(u),0.,row.len);
+      if((delta-u*along).length()>row.width*.5)return;
+      const double surfaceZ=network.zAt(link,along)+.137;
+      const double space=s.top-.662-surfaceZ;
+      gap=FMath::Min(gap,space);++raisedTests;
+      if(space<walkSpan(id).clearance-.012||bridgeSolid(at,.96,surfaceZ))
+       problem(id,link,at,12,space,walkSpan(id).clearance);
+     });
+    }
+   }
+   UE_LOG(LogTemp,Display,TEXT("FOOT_RIVER samples=%d minimum=%.3f"),raisedTests,gap);
+   if(raisedTests<500)return false;
+  }
   for(const auto& pair:tiles)for(const auto& r:pair.Value.roads){
    if(r.foot||r.w<1.38||r.bridge)continue;
    const P path=r.b-r.a;
@@ -540,7 +652,7 @@ bool reviewOverpasses(){
     double z=terrain(p)+.137;
     double clear=s.top-.662-z;
     minimum=FMath::Min(minimum,clear);++onStreet;++under;
-    if(clear+.012<SeoulOverpass::spans[id].clearance)problem(id,-1,p,5,clear,SeoulOverpass::spans[id].clearance);
+    if(clear+.012<walkSpan(id).clearance)problem(id,-1,p,5,clear,walkSpan(id).clearance);
     if(bridgeSolid(p,1.12,z))problem(id,-1,p,6,z,0.);
     double other=0.;
     if(upperWalk(p,z,0.,other))problem(id,-1,p,7,z,other);
@@ -562,6 +674,6 @@ bool reviewOverpasses(){
   }
  }
  car.walking=walking;lastZ=saved;
- UE_LOG(LogTemp,Display,TEXT("FOOT_CLEAR spans=5 samples=%d traversals=%d under=%d hillside=%d lift_pairs=%d failed=%d"),samples,climbs,under,roadSamples,liftPairs,failures);
- return samples>=8750&&climbs==26&&liftPairs==7&&!failures;
+ UE_LOG(LogTemp,Display,TEXT("FOOT_CLEAR spans=6 samples=%d traversals=%d under=%d hillside=%d lift_pairs=%d failed=%d"),samples,climbs,under,roadSamples,liftPairs,failures);
+ return samples>=11360&&climbs==34&&liftPairs==7&&!failures;
 }

@@ -53,7 +53,10 @@ void stationBay(const RailStop& stop,int index,double a,double d,int bay,
    post(a,y*1.026,-1.88,.146,.135,8.393,0x748289,MetalTint);
    for(double h:{-.45,2.51,5.32})post(a,y*1.026,h,.224,.233,.088,0x4a5152);
   }
-  if(river){
+  // The Guro footbridge crosses both walls at s=1180.25. Open only
+  // the bay where its glazed ends join the station concourse.
+  const bool bridgeMouth=index==8&&FMath::Abs(mid-1180.25)<half+1.85;
+  if(river&&!bridgeMouth){
    // Enclosed concourse above the cycleways. Keep its slab above the
    // channel and separate from the two highway decks alongside it.
    const double v=side*8.964;
@@ -69,6 +72,10 @@ void stationBay(const RailStop& stop,int index,double a,double d,int bay,
  if(river){
   band(0.,-4.55,18.17,.342,0x98978d);
   band(0.,-1.738,18.62,.32,0x88928e);
+  if(index==8&&FMath::Abs(mid-1180.25)<half+1.85){
+   post(1180.25,0.,-1.895,.774,17.67,.146,0x586664);
+   for(double sign:{-1.,1.})post(1180.25,sign*4.77,-1.942,.196,4.22,.071,0xf3fffe,Light);
+  }
   post(a,0.,-4.88,.526,18.13,.365,0x898882);
   for(int side:{-1,1}){
    band(side*7.484,-4.72,.137,.17,0x60605d);

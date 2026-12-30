@@ -22,6 +22,9 @@ static const StreetFits::Clearance* streetOpening(FIntPoint key,int id){
    {-6,9,1595,0,6,-5220.83,9379.76,-5177.43,9394.35},
    {-6,9,1596,0,4,-5218.15,9392.39,-5211.02,9397.70},
    {-6,9,1618,0,13,-5712.44,9548.50,-5529.92,9695.49},
+   // The T-shaped survey polygon covers the two southern stair flights.
+   // Building it as a shop seals both entrances to the enclosed bridge.
+   {-7,9,76,0,8,-6751.57,9861.20,-6709.74,9904.66},
    {-7,9,2216,0,21,-6753.35,9824.50,-6550.36,9912.46}
   };
   for(const auto& s:channel)if(id==s.id&&key.X==s.tx)return &s;

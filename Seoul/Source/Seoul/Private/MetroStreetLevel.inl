@@ -149,8 +149,8 @@ bool auditStreetLevel(){
     float(r.za),float(r.zb),float(r.bridge),float(r.grade),float(r.count)});
   }
   if(namsanActive&&key.Y==9&&(key.X==-6||key.X==-7)){
-   for(int id:{1595,1596,1618,2216}){
-    if((id==2216)!=(key.X==-7))continue;
+   for(int id:{1595,1596,1618,2216,76}){
+    if((id==2216||id==76)!=(key.X==-7))continue;
     if(!t.blocks.IsValidIndex(id)||t.blocks[id].poly.Num()||!t.blocks[id].overStreet)return false;
     UE_LOG(LogTemp,Display,TEXT("CHANNEL_OPEN tile=%d_%d record=%d"),key.X,key.Y,id);
    }
