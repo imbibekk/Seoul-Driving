@@ -1,4 +1,5 @@
 #include "MetroRailBarrier.inl"
+#include "MetroPlatforms.inl"
 void viaduct(RailSpan& span){
  auto& r=tracks[span.line];Builder b(r.at(span.a));
  auto box=[&](double a,double end,double y,double z,double w,double h,uint32 rgb,int mat=Heritage){
@@ -16,7 +17,8 @@ void viaduct(RailSpan& span){
  };
  for(double a=span.a;a<span.b;a+=6){
   double d=FMath::Min(a+6.,span.b);
-  if(r.outside(.5*(a+d)))trackEdge(r,span.line,a,d,box,local);
+  const bool boarding=r.through&&r.platformAt(.5*(a+d),3.);
+  if(!boarding&&r.outside(.5*(a+d)))trackEdge(r,span.line,a,d,box,local);
   const bool split=samilActive&&span.line==0&&a>=5982.&&a<6102.;
   if(split){
    for(int side:{-1,1}){
@@ -40,12 +42,14 @@ void viaduct(RailSpan& span){
    for(double dx:{-.75,.75}){
     box(a,d,y+dx,.19,.084,.13,0xb7b9bc,MetalTint);
    }
-   box(a,d,side*4.96,-.37,.27,.99,0xb8bab8);
-   box(a,d,side*5.103,.32,.04,.16,0x3d5157);
-   box(a,d,side*4.91,1.09,.075,.064,0x91a0a3,MetalTint);
+   if(!boarding){
+    box(a,d,side*4.96,-.37,.27,.99,0xb8bab8);
+    box(a,d,side*5.103,.32,.04,.16,0x3d5157);
+    box(a,d,side*4.91,1.09,.075,.064,0x91a0a3,MetalTint);
+    local(a,side*4.92,.58,.09,.08,.57,0x606d76);
+   }
    box(a,d,y,5.38,.035,.038,0x50473a);
    box(a,d,y,5.78,.027,.031,0x574b38);
-   local(a,side*4.92,.58,.09,.08,.57,0x606d76);
    local(a,y,5.38,.022,.023,.41,0x534939);
   }
  }
@@ -64,6 +68,22 @@ void viaduct(RailSpan& span){
  }
  for(auto q:r.supports)if(q.X>=span.a&&q.X<span.b){
   double s=q.X;V v=r.at(s);
+  if(span.line==1&&r.through&&q.Y==-5.47&&q.Z==5.47){
+   local(s,0.,-5.29,1.24,17.63,.75,0x9b9991);
+   for(double y:{q.Y,q.Z}){
+    const V base=r.point(s,y,0.);
+    const double bed=terrain(P(base.X,base.Y))-v.Z;
+    local(s,y,bed-3.42,1.29,1.16,-5.26-bed+3.42,0xaaa699);
+    local(s,y,-5.71,1.57,1.46,.48,0x898780);
+    local(s,y,bed-.28,1.64,1.57,.79,0x878781);
+    local(s,y,bed+.51,1.43,1.33,.175,0x6a6d65);
+    for(double dir:{-1.,1.}){
+     local(s+.617*dir,y,-6.79,.092,.35,.835,0xe8bb46);
+     local(s+.64*dir,y,-6.42,.062,.36,.185,0x343433);
+    }
+   }
+   continue;
+  }
   bool arch=q.Z!=q.Y;
   local(s,arch?(q.Y+q.Z)*.5:q.Y*.5,-2.89,2.27,arch?q.Z-q.Y+2.02:8.96+FMath::Abs(q.Y),1.2,0xb1b1aa);
   for(double y:{q.Y,q.Z}){
@@ -115,8 +135,8 @@ void viaduct(RailSpan& span){
    if(!arch)break;
   }
  }
- // Over wide clear spans use a tied arch above the structure to keep the roads below open.
- for(int i=1;i<r.supports.Num();i++){
+ // Legacy playback only. The current channels have repeated concrete piers.
+ if(!r.through)for(int i=1;i<r.supports.Num();i++){
   double a=r.supports[i-1].X,d=r.supports[i].X;
   if(d-a<100||a<span.a||a>=span.b)continue;
   for(int side:{-1,1}){
@@ -136,11 +156,16 @@ void viaduct(RailSpan& span){
  }
  for(auto& stop:r.stations)if(stop.s>=span.a&&stop.s<span.b){
   double centre=stop.s;
+  const int ordinal=(span.line==0?0:span.line==1?7:10)+int(&stop-r.stations.GetData());
+  const int bays=FMath::Max(12,FMath::RoundToInt(stop.half/6.));
+  const double bayLength=stop.half/bays;
   for(int side:{-1,1}){
-   for(int k=-12;k<12;k++){
-    double a=centre+k*6,d=a+6;
+   for(int k=-bays;k<bays;k++){
+    double a=centre+k*bayLength,d=a+bayLength;
+    if(r.through&&side<0)stationBay(stop,ordinal,a,d,k+bays,box,local);
     box(a,d,side*6.46,-.69,4.74,2.16,0xd4cfbf);
-    for(double fx:{.2,1.2,2.2,3.2,4.2,5.2}){
+    for(int tile=0;tile<6;++tile){
+     const double fx=(tile+.2)*bayLength/6.;
      local(a+fx,side*6.46,1.468,.016,4.74,.009,0x948d85);
      for(double dy:{4.26,4.48})for(double tx:{.042,.31,.55,.783})local(a+fx-.12+tx,dy*side,1.502,.073,.072,.012,0xe0a21c);
     }
@@ -172,7 +197,7 @@ void viaduct(RailSpan& span){
    for(int j=-1;j<=1;j++){
     double s=centre+44*j;auto a=r.dir(s);
     for(int out:{-1,1}){
-     double y=side*(out<0?7.82:9.1);double z=out<0?3.05:1.51;
+     double y=side*(out<0?7.82:r.through&&ordinal!=6?9.991:9.1);double z=out<0?3.05:1.51;
      local(s,y,z,9.1,.24,1.29,0x192f3d);local(s,y,z-.18,9.1,.25,.17,r.color(),Acrylic);
      V origin=r.point(s,y+.133*side*out,z+.09);
      words(b,stop.name,P(origin.X,origin.Y),P(a.X,a.Y)*(-side*out),origin.Z,8.1,1.12,0xfff9ef);

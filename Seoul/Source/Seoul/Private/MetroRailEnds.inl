@@ -1,4 +1,4 @@
-// Keep the chainages of the original stations. Chainages before the
+// Preserve the original track distance reference. Chainages before the
 // first station can be negative. The Ttukseom stub was a projection of
 // the platform tangent and missed the surveyed bend by about 20 m.
 bool continueRail(int number,Track& r){
@@ -74,7 +74,11 @@ bool connectCampus(){
   if(gap<best){best=gap;stop=FMath::Lerp(r.arc[j-1],r.arc[j],fraction);}
  }
  if(best>2.25||r.arc.Last()-stop<75.||stop-r.stations.Last().s<958.)return false;
- r.stations.Add({stop,hall.korean,TEXT("Hanyang Univ.")});
+ const auto& ext=SeoulPlatforms::decks[6];
+ if(ext.line||ext.index!=6||FMath::Abs(ext.s-stop)>2.5||ext.s+ext.half>r.arc.Last()-8.)return false;
+ stop=ext.s;
+ best=(r.groundAt(stop)-hall.point).Size();if(best>2.5)return false;
+ r.stations.Add({stop,hall.korean,TEXT("Hanyang Univ."),ext.half});
  r.sectionSeconds.Add(90);r.sectionMetres.Add(1100);
  departures.Add({0,5,1});departures.Add({0,6,-1});
  UE_LOG(LogTemp,Display,TEXT("RAIL_EXTENSION pairs=%d station=209 offset=%.2f platform=%.2f length=%.2f run=%.1f"),

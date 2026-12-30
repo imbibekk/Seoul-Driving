@@ -235,6 +235,7 @@ static void kerbFeature(Builder& b,Detail kind,V start,V finish,bool cap,int num
 void approachDetail(Builder& b,P p){
  const auto saved=b.color;
  approachEdges.Reset();
+ schoolRails(b,p);
  for(auto& count:approachCount)count=0;
  for(int id=0;id<int(UE_ARRAY_COUNT(ViewSites));++id){
   const auto& site=ViewSites[id];

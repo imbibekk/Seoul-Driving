@@ -5,53 +5,28 @@ Read the new points from the same generated include file as the game.
 """
 
 import json
-import re
+import sys
 from pathlib import Path
 
 import numpy as np
 
-BASE = Path(__file__).resolve().parents[1]
-encoded = (BASE / "Source/Seoul/Private/MetroRailEndData.inl").read_text()
-alignments = json.loads((BASE / "Reference/Metro/Rail.json").read_text())["corridors"]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Tools"))
+from realism_platforms import SOURCE, alignments, profile
 
 
-def distance(p):
-    return np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(p[:, :2], axis=0), axis=1))]
-
-
-def xyz(src):
-    return np.array(
-        [
-            [float(v) for v in triple.split(",")]
-            for triple in re.findall(r"\{([-\d.,]+)\}", src)
-        ]
-    )
-
-
-def load(n):
-    cols = encoded.split("Section endRuns[]={")[1].split("};")[0].strip().splitlines()
-    which, cut, size, pier = map(int, cols[n].strip(" {").split(",")[:4])
-    assert which == n
-    path = xyz(encoded.split(f"Vector track{n}[]={{")[1].split("};")[0])
-    supports = xyz(encoded.split(f"Vector piers{n}[]={{")[1].split("};")[0])
-    assert len(path) == size and len(supports) == pier
-    return path, cut
-
-
-def audit(i, geo):
-    a, pre = load(2 * i)
-    b, post = load(2 * i + 1)
-    old = np.array(geo["track_xyz"])
-    assert not pre
-    points = np.vstack((a[::-1], old[: len(old) - post], b))
-    arc = distance(points)
-    arc -= arc[len(a)]
-    stops = [v["chainage"] for v in geo["stops"]]
-    if i == 0:
-        delta = np.linalg.norm(points[:, :2] - [5883.4, 2034.1], axis=1)
-        stop = np.argmin(delta)
-        assert delta[stop] <= 2.8
-        stops.append(arc[stop])
+def audit(i):
+    points, arc, rows = profile(i, json.loads(SOURCE.read_text()))
+    stops = np.array([q[5] for q in rows])
+    halves = np.array([q[6] for q in rows])
+    assert np.min(np.diff(stops)) > 720
+    grade = abs(np.diff(points[:, 2]) / np.diff(arc))
+    assert grade.max() < 0.045
+    for deck in rows:
+        _, _, a, b, _, station, half, _, _, _, _ = deck
+        if not a:
+            continue
+        on = abs(arc - station) <= half + 3.0
+        assert b and on.sum() >= 32 and np.ptp(points[on, 2]) <= 0.012, deck
 
     def at(s):
         return np.array([np.interp(s, arc, c) for c in points.T]).T
@@ -79,7 +54,7 @@ def audit(i, geo):
             s = stations + offset
             track = at(s)
             radial = ((pos - track) * right(s)).sum(axis=1) * side
-            platform = np.min(np.abs(s[:, None] - stops), axis=1) < 72.3
+            platform = np.any(np.abs(s[:, None] - stops) < halves + 0.30, axis=1)
             outer = np.where(platform, 4.09, 4.69) - radial - 1.585
             mast = radial - 1.585 - 0.095
             vertical = 0.05 - abs(pos[:, 2] - track[:, 2])
@@ -95,5 +70,5 @@ def audit(i, geo):
     return np.array([x[0] for x in margin])
 
 
-sweeps = [audit(i, item) for i, item in enumerate(alignments)]
+sweeps = [audit(i) for i in range(len(alignments))]
 assert np.all(np.asarray(sweeps) > [0.015, 0.38, 0.0])

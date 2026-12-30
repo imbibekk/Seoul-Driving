@@ -14,6 +14,18 @@ static const StreetFits::Section* streetSection(FIntPoint key,int roadId,int par
  return nullptr;
 }
 static const StreetFits::Clearance* streetOpening(FIntPoint key,int id){
+ // The two station roofs belong to the elevated service. The two smaller
+ // records occupy the stream and riverside cycleway beneath its viaduct.
+ // Keep the serials, consume the triangles and suppress the ground boxes.
+ if(key.Y==9&&(key.X==-6||key.X==-7)){
+  static constexpr StreetFits::Clearance channel[]={
+   {-6,9,1595,0,6,-5220.83,9379.76,-5177.43,9394.35},
+   {-6,9,1596,0,4,-5218.15,9392.39,-5211.02,9397.70},
+   {-6,9,1618,0,13,-5712.44,9548.50,-5529.92,9695.49},
+   {-7,9,2216,0,21,-6753.35,9824.50,-6550.36,9912.46}
+  };
+  for(const auto& s:channel)if(id==s.id&&key.X==s.tx)return &s;
+ }
  for(const auto& r:StreetFits::open)if(r.id==id&&r.tx==key.X&&r.ty==key.Y)return &r;
  return nullptr;
 }

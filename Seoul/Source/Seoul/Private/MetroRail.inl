@@ -1,9 +1,13 @@
 // Distances along the shared viaduct are in metres. Each train runs on its right.
-struct RailStop {double s;Sign name;FString latin;};
+struct RailStop {double s;Sign name;FString latin;double half=72.;};
 struct Track {
  int line=0;TArray<double> arc;TArray<V> points,supports;
  TArray<RailStop> stations;
  bool through=false;
+ bool platformAt(double s,double margin=0.)const{
+  for(const auto& stop:stations)if(FMath::Abs(s-stop.s)<stop.half+margin)return true;
+  return false;
+ }
  bool underCover(double s)const{return through&&(s<arc[0]+13.||s>arc.Last()-13.);}
  double join[2]={};
  bool outside(double s)const{return through&&(s<join[0]||s>join[1]);}
@@ -86,6 +90,52 @@ bool railMenu=false,onTrain=false,railReview=false,railFilm=false,railLeave=fals
 RailPose riderInfo;
 double railTime=0,backgroundTime=0,ambientDistance=1.e7,ambientVelocity=0;
 #include "MetroRailEnds.inl"
+// Stop names and the recorded timetable stay in rail.bin. The paired
+// platform ways determine the stopping position and the boarding length.
+bool fitPlatforms(int corridor,Track& r){
+ int count=0;
+ for(const auto& fit:SeoulPlatforms::decks){
+  if(fit.line!=corridor||!r.stations.IsValidIndex(fit.index))continue;
+  auto& stop=r.stations[fit.index];
+  if(FMath::Abs(stop.s-fit.pin)>.021||fit.s-fit.half<r.arc[0]+8.||
+     fit.s+fit.half>r.arc.Last()-8.||fit.half<71.99||fit.half>=112.)return false;
+  ++count;stop.half=fit.half;stop.s=fit.s;
+  if(fit.blend<=0.)continue;
+  const double start=r.points[0].Z,slope=(r.points[1].Z-start)/(r.arc[1]-r.arc[0]);
+  for(int i=0;i<r.arc.Num();i++){
+   if(corridor==2&&fit.index==0&&r.arc[i]<fit.s){
+    // Preserve the incoming Buramsan terminal height and slope.
+    const double length=fit.s-fit.half-6.-r.arc[0];
+    const double u=FMath::Clamp((r.arc[i]-r.arc[0])/length,0.,1.);
+    r.points[i].Z=start+(fit.z-start)*u*u*(3.-2.*u)+slope*length*u*(1.-u)*(1.-u);
+    continue;
+   }
+   // Finish the Sindaebang transition before the fitted road crossing.
+   const double blend=corridor==1&&fit.index==2&&r.arc[i]>fit.s?r.join[1]-fit.s-fit.half-6.:fit.blend;
+   if(blend<=16.)return false;
+   const double t=FMath::Clamp((FMath::Abs(r.arc[i]-fit.s)-fit.half-6.)/blend,0.,1.);
+   r.points[i].Z+=(fit.z-r.points[i].Z)*((2.*t+1.)*(1.-t)*(1.-t));
+  }
+ }
+ if(count!=r.stations.Num())return false;
+ if(corridor==1){
+  // The train station records formerly excluded supports from the
+  // channel. Use paired river piers instead of the automatic tied arch.
+  // Count and spacing are modeled. Check the offset against the OSM path
+  // axes in Tools/realism_water.py and the road mesh in RailAudit.
+  for(int k:{1,2}){
+   const auto& stop=r.stations[k];
+   const int removed=r.supports.RemoveAll([&](const V& v){return FMath::Abs(v.X-stop.s)<stop.half;});
+   if(removed!=(k==1?0:3))return false;
+   for(int bay=0;bay<13;++bay)r.supports.Add(V(stop.s+stop.half*(2.*(bay+.5)/13.-1.),-5.47,5.47));
+  }
+  r.supports.Sort([](const V& a,const V& b){return a.X<b.X;});
+  for(int i=1;i<r.supports.Num();++i)if(r.supports[i].X-r.supports[i-1].X>=100.)return false;
+ }
+ for(int i=1;i<r.arc.Num();i++)
+  if(FMath::Abs(r.points[i].Z-r.points[i-1].Z)>.045*(r.arc[i]-r.arc[i-1]))return false;
+ return true;
+}
 bool readRail(){
  Bytes data;if(!data.load(TEXT("rail.bin"))||data.i()!=0x5241494c||data.i()!=3)return false;
  const TCHAR* namesLatin[]={TEXT("Jamsillaru"),TEXT("Gangbyeon"),TEXT("Guui"),TEXT("Konkuk Univ."),TEXT("Seongsu"),TEXT("Ttukseom"),TEXT("Daerim"),TEXT("Guro Digital Complex"),TEXT("Sindaebang"),TEXT("Buramsan"),TEXT("Sanggye"),TEXT("Nowon"),TEXT("Chang-dong")};
@@ -106,13 +156,13 @@ bool readRail(){
   for(int j=0;j<piers;j++){
    double s=data.f(),a=data.f(),b=data.f();r.supports.Add(V(s,a,b));
   }
-  if(namsanActive&&!continueRail(n,r))return false;
+  if(namsanActive&&(!continueRail(n,r)||!fitPlatforms(n,r)))return false;
   if(r.through)for(int j=1;j<r.points.Num();j++){
    const auto& a=r.points[j-1];const auto& d=r.points[j];
    const bool throat=r.arc[j-1]<r.arc[0]+30.||r.arc[j]>r.arc.Last()-30.;
    double half=5.55;
    for(const auto& stop:r.stations)
-    if(FMath::Abs(r.arc[j]-stop.s)<75.)half=10.33;
+    if(FMath::Abs(r.arc[j]-stop.s)<stop.half+4.5)half=10.33;
    railBounds({a.X,a.Y},{d.X,d.Y},throat?-900.:a.Z-2.25,throat?-900.:d.Z-2.25,half);
   }
   for(const auto& pier:r.supports){

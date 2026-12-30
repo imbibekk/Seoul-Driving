@@ -112,6 +112,12 @@ bool finishStripes(Tile& t,Builder& street,Builder& markBuffer,FIntPoint key,con
    }
    section.SectionLocalBox+=p;
   }
+  if(group.id==-2){
+   if(verifyGrade)UE_LOG(LogTemp,Display,TEXT("SCHOOL_PAINT tile=%d,%d ink=%d corners=%d contact=%d rejected=%d"),
+     key.X,key.Y,group.material,group.count,borne,rejected);
+   if(verifyGrade&&(borne!=group.count||rejected))return false;
+   continue;
+  }
   if(verifyGrade){
    if(group.road>=0)UE_LOG(LogTemp,Display,TEXT("PAINT_APPROACH tile=%d,%d pin=%d road=%d exact=%d rim=%d corners=%d edge=%.2f grade=%.2f"),
      key.X,key.Y,group.id,group.road,borne,fringe,group.count,longest*.01,lift*.01);

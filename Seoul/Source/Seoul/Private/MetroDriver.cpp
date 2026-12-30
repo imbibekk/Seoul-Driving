@@ -72,6 +72,7 @@ namespace SeoulJongno {
 #include "MetroDeckOpenings.inl"
 #include "MetroRailData.inl"
 #include "MetroRailEndData.inl"
+#include "MetroPlatformData.inl"
 #include "MetroCourtPaths.inl"
 #include "MetroReturnStreetsData.inl"
 #include "MetroPriorityData.inl"
@@ -528,6 +529,7 @@ struct FMetroScene{
  #include "MetroDeckTrees.inl"
  #include "MetroMarket.inl"
  #include "MetroCrossingSurface.inl"
+ #include "MetroSchool.inl"
  #include "MetroFootbridges.inl"
  #include "MetroConnections.inl"
  #include "MetroTimber.inl"
@@ -1820,10 +1822,10 @@ struct FMetroScene{
          // The mask bit removes the whole stencil, not half of a
          // directional arrow at the first corner of a crossing.
          if((onApproach&&(a+dir*((from+to)*.5)-P(onApproach->cx,onApproach->cy)).Size()<10.5)||
-            (upSopa&&distance+from<35.)||viaToegye)
+            (upSopa&&distance+from<35.)||viaToegye||schoolRed)
           for(int v=firstBandVertex;v<vertices.Num();v++)vertices[v].Color.B|=128;
          if(pickup||jeonnong||schoolRed)for(int v=firstBandVertex;v<vertices.Num();v++)
-          vertices[v].Color.R=pickup?224:192;
+          vertices[v].Color.R=pickup?224:schoolRed?193:192;
          if(flatDivider&&band==0)for(int v=firstBandVertex;v<vertices.Num();v++)vertices[v].Color.G=255;
         }
        }
@@ -2345,7 +2347,8 @@ struct FMetroScene{
     // A zero-length entry explicitly withholds the nearest-lane guess.
     if(mark->length>0.){
      const auto* elevated=seatPins()?upperMark(key,j):nullptr;
-     const bool school=yellowCrossing(registeredPins,j)||(elevated&&elevated->yellow);
+     const bool school=yellowCrossing(registeredPins,j)||(elevated&&elevated->yellow)||
+      (seatPins()&&yellowBuk(mark->p,j,key));
      if(seatPins())if(const auto* other=otherAsphalt(key,j)){
       if(school||(mark->p-P(other->east,other->south)).Size()>.013||
          (mark->u-P(other->ux,other->uy)).Size()>.003||
@@ -2437,7 +2440,8 @@ struct FMetroScene{
    comp->AddInstances(herbs,false,false,false);comp->RegisterComponent();t.planted[11]=comp;
   }
   if(forest)streetForest(t,key,batches,avenue);
-  if(decals&&!finishStripes(t,b,*decals,key,crossingGroups)){t.clear();co_return false;}
+  if(decals&&(!fitSchoolPaint(key,layer,*decals,crossingGroups)||
+      !finishStripes(t,b,*decals,key,crossingGroups))){t.clear();co_return false;}
   railway(b,key,true);
   reportLoad(TEXT("paint"));
   if(gyoReview)gyoPavement(b,key);

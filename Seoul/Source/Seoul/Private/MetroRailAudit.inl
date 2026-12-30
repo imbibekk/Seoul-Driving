@@ -22,6 +22,62 @@ void inspectRailContinuity(){
     fail(TEXT("chainage"));return;
    }
   }
+  if(line==1){
+   int bents=0,tests=0;
+   for(const auto& q:r.supports)if(q.Y==-5.47&&q.Z==5.47){
+    ++bents;
+    for(double y:{q.Y,q.Z}){
+     const auto v=r.point(q.X,y,0.);
+     if(v.Z-terrain(P(v.X,v.Y))<6.21){fail(TEXT("pier height"));return;}
+     const auto p=xy(P(v.X,v.Y));
+     network.around(p,19.,[&](int id){
+      const auto& e=network.links[id];
+      if(e.len<.02||!network.activeLink(id))return;
+      const auto u=network.dir(id),delta=p-network.nodes[e.a].p;
+      const double margin=(delta-u*FMath::Clamp(delta.dot(u),0.,e.len)).length()-e.width*.5;
+      if(margin<1.65){
+       if(++collisions<=15)UE_LOG(LogTemp,Display,TEXT("RIVER_PIER_FAIL s=%.2f side=%.2f road=%d margin=%.2f"),q.X,y,id,margin);
+      }
+      ++tests;
+     });
+    }
+   }
+   if(bents!=26||!tests){fail(TEXT("river supports"));return;}
+   UE_LOG(LogTemp,Display,TEXT("RIVER_COLUMNS count=%d roadProbes=%d"),bents*2,tests);
+  }
+  for(int k=0;k<r.stations.Num();++k){
+   const auto& stop=r.stations[k];
+   const auto& fit=SeoulPlatforms::decks[(line==0?0:line==1?7:10)+k];
+   if(fit.index!=k||fit.line!=line||FMath::Abs(stop.half-fit.half)>.001||
+      FMath::Abs(stop.s-fit.s)>.001){fail(TEXT("platform binding"));return;}
+   const bool river=line==1;
+   double gapMin=1.e6,move=0.;int deckProbes=0;
+   for(double x=-stop.half;x<stop.half+.25;x+=.25){
+    const double arc=stop.s+FMath::Min(x,stop.half);
+    const V seat=r.at(arc);
+    if(fit.wayA)move=FMath::Max(move,FMath::Abs(seat.Z-fit.z));
+    const auto root=xy(P(seat.X,seat.Y));
+    network.around(root,15.,[&](int id){
+     const auto& e=network.links[id];
+     if(!network.activeLink(id)||e.len<.02||e.flags&1)return;
+     const auto u=network.dir(id),offset=root-network.nodes[e.a].p;
+     const double along=FMath::Clamp(offset.dot(u),0.,e.len);
+     const double margin=(offset-u*along).length()-e.width*.5;
+     if(margin>10.09)return;
+     const double drop=river&&margin<=9.33?4.88:1.74;
+     const double gap=seat.Z-drop-network.zAt(id,along);
+     gapMin=FMath::Min(gapMin,gap);++deckProbes;
+     if(gap<5.46){
+      if(++collisions<=15)UE_LOG(LogTemp,Display,TEXT("PLATFORM_OBSTRUCTION name=%s road=%d side=%.3f height=%.3f"),*stop.latin,id,margin,gap);
+     }
+    });
+   }
+   if(move>.016||stop.half<ElevatedRail::spacing*ElevatedRail::cars*.5+4.){
+    fail(TEXT("boarding plane"));return;
+   }
+   UE_LOG(LogTemp,Display,TEXT("PLATFORM_CHECK line=%d index=%d mapped=%d metres=%.3f move=%.3f gradeError=%.5f probes=%d minGap=%.3f name=%s"),
+    line,k,int(fit.wayA!=0),stop.half*2.,stop.s-fit.pin,move,deckProbes,deckProbes?gapMin:-1.,*stop.latin);
+  }
   for(int way:{1,-1}){
    double duration=railCircuit(r,way);
    auto last=ambientTrain(r,0.,way);
