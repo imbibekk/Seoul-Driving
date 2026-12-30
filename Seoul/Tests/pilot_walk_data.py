@@ -54,6 +54,18 @@ class CrosswalkAssignmentTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'Unconfirmed crosswalk'):
                 clocks.assemble(DATA,[(375542,3573,0,other,'crosswalk')])
 
+    def test_surveyed_signal_positions(self):
+        entries=clocks.verify(DATA)
+        entry=entries[360871]
+        self.assertEqual((entry['site'],entry['group'],entry['phase'],entry['geometry']),
+                         (5817,1090,0,'fitted B3'))
+        self.assertEqual((entry['east'],entry['south'],entry['width_m']),(13371.947,9360.008,3.802))
+        self.assertEqual({k for k,r in entries.items() if r['site']==2983},{203870,203871})
+        with self.assertRaisesRegex(ValueError,'two-way pedestrian phase'):
+            clocks.assemble(DATA,[w for w in self.proof if w[0]!=203870])
+        with self.assertRaisesRegex(ValueError,'two-way pedestrian phase'):
+            clocks.assemble(DATA,[(k,g,1 if k==203871 else p,t,m) for k,g,p,t,m in self.proof])
+
     def test_conflicting_bars(self):
         changed=dict(self.matches)
         source,_,_,*rest=changed[16681]

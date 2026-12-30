@@ -4,6 +4,7 @@
   P p,u,v;double half,depth,exits[2];bool signal;int siteIndex=-1,siteRecord=-1;
   bool actors=true,registered=false;
   SeoulFlow::WalkClock paired;
+  uint64 fittedWay=0;
   double width=3.12;
   double extra()const{return FMath::Max(0.,(width-3.12)*.5);}
  };
@@ -210,7 +211,7 @@
     if(!usable&&!jobStripe(z.p))continue;
     j.lane=&z;j.phase.controlled=z.signal;j.actors=usable;
     j.clock=usable&&z.paired.group>=0?z.paired:usable&&(z.registered||z.siteRecord>=0)&&z.signal?
-     SeoulFlow::WalkClock::match(network,xy(z.p),xy(z.u),z.half,z.width,z.siteRecord):SeoulFlow::WalkClock{};
+     SeoulFlow::WalkClock::match(network,xy(z.p),xy(z.u),z.half,z.width,z.siteRecord,z.fittedWay):SeoulFlow::WalkClock{};
     if(!usable)break;
     for(int n=0;n<2;n++){
      auto& q=commuters[2*k+n];auto& leg=j.legs[n];

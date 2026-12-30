@@ -240,6 +240,11 @@ class RoadChecks:
         # Minimize squared error to both surveyed centres on this arm.
         # Use the later city record directly if an older outline is the only check.
         anchor=(target+mid)*.5 if row['b3'] else target
+        # On the oblique divided school crossing the street-centre pin
+        # falls on the divider side of the walk. Project the B3 centre
+        # itself and require full coverage by that same rectangle.
+        if site==5817 and row['register']=='06-0000003423' and row['b3']=='6_4:132':
+            anchor=mid
         j=min(local,key=lambda n:(size(nearest(anchor,r.a[n],r.b[n])-anchor),int(n)))
         p=nearest(anchor,r.a[j],r.b[j])
         axis=unit(r.b[j]-r.a[j])
@@ -255,16 +260,25 @@ class RoadChecks:
         run,wide=sorted(sides,key=lambda s:abs(unit(s)@across),reverse=True)
         if abs(unit(run)@across)<math.cos(math.radians(18)):return 'crossing axis'
         width=size(wide)
-        if not (.70<=size(run)/length<=1.42 and 2.40<=width<=8.25):return 'extent mismatch'
+        # At Munjeong elementary school, B3 6_4:132 crosses a split
+        # approach. The rectangle includes the opposite side of the
+        # divider. Keep only the 9.6 m game carriageway. A004_A, A058
+        # line 192527 and the two city registers corroborate this arm.
+        # Check the measured span and walkable landings independently.
+        songi=(site==5817 and row['register']=='06-0000003423' and row['b3']=='6_4:132' and
+               int(r.way[base])==218899412 and row['signal']==1 and row['outline_agreement']>=.5 and
+               abs(length-9.6)<.005 and abs(width-3.802)<.01 and
+               15.7<=size(run)<=15.95 and distance<2.25)
+        if not (.70<=size(run)/length<=(1.67 if songi else 1.42) and 2.40<=width<=8.25):return 'extent mismatch'
         # Require a single contiguous crossing spanning both road edges.
         line=g.LineString([p-h*across,p+h*across])
         portion=line.intersection(outline).length/length
-        if portion<.73:return 'partial span'
+        if portion<(.999 if songi else .73):return 'partial span'
         if abs((p-mid)@unit(wide))>width*.5-.85:return 'paint offset'
         # Keep the curb-to-curb span tied to the game surface. Never stretch
         # a real signal-to-signal point to the far side of a median or a ramp.
         area=footprint(p,axis,h,width)
-        if area.intersection(outline).area<.57*area.area:return 'paint footprint mismatch'
+        if area.intersection(outline).area<(.73 if songi else .57)*area.area:return 'paint footprint mismatch'
         for k in self.existing.query(area,predicate='intersects'):
             if self.existing_ids[k]!=site and area.intersection(self.existing.geometries[k]).area>.1:
                 return 'conflicting existing crossing'
@@ -297,6 +311,7 @@ def header(records):
           'struct Fit {',
           ' int id,tx,ty,pin,signal,road;',
           ' double station,fragment,pinX,pinY,oldX,oldY,oldUx,oldUy,x,y,ux,uy,half,depth,width,first,second;',
+          ' unsigned long long way;',
           '};','inline constexpr Fit rows[]={']
     prior=-1
     pins=set()
@@ -306,7 +321,7 @@ def header(records):
             raise ValueError('Duplicate or unordered crossing')
         pins.add(pin);prior=r['id']
         data.append(' {'+','.join(str(r[k]) if i<6 else format(float(r[k]),'.9f')
-                                 for i,k in enumerate(FIELDS))+'},')
+                                 for i,k in enumerate(FIELDS))+','+str(int(r['way']))+'ULL},')
     data+=['};','inline constexpr int count=sizeof(rows)/sizeof(rows[0]);','}']
     return '\n'.join(data)+'\n'
 

@@ -1,0 +1,3 @@
+district,location,view_month,reference,observation,game_use
+Songpa-gu,송이로 문정초교,2026-06,"https://map.kakao.com/link/roadview/37.4897743,127.1288330",School zone on a divided street. Yellow zebra immediately past the traffic lights and a painted stop line.,Use the measured B3 6_4:132 rectangle on the 9.6 m approach. Keep stop line 192527 ahead of the vehicle.
+Songpa-gu,문정초교 횡단보도,2026-06,"https://map.kakao.com/link/roadview/37.4898821,127.1286404",Yellow paint continues across the approach by the median.,Bind the pedestrian request to the same direction as the vehicle approach. City crossing 06-0000003423. Simulated phase only.

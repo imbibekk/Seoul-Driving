@@ -62,7 +62,7 @@ struct WalkClock {
    half=net.links[370549].width*.5;depth=half+1.28;
   }
  }
- static WalkClock match(const Network& net,XY centre,XY normal,double half=0.,double width=0.,int siteRecord=-1){
+ static WalkClock match(const Network& net,XY centre,XY normal,double half=0.,double width=0.,int siteRecord=-1,uint64_t fittedWay=0){
   WalkClock found,extended;
   bool ambiguous=false,extendedConflict=false;
   net.around(centre,39.,[&](int k){
@@ -77,6 +77,43 @@ struct WalkClock {
    int prior=bar->second.upstream;
    int lane=k;
    double remainder=0.;
+   if(fittedWay){
+    // Surveyed school and district walks use a measured width. A move
+    // along the road can also put the stripe on the previous fragment.
+    // Validate the exact arm again at its *rendered* position instead
+    // of requiring the nominal 3.12 m width of an uncorrected pin.
+    const auto& line=bar->second;
+    if(siteRecord<0||edge.way!=fittedWay||end.signal<0||line.mark==-1||
+       Network::crossingEstimate(line.mark)||prior<0||prior>=int(net.links.size())||
+       (edge.flags&Network::busOnlyFlag)||std::abs(edge.width-2.*half)>.25||
+       width<2.4||width>8.25||!net.activeLink(prior))return;
+    const auto& approach=net.links[prior];
+    const auto axis=net.dir(k),u=net.dir(prior);
+    const int phase=net.phase(end.signal,axis);
+    if(prior!=k&&(approach.b!=edge.a||net.nodes[edge.a].signal>=0||
+       approach.way!=fittedWay||approach.lanes!=edge.lanes||std::abs(approach.width-edge.width)>.18||
+       (approach.flags&(2|Network::gradedFlag|Network::coveredFlag|Network::busOnlyFlag))||
+       u.dot(axis)<.995||net.phase(end.signal,u)!=phase))return;
+    const double prefix=prior==k?0.:edge.len;
+    // At a split it is the stop line that sits on the lead link.
+    // The crossing can be on either side of the split. Project on the
+    // containing segment and compare stations along the connected road.
+    const bool onLead=prior!=k&&axis.dot(end.p-centre)>edge.len;
+    const auto direction=onLead?u:axis;
+    const auto offset=(onLead?net.nodes[approach.b].p:end.p)-centre;
+    const double dot=direction.dot(normal);
+    if(std::abs(dot)<.995||std::abs(direction.det(offset))>.14)return;
+    const double along=normal.dot(offset)/dot;
+    const double station=(onLead?prefix:0.)+along;
+    const double room=line.setback-station-width*.5/std::abs(dot);
+    // Allow a painted line to straddle its endpoint by half a stripe.
+    const double tolerance=line.mark>=0?.12:.05;
+    if(along<-.02||along>(onLead?approach.len:edge.len)+.02||station<1.||station>35.||
+       line.setback<prefix||line.setback>prefix+approach.len+tolerance||room<1.12||room>10.5)return;
+    if(found.group>=0&&(found.group!=end.signal||found.phase!=phase))ambiguous=true;
+    found={end.signal,phase};
+    return;
+   }
    // A district centre can fall one segment before the controlled
    // node. Match request timing only, never infer wider paint. Require
    // an exact pin, a measured A058 line on that same link and clear

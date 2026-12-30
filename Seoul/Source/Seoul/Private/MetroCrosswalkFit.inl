@@ -26,11 +26,12 @@ static const CrossingFit* crossingFit(int id){
  }
  return lo<SeoulCrossings::count&&SeoulCrossings::rows[lo].id==id?&SeoulCrossings::rows[lo]:nullptr;
 }
-// July 2026 field views of the four specific school crossings listed
-// in Reference/Pilot/CrossingViews.csv. Do not infer paint from a nearby
-// school, tactile block, speed hump or another leg of the intersection.
+// Four school crossings in CrossingViews.csv and the June 2026 view
+// of Munjeong Elementary in Grounding/Songi.csv. Keep a white crossing
+// unless the actual paint on this approach can be seen. A nearby
+// school, tactile block, speed hump or another leg is insufficient.
 static bool schoolZebra(int id){
- return id==4275||id==6557||id==6699||id==7207;
+ return id==4275||id==5817||id==6557||id==6699||id==7207;
 }
 static bool yellowCrossing(const TArray<const CrossingFit*>* rows,int pin){
  if(rows)for(auto* r:*rows)if(r->pin==pin)return schoolZebra(r->id);
@@ -47,6 +48,7 @@ bool applyCrossingFit(Stripe& z){
     (z.u|P(r->ux,r->uy))<.9599||FMath::Abs(r->first)>FMath::Abs(z.exits[0])+.002||
     FMath::Abs(r->second)>FMath::Abs(z.exits[1])+.002)return false;
  z.p=P(r->x,r->y);z.u=P(r->ux,r->uy);z.v=P(-r->uy,r->ux);
+ z.fittedWay=r->way;
  z.width=r->width;z.exits[0]=r->first;z.exits[1]=r->second;
  groundMarks.FindOrAdd(FIntPoint(r->tx,r->ty)).Add(r);
  ++adjustedCrossings;
@@ -225,7 +227,7 @@ bool crossingFitReview(){
  }
  UE_LOG(LogTemp,Display,TEXT("CROSSING_GROUND_EVALUATED accepted=%d held=%d steps=%d shader_cuts=%d"),accepted,flagged,bankChecks,laneCuts);
  UE_LOG(LogTemp,Display,TEXT("SCHOOL_CROSSINGS yellow=%d"),verifiedYellow);
- return accepted==SeoulCrossings::count&&verifiedYellow==4;
+ return accepted==SeoulCrossings::count&&verifiedYellow==5;
 }
 // Identical geometry, time, lighting and camera for the two review passes.
 // Only the crosswalk override changes. This mode never runs in normal play.

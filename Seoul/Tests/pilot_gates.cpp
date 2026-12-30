@@ -4,6 +4,7 @@
 #include "LaneFixture.h"
 #include "StreetFlow.h"
 #include "Crosswalk.h"
+#include "../Source/Seoul/Private/MetroCrosswalkFitData.inl"
 #include "PilotDriver.h"
 #include <iostream>
 #include <iomanip>
@@ -115,7 +116,7 @@ int main(){
   LANE_CHECK(n>0&&extra>0&&bank.size()==12u+12u*n+40u*extra);
   rawBanks.cursor+=12u*n;
   auto audit=[&](int siteIndex,XY p,XY u,double half,double width,int record,
-                 SeoulFlow::WalkClock full,int previousGroup){
+                 SeoulFlow::WalkClock full,int previousGroup,uint64_t fittedWay=0){
    if(std::getenv("SEOUL_WALK_AUDIT")&&full.group>=0){
     // Re-evaluate one candidate at a time to identify its exact approach.
     // Store only matches already proven unambiguous in the complete graph.
@@ -124,7 +125,7 @@ int main(){
     int witnesses=0;
     for(int k:net.controlledApproaches.at(full.group)){
      net.stopBars.emplace(k,all.at(k));
-     auto one=SeoulFlow::WalkClock::match(net,p,u,half,width,record);
+     auto one=SeoulFlow::WalkClock::match(net,p,u,half,width,record,fittedWay);
      net.stopBars.clear();
      if(one.group!=full.group||one.phase!=full.phase)continue;
      ++witnesses;
@@ -153,7 +154,32 @@ int main(){
    LANE_CHECK(original.f()>1.5);
    double depth=4.06;
    SeoulFlow::WalkClock::fitBanks(net,record,half,depth);
-   auto full=SeoulFlow::WalkClock::match(net,p,u,half,width,record);
+   // The runtime applies surveyed positions after decoding the source
+   // record and before looking up the corresponding pedestrian phase.
+   auto beforeFit=SeoulFlow::WalkClock::match(net,p,u,half,width,record);
+   uint64_t fittedWay=0;
+   for(const auto& q:SeoulCrossings::rows)if(q.id==site){
+    LANE_CHECK(q.signal==1&&(p-XY{q.oldX,q.oldY}).length()<.002&&
+               (u-XY{q.oldUx,q.oldUy}).length()<.0001&&std::abs(half-q.half)<.002);
+    p={q.x,q.y};u={q.ux,q.uy};width=q.width;fittedWay=q.way;
+   }
+   auto full=SeoulFlow::WalkClock::match(net,p,u,half,width,record,fittedWay);
+   if(beforeFit.group>=0){
+    LANE_CHECK(full.group==beforeFit.group&&full.phase==beforeFit.phase);
+   }
+   if(fittedWay&&full.group>=0){
+    LANE_CHECK(SeoulFlow::WalkClock::match(net,p,u,half,width,record,fittedWay+10000000000ULL).group<0);
+    LANE_CHECK(SeoulFlow::WalkClock::match(net,p,u,half+.21,width,record,fittedWay).group<0);
+   }
+   if(site==5817){
+    LANE_CHECK(beforeFit.group<0&&full.group==1090&&full.phase==0&&fittedWay==218899412);
+    LANE_CHECK((p-XY{13371.947,9360.008}).length()<.002&&std::abs(width-3.8016)<.002);
+    auto& line=net.stopBars.at(360871);auto saved=line;
+    LANE_CHECK(line.mark==192527);
+    line.setback-=6.;
+    LANE_CHECK(SeoulFlow::WalkClock::match(net,p,u,half,width,record,fittedWay).group<0);
+    line=saved;
+   }
    if(site==6082||site==6083){
     const int k=site==6082?370549:370584;
     LANE_CHECK(std::abs(half-6.9)<.01&&full.group==3590&&full.phase==net.phase(3590,net.dir(k)));
@@ -192,7 +218,7 @@ int main(){
     }
     LANE_CHECK(find().group==full.group);
    }
-   audit(site,p,u,half,width,record,full,-2);
+   audit(site,p,u,half,width,record,full,-2,fittedWay);
    if(full.group>=0)++active;
    if(site==600){
     LANE_CHECK(record==2088&&full.group==766&&full.phase==1);
@@ -201,7 +227,7 @@ int main(){
     LANE_CHECK(SeoulFlow::WalkClock::match(net,p+XY{0.,2.},u,half,width,record).group<0);
    }
   }
-  LANE_CHECK(active==222);
+  LANE_CHECK(active==253);
   std::cout<<"Legacy pins with a matching phase "<<active<<"\n";
   auto& arm=net.stopBars.at(165618);
   Reader matches{file("PilotWalkLinks.bin")};
