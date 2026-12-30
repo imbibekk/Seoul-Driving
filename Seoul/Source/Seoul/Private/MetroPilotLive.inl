@@ -7,6 +7,18 @@ int pilotOrigin=0,pilotGoal=1;
 P pilotTarget=P::ZeroVector;
 TUniquePtr<SeoulPilot::Destination> pilotAlternate;
 int pilotAlternateIndex=-1;
+TUniquePtr<SeoulPilot::Destination> areaPlan;
+const SeoulPilot::Destination& areaArrival(const SeoulPilot::Destination& usual,int goal,SeoulRoads::Fix from){
+ if(!namsanActive)return usual;
+ const auto other=SeoulArrival::otherSide(usual,goal);
+ if(other.id<0)return usual;
+ if(!areaPlan||areaPlan->end.id!=other.id||areaPlan->end.s!=other.s){
+  auto fresh=MakeUnique<SeoulPilot::Destination>(network,pilotRules,pilotPlan.Get());
+  if(!fresh->plan(other))return usual;
+  areaPlan=MoveTemp(fresh);
+ }
+ return SeoulArrival::preferOther(usual,*areaPlan,from)?*areaPlan:usual;
+}
 double pilotHeartbeat=0.,pilotCheckAt=0.,pilotUntil=0.,pilotStuck=0.,pilotViewUntil=0.,pilotYaw=0.,pilotPitch=0.;
 double pilotWallAt=0.;
 Hongdae::Input pilotPedals;
@@ -64,7 +76,9 @@ bool pilotRoute(int goal,bool follow){
    if(!pilotAlternate->plan(target))return false;
    pilotAlternateIndex=goal;
   }
-  ok=pilotPath(*pilotAlternate,hereFix,goal==0?TEXT("Gwanghwamun"):TEXT("Selected location"));
+  const bool area=pilotCommute&&FParse::Param(FCommandLine::Get(),TEXT("VisitorCases"));
+  const auto& chosen=area?areaArrival(*pilotAlternate,goal,hereFix):*pilotAlternate;
+  ok=pilotPath(chosen,hereFix,goal==0?TEXT("Gwanghwamun"):TEXT("Selected location"));
  }
  if(!ok)return false;
  pilotTarget=gps.track.empty()?here():pt(gps.track.back().p);

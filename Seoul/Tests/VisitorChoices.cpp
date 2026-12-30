@@ -7,6 +7,7 @@
 #include "MetroSinwolNet.inl"
 #include "MetroSeoripulNet.inl"
 #include "MetroNamsanNet.inl"
+#include "MetroArrival.inl"
 #include <iostream>
 #include <iomanip>
 #include <fstream>
@@ -97,17 +98,25 @@ int main(int argc, char** argv){
  LANE_CHECK(SeoulNamsan::connect(net,rules,levels));
  auto without=rules;without.advisoryLeft.clear();
  Destination live(net,rules),len(net,rules),alternative(net,without);
+ Destination second(net,rules),secondLen(net,rules),secondAlt(net,without);
  std::ofstream out(argv[1]); LANE_CHECK(out.good());
  out<<"from_no,to_no,hash,game_m";
  for(auto mode:{"live","distance","no_advisory"})out<<','<<mode<<"_edge_m,"<<mode<<"_cost,"<<mode<<"_narrow_m,"<<mode<<"_advisories,"<<mode<<"_signals";
- out<<",first_edge,next_actual,next_distance,turn_x,turn_y,first_preference_from,first_preference_to\n";
+ out<<",first_edge,next_actual,next_distance,turn_x,turn_y,first_preference_from,first_preference_to,arrival_edge,approach_offset_m\n";
  out<<std::fixed<<std::setprecision(3);
  for(int t=0;t<11;++t){
-  Fix goal=cat.points.at(places[t].index).road;LANE_CHECK(goal.id==places[t].edge);
-  LANE_CHECK(live.plan(goal)&&alternative.plan(goal));distancePlan(len,goal);
+  const Fix precise=cat.points.at(places[t].index).road;LANE_CHECK(precise.id==places[t].edge);
+  LANE_CHECK(live.plan(precise)&&alternative.plan(precise));distancePlan(len,precise);
+  const auto secondStop=SeoulArrival::otherSide(live,places[t].index);
+  if(places[t].index==7866)LANE_CHECK(secondStop.id==291658);
+  if(secondStop.id>=0){
+   LANE_CHECK(second.plan(secondStop)&&secondAlt.plan(secondStop));distancePlan(secondLen,secondStop);
+  }
   for(int i=0;i<26;++i){
    const auto start=cat.points.at(origins[i].index).road;LANE_CHECK(start.id==origins[i].edge);
-   auto path=live.route(start),shorter=len.route(start),other=alternative.route(start);
+   const bool across=secondStop.id>=0&&SeoulArrival::preferOther(live,second,start);
+   const auto goal=across?secondStop:precise;
+   auto path=(across?second:live).route(start),shorter=(across?secondLen:len).route(start),other=(across?secondAlt:alternative).route(start);
    LANE_CHECK(!path.empty());
    auto line=rules.trace(net,path,start.s,goal.s);
    out<<i<<','<<t+1<<','<<itineraryKey(path)<<','<<line.length();
@@ -125,7 +134,7 @@ int main(int argc, char** argv){
    for(size_t j=1;j<shorter.size();++j){
     if(rules.advisoryLeft.count(pairId(shorter[j-1],shorter[j]))){a=shorter[j-1];b=shorter[j];break;}
    }
-   out<<','<<a<<','<<b<<'\n';
+   out<<','<<a<<','<<b<<','<<goal.id<<','<<(rules.position(net,goal.id,goal.s)-rules.position(net,precise.id,precise.s)).length()<<'\n';
   }
  }
  LANE_CHECK(out.good());

@@ -17,6 +17,54 @@ inline constexpr Landing alternatives[]={
  {1748,225766,225765,911229492,11.21784107,1.59},
  {1749,293808,293807,244398390,4.,16.3},           // before parking barrier
 };
+// Only the visitor menu represents an area. A precise stop, a directional
+// platform, a named gate and an arbitrary pin always keep their own endpoint.
+// Myeongdong can be reached along either carriageway of Toegye-ro. Its
+// station has exits on both sides and municipal crossing 11326 lies to
+// the east. An opposite approach does not imply a gap in the centre rail.
+struct DistrictApproach {
+ int pin,original,other;
+ uint64_t firstWay,secondWay;
+ double s,radius;
+ int crossing;
+};
+inline constexpr DistrictApproach areas[]={
+ {7866,290785,291658,347237859,781985786,8.15,29.,11326},
+};
+inline SeoulRoads::Fix otherSide(const SeoulPilot::Destination& plan,int pin){
+ const auto& net=plan.net;const auto& rules=plan.rules;
+ for(const auto& q:areas)if(pin==q.pin&&q.original==plan.end.id){
+  if(q.other>=int(net.links.size())||!rules.accepts(net,q.other)||
+     (rules.properties[q.other]&SeoulPilot::NoStart))return {};
+  const auto& e=net.links[q.other];
+  if(net.links[q.original].way!=q.firstWay||e.way!=q.secondWay||
+     q.s<2.||q.s>e.len-2.||net.dir(q.original).dot(net.dir(q.other))>-.94)return {};
+  const auto first=rules.position(net,q.original,plan.end.s);
+  const auto other=rules.position(net,q.other,q.s);
+  if((other-first).length()>q.radius)return {};
+  return {q.other,q.s};
+ }
+ return {};
+}
+// Both trees use the same directed graph, bans, clearance and grade rules.
+// Preserve the original side unless the other removes a substantial detour
+// and improves the time estimate too. Never carry a partial result between
+// two vehicle locations.
+inline bool preferOther(const SeoulPilot::Destination& mainRoute,
+                        const SeoulPilot::Destination& other,SeoulRoads::Fix from){
+ if(!other.reachable(from.id))return false;
+ auto alternative=other.route(from);
+ if(alternative.empty())return false;
+ auto original=mainRoute.route(from);
+ if(original.empty())return true;
+ if(other.seconds[from.id]+12.>=mainRoute.seconds[from.id])return false;
+ auto length=[&](const std::vector<int>& path,double finish){
+  double d=finish-from.s;
+  for(size_t i=0;i+1<path.size();++i)d+=mainRoute.net.links[path[i]].len;
+  return d;
+ };
+ return length(alternative,other.end.s)+210.<length(original,mainRoute.end.s);
+}
 inline SeoulRoads::Fix inbound(const SeoulPilot::Destination& router,const SeoulPilot::Catalog& cat,int pin){
  using namespace SeoulRoads;
  if(pin<0||pin>=int(cat.points.size()))return {};

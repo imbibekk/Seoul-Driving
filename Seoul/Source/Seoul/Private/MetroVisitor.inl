@@ -113,9 +113,10 @@ bool visitorPreview(int index){
  if(!pilotAlternate)pilotAlternate=MakeUnique<SeoulPilot::Destination>(network,pilotRules,pilotPlan.Get());
  bool campus=item.index==1;
  if(!campus&&!pilotAlternate->plan(goal.road,from.id))return false;
- auto edges=campus?pilotPlan->route(from):pilotAlternate->route(from);
+ const auto& chosen=campus?*pilotPlan:areaArrival(*pilotAlternate,item.index,from);
+ auto edges=chosen.route(from);
  if(edges.empty())return false;
- auto candidate=pilotRules.trace(network,edges,from.s,goal.road.s);
+ auto candidate=pilotRules.trace(network,edges,from.s,chosen.end.s);
  if(candidate.track.size()<2||candidate.length()<6.||
     (candidate.track.back().p-goal.pin).length()>55.)return false;
  visitorHash=SeoulPilot::itineraryKey(edges);visitorPath=MoveTemp(candidate);
