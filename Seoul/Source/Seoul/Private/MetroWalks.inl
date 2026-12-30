@@ -239,6 +239,8 @@ void stepWalker(Local& w,double dt2,double range){
 // Interpolate the rendered surface, including shoreline corrections.
 double pavementLevel(P p)const{
  auto* t=tiles.Find(cell(p));if(!t)return terrain(p);
+ double deckHeight=0.;
+ if(waterSupport(p,-1.e6,0.,deckHeight))return deckHeight;
  P uv=(p-t->origin)*.1;
  int x=FMath::Clamp(int(uv.X),0,99),y=FMath::Clamp(int(uv.Y),0,99);
  double fx=uv.X-x,fy=uv.Y-y;

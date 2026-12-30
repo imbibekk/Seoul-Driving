@@ -23,6 +23,10 @@
   auto q=SejongWalk::local(car.x,car.y);
   double room=car.walking&&q.u>0&&q.u<SejongWalk::width&&q.d<14.3?FMath::SmoothStep(-.8,3.1,q.d):0.;
   if(car.walking)if(auto* site=nearCoffee(here()))room=FMath::SmoothStep(.0,1.93,site->local(here()).Y);
+  if(car.walking&&namsanActive&&!priorWater&&Techno::contains(here(),0.)){
+   const P foyer=Techno::local(here());
+   room=FMath::SmoothStep(0.,2.45,FMath::Min(foyer.X,foyer.Y));
+  }
   double rotor=passage.slot>=0?sin(passage.angle):0.;
   cabin.render(dest,count,car.speed,pedal,brake,car.walking,trafficMix(),map||aerial,room,rotor,car.walking?1.:CityFleet::tuning[personal.model].pitch);
   espressoSound(dest,count);coachAudio(dest,count);shiftChime(dest,count);trackAudio(dest,count);

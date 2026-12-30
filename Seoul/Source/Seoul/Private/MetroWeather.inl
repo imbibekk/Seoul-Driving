@@ -144,6 +144,8 @@ void rainField(double dt){
  const auto& r=archive[dateIndex];
  V eye=owner->Eye->GetComponentLocation()*.01;
  const auto* canopy=nearCoffee(P(eye.X,eye.Y),24.);
+ const P entryEye(eye.X,eye.Y);
+ if(namsanActive&&!priorWater&&Techno::contains(entryEye,0.)&&eye.Z<cubeLevel(entryEye)+3.54){veil->SetVisibility(false);return;}
  auto indoor=SejongWalk::local(eye.X,eye.Y);
  if(indoor.u>0&&indoor.u<SejongWalk::width&&indoor.d>.14&&indoor.d<14.3&&eye.Z<terrain(P(eye.X,eye.Y))+5.){veil->SetVisibility(false);return;}
  const bool ice=r.flurries();

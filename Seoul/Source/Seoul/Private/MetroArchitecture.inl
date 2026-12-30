@@ -2,7 +2,7 @@
 #include "MetroMasonry.inl"
 // Street-scale fittings. Coordinates in metres, +v points out of the wall.
  void fittings(Builder& b,const Block& block,P eye){
-  if(block.place!=SeoulPlaces::Generic||block.overStreet||block.underGarage||block.onRailDeck||block.districtModel>=0||block.special||!block.ends.Num()||block.usage==4||block.usage==5)return;
+  if(block.tech||block.place!=SeoulPlaces::Generic||block.overStreet||block.underGarage||block.onRailDeck||block.districtModel>=0||block.special||!block.ends.Num()||block.usage==4||block.usage==5)return;
   int n=block.ends[0],seed=block.variant;
   double signedArea=0;
   for(int i=0,j=n-1;i<n;j=i++)signedArea+=cross(block.poly[j],block.poly[i]);

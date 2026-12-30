@@ -78,6 +78,7 @@ namespace SeoulJongno {
 #include "MetroPriorityData.inl"
 #include "MetroArrival.inl"
 #include "MetroFootbridgesData.inl"
+#include "MetroWaterData.inl"
 #include "RoadGuidance.h"
 #include "MetroSchedule.h"
 #include "HangangSchedule.h"
@@ -242,6 +243,31 @@ struct Builder{
   return mesh;
  }
 };
+// Cleared, individually tagged river paths. Each collision panel describes
+// the same four mitered corners and the same diagonal as the rendered slab.
+struct WaterPanel {
+ P start,u;
+ double metres,half,low,high,skew0,skew1;
+ int run;
+ P at(double f,double offset)const{
+  return start+u*(f*metres+FMath::Lerp(skew0,skew1,f)*offset)+P(-u.Y,u.X)*offset;
+ }
+ double level(double f)const{return FMath::Lerp(low,high,f);}
+ bool hit(P p,double padding,double& top)const{
+  const P d=p-start;
+  const double x=d|u,y=u.X*d.Y-u.Y*d.X;
+  if(FMath::Abs(y)>half-padding+.00001)return false;
+  const double left=skew0*y,right=metres+skew1*y;
+  if(x<left-.0001||x>right+.0001)return false;
+  // ABC spans the edge at -half. ACD spans the one at +half.
+  const double k=.5+.5*y/half;
+  const double diagonal=FMath::Lerp(-skew0*half,metres+skew1*half,k);
+  const double along=x<diagonal?(x-left)/(metres+(skew1-skew0)*half)
+                            :1.-(right-x)/(metres-(skew1-skew0)*half);
+  top=level(FMath::Clamp(along,0.,1.));
+  return true;
+ }
+};
 struct WalkPanel{
  P base,dir;double len,half,a,b,c,d;int rail;
  double height(double u,double v)const{return SeoulTrail::contact(u/len,.5+.5*v/half,a,b,c,d);}
@@ -249,7 +275,9 @@ struct WalkPanel{
 struct Segment{P a,b;double w,za,zb;bool bridge,foot,one;int count=1,posted=0;double walkHeight=0.;int grade=0,crest=0;};
 #include "MetroCoffeeSite.inl"
 #include "StreetSurvey.inl"
+#include "MetroTechPlan.inl"
 struct Block{
+ bool tech=false;
  SeoulPlaces::Model place=SeoulPlaces::Generic;
  int cover=0;uint8 highestSign=0;bool hip=false,overStreet=false,onRailDeck=false,coveredAccess=false,parkingPodium=false,underGarage=false;
  bool mappedDoor=false;int districtModel=-1;uint8 yearStamp=0,structure=3;
@@ -333,6 +361,8 @@ struct Tile{
  TArray<float> grid;TArray<uint8> land;
  double timberMetres=0.;
  TArray<WalkPanel> walkPanels;
+ TArray<WaterPanel> waterPanels;
+ TMap<FIntPoint,TArray<int>> waterBins;
  TMap<FIntPoint,TArray<int>> panelBins;
  TArray<Block> blocks;TArray<Segment> roads,entryFootprints;TMap<FIntPoint,TArray<int>> pathBins,vehicleBins;
  // Index the original, ordered bridge spans. Select among actual overlaps at runtime.
@@ -531,6 +561,8 @@ struct FMetroScene{
  #include "MetroCrossingSurface.inl"
  #include "MetroSchool.inl"
  #include "MetroFootbridges.inl"
+ #include "MetroWaterWalk.inl"
+ #include "MetroTech.inl"
  #include "MetroConnections.inl"
  #include "MetroTimber.inl"
  #include "MetroGrounding.inl"
@@ -927,6 +959,11 @@ struct FMetroScene{
     base=terrain(centre);block.datum=base;block.top=base+h;
     np=block.poly.Num();ni=patch->roof.Num();
    }
+   const bool cube=namsanActive&&!priorWater&&key==FIntPoint(9,-7)&&i==13;
+   if(cube){
+    if(patch||residence||block.hip||block.cover||block.districtModel>=0||recess||college(block)||
+       !cubeFront(b,block,np,nr))co_return false;
+   }
    int finish=design;
    int cap=kind==4?Slate:RoofSkin;
    uint32 roofColor=h>50?0xa2a6a6:finish<3?0x518b7f:finish==3?0x97675d:finish<6?0x677482:finish==7?0xbabeb1:0x969696;
@@ -937,7 +974,8 @@ struct FMetroScene{
     if(block.shafts&&h>21.)roofColor=(selectedHome.scheme%3==0?0x819990:selectedHome.scheme%3==1?0x6f8782:0x989892);
    }
    const bool civic=block.districtModel>=0&&!beforePlaces&&!earlierRoofs;
-   if(civic){
+   if(cube){block.plantFitted=true;}
+   else if(civic){
     if((fitted&&mount.tier==4)||block.hip)co_return false;
    }else if(block.place==SeoulPlaces::Church){
     block.plantFitted=true;
@@ -978,12 +1016,13 @@ struct FMetroScene{
     if(l<0||m<0||r<0||l>=np||m>=np||r>=np)co_return false;
     if(const auto* observation=layer.skin.Find(i))if(observation->roof)roofColor=observation->roof;
     if(civic)roofColor=civicPalette[block.districtModel];else if(block.districtModel==0)roofColor=0x416456;
-    if(block.hip||college(block)||block.place==SeoulPlaces::Church)continue;
+    if(block.hip||cube||college(block)||block.place==SeoulPlaces::Church)continue;
     if(block.cover==6&&!layer.skin.Contains(i)&&!mount.paint)roofColor=0x738387;
     if(cap==RoofSkin)b.ink(roofColor);
     b.tri(cap,pos(block.poly[l],block.top),pos(block.poly[m],block.top),pos(block.poly[r],block.top));
    }
    b.color=FColor::White;
+   if(cube){t.blocks.Add(MoveTemp(block));continue;}
    for(const auto& shopSite:coffeeSites)if(shopSite.tx==key.X&&shopSite.ty==key.Y&&shopSite.building==i){block.coffee=&shopSite;break;}
    double bestFront=1.e8;
    int begin=0;
@@ -1385,6 +1424,13 @@ struct FMetroScene{
     }
     bool skipWalk=false;
     if(foot&&!replaceOverpass(b,key,i,j,nodes,flags,width,a,end,skipWalk))co_return false;
+    if(foot&&!skipWalk&&namsanActive&&!priorWater)if(const auto* span=waterMatch(key,i)){
+     if(!waterPiece(b,t,*span,j,nodes,flags,width,a,end,distance)){
+      UE_LOG(LogTemp,Error,TEXT("WATER_PATH_MISMATCH key=%d_%d road=%d j=%d width=%.2f flags=%d"),key.X,key.Y,i,j,width,flags);
+      co_return false;
+     }
+     skipWalk=true;
+    }
     if(skipWalk){distance+=length;a=end;ya=yb;previousNormal=P(0,0);continue;}
     if(samilActive&&key==FIntPoint(1,1)&&i==39){
      if(!foot||deck||nodes!=2||(a-samilWalkA()).Size()>.12||(end-samilWalkB()).Size()>.12)co_return false;
@@ -2597,6 +2643,7 @@ struct FMetroScene{
   }
   double bridgeZ=0.;
   if(!snap&&car.walking&&seatPins()&&onRefuge(p,lastZ,bridgeZ)){deck=true;return bridgeZ;}
+  if(!snap&&car.walking&&waterSupport(p,lastZ,0.,bridgeZ)){deck=true;return bridgeZ;}
   if(!snap&&car.walking&&upperWalk(p,lastZ,0.,bridgeZ)){deck=true;return bridgeZ;}
   if(!snap&&isuSupport(p,lastZ,0.,bridgeZ,true)){deck=true;return bridgeZ;}
   if(!snap)if(auto grade=layerAt(p,lastZ);grade.road){deck=true;return grade.level+.137;}
@@ -2657,6 +2704,7 @@ struct FMetroScene{
    P q=spot->local(p);
    if(q.Y>=0.||FMath::Abs(q.X)<.95)level=coffeeLevel(*spot);
   }
+  if(car.walking&&!deck&&namsanActive&&!priorWater&&Techno::contains(p,.24))level=cubeLevel(p);
   if(!deck&&FMath::Abs(level-landZ-.137)<.025)level+=humpContact(p);
   if(!car.walking)return level;
   P step63=local63(p);
@@ -2699,6 +2747,7 @@ struct FMetroScene{
       auto a=SejongWalk::local(p.X,p.Y);
       if(a.u>=.1+r&&a.u<=SejongWalk::width-.1-r&&a.d<14.)continue;
      }
+     if(b.tech&&car.walking&&Techno::contains(p,r))continue;
      if(b.coffee&&car.walking&&b.coffee->permits(p,r))continue;
      // A tyre on a bridge cannot hit a low flat roof below the slab.
      // Don't infer clearance over a pitched roof or roof-mounted equipment.
@@ -2827,7 +2876,7 @@ struct FMetroScene{
    P p(x,y);bool deck=false;double h=surface(p,deck);
    if(!deck&&car.walking&&approachBlocked(p,.24))return stopDrive(TEXT("kerb"));
    if(!deck&&hitsDock(p,car.walking?.24:.89))return stopDrive(TEXT("dock"));
-   if((FMath::Abs(h-busZ)<2.7&&(car.walking?busBlock(p,.25):busCarContact(p,P(cos(car.heading),sin(car.heading)))))||FMath::Abs(h-lastZ)>.85||!within(p)||!roadClear(p,car.walking?.24:.92,h,deck)){
+   if((FMath::Abs(h-busZ)<2.7&&(car.walking?busBlock(p,.25):busCarContact(p,P(cos(car.heading),sin(car.heading)))))||FMath::Abs(h-lastZ)>.85||(!within(p)&&!(car.walking&&deck&&onBoundaryWalk(p,h)))||!roadClear(p,car.walking?.24:.92,h,deck)){
     seamDiagnostic(p,h,deck);
     return stopDrive(TEXT("surface"));
    }
@@ -2903,7 +2952,7 @@ struct FMetroScene{
   }
   owner->CarBody->SetVisibility(!job.live()&&!withBus&&(!riding)&&(car.walking||!first||aerial),true);
   personal.indicators(owner,blinker.output());
-  lightStreet();lightPassages();coffeeUpdate(dt);
+  lightStreet();lightPassages();coffeeUpdate(dt);lightFoyer(here());
   if(tracking&&!car.walking&&!aerial&&!first&&!photo&&!job.live()&&!withBus&&!riding&&!onTrain&&!onBoat&&bayIndex<0){
    hideCab();motorLens();return;
   }
@@ -3318,6 +3367,11 @@ void AMetroDriver::BeginPlay(){
  if(FParse::Param(FCommandLine::Get(),TEXT("UtilityReview"))){
   if(s.verifyUtility()){UE_LOG(LogTemp,Display,TEXT("UTILITY_OK"));}
   else{UE_LOG(LogTemp,Error,TEXT("UTILITY_FAIL"));}
+  FPlatformMisc::RequestExit(false);return;
+ }
+ s.priorWater=FParse::Param(FCommandLine::Get(),TEXT("BeforeWater"));
+ if(FParse::Param(FCommandLine::Get(),TEXT("WaterWalkReview"))){
+  if(!s.reviewWater()){UE_LOG(LogTemp,Error,TEXT("WATER_WALK_FAIL"));}
   FPlatformMisc::RequestExit(false);return;
  }
  if(FParse::Param(FCommandLine::Get(),TEXT("StreetLevelReview"))){

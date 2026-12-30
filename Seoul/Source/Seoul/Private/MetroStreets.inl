@@ -41,7 +41,7 @@
    if(s.width<.6||s.width>10||s.level<1||s.level>7||s.type>=17||!letters(s))return false;
    // An overhead station has its own upper facade. It has no shop
    // frontage or ground-level lintel on the road below it.
-   if(t.blocks[block].place!=SeoulPlaces::Generic||t.blocks[block].overStreet||t.blocks[block].underGarage||t.blocks[block].onRailDeck)continue;
+   if(t.blocks[block].tech||t.blocks[block].place!=SeoulPlaces::Generic||t.blocks[block].overStreet||t.blocks[block].underGarage||t.blocks[block].onRailDeck)continue;
    if(t.blocks[block].coveredAccess&&s.level==1&&
       SeoulRoads::Venezia::frontage({s.p.X,s.p.Y},{s.axis.X,s.axis.Y},s.width,namsanActive))continue;
    auto* room=t.blocks[block].coffee;

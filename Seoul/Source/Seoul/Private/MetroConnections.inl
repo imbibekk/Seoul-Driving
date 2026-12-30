@@ -475,6 +475,9 @@ bool roadClear(P p,double radius,double h,bool deck)const{
  double upperZ=0.;
  if(car.walking&&deck&&upperWalk(p,h,0.,upperZ))return upperWalk(p,h,radius,upperZ)&&tiles.Contains(cell(p));
  if(edgeHit(p,radius,h)||railwayHit(p,radius,h)||bridgeSolid(p,radius,h)||forkCushion(p,radius,h))return false;
+ if(car.walking&&waterBarrier(p,radius,h))return false;
+ if(car.walking&&deck&&waterSupport(p,h,0.,upperZ))
+  return waterSupport(p,h,radius+.107,upperZ)&&free(p,radius,true,h);
  if(deck&&isuSupport(p,h,radius,upperZ,false))return free(p,radius,true,h);
  if(namsanActive&&namsanVicinity(p)){
   if(thirdBooth(p,radius))return false;
