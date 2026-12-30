@@ -42,5 +42,38 @@ int main(){
   }
  }
  assert(trials==120);fclose(f);
+ // Approach speed and hidden tails on both sides of every continuation.
+ for(double distance:{84.,217.,413.,548.,1033.,1315.}){
+  Approach approach(distance);
+  for(double hz:{8.,12.,24.,30.,60.,120.}){
+   double last=0.,speed=0.;
+   for(int j=0;j<=std::ceil(hz*approach.duration);j++){
+    auto value=approach.at(j/hz);
+    assert(value.velocity>=speed&&value.velocity<=14.441&&value.distance>=last);
+    assert((value.velocity-speed)*hz<=acceleration+.0001);
+    assert((value.distance-last)*hz<=14.441);
+    last=value.distance;speed=value.velocity;
+   }
+   assert(std::abs(last-distance-Approach::tail)<1.e-6);
+   double rear=centre(last,1,cars-1)-.5*spacing;
+   assert(rear>=distance+9.99);
+  }
+ }
+ for(int way:{-1,1}){
+  Run campus(985.06,90.);
+  assert(std::abs(campus.duration-90.)<.001&&campus.cruise<=limit);
+  for(double hz:{8.,12.,24.,30.,60.,120.}){
+   double previous=0.;
+   for(int j=1;j<=int(hz*90);j++){
+    auto q=campus.at(j/hz);
+    double at=way*q.distance;
+    assert((at-previous)*way>=0.&&(at-previous)*way*hz<=limit+.001);
+    previous=at;
+   }
+   assert(std::abs(previous*way-985.06)<.001);
+   trials++;
+  }
+ }
+ assert(trials==132);sum+=2.*985.06;
  printf("%d motion trials, %.1f m over both directions. Acceleration limits, stop position, six cars and door cycle checked.\n",trials,sum);
 }

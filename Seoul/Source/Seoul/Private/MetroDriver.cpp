@@ -71,6 +71,7 @@ namespace SeoulJongno {
 #include "MetroNamsanNet.inl"
 #include "MetroDeckOpenings.inl"
 #include "MetroRailData.inl"
+#include "MetroRailEndData.inl"
 #include "MetroCourtPaths.inl"
 #include "MetroReturnStreetsData.inl"
 #include "MetroPriorityData.inl"
@@ -716,11 +717,19 @@ struct FMetroScene{
    if(!identifyPlace(block,key,i))co_return false;
    const bool hall=college(block);
    const auto* venue=checkedSite(key,i);
-   if(!parcels.finish(i,slopes,block,b,kind!=4&&kind!=5&&!specialBlock(block)&&!portalRoof&&!garage&&!openStreet&&!hall&&!venue&&!openBase&&
+   const bool lineTwo=namsanActive&&key==FIntPoint(5,2)&&i==4;
+   if(!parcels.finish(i,slopes,block,b,!lineTwo&&kind!=4&&kind!=5&&!specialBlock(block)&&!portalRoof&&!garage&&!openStreet&&!hall&&!venue&&!openBase&&
       !(namsanActive&&key==FIntPoint(0,1)&&i==1400)))co_return false;
    if(venue){
     if(garage||portalRoof||openStreet||(left&&home.serial==i)||!buildVenue(b,*venue,block,file,ni)){
      UE_LOG(LogTemp,Error,TEXT("VENUE_FOOTPRINT_MISMATCH %d_%d %d kind=%d vertices=%d"),key.X,key.Y,i,kind,np);
+     co_return false;
+    }
+    t.blocks.Add(MoveTemp(block));continue;
+   }
+   if(lineTwo){
+    if(garage||openStreet||portalRoof||kind!=0||(left&&home.serial==i)||!campusStation(b,block,file,ni)){
+     UE_LOG(LogTemp,Error,TEXT("PLATFORM_FOOTPRINT_FAIL kind=%d n=%d ni=%d"),kind,np,ni);
      co_return false;
     }
     t.blocks.Add(MoveTemp(block));continue;
@@ -2707,6 +2716,7 @@ struct FMetroScene{
  #include "MetroShift.inl"
  #include "MetroAvatar.inl"
  #include "MetroRail.inl"
+ #include "MetroCampusStation.inl"
  #include "MetroBusMap.inl"
  #include "MetroHangang.inl"
  #include "MetroTransitMap.inl"
@@ -3018,6 +3028,7 @@ struct FMetroScene{
  #include "MetroSpanReview.inl"
  #include "MetroLandingReview.inl"
  #include "MetroStreetScan.inl"
+ #include "MetroRailAudit.inl"
  #include "MetroJointReview.inl"
  #include "MetroResponse.inl"
  #include "MetroHall.inl"
@@ -3173,7 +3184,8 @@ void AMetroDriver::BeginPlay(){
  s.landingReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("LandingReview"));
  s.streetScan=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("StreetScan"));
  s.jointReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("JointReview"));
- s.pilotAudit=s.jointReview||s.streetScan||s.landingReview||s.spanReview||s.bendReview||s.pilotSpace||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("PilotAudit")));
+ s.railAudit=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("RailAudit"));
+ s.pilotAudit=s.railAudit||s.jointReview||s.streetScan||s.landingReview||s.spanReview||s.bendReview||s.pilotSpace||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("PilotAudit")));
  s.checking|=s.pilotAudit;
  s.connectionReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ConnectionReview"));
  s.connectionViews=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ConnectionViews"));
@@ -3226,6 +3238,7 @@ void AMetroDriver::BeginPlay(){
   if(!s.loadShift())return TEXT("loadShift");
   if(!s.readRail())return TEXT("readRail");
   if(!s.readMetro())return TEXT("readMetro");
+  if(s.namsanActive&&!s.connectCampus())return TEXT("rail extension");
   if(!s.readHan())return TEXT("readHan");
   if(!s.readHangang())return TEXT("readHangang");
   return nullptr;
@@ -3557,6 +3570,7 @@ void AMetroDriver::Tick(float dt){
  if(s.crossingFrame>=0){s.crossingCapture();return;}
  if(s.pilotCommute){s.pilotTrip();return;}
  if(s.spanReview){s.checkSpanPairs();return;}
+ if(s.railAudit){s.inspectRailContinuity();return;}
  if(s.landingReview){s.checkLandings();return;}
  if(s.streetScan){s.scanStreets();return;}
  if(s.jointReview){s.checkJoints();return;}

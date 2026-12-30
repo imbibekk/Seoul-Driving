@@ -1,3 +1,4 @@
+#include "MetroRailBarrier.inl"
 void viaduct(RailSpan& span){
  auto& r=tracks[span.line];Builder b(r.at(span.a));
  auto box=[&](double a,double end,double y,double z,double w,double h,uint32 rgb,int mat=Heritage){
@@ -5,7 +6,7 @@ void viaduct(RailSpan& span){
   V l=r.point(a,y-w*.5,z),m=r.point(end,y-w*.5,z),n=r.point(end,y+w*.5,z),o=r.point(a,y+w*.5,z);
   V dz(0,0,h);
   b.face(mat,l,m,m+dz,l+dz);b.face(mat,n,o,o+dz,n+dz);b.face(mat,l+dz,m+dz,n+dz,o+dz);b.face(mat,m,l,o,n);
-  if(a<=0||a>=r.arc.Last()-.01||end>=r.arc.Last()-.01||end-a<3){
+  if(a<=r.arc[0]+.01||a>=r.arc.Last()-.01||end>=r.arc.Last()-.01||end-a<3){
    b.face(mat,o,l,l+dz,o+dz);b.face(mat,m,n,n+dz,m+dz);
   }
  };
@@ -15,6 +16,7 @@ void viaduct(RailSpan& span){
  };
  for(double a=span.a;a<span.b;a+=6){
   double d=FMath::Min(a+6.,span.b);
+  if(r.outside(.5*(a+d)))trackEdge(r,span.line,a,d,box,local);
   const bool split=samilActive&&span.line==0&&a>=5982.&&a<6102.;
   if(split){
    for(int side:{-1,1}){

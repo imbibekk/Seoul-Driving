@@ -17,11 +17,34 @@ struct CrownRoom {
   return true;
  }
 };
+// Store the slab and support envelopes by map cell once. Test crowns
+// even when train and street belong to different streamed tiles.
+struct RailRoof {P a,b;double l,r,half;};
+TMap<FIntPoint,TArray<RailRoof>> railCover;
+static FIntPoint railCell(P p){
+ return FIntPoint(FMath::FloorToInt(p.X/32.),FMath::FloorToInt(p.Y/32.));
+}
+void railBounds(P a,P b,double za,double zb,double half){
+ const P slack(half+13.,half+13.);
+ const auto lo=railCell(P(FMath::Min(a.X,b.X),FMath::Min(a.Y,b.Y))-slack);
+ const auto hi=railCell(P(FMath::Max(a.X,b.X),FMath::Max(a.Y,b.Y))+slack);
+ for(int i=lo.X;i<=hi.X;i++)for(int j=lo.Y;j<=hi.Y;j++)
+  railCover.FindOrAdd(FIntPoint(i,j)).Add({a,b,za,zb,half});
+}
 bool roomForTree(P p,double ground,double radius,double height,V& scale)const{
  if(!fitBridgeTree(p,ground,radius,height,scale))return false;
  if(!namsanActive||radius<.02||height<.1)return true;
  const auto root=xy(p);
  CrownRoom room;
+ if(!railCover.IsEmpty())if(const auto* spansAt=railCover.Find(railCell(p))){
+  for(const auto& span:*spansAt){
+   const auto delta=span.b-span.a;
+   const double t=delta.SizeSquared()>.001?project(p,span.a,delta):0.;
+   const double dist=(p-span.a-t*delta).Size();
+   if(dist>=span.half+radius)continue;
+   room.clip(dist-span.half,FMath::Lerp(span.l,span.r,t)-ground,radius,height);
+  }
+ }
  network.around(root,radius+1.,[&](int id){
   const auto& e=network.links[id];
   if((!(e.flags&2)&&!spanGround.approach(id))||

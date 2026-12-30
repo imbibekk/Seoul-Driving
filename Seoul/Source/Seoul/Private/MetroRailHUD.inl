@@ -23,9 +23,9 @@ if(s.railMenu||s.onTrain){
   P p=screen(r.groundAt(from.s));DrawRect(white,p.X-5*z,p.Y-5*z,10*z,10*z);
   kr(from.name,80,538,23);kr(to.name,293,538,23);put(TEXT(">"),256,540,mint,1.3);
   put(FString::Printf(TEXT("Metro  %.1f km   /   Ride  %.0f s"),r.sectionMetres[FMath::Min(selected.from,selected.from+selected.way)]/1000.,r.run(selected.from,selected.way).duration),82,580,gray);
-  for(int i=0;i<10;i++){
+  for(int i=0;i<s.departures.Num()/2;i++){
    int k=i*2+s.railSelection%2;auto& d=s.departures[k];auto& tr=s.tracks[d.line];
-   int y=114+48*i;
+   int y=114+45*i;
    if(k==s.railSelection)panel(509,y,691,43,FLinearColor(.036,.134,.164,.96));
    auto fg=k==s.railSelection?white:gray;
    put(FString::Printf(TEXT("LINE  %d"),tr.line),527,y+12,tr.line==2?green:blue,1.);

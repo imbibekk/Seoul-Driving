@@ -3,7 +3,9 @@ void inspectTrains(double dt){
  if(stage==9)return;
  auto fail=[&](const TCHAR* why){UE_LOG(LogTemp,Error,TEXT("RAIL_FAIL %s %d shot %d"),why,railTest,shot);stage=9;FPlatformMisc::RequestExit(false);};
  bool preview=FParse::Param(FCommandLine::Get(),TEXT("RailPreview"));
- if(railTest>=(preview?3:20)){UE_LOG(LogTemp,Display,TEXT("RAIL_OK %d %s"),railTest,*review);stage=9;FPlatformMisc::RequestExit(false);return;}
+ const bool campusOnly=FParse::Param(FCommandLine::Get(),TEXT("CampusPair"));
+ if(campusOnly&&departures.Num()!=22){fail(TEXT("missing station 209"));return;}
+ if(railTest>=(campusOnly?2:preview?3:departures.Num())){UE_LOG(LogTemp,Display,TEXT("RAIL_OK %d %s"),railTest,*review);stage=9;FPlatformMisc::RequestExit(false);return;}
  if(!stage&&!railTest){
   railMenu=true;stage=4;clock=0;return;
  }
@@ -14,7 +16,7 @@ void inspectTrains(double dt){
  }
  if(stage==5){if(FScreenshotRequest::IsScreenshotRequested())return;railMenu=false;stage=0;}
  if(!stage){
-  int samples[]={0,10,16};railSelection=preview?samples[railTest]:railTest;
+  int samples[]={0,10,16};railSelection=campusOnly?20+railTest:preview?samples[railTest]:railTest;
   illuminate((railTest+1)%3);
   if(!catchTrain()||!onTrain||riderInfo.doors<.99){fail(TEXT("board"));return;}
   stage=1;shot=0;clock=0;return;

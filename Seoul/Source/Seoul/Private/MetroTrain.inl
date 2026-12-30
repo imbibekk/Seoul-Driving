@@ -177,6 +177,9 @@ void placeTrain(int which,const Track& r,const RailPose& q){
  for(int i=0;i<ElevatedRail::cars;i++){
   auto& carUnit=stock[which][i];
   double s=ElevatedRail::centre(q.s,q.heading,i);
+  if(r.underCover(s)){
+   carUnit.shell->SetVisibility(false,true);continue;
+  }
   auto a=stockPoint(r,s-6.54,q.heading),b=stockPoint(r,s+6.54,q.heading);
   V centre=(a+b)*.5;
   double gap=(centre-pos(here(),lastZ)).Size();
@@ -208,7 +211,8 @@ void railTick(double dt){
  auto& r=tracks[route];
  for(int i=0;i<2;i++){
   int way=i?-1:1;
-  auto q=onTrain?(way==riderInfo.heading?riderInfo:trainPose(r,opposingClock,way,true)):trainPose(r,backgroundTime+(i?83.:23.)+route*37.,way,true);
+  auto q=onTrain?(way==riderInfo.heading?riderInfo:ambientTrain(r,opposingClock,way)):
+   ambientTrain(r,backgroundTime+(i?83.:23.)+route*37.,way);
   placeTrain(i,r,q);
  }
 }
@@ -287,7 +291,8 @@ void railInput(APlayerController* pc,double dt){
   if(hit(EKeys::I)||hit(EKeys::Escape)){if(onTrain)railSelection=activeRail;railMenu=false;return;}
   int move=int(hit(EKeys::Down))-int(hit(EKeys::Up));
   int way=(hit(EKeys::Left)||hit(EKeys::Right))?1:0;
-  railSelection=((railSelection+2*move+20)%20)^way;
+  const int options=departures.Num();
+  railSelection=((railSelection+2*move+options)%options)^way;
   if(hit(EKeys::Enter))catchTrain();
   return;
  }

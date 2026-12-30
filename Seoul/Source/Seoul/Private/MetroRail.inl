@@ -3,6 +3,10 @@ struct RailStop {double s;Sign name;FString latin;};
 struct Track {
  int line=0;TArray<double> arc;TArray<V> points,supports;
  TArray<RailStop> stations;
+ bool through=false;
+ bool underCover(double s)const{return through&&(s<arc[0]+13.||s>arc.Last()-13.);}
+ double join[2]={};
+ bool outside(double s)const{return through&&(s<join[0]||s>join[1]);}
  TArray<int> sectionSeconds,sectionMetres;
  uint32 color()const{return line==2?0x029457:0x1887c4;}
  V at(double s)const{
@@ -41,6 +45,33 @@ RailPose trainPose(const Track& r,double t,int way,bool loop)const{
   t-=sectionRun.duration;
  }
 }
+double railCircuit(const Track& r,int way)const{
+ const auto end=way>0?r.last():0;
+ const auto a=ElevatedRail::Approach(r.stations[0].s-r.arc[0]);
+ const auto b=ElevatedRail::Approach(r.arc.Last()-r.stations.Last().s);
+ return a.duration+b.duration+r.departure(end,way)+ElevatedRail::stopTime;
+}
+RailPose ambientTrain(const Track& r,double t,int way)const{
+ if(!r.through)return trainPose(r,t,way,true);
+ using namespace ElevatedRail;
+ const int start=way>0?0:r.last(),end=way>0?r.last():0;
+ const auto enter=ElevatedRail::Approach(way>0?r.stations[0].s-r.arc[0]:r.arc.Last()-r.stations.Last().s);
+ const auto leave=ElevatedRail::Approach(way<0?r.stations[0].s-r.arc[0]:r.arc.Last()-r.stations.Last().s);
+ const double duration=r.departure(end,way)+stopTime;
+ const double since=FMath::Fmod(t+enter.duration,duration+enter.duration+leave.duration)-enter.duration;
+ if(since>=0.&&since<duration){
+  auto pose=trainPose(r,since,way,false);
+  if(pose.from==end&&pose.stopAge>=0.)pose.doors=door(pose.stopAge);
+  return pose;
+ }
+ const bool inbound=since<0.;
+ const auto state=inbound?enter.at(-since):leave.at(since-duration);
+ RailPose pose;
+ pose.from=inbound?start:end;pose.heading=way;
+ pose.s=r.stations[pose.from].s+(inbound?-way:way)*state.distance;
+ pose.speed=state.velocity;
+ return pose;
+}
 struct RailSpan{int line;double a,b;P middle;UProceduralMeshComponent* part=nullptr;};
 struct RailBody{UProceduralMeshComponent* shell=nullptr;UProceduralMeshComponent* panels[2]={};};
 struct RailTrip{int line,from,way;};
@@ -54,6 +85,7 @@ int stockLine=-1,activeRail=0,railSelection=0,railView=0;
 bool railMenu=false,onTrain=false,railReview=false,railFilm=false,railLeave=false;
 RailPose riderInfo;
 double railTime=0,backgroundTime=0,ambientDistance=1.e7,ambientVelocity=0;
+#include "MetroRailEnds.inl"
 bool readRail(){
  Bytes data;if(!data.load(TEXT("rail.bin"))||data.i()!=0x5241494c||data.i()!=3)return false;
  const TCHAR* namesLatin[]={TEXT("Jamsillaru"),TEXT("Gangbyeon"),TEXT("Guui"),TEXT("Konkuk Univ."),TEXT("Seongsu"),TEXT("Ttukseom"),TEXT("Daerim"),TEXT("Guro Digital Complex"),TEXT("Sindaebang"),TEXT("Buramsan"),TEXT("Sanggye"),TEXT("Nowon"),TEXT("Chang-dong")};
@@ -73,10 +105,26 @@ bool readRail(){
   }
   for(int j=0;j<piers;j++){
    double s=data.f(),a=data.f(),b=data.f();r.supports.Add(V(s,a,b));
+  }
+  if(namsanActive&&!continueRail(n,r))return false;
+  if(r.through)for(int j=1;j<r.points.Num();j++){
+   const auto& a=r.points[j-1];const auto& d=r.points[j];
+   const bool throat=r.arc[j-1]<r.arc[0]+30.||r.arc[j]>r.arc.Last()-30.;
+   double half=5.55;
+   for(const auto& stop:r.stations)
+    if(FMath::Abs(r.arc[j]-stop.s)<75.)half=10.33;
+   railBounds({a.X,a.Y},{d.X,d.Y},throat?-900.:a.Z-2.25,throat?-900.:d.Z-2.25,half);
+  }
+  for(const auto& pier:r.supports){
+   const double s=pier.X,a=pier.Y,b=pier.Z;
    for(double offset:{a,b}){
     V v=r.point(s,offset,0);P p(v.X,v.Y);
+    if(r.through)railBounds(p,p,-900.,-900.,1.56);
     columnMap.FindOrAdd(cell(p)).Add(p);if(a==b)break;
    }
+  }
+  for(double a=0.;a>r.arc[0];a-=420.){
+   double b=FMath::Max(a-420.,r.arc[0]);spans.Add({n,b,a,r.groundAt((a+b)*.5)});
   }
   for(double a=0;a<r.arc.Last();a+=420){
    double b=FMath::Min(a+420.,r.arc.Last());spans.Add({n,a,b,r.groundAt((a+b)*.5)});
