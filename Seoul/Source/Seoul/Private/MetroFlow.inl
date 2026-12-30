@@ -181,7 +181,11 @@ bool clearMotorTurn(int slot,int otherSlot)const{
  if(motor.speed<0.||motor.easeBack>0.||other.easeBack>0.||FMath::Abs(other.speed)>=.04||
     motor.along+8.4>motor.path.length())return false;
  auto stopped=intents[otherSlot];stopped.end=0.;
- if(!SeoulFlow::agreedExit(intents[slot],stopped))return false;
+ const auto& movingCar=intents[slot];
+ if(!SeoulFlow::agreedExit(movingCar,stopped)&&
+    !(passingCoach(slot)&&movingCar.active&&stopped.active&&movingCar.speed<=1.1&&
+      SeoulFlow::sameSurface(movingCar.z,stopped.z)&&
+      movingCar.shape.gap(stopped.shape)>.19&&SeoulFlow::canPass(stopped.shape,movingCar,.19)))return false;
  const auto body=footprint(other);
  for(int i=1;i<=140;++i){
   const double at=motor.along+i*.06;
@@ -192,7 +196,11 @@ bool clearMotorTurn(int slot,int otherSlot)const{
 }
 bool motorHasTurn(int slot,int otherSlot)const{
  const auto& motor=traffic[slot];
- return motor.courtesyFrom==otherSlot&&motor.crawlUntil>signalClock&&
+ // A coach may already be holding an entire queue to let this
+ // turning car clear. A stopped follower in that queue must not
+ // continue reserving its future swing while it explicitly yields.
+ return ((motor.courtesyFrom==otherSlot&&motor.crawlUntil>signalClock)||
+         (passingCoach(slot)&&traffic[otherSlot].speed<.025&&traffic[otherSlot].easeBack<=0.))&&
         traffic[otherSlot].yieldUntil>signalClock&&intents[otherSlot].end<.01&&
         clearMotorTurn(slot,otherSlot);
 }
@@ -422,7 +430,10 @@ void releaseCoachCycle(int count){
       const double dot=waitingCar.heading|traffic[approach].heading;
       if(dot>.78||SeoulFlow::canPass(footprint(waitingCar),intents[approach],.22))continue;
       double back=0.;bool enough=false;
-      for(int q=1;q<=28;q++){
+      // The tapered end of a diagonal crossing can require more
+      // than one car length. Use the same lane, pedestrian and
+      // occupied-body test on every 14 cm of the retreat.
+      for(int q=1;q<=56;q++){
        const double rollback=.14*q;
        if(!roomBehind(waitingCar,rollback))break;
        const auto pose=waitingCar.path.at(waitingCar.along-rollback);

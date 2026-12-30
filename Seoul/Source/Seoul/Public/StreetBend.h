@@ -37,7 +37,9 @@ struct Bend {
  size_t first=0,last=0;
 };
 inline bool surface(const Link& link){
- return link.width>=4.65&&link.width<=11.9&&
+ // Include the two Jongno approaches whose extra width is reserved
+ // for the median bus lane. Retain all their previous turn checks.
+ return link.width>=4.65&&(link.width<=11.9||Network::jongro(link.way))&&
   !(link.flags&(2|Network::gradedFlag|Network::busOnlyFlag|Network::coveredFlag));
 }
 inline Bend corner(const Network& net,const Path& path,double s){

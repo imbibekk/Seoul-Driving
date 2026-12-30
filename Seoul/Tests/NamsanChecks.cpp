@@ -44,6 +44,22 @@ int main(int argc, char** argv){
  LANE_CHECK(levels.augment(SeoulSamil::parkData,sizeof(SeoulSamil::parkData),true));
  LANE_CHECK(SeoulSinwol::connect(net,rules,levels));
  LANE_CHECK(SeoulSeoripul::connect(net,rules,levels));
+ // Compare the two tunnel networks on the same street cross sections.
+ // Otherwise a new bus-platform taper appears as a changed tunnel route.
+ std::vector<std::pair<int,Link>> priorJongro;
+ for(int i=0;i<int(net.links.size());++i)if(Network::jongro(net.links[i].way))
+  priorJongro.emplace_back(i,net.links[i]);
+ LANE_CHECK(priorJongro.size()==37&&SeoulLocalRoads::apply(net,rules));
+ LANE_CHECK(net.links[388802].lanes==2&&net.profileFor(388802));
+ for(auto [id,original]:priorJongro)if(id!=388802){
+  auto& road=net.links[id];auto& a=net.nodes[road.a];auto& b=net.nodes[road.b];
+  LANE_CHECK(road.lanes==SeoulLocalRoads::countLanes(road.way,(a.p.x+b.p.x)*.5));
+  LANE_CHECK(road.width==SeoulLocalRoads::span(road.lanes));
+  for(int lane=0;lane<7;lane++){
+   double side=net.dir(id).det(net.laneAt(id,0.,lane)-a.p);
+   LANE_CHECK(side>3.2-road.width*.5&&side<road.width*.5-1.);
+  }
+ }
  Destination initial(net,rules);
  std::array<std::vector<double>,11> before;
  for(int t=0;t<11;++t){
@@ -55,6 +71,8 @@ int main(int argc, char** argv){
    before[t].push_back(rules.trace(net,path,start.s,goal.s).length());
   }
  }
+ for(const auto& [id,original]:priorJongro)net.links[id]=original;
+ LANE_CHECK(rules.cornerFit.erase(pairId(197279,196101))==1);
  LANE_CHECK(SeoulNamsan::connect(net,rules,levels));
  for(int id=126429;id<=126439;id++){
   const auto& link=net.links[id];

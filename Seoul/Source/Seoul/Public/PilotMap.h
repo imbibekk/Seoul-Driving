@@ -249,8 +249,13 @@ struct Destination {
   if(e.width<6.5&&rules.channelLinks.count(id))return factor/std::min(e.speed,11.11);
   // One or two motorway lanes can be narrow despite having no opposing traffic.
   if(id<int(rules.motorApproach.size())&&rules.motorApproach[id])return factor/std::min(e.speed,17.);
-  if(e.width<4.6)factor*=2.1;
-  else if(e.width<6.5)factor*=1.25;
+  // At Jongno the median bus strip and local turn pockets do not
+  // increase through capacity. The national inventory records two
+  // continuous general lanes at ARS 01015. Do not lure cross-city
+  // trips onto the bus corridor when its pavement is widened.
+  const double general=Network::jongro(e.way)?std::min(6.4,e.width):e.width;
+  if(general<4.6)factor*=2.1;
+  else if(general<6.5)factor*=1.25;
   return factor/std::min(e.speed,17.);
  }
  // Two turns across a very short connector can be a map representation

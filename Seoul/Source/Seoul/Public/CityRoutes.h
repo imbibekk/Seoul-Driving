@@ -167,12 +167,22 @@ class Network{
  #include "CityConnections.inl"
  XY dir(int id)const{const auto& e=links[id];return (nodes[e.b].p-nodes[e.a].p)*(1./e.len);}
  int phase(int group,XY u)const{return std::abs(lights[group].axis.dot(u))<.7071;}
+ static bool jongro(uint64_t way){
+  return way==517641017||way==517641011||way==220027347||way==1533106754;
+ }
  double lateral(int id,unsigned lane=0)const{
   const auto& e=links[id];
   if(e.flags&8){
    int n=std::min(e.lanes,std::max(1,int(e.width/2.77)));
    int j=std::clamp((n-1)/2+int(lane%3)-1,0,n-1);
    if(!lane)j=n/2;
+   // The median lane carries buses at Jongno 3-ga.
+   if(n>=3&&jongro(e.way)){
+    // Reserve the platform edge on the narrower sections. The bus
+    // shelter can occupy part of the nominal middle track as well.
+    if(n==3)j=2;
+    else if(lane)j=1+int(lane%unsigned(n-1));
+   }
    return e.width*((j+.5)/n-.5);
   }
   if(e.lanes==1&&(e.flags&(gradedFlag|sharedFlag)))return 0.;

@@ -1211,6 +1211,11 @@ struct FMetroScene{
     }
     P end=yardWalk?P(yardWalk->line[j].x,yardWalk->line[j].y):file.point();
     double yb=yardWalk?0.:file.f();P delta=end-a;
+    const auto jong=namsanActive?SeoulLocalRoads::road(key.X,key.Y,i,nodes):0;
+    if(jong&&!(i==544&&j==1)){
+     if(flags!=12||lanes!=2||FMath::Abs(width-6.4)>.012)co_return false;
+     lanes=SeoulLocalRoads::countLanes(jong,(a.X+end.X)*.5);width=SeoulLocalRoads::span(lanes);
+    }
     if(access){
      if((j==1&&(a-P(access->x,access->y)).Size()>.022)||
         (j==nodes-1&&(end-P(access->ex,access->ey)).Size()>.022)||
@@ -1759,6 +1764,28 @@ struct FMetroScene{
         }
        }
       }
+      if(jong&&!pocket&&!oldPaint){
+       // The platform-side stripe and cycle track follow the road
+       // tangent. Leave gaps at side streets and registered zebras.
+       const double midX=a.X+dir.X*((from+to)*.5);
+       const bool eastbound=jong==220027347||jong==1533106754;
+       FColor priorInk=b.color;
+       auto marking=[&](double l,double r,int tone,double height){
+        b.ink(tone);
+        b.face(Heritage,pt(from,l,height),pt(to,l,height),pt(to,r,height),pt(from,r,height),
+               P((distance+from)*.25,l*.25),P((distance+to)*.25,r*.25),false,true);
+       };
+       if(edgePaint){
+        const double divider=-half+width/lanes;
+        marking(divider-.084,divider+.084,0x2366bf,.023);
+        if(eastbound&&midX>1126.&&midX<1512.){
+         marking(half+.245,half+1.66,0xa54942,.042);
+         marking(half+.268,half+.332,0xefe6d6,.046);
+         marking(half+1.573,half+1.635,0xefe6d6,.046);
+        }
+       }
+       b.color=priorInk;
+      }
       if(barrierReview&&!foot)recordSlab(key,i,j,deck,from,to,pt(from,-half,0.),pt(to,-half,0.),pt(to,half,0.),pt(from,half,0.));
       if(deck&&!aisle&&!foot&&(width>=3.39||interchange||slenderEntry)){
        b.face(Slate,pt(from,half,-1.25),pt(to,half,-1.25),pt(to,-half,-1.25),pt(from,-half,-1.25));
@@ -1884,6 +1911,8 @@ struct FMetroScene{
        double k=(j2+.5)/poles;
        double sign=oneway?1:((j2+j+i)%2?-1:1);
        P post=a+delta*k+side*(deck?half:half+.37)*sign;
+       if((jong==220027347||jong==1533106754)&&post.X>1124.&&post.X<1514.)
+        post=a+delta*k+side*(half+2.07);
        if(olympic)post=a+delta*k+fittedAxis(k)*(network.centreShift(olympic->id,k)+sign*(half+.37));
        if(pocket)post=a+delta*k+side*pocket->across(k*length,sign*(half+.37));
        if(inset)post=a+delta*k+fittedAxis(k)*fitSpan(*inset,k,half).across(sign*(half+.37),half);
@@ -2850,6 +2879,7 @@ struct FMetroScene{
  #include "MetroSeasonReview.inl"
  #include "MetroParks.inl"
  #include "MetroSeoulBridge.inl"
+ #include "MetroPortraits.inl"
  #include "MetroGyoStructure.inl"
  #include "MetroCrops.inl"
  #include "MetroCoffeeReview.inl"
@@ -2991,6 +3021,8 @@ void AMetroDriver::BeginPlay(){
  s.gyoReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("GyoReview"));
  s.previousGyo=s.gyoReview&&FParse::Param(FCommandLine::Get(),TEXT("BaseBridge"));
  s.checking|=s.gyoReview;
+ s.portraitSurvey=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("StreetPortraits"));
+ s.checking|=s.portraitSurvey;
  s.parkReview=s.parkFilm||s.parkSurvey||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ParkReview")));
  s.coffeeFilm=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("CoffeeFilm"));
  s.coffeeReview=s.coffeeFilm||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("CoffeeReview")));
@@ -3444,6 +3476,7 @@ void AMetroDriver::Tick(float dt){
  if(s.coffeeReview){s.coffeeTest(dt);s.lightRoom();return;}
  if(s.hallSurvey&&!s.hallKeyboard){s.hallCheck(dt);return;}
  if(s.gyoReview){s.gyoTest(dt);return;}
+ if(s.portraitSurvey){s.portraitTest(dt);return;}
  if(s.parkReview){s.parkTest(dt);return;}
  if(s.linkReview){s.trialLinks();return;}
  if(s.cycleReview){s.bikeTest(dt);return;}
