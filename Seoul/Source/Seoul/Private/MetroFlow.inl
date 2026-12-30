@@ -363,6 +363,30 @@ void releaseCoachCycle(int count){
     if(SeoulFlow::coachCrossesFirst(intents[coachSlot],intents[next])){
      m.yieldUntil=signalClock+6.5;m.lastYield=signalClock;
      intents[next].end=0.;
+    }else if(m.waitFor==-7&&m.stationary>7.&&coachWaiting>7.&&
+             signalClock-m.lastYield>9.&&xy(m.heading).dot(xy(busU))<-.56){
+     // Opposing turns can pinch the nose of a coach at a fork. The
+     // first car's queue may leave less than the whole required retreat.
+     // Hold its lane and free room from the back of the stopped queue.
+     // Each reversing substep still checks people and occupied bodies.
+     const auto& curve=intents[coachSlot];
+     double retreatSpace=0.,needed=0.;bool continuous=true;
+     for(int s=1;s<=40&&s*.2<=m.along;s++){
+      double distance=s*.2;
+      if(continuous&&roomBehind(m,distance))retreatSpace=distance;
+      else continuous=false;
+      SeoulFlow::Body pose{m.path.at(m.along-distance).p,m.path.heading(m.along-distance)};
+      if(xy(m.heading).dot(pose.u)<.78)break;
+      if(SeoulFlow::canPass(pose,curve,.25)){needed=distance;break;}
+     }
+     if(needed>.01){
+      if(retreatSpace+.01<needed)openQueue(next,5,needed-retreatSpace+.85,5);
+      if(retreatSpace>=.6){
+       m.easeBack=retreatSpace;m.lastYield=signalClock;
+       m.yieldUntil=signalClock+9.5+retreatSpace/.82;intents[next].end=0.;
+       if(measureCosts)UE_LOG(LogTemp,Display,TEXT("PILOT_COACH_ROOM motor=%d retreat=%.2f required=%.2f"),next,retreatSpace,needed);
+      }
+     }
     }
     return;
    }
@@ -791,6 +815,16 @@ void assignCrossings(double dt){
   openings[driverSlot].observe(network,gps,gpsS,intents[driverSlot],false,SeoulRoads::DriverStop);
  if(intents[coachSlot].active&&service>=0)
   openings[coachSlot].observe(network,lines[service].path,trip.along,intents[coachSlot],true);
+ if(service>=0&&intents[coachSlot].active&&openings[coachSlot].entry.group<0&&
+    !trip.stopped()&&coachWaiting<3.&&coachPassing<0){
+  for(int j=0;j<vehicles;j++){
+   if(openings[j].entry.group>=0||openings[j].occupied.group>=0||traffic[j].easeBack>0.)continue;
+   double stop=SeoulFlow::oncomingCoach(intents[coachSlot],intents[j]);
+   if(stop>=intents[j].end)continue;
+   grants[j].set(stop,coachSlot);
+   intents[j].end=stop;
+  }
+ }
  for(int j=0;j<38;++j){
   auto& arriving=intents[j];const auto& entry=openings[j].entry;
   if(!arriving.active||entry.group<0)continue;

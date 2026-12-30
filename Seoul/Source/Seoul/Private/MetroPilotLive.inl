@@ -820,6 +820,22 @@ void pilotTrip(){
     if(service>=0)
      UE_LOG(LogTemp,Display,TEXT("PILOT_COACH route=%d clearance=%.2f blocker=%d at=%.1f to=%.1f"),
       lines[service].route,coachLimit,coachBlock,trip.along,trip.target());
+    if(measureCosts&&service>=0&&coachBlock>=0&&coachBlock<driverSlot&&coachBlock<traffic.Num()&&coachWaiting>3.){
+     const auto& waitingMotor=traffic[coachBlock];
+     const auto& coachIntent=intents[coachSlot];const auto& motorIntent=intents[coachBlock];
+     if(waitingMotor.live&&coachIntent.active&&motorIntent.active){
+      double pull=-1.;
+      for(int sample=1;sample<=40;sample++){
+       double past=waitingMotor.along-.2*sample;
+       if(past<0.)break;
+       SeoulFlow::Body body{waitingMotor.path.at(past).p,waitingMotor.path.heading(past)};
+       if(SeoulFlow::canPass(body,coachIntent,.21)){pull=waitingMotor.along-past;break;}
+      }
+      UE_LOG(LogTemp,Display,TEXT("PILOT_COACH_GAP motor=%d bus=%.3f,%.3f tangent=%.3f,%.3f next=%.3f,%.3f sep=%.3f coachOpen=%d carOpen=%d pull=%.1f"),
+       coachBlock,busP.X,busP.Y,busU.X,busU.Y,coachIntent.future[4].x,coachIntent.future[4].y,coachIntent.shape.gap(motorIntent.shape),
+       int(SeoulFlow::canPass(motorIntent.shape,coachIntent,.21)),int(SeoulFlow::canPass(coachIntent.shape,motorIntent,.21)),pull);
+     }
+    }
     for(const auto& j:junctions)if(j.lane&&(j.lane->p-here()).Size()<38.){
      const auto& lane=*j.lane;
      UE_LOG(LogTemp,Display,TEXT("PILOT_CROSS %.1f %.1f phase=%d age=%.1f empty=%d usable=%d"),

@@ -248,6 +248,30 @@ int main(int argc,char** argv){
  Network net;base(net);
  // Jongno's westbound bus can pass behind the northbound car. A
  // future reservation alone must not let them block one another forever.
+ // A bus turning across two oncoming approaches needs room for
+ // its entire front overhang. A separate level or lane stays open.
+ {
+  Intent arriving,shuttle;
+  shuttle.set({{0.,0.},{0.,1.},5.38,1.33},0.,5.,nullptr,0.);
+  arriving.set({{0.,18.},{0.,-1.}},0.,3.,nullptr,0.);
+  arriving.hasProfile=true;
+  // Already in the sweep. Physical collision guards keep control.
+  LANE_CHECK(oncomingCoach(shuttle,arriving)>1.e5);
+  arriving.set({{0.,22.4},{0.,-1.}},0.,3.,nullptr,0.);
+  arriving.hasProfile=true;
+  LANE_CHECK(oncomingCoach(shuttle,arriving)==0.);
+  arriving.set({{3.5,24.},{0.,-1.}},0.,3.,nullptr,0.);
+  arriving.hasProfile=true;
+  LANE_CHECK(oncomingCoach(shuttle,arriving)>1.e5);
+  for(int j=2;j<shuttle.N;++j)shuttle.future[j].x=std::min(3.5,.42*(j-1));
+  shuttle.orient();
+  const double gap=oncomingCoach(shuttle,arriving);
+  LANE_CHECK(gap<5.);
+  shuttle.z=8.;
+  LANE_CHECK(oncomingCoach(shuttle,arriving)>1.e5);
+  shuttle.z=0.;shuttle.end=0.;
+  LANE_CHECK(oncomingCoach(shuttle,arriving)>1.e5);
+ }
  Intent coach,north;
  coach.set({{959.52,410.64},{-1.,.03},5.38,1.33},0.,0.,nullptr,0.);
  north.set({{954.31,416.22},{-.16,-.99}},0.,0.,nullptr,0.);

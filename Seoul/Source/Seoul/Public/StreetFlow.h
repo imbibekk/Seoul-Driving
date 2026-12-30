@@ -608,6 +608,42 @@ struct ClearTurn {
  }
 };
 
+// At an unsignalled fork a coach may enter from the opposing stem and
+// turn across one of the arriving lanes. Only reserve the approach while
+// the coach is committed and the waiting car can still leave a clear path.
+// At 6 m/s a driver needs several metres of notice before the bus nose.
+inline double oncomingCoach(const Intent& bus,const Intent& car){
+ const double none=1.e6;
+ if(!bus.active||!car.active||!car.hasProfile||bus.end<9.5||car.end<3.||
+    bus.shape.u.dot(car.shape.u)>-.56||!sameSurface(bus.z,car.z,true))return none;
+ const XY delta=bus.shape.p-car.shape.p;
+ if(delta.size2()>28.*28.||delta.dot(car.shape.u)<7.2||
+    delta.dot(bus.shape.u)>-5.6||std::abs(car.shape.u.det(delta))>11.2)return none;
+ // Test occupied space along 14.4 m of the coach's actual next curve.
+ // A parallel oncoming lane is unaffected. Use a half-step on both paths.
+ Body swept[19];int count=0;
+ const int steps=std::min(18,int(bus.end/(Intent::step*.5)));
+ for(int h=0;h<=steps;h++){
+  const int k=h/2;Body b=bus.shape;
+  b.p=h%2?(bus.future[k]+bus.future[k+1])*.5:bus.future[k];
+  b.u=h%2?(bus.axis[k]+bus.axis[k+1]).unit():bus.axis[k];
+  if(b.gap(car.shape)<.18)return none;
+  swept[count++]=b;
+ }
+ for(int h=1;h<=std::min(16,int(car.end/(Intent::step*.5)));h++){
+  const int k=h/2;
+  if(!sameSurface(bus.z,car.level[k],true))break;
+  Body arriving=car.shape;
+  arriving.p=h%2?(car.future[k]+car.future[k+1])*.5:car.future[k];
+  arriving.u=h%2?(car.axis[k]+car.axis[k+1]).unit():car.axis[k];
+  for(int c=0;c<count;++c)if(arriving.gap(swept[c])<.205){
+   // A car well past the junction before the bus arrives has priority.
+   if(c>10&&c>h+6&&bus.speed<2.&&car.speed>4.5)return none;
+   return std::max(0.,h*(Intent::step*.5)-1.12);
+  }
+ }
+ return none;
+}
 inline bool carClearsTail(const Intent& coach,const Intent& car){
  if(!coach.active||!car.active||coach.speed>.06||car.speed>.06||
     !sameSurface(coach.z,car.z,true)||car.end<9.5||
