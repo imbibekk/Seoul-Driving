@@ -23,7 +23,12 @@ enum Key : uint8_t {Excluded=1, WrongWay=2, Major=4, Local=8, Through=16, Unveri
 struct Rules {
  // Filled after applying the city road classes. No changes to access or turns.
  std::vector<uint8_t> motorApproach;
- struct Band{double begin,end,delta;};
+ struct Band{
+  double begin,end,delta;
+  // Optional measured transition length in a short alley. Binary
+  // records use the original long approach unless the fit is updated.
+  double blend=0.;
+ };
  std::unordered_map<int,std::vector<Band>> bands;
  struct Sequence{bool only;std::vector<uint64_t> via,to;};
  std::unordered_map<uint64_t,double> cornerShift;

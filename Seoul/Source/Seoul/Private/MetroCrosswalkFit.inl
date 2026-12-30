@@ -187,8 +187,24 @@ bool crossingFitReview(){
      z->signal!=(row.signal==1)||FMath::Abs(z->width-row.width)>.002||
      FMath::Abs(z->depth-row.depth)>.002||FMath::Abs(z->half-row.half)>.002)return false;
   bool road=false;
-  for(const auto& edge:tiles.FindChecked(home).roads){
-   if(edge.foot||edge.bridge||edge.grade||FMath::Abs(row.half-edge.w)>.08)continue;
+  const auto& tile=tiles.FindChecked(home);
+  for(int idx=0;idx<tile.roads.Num();++idx){
+   const auto& edge=tile.roads[idx];
+   if(edge.foot||edge.grade||FMath::Abs(row.half-edge.w)>.08)continue;
+   if(edge.bridge){
+    const auto* source=tile.landingRoads.Find(idx);
+    if(!source||*source!=row.road)continue;
+    bool seated=true;
+    for(int strip=-1;strip<=1;strip++)for(int sample=-32;sample<=32;sample++){
+     const P foot=p+u*(strip*.72)+v*(sample*z->half/32.);
+     const double h=stripeSeat(*z,foot);
+     const double slab=deckProfile(terrain(foot),edge.a,edge.b,edge.za,edge.zb,
+       project(foot,edge.a,edge.b-edge.a),foot);
+     if(FMath::Abs(h-slab)>.002||FMath::Abs(h-terrain(foot))>.15)seated=false;
+    }
+    if(!seated)continue;
+    UE_LOG(LogTemp,Display,TEXT("CROSSING_AT_LANDING id=%d mesh=%d samples=195"),row.id,*source);
+   }
    P d=edge.b-edge.a;
    if((p-edge.a-d*project(p,edge.a,d)).Size()<.12&&FMath::Abs(d.GetSafeNormal()|u)>.995){road=true;break;}
   }

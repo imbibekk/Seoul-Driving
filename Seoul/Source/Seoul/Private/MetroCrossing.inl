@@ -9,6 +9,28 @@
   double extra()const{return FMath::Max(0.,(width-3.12)*.5);}
  };
  TMap<FIntPoint,TArray<Stripe>> stripes;
+ // The bridge approach can rise a few centimetres above its terrain
+ // bank. Follow only the short slab bound to this surveyed crossing.
+ // A parallel road, overpass or tunnel is never a substitute.
+ double stripeSeat(const Stripe& z,P foot)const{
+  const double base=terrain(foot);
+  if(!namsanActive)return base;
+  auto* tile=tiles.Find(cell(z.p));
+  if(!tile||tile->landingRoads.IsEmpty())return base;
+  const auto* fit=crossingFit(z.siteIndex);
+  if(!fit)return base;
+  double limit=.125,level=base;
+  for(const auto& pair:tile->landingRoads)if(pair.Value==fit->road){
+   const auto& e=tile->roads[pair.Key];
+   const P d=e.b-e.a;
+   const double s=project(z.p,e.a,d);
+   const double error=(e.a+d*s-z.p).Size();
+   if(error>limit||FMath::Abs(d.GetSafeNormal()|z.u)<.995||FMath::Abs(z.half-e.w)>.08)continue;
+   limit=error;
+   level=deckProfile(base,e.a,e.b,e.za,e.zb,project(foot,e.a,d),foot);
+  }
+  return level;
+ }
  struct Junction {
   const Stripe* lane=nullptr;
   SeoulWalk::Crossing phase;
@@ -289,7 +311,7 @@
     q.blend+=(double(leg.metres>.0001)-q.blend)*(1.-exp(-dt*11.));
     if(pilotFleet)continue; // Only pose and mesh placement remain.
     double clearance=FMath::SmoothStep(z.half-.07,z.depth,FMath::Abs(leg.y));
-    double floorZ=FMath::Lerp(terrain(q.p)+.197,pavementLevel(q.p)+.012,clearance);
+    double floorZ=FMath::Lerp(stripeSeat(z,q.p)+.197,pavementLevel(q.p)+.012,clearance);
     q.mesh->SetWorldLocationAndRotation(pos(q.p,floorZ)*100.,FRotator(0,FMath::RadiansToDegrees(q.yaw),0));
     double d=(q.p-here()).Size();
     q.delay-=dt;

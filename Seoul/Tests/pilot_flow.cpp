@@ -70,6 +70,14 @@ static void tightExit(){
  LANE_CHECK(mergeGap(through,branch,0.)==.045);
  LANE_CHECK(mergeGap(branch,through,6.)==.045);
  LANE_CHECK(mergeGap(branch,Body{through.p,branch.u},0.)==.045);
+ const Body turning{{5993.12,-681.14},XY{-1.,-.04}.unit()};
+ const Body following{{5994.89,-684.42},XY{-.70,.72}.unit()};
+ LANE_CHECK(mergeGap(following,turning,0.)>.35);
+ LANE_CHECK(mergeGap(turning,following,0.)==.045);
+ LANE_CHECK(mergeGap(following,turning,5.)==.045);
+ const Body aheadAtBend{{5992.04,-681.17},XY{-1.,-.02}.unit()};
+ LANE_CHECK(mergeGap(following,aheadAtBend,0.)>.35);
+ LANE_CHECK(mergeGap(aheadAtBend,following,0.)==.045);
  // Symmetric lanes on a narrow undivided street. The waiting vehicle
  // must stay out of the bumper arc but keep the road behind it moving.
  const auto clearance=check(road,west,0.,4.,120.,8.,6.4);
@@ -317,6 +325,23 @@ int main(int argc,char** argv){
   turn.p.x=.0065;turn.p.y=-.002;LANE_CHECK(!leaveStraight(front,turn,rear));
   turn.p.y=0.;rear.p.y-=.2;LANE_CHECK(!leaveStraight(front,turn,rear));
  }
+ // Two lanes of 356408 curve at different points. The rear car
+ // still follows the approach heading as the front looks ahead.
+ {
+  Body front{{0.,0.},XY{.0034,1.}.unit()},rear{{.914,-4.63},XY{.4498,.8931}.unit()};
+  const auto side=XY{-rear.u.y,rear.u.x};
+  rear.p=rear.p+side*(rear.gap(front)-.04637);
+  const XY motion=XY{.4501,.8930}.unit();
+  Body next{motion*.02,rollingHeading(front.u,XY{-.012,1.}.unit(),.02)};
+  LANE_CHECK(front.gap(rear)>.045&&next.gap(rear)<.045);
+  const auto stuck=next;
+  LANE_CHECK(followApproach(front,next,rear,.02));
+  LANE_CHECK(next.gap(rear)>front.gap(rear)&&next.u.dot(front.u)>.99998);
+  next=stuck;LANE_CHECK(!followApproach(front,next,rear,-.02));
+  next.p=XY{0.,.02};LANE_CHECK(!followApproach(front,next,rear,.02));
+  next=stuck;rear.p=rear.p+side*.003;
+  LANE_CHECK(!followApproach(front,next,rear,.02));
+ }
  ClearTurn alternation;
  alternation.consider(16,8.4,29.);alternation.consider(17,8.4,299.);
  LANE_CHECK(alternation.slot==17);
@@ -528,7 +553,7 @@ int main(int argc,char** argv){
    if(!allowed)++declinedChoices;
   }
  }
- LANE_CHECK(inspected==3290&&declinedChoices==354);
+ LANE_CHECK(inspected==3284&&declinedChoices==348);
  LANE_CHECK(!SeoulBend::profile(net,-1,0)&&!SeoulBend::profile(net,0,int(net.links.size())));
  int count=0,restored=0;
  for(int id=0;id<int(net.links.size());id++)if(roads.has(id)){

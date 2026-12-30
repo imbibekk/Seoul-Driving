@@ -46,9 +46,15 @@ int main(int argc, char** argv){
  LANE_CHECK(SeoulSeoripul::connect(net,rules,levels));
  // Compare the two tunnel networks on the same street cross sections.
  // Otherwise a new bus-platform taper appears as a changed tunnel route.
- std::vector<std::pair<int,Link>> priorJongro;
+ std::vector<std::pair<int,Link>> priorJongro,priorUpper;
+ for(int i:{585042,586123,586124,586125}){
+  LANE_CHECK(net.links.at(i).way==927484774&&net.links.at(i).lanes==4);
+  priorUpper.emplace_back(i,net.links.at(i));
+ }
  for(int i=0;i<int(net.links.size());++i)if(Network::jongro(net.links[i].way))
   priorJongro.emplace_back(i,net.links[i]);
+ auto originalBands=rules.bands;
+ auto originalShift=rules.cornerShift.at(pairId(517897,517590));
  LANE_CHECK(priorJongro.size()==37&&SeoulLocalRoads::apply(net,rules));
  LANE_CHECK(net.links[388802].lanes==2&&net.profileFor(388802));
  for(auto [id,original]:priorJongro)if(id!=388802){
@@ -72,7 +78,29 @@ int main(int argc, char** argv){
   }
  }
  for(const auto& [id,original]:priorJongro)net.links[id]=original;
+ for(const auto& [id,original]:priorUpper){
+  LANE_CHECK(net.links[id].lanes==2&&std::abs(net.links[id].width-6.4)<.01);
+  net.links[id]=original;
+ }
+ LANE_CHECK(!rules.bands.count(586123)&&!rules.bands.count(586125));
+ for(const auto& fit:SeoulLocalRoads::laneFits){
+  LANE_CHECK(net.links[fit.id].way==fit.way);
+  const auto band=rules.bands.find(fit.id);
+  if(!fit.delta){LANE_CHECK(band==rules.bands.end());continue;}
+  LANE_CHECK(band!=rules.bands.end()&&band->second.size()==1);
+  for(double distance:{fit.lo,fit.hi}){
+   auto line=rules.position(net,fit.id,distance)-net.laneAt(fit.id,distance);
+   LANE_CHECK(std::abs(net.dir(fit.id).det(line)-fit.delta)<.0001);
+  }
+ }
+ rules.bands=std::move(originalBands);
+ LANE_CHECK(!rules.cornerShift.count(pairId(517897,517590)));
+ LANE_CHECK(rules.cornerFit.erase(pairId(517897,517590))==1);
+ LANE_CHECK(rules.cornerShift.emplace(pairId(517897,517590),originalShift).second);
  LANE_CHECK(rules.cornerFit.erase(pairId(197279,196101))==1);
+ LANE_CHECK(rules.cornerFit.erase(pairId(294486,294228))==1);
+ LANE_CHECK(rules.cornerFit.erase(pairId(643935,643701))==1);
+ LANE_CHECK(rules.cornerFit.erase(pairId(179414,179417))==1);
  LANE_CHECK(SeoulNamsan::connect(net,rules,levels));
  for(int id=126429;id<=126439;id++){
   const auto& link=net.links[id];

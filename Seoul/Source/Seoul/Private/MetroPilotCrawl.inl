@@ -3,12 +3,12 @@
 // steering and engine, keeping each nearby vehicle in its occupied space.
 // This chooses an aim point. Only the ordinary drive() loop moves the car.
 struct PilotCrawl{
- double start=-1.,shift=0.,nextTry=0.,expire=0.;
+ double start=-1.,shift=0.,nextTry=0.,expire=0.,holdThrough=3.6;
  bool slots[38]{};
  bool active()const{return start>=0.;}
  double offset(double along)const{
   if(!active())return 0.;
-  double fraction=std::clamp((along-start-3.6)/4.2,0.,1.);
+  double fraction=std::clamp((along-start-holdThrough)/4.2,0.,1.);
   return shift*(1.-fraction*fraction*(3.-2.*fraction));
  }
 };
@@ -61,7 +61,7 @@ void testCrawl(){
  for(int j=0;j<driverSlot&&j<traffic.Num();j++)if(holdsForMotor(j))return;
  const double now=pilotControl.duration;
  bool moving=pilotCrawl.active();
- if(moving&&(gpsS>pilotCrawl.start+7.9||now>pilotCrawl.expire||car.speed>1.72)){
+ if(moving&&(gpsS>pilotCrawl.start+pilotCrawl.holdThrough+4.3||now>pilotCrawl.expire||car.speed>1.72)){
   pilotCrawl={};return;
  }
  if(now<pilotCrawl.nextTry||(!moving&&
@@ -79,9 +79,19 @@ void testCrawl(){
   if(m.stationary>3.&&m.speed<.02&&m.easeBack<=0.)nearby[count++]=j;
   else if((m.point-here()).SizeSquared()<9.*9.&&m.speed>.14)return;
  }
+ double holdThrough=3.6;
  if(service>=0&&FMath::Abs(lastZ-busZ)<2.7&&(busP-here()).SizeSquared()<19.*19.){
   if(trip.velocity>.025||coachWaiting<3.)return;
   nearby[count++]=coachSlot;
+  // An offset that clears the back of a bus can steer straight back
+  // into its front corner. Hold the passing line beside the full body
+  // and test the return as well, including the car's rear overhang.
+  // A moving coach immediately resumes normal predictive priority.
+  const P forward(cos(car.heading),sin(car.heading));
+  const double ahead=(busP-here())|forward;
+  if((forward|busU)>.87&&ahead> -5.&&ahead<10.&&
+     FMath::Abs(cross(forward,busP-here()))<4.9)
+   holdThrough=FMath::Max(holdThrough,ahead+5.38+CityFleet::chassis[personal.model].length+.45);
  }
  if(!count)return;
  SeoulFlow::Body bodies[38];
@@ -101,7 +111,7 @@ void testCrawl(){
   Hongdae::Motion motion=car;
   auto preview=pilotControl;
   SeoulPilot::Sensors quiet;quiet.ceiling=1.16;
-  for(int trialFrame=0;trialFrame<95;trialFrame++){
+  for(int trialFrame=0;trialFrame<95+int((candidate.holdThrough-3.6)*9.);trialFrame++){
    double dt=.12;
    auto action=preview.command(motion,gps,quiet,dt,candidate.offset(preview.s));
    if(preview.offPath||preview.arrived||action.brake)return false;
@@ -125,19 +135,20 @@ void testCrawl(){
     P delta=w.p-point;
     if(FMath::Abs(delta|axis)<3.1&&FMath::Abs(cross(axis,delta))<1.52)return false;
    }
-   if(preview.s>=candidate.start+9.5&&preview.s>=gpsS+2.25)return true;
+   if(preview.s>=candidate.start+candidate.holdThrough+5.9&&preview.s>=gpsS+2.25)return true;
   }
   return false;
  };
  for(double shift:{0.,.32,-.32,.61,-.61,.94,-.94,1.21,-1.21}){
   PilotCrawl chosen;
   chosen.start=moving?old.start:gpsS;
+  chosen.holdThrough=moving?old.holdThrough:holdThrough;
   chosen.shift=moving?old.shift:shift;
-  chosen.nextTry=now+.30;chosen.expire=moving?old.expire:now+15.;
+  chosen.nextTry=now+.30;chosen.expire=moving?old.expire:now+11.4+chosen.holdThrough;
   if(canFollow(chosen)){
    for(int i=0;i<count;i++)chosen.slots[nearby[i]]=true;
    pilotCrawl=chosen;
-   if(!moving&&measureCosts)UE_LOG(LogTemp,Display,TEXT("PILOT_CRAWL edge=%d offset=%.2f s=%.1f"),pilotControl.edge,shift,gpsS);
+   if(!moving&&measureCosts)UE_LOG(LogTemp,Display,TEXT("PILOT_CRAWL edge=%d offset=%.2f s=%.1f hold=%.1f"),pilotControl.edge,shift,gpsS,chosen.holdThrough);
    return;
   }
   if(moving)break;

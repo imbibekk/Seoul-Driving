@@ -1,13 +1,17 @@
 // Inside Rules. Precomputed free-space bands stay on this carriageway. Carry the
 // lateral displacement through adjacent short edges so a curb does not cause a jump.
-static double taper(double distance,double amount){
- double x=std::clamp((distance-3.4)/std::max(10.,std::abs(amount)*5.4),0.,1.);
+static double taper(double distance,double amount,double blend=0.){
+ // A narrow passage with opposite corners needs time to return to
+ // centre. A vehicle already changing lanes keeps the long lead-in.
+ const double offset=blend>0.?0.:3.4;
+ const double extent=std::max(blend>0.?blend:10.,std::abs(amount)*5.4);
+ double x=std::clamp((distance-offset)/extent,0.,1.);
  return 1.-x*x*(3.-2.*x);
 }
 XY position(const Network& net,int id,double s)const{
  double d=0.;
  if(auto it=bands.find(id);it!=bands.end())for(auto& obstacle:it->second){
-  double v=obstacle.delta*taper(std::max(obstacle.begin-s,s-obstacle.end),obstacle.delta);
+  double v=obstacle.delta*taper(std::max(obstacle.begin-s,s-obstacle.end),obstacle.delta,obstacle.blend);
   if(std::abs(v)>std::abs(d))d=v;
  }
  return net.laneAt(id,s)+net.dir(id).right()*d;
@@ -22,7 +26,7 @@ XY cruisePosition(const Network& net,int id,double s,unsigned lane)const{
  double displacement=0.;
  for(const auto& band:it->second){
   double delta=band.delta+net.lateral(id)-net.lateral(id,lane);
-  double d=delta*taper(std::max(band.begin-s,s-band.end),delta);
+  double d=delta*taper(std::max(band.begin-s,s-band.end),delta,band.blend);
   if(std::abs(d)>std::abs(displacement))displacement=d;
  }
  return nominal+net.dir(id).right()*displacement;
@@ -81,7 +85,7 @@ Path trace(const Network& net,const std::vector<int>& edges,double begin,double 
       double local=net.lateral(id)-net.lateral(id,lane);
       if(std::abs(local)<std::abs(target-band.delta))shift=local+band.delta;
      }
-     double v=shift*taper(std::max(a-j*step,j*step-b),target)*dot;
+     double v=shift*taper(std::max(a-j*step,j*step-b),target,band.blend)*dot;
      if(std::abs(v)>std::abs(adjust[j]))adjust[j]=v;
     }
    }
@@ -312,11 +316,16 @@ Path trace(const Network& net,const std::vector<int>& edges,double begin,double 
     net.nodes[a.b].signal<0&&net.dir(k).dot(net.dir(b))>.997&&
     std::min(a.len,next.len)>38.&&std::min(a.lanes,next.lanes)==4&&
     std::max(a.lanes,next.lanes)==6&&std::abs(a.width-next.width)>5.5;
-  if(!enclosure&&!lip&&!taperInCut)continue;
-  bool entering=taperInCut?a.width>next.width:bool(next.flags&(enclosure?Network::coveredFlag:Network::gradedFlag));
+  // The six-lane Guro approach narrows to two lanes across its
+  // bridge. Finish the merge on the wider road so the front corner
+  // is inside the abutment before the rear wheels leave the approach.
+  const bool deckMouth=(k==280736&&b==280735&&a.way==520932373&&next.way==520932374)||
+                       (k==280754&&b==280734&&a.way==520932374&&next.way==520932373);
+  if(!enclosure&&!lip&&!taperInCut&&!deckMouth)continue;
+  bool entering=(taperInCut||deckMouth)?a.width>next.width:bool(next.flags&(enclosure?Network::coveredFlag:Network::gradedFlag));
   int wide=entering?k:b,narrow=entering?b:k;
   XY u=net.dir(wide),v=net.dir(narrow);
-  if(!enclosure&&((net.links[narrow].flags&2)||net.links[wide].width<net.links[narrow].width+2.))continue;
+  if(!enclosure&&!deckMouth&&((net.links[narrow].flags&2)||net.links[wide].width<net.links[narrow].width+2.))continue;
   if(u.dot(v)<.94||net.links[wide].width<=net.links[narrow].width+1.||
      std::abs(net.lateral(wide,lane)-net.lateral(narrow,lane))<.85)continue;
   XY mouth=net.nodes[a.b].p;

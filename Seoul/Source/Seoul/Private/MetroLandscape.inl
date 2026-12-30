@@ -95,7 +95,7 @@
    if(courtClearing(p)||siteObstacle(p,radius*.31)||districtClear(p)||
       levels.clipsBore({p.X,p.Y},terrain(p)-.18,3.3*radius,h+.5))continue;
    V size(radius,radius,h*.1);
-   if(!fitBridgeTree(p,terrain(p)-.18,radius*3.35,h+.57,size))continue;
+   if(!roomForTree(p,terrain(p)-.18,radius*3.35,h+.57,size))continue;
    stand.trunks.FindOrAdd(woodCell(p)).Emplace(p.X,p.Y,radius*(species?.236:.289));
    groups[species+2*((tag>>7)&1)].Emplace(FRotator(0,tag%360,0),pos(p,terrain(p)-.18)*100.,size);
   }

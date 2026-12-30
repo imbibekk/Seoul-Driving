@@ -23,6 +23,27 @@ float3 macro=Texture2DSample(Old,OldSampler,p*.015).rgb;
 float age=saturate(.18+.58*macro.r+.63*patch.g);
 float3 asphalt=lerp(max(float3(.008,.008,.008),(rock-.06)*1.31+.06)*1.86,patch*.59,age*.63);
 asphalt*=float3(.923,.953,1.)*(.83+.55*age)*(1.-.167*track);
+// Ordinary ribbons carry a 0/255 road-class byte. Two reserved red
+// values identify independently observed finishes at street level.
+// Keep the same tyre wear, repairs, wetting response and lane markings.
+float surfaceCode=round(Flags.r*255.);
+if(abs(surfaceCode-192.)<.5){
+    float binder=saturate(.86+grain.r*.21-.21*wheel-.32*patch.b);
+    asphalt*=lerp(float3(1.,1.,1.),float3(3.15,.81,.69),binder);
+}
+if(abs(surfaceCode-224.)<.5){
+    float2 pavingUV=float2(a/.25,b/.125);
+    float2 pixels=max(.001,fwidth(pavingUV));
+    pavingUV.x+=.5*fmod(abs(floor(pavingUV.y)),2.);
+    float2 seamWidth=abs(frac(pavingUV)-.5);
+    float2 split=pixels+float2(.012,.023);
+    float2 seamFade=saturate((seamWidth-.5+split)/pixels);
+    float joint=max(seamFade.x,seamFade.y)*(1.-smoothstep(.21,.72,max(pixels.x,pixels.y)));
+    float cell=frac(52.982*frac(dot(floor(pavingUV),float2(.06711,.00584))));
+    float variance=(cell-.5)*(1.-smoothstep(.11,.86,max(pixels.x,pixels.y)));
+    asphalt=lerp(asphalt,float3(.223,.201,.183)*(.73+.35*macro.r+.37*variance+.28*grain.r),.62);
+    asphalt*=1.-.35*joint-.13*wheel;
+}
 asphalt*=1.-Wet*(.179+.314*(1.-wet.b));
 // Bitumen bedding at joints, edge repairs, wheel paths and a concrete drainage strip.
 float tx=abs(frac(a*.081+.003*(grain.r-.5)+.003*(patch.r-.2))-.5);

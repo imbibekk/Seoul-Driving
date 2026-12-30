@@ -8,6 +8,7 @@
 #include "MetroMarketNet.inl"
 #include "MetroSeoulBridgeNet.inl"
 #include "MetroLocalRoads.inl"
+#include "MetroLevelsNet.inl"
 namespace SeoulNamsan {
 constexpr uint64_t south=37930783ULL,north=379943301ULL,ita=229955888ULL;
 constexpr int revised[]={298135,298157,298158,298159,299207,299208,299209,299210,299211,299212,
@@ -110,7 +111,7 @@ inline bool fitAccess(SeoulRoads::Network& net){
  }
  return true;
 }
-inline bool connect(SeoulRoads::Network& net,SeoulPilot::Rules& rules,RoadLevels::Map& levels,bool shapeApproach=true){
+inline bool connect(SeoulRoads::Network& net,SeoulPilot::Rules& rules,RoadLevels::Map& levels,bool shapeApproach=true,bool contours=true){
  using namespace SeoulPilot;
  if(net.links.size()!=first||net.nodes.size()!=base||rules.properties.size()!=first||
     (!rules.trafficMasks.empty()&&rules.trafficMasks.size()!=first))return false;
@@ -126,6 +127,21 @@ inline bool connect(SeoulRoads::Network& net,SeoulPilot::Rules& rules,RoadLevels
  if(!levels.augment(roadData,sizeof(roadData),true))return false;
  if(!net.loadPassages(grades,sizeof(grades),linkData,sizeof(linkData),true))return false;
  if(net.nodes.size()!=base+points||net.links.size()!=first+count)return false;
+ if(shapeApproach){
+  // The uphill spur and the open cut share the same paved mouth.
+  // Start the retaining wall only after the first 9 m of the fork.
+  if(net.links.size()<=691780||net.links[691780].way!=1578134980ULL||
+     net.links[691780].a!=348562)return false;
+  int aprons=0;
+  for(auto& r:levels.strips)if(r.way==769116601ULL){
+   if(r.kind!=RoadLevels::Open||r.samples.size()!=64||
+      (r.samples.front().p-net.nodes[348562].p).length()>.02||
+      std::abs(r.samples[3].s-9.03)>.02||r.onGradeStart!=0)return false;
+   r.onGradeStart=3;
+   ++aprons;
+  }
+  if(aprons!=1)return false;
+ }
  for(int i:{689117,689119}){
   // The former obstruction here was the entire rectangular canopy.
   // Keep its columns, islands and booths solid between the live lanes.
@@ -157,6 +173,6 @@ inline bool connect(SeoulRoads::Network& net,SeoulPilot::Rules& rules,RoadLevels
     net.links[299242].b!=net.links[298133].a||
     (net.nodes[net.links[298134].a].p-SeoulRoads::ItaewonSplit::spine[0]).length()>.02)return false;
  net.separateItaewon=true;
- return ties==8&&SeoulNodeul::connect(net,rules)&&SeoulSlips::apply(net,rules)&&SeoulMarket::fit(net,rules)&&(!shapeApproach||(SeoulGyo::apply(net)&&SeoulGyo::join(net,rules)&&SeoulLocalRoads::apply(net,rules)));
+ return ties==8&&SeoulNodeul::connect(net,rules)&&SeoulSlips::apply(net,rules)&&SeoulMarket::fit(net,rules)&&(!shapeApproach||(SeoulGyo::apply(net)&&SeoulGyo::join(net,rules)&&SeoulLocalRoads::apply(net,rules)&&(!contours||SeoulLevels::apply(net))));
 }
 }

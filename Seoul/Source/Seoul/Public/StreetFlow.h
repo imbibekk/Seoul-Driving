@@ -1140,6 +1140,25 @@ inline bool leaveStraight(const Body& prior,const Body& next,const Body& neighbo
  auto straight=next;straight.u=prior.u;
  return straight.gap(neighbour)>gap+1.e-6;
 }
+// A smoothed look-ahead can face the *next* lane while the centre is
+// still moving down the approach. At a stopped skew merge use the
+// current segment for the first steering input if (and only if) it
+// increases clearance at the rear quarter. Every other guard still
+// checks the steered body before a driver may move.
+inline bool followApproach(const Body& prior,Body& next,const Body& rear,double distance){
+ const XY delta=next.p-prior.p,offset=rear.p-prior.p;
+ if(distance<=0.||distance>.14||delta.size2()<1.e-12||
+    prior.u.dot(offset)>-2.8||prior.u.dot(rear.u)<.8)return false;
+ const double gap=prior.gap(rear);
+ if(gap<.045||gap>.115||next.gap(rear)>=gap-1.e-6)return false;
+ const XY motion=delta.unit();
+ if(motion.dot(prior.u)<.80||motion.dot(rear.u)<.99)return false;
+ Body steered=next;
+ steered.u=rollingHeading(prior.u,motion,distance);
+ if(steered.gap(rear)<=gap+1.e-6)return false;
+ next.u=steered.u;
+ return true;
+}
 // A short edge transition may rotate the lead car's rear bumper before
 // the first coarse forecast sample. Check its lane at close intervals
 // only while closing in on a very near, diagonally adjacent motor.
@@ -1192,7 +1211,11 @@ inline double mergeGap(const Body& next,const Body& lead,double speed){
  const auto delta=lead.p-next.p;
  const double angle=next.u.dot(lead.u),ahead=next.u.dot(delta);
  if(speed>4.8||angle<=.25||angle>=.73||ahead<1.7||
-    ahead<=-lead.u.dot(delta)+.22||std::abs(next.u.det(delta))<1.27)return .045;
+    ahead<=-lead.u.dot(delta)+.22)return .045;
+ // On a curved merge the branch tangent can already be aligned with
+ // the back corner of the through car. Its centre is then less than
+ // a half-car width to the side, although the two noses are still at
+ // a pronounced angle. Keep space for the through car to straighten.
  return std::min(.49,approachGap(next,lead,true,true));
 }
 // Reserve the short area where two future paths actually overlap. Vehicles

@@ -24,7 +24,9 @@ bool pilotLoadRules(){
      if(!SeoulSeoripul::connect(network,pilotRules,levels))return false;
      seoripulActive=true;
      if(!FParse::Param(FCommandLine::Get(),TEXT("PriorNamsan"))){
-      if(!SeoulNamsan::connect(network,pilotRules,levels,!previousGyo))return false;
+      const bool contours=!previousGyo&&!(spanReview&&FParse::Param(FCommandLine::Get(),TEXT("BaseContours")));
+      if(!SeoulNamsan::connect(network,pilotRules,levels,!previousGyo,contours))return false;
+      if(contours)spanGround.build(network);
       gyoActive=!previousGyo;
       namsanActive=true;
      }

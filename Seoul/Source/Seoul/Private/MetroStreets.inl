@@ -32,6 +32,11 @@
   for(int i=0;i<n;i++){
    int block=f.i();if(!t.blocks.IsValidIndex(block))return false;
    Sign s;s.p=f.point();s.axis=f.point();s.width=f.f();s.level=f.get<uint8>();s.type=f.get<uint8>();
+   if(namsanActive)if(const auto* recess=StreetRecess::at(key,block)){
+    s.p=recess->transform(s.p);
+    const auto facing=recess->vector(s.axis);
+    s.width*=facing.Size();s.axis=facing.GetSafeNormal();
+   }
    s.parcel=block;s.top=t.blocks[block].top;if(s.level==1)t.blocks[block].retail=true;
    if(s.width<.6||s.width>10||s.level<1||s.level>7||s.type>=17||!letters(s))return false;
    // An overhead station has its own upper facade. It has no shop

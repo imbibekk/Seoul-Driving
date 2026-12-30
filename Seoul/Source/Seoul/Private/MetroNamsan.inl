@@ -360,19 +360,19 @@ void thirdStrip(Builder& b,Tile& t,const RoadLevels::Strip& r,int k){
 }
 // Keep UVs on the city mask. Subdivide just the terrace above the lower
 // road. At the edge, interpolate on the untouched cell's original diagonal.
-void nokCell(Builder& b,P cellOrigin,P uv,V a,V c,V d,V e){
+void nokCell(Builder& b,P cellOrigin,P uv,V a,V c,V d,V e,int stride=1){
  auto point=[&](int i,int j){
   const double x=.1*i,y=.1*j;
   const P p=cellOrigin+P(i,j);
   const double base=x>y?a.Z*(1.-x)+c.Z*(x-y)+d.Z*y:
                        a.Z*(1.-y)+e.Z*(y-x)+d.Z*x;
-  return pos(p,base+SeoulNamsan::bank(p.X,p.Y)+(gyoActive?SeoulGyo::lift(p.X,p.Y):0.));
+  return pos(p,base+spanGround.at(p.X,p.Y)+SeoulNamsan::bank(p.X,p.Y)+(gyoActive?SeoulGyo::lift(p.X,p.Y):0.));
  };
- for(int j=0;j<10;j++){
-  V front=point(0,j),rear=point(0,j+1);
-  for(int i=0;i<10;i++){
-   V f=point(i+1,j),r=point(i+1,j+1);
-   b.face(GroundField,front,f,r,rear,uv+P(i,j)/1024.,uv+P(i+1,j+1)/1024.);
+ for(int j=0;j<10;j+=stride){
+  V front=point(0,j),rear=point(0,j+stride);
+  for(int i=0;i<10;i+=stride){
+   V f=point(i+stride,j),r=point(i+stride,j+stride);
+   b.face(GroundField,front,f,r,rear,uv+P(i,j)/1024.,uv+P(i+stride,j+stride)/1024.);
    front=f;rear=r;
   }
  }

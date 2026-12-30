@@ -475,7 +475,7 @@ bool roadClear(P p,double radius,double h,bool deck)const{
  double upperZ=0.;
  if(car.walking&&deck&&upperWalk(p,h,0.,upperZ))return upperWalk(p,h,radius,upperZ)&&tiles.Contains(cell(p));
  if(edgeHit(p,radius,h)||railwayHit(p,radius,h)||bridgeSolid(p,radius,h)||forkCushion(p,radius,h))return false;
- if(deck&&isuSupport(p,h,radius,upperZ,false))return free(p,radius,true);
+ if(deck&&isuSupport(p,h,radius,upperZ,false))return free(p,radius,true,h);
  if(namsanActive&&namsanVicinity(p)){
   if(thirdBooth(p,radius))return false;
   const auto local=layerAt(p,h,.6,.91);
@@ -500,7 +500,7 @@ bool roadClear(P p,double radius,double h,bool deck)const{
   }
   if(hit.road->kind!=RoadLevels::Open||FMath::Abs(terrain(p)-hit.level)>1.45)
    return tiles.Contains(cell(p));
-  if(hit.inside(radius))return free(p,radius,true);
+  if(hit.inside(radius))return free(p,radius,true,h);
  }
  if(!deck&&levels.aboveCut({p.X,p.Y},h-.137,radius))return false;
  // The centre of the vehicle may already be on the embankment while
@@ -514,11 +514,11 @@ bool roadClear(P p,double radius,double h,bool deck)const{
     P tangent=span.b-span.a;
     double at=project(p,span.a,tangent);
     if((span.a+tangent*at-p).Size()>span.w-.45*radius)continue;
-    if(FMath::Abs(FMath::Lerp(span.za,span.zb,at)+.137-h)<.58)return free(p,radius,true);
+    if(FMath::Abs(FMath::Lerp(span.za,span.zb,at)+.137-h)<.58)return free(p,radius,true,h);
    }
   }
  }
- return free(p,radius,deck);
+ return free(p,radius,deck,h);
 }
 // A bounded light pool follows the nearest fixtures. Daylight still illuminates
 // the portals, but the same fixtures are available at noon and after dark.

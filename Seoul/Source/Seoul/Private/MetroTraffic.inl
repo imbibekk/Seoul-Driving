@@ -212,7 +212,7 @@
    if(floorHit.road)return floorHit.level;
   }
   double floorZ=terrain(point);
-  if(flags&2){
+  if((flags&2)||spanGround.approach(id)){
    const auto& link=network.links[id];
    const auto& a=network.nodes[link.a];const auto& b=network.nodes[link.b];
    P basePoint=pt(a.p),end=pt(b.p);
@@ -792,9 +792,11 @@
     SeoulFlow::Body next{xy(p),xy(bearing)};
     if(progress>0.&&m.speed<1.25&&(m.stationary>2.5||m.steerUntil>m.along)){
      for(const auto& other:traffic)if(other.live&& &other!=&m&&other.speed<.04&&other.stationary>2.5&&
-        (other.point-p).SizeSquared()<36.&&SeoulFlow::sameSurface(m.z,other.z)&&
-        SeoulFlow::leaveStraight(prior,next,footprint(other))){
-      next.u=prior.u;bearing=m.heading;m.steerUntil=m.along+1.85;break;
+        (other.point-p).SizeSquared()<36.&&SeoulFlow::sameSurface(m.z,other.z)){
+      const auto neighbour=footprint(other);
+      if(SeoulFlow::leaveStraight(prior,next,neighbour))next.u=prior.u;
+      else if(!SeoulFlow::followApproach(prior,next,neighbour,progress))continue;
+      bearing=pt(next.u);m.steerUntil=m.along+1.85;break;
      }
     }
     // Leave a gap around a slow or stopped car, even before steering. The

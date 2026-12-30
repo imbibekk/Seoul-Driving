@@ -389,7 +389,7 @@ struct Map{
   auto found=bins.find(id(bin(p.x),bin(p.y)));
   if(found==bins.end())return false;
   for(const auto& [i,k]:found->second){
-   const auto& strip=strips[i];if(strip.kind!=Open)continue;
+   const auto& strip=strips[i];if(strip.kind!=Open||strip.apron(k))continue;
    const auto& a=strip.samples[k-1];const auto& b=strip.samples[k];
    XY d=b.p-a.p;
    double u=(p-a.p).dot(d)/d.size2();

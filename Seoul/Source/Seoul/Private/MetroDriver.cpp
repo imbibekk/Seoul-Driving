@@ -165,8 +165,10 @@ struct Bytes{
 };
 enum Mat{Ground,Park,Water,Road,Paint,Gold,Brick,Office,Shops,Roof,Concrete,Metal,Bark,Leaves,Signal,Glass,Clay,Light,Floor,Red,Moss,Slate,Tan,Hangul,Acrylic,Heritage,MetalTint,Curtain,Housing,Retail,PanelGlass,Masonry,Cement,GreenLight,Rubber,Displays,VillaSkin,BusinessSkin,GroundField,RoofSkin,Basin,TowerGlass,RedLight,AmberLight,Floodlit,BrakeLamp,RearDiode,AtriumPane,AtriumFinish,KyoboRibbon,CornerType,PalaceStone,ServiceLED,ServiceDecal,Wake,Boulevard,Wayfinding,SeoulFront,BlockPaint,Gable,ParkTrail,TimberWalk,CoffeeRoom,GwangSky,GwangText,CivicStone,DeckGlass,FestivalPoint,FieldPaint,Count};
 const TCHAR* names[]={TEXT("Sidewalk"),TEXT("Meadow"),TEXT("Glass"),TEXT("RainRoad"),TEXT("LaneWhite"),TEXT("Yellow"),TEXT("Facade"),TEXT("Office"),TEXT("Shop"),TEXT("Stone"),TEXT("LightStone"),TEXT("Steel"),TEXT("Bronze"),TEXT("Leaf"),TEXT("Lamp"),TEXT("SilverSky"),TEXT("Roof25"),TEXT("StreetLED"),TEXT("Granite"),TEXT("Red"),TEXT("MossTile"),TEXT("BlueGrey"),TEXT("Clay"),TEXT("Hangul"),TEXT("Acrylic"),TEXT("Heritage"),TEXT("MetalTint"),TEXT("Curtain"),TEXT("Housing"),TEXT("Retail"),TEXT("ShopGlass"),TEXT("Masonry"),TEXT("Cement"),TEXT("LensGreen"),TEXT("Rubber"),TEXT("Displays"),TEXT("CityVilla"),TEXT("CityBusiness"),TEXT("PavementField"),TEXT("RoofSkin"),TEXT("Basin"),TEXT("BeaconGlass"),TEXT("StopRed"),TEXT("SlowGold"),TEXT("Floodlit"),TEXT("StopRed"),TEXT("Diode"),TEXT("AtriumPane"),TEXT("AtriumFinish"),TEXT("KyoboRibbon"),TEXT("CornerType"),TEXT("PalaceStone"),TEXT("ServiceLED"),TEXT("ServiceDecal"),TEXT("Wake"),TEXT("Boulevard"),TEXT("Wayfinding"),TEXT("SeoulFront"),TEXT("BlockPaint"),TEXT("Gable"),TEXT("ParkTrail"),TEXT("TimberWalk"),TEXT("CoffeeRoom"),TEXT("GwangSky"),TEXT("GwangText"),TEXT("CivicStone"),TEXT("DeckGlass"),TEXT("FestivalPoint"),TEXT("FieldPaint")};
+#include "MetroLandingGeometry.inl"
 struct Builder{
  V base;
+ const StreetRecess* setback=nullptr;
  FColor color=FColor::White;
  void ink(uint32 rgb){
   auto value=[](uint32 v){return uint8(FMath::Clamp(FMath::RoundToInt(255.*pow((v&255)/255.,2.2)),1,255));};
@@ -181,6 +183,9 @@ struct Builder{
  TArray<LanePatch> upperPaint;
  explicit Builder(V origin):base(origin){}
  void face(int m,V a,V b,V c,V d,P t0=P(0,0),P t1=P(1,1),bool triangle=false,bool up=false){
+  if(setback){
+   a=setback->transform(a);b=setback->transform(b);c=setback->transform(c);d=setback->transform(d);
+  }
   auto& s=parts[m];V normal=((b-a)^(c-a)).GetSafeNormal();
   if(normal.IsNearlyZero())return;
   bool rev=up&&normal.Z<0;if(rev)normal=-normal;
@@ -330,7 +335,7 @@ struct Tile{
  TArray<Block> blocks;TArray<Segment> roads,entryFootprints;TMap<FIntPoint,TArray<int>> pathBins,vehicleBins;
  // Index the original, ordered bridge spans. Select among actual overlaps at runtime.
  TMap<FIntPoint,TArray<int>> bridgeBins;
- TMap<int,int> forkArms;
+ TMap<int,int> forkArms,landingRoads;
  void indexBridges(){
   for(int j=0;j<roads.Num();j++){
    const auto& span=roads[j];if(!span.bridge||span.grade)continue;
@@ -377,6 +382,7 @@ struct Stop{FString name;P point;double yaw;};
 using namespace Metro;
 
 struct FMetroScene{
+ SeoulLevels::Ground spanGround;
  AMetroDriver* owner=nullptr;
  TSet<FIntPoint> available;
  TMap<FIntPoint,Tile> tiles;
@@ -429,7 +435,7 @@ struct FMetroScene{
  }
  double terrain(P p)const{
   double level=samilGrade(p,parkApron(p,levels.joinTerrain({p.X,p.Y},sampledTerrain(p))));
-  return namsanActive?level+SeoulNamsan::bank(p.X,p.Y)+(gyoActive?SeoulGyo::lift(p.X,p.Y):0.):level;
+  return namsanActive?level+spanGround.at(p.X,p.Y)+SeoulNamsan::bank(p.X,p.Y)+(gyoActive?SeoulGyo::lift(p.X,p.Y):0.):level;
  }
  #include "MetroSurvey.inl"
  #include "MetroAtlas.inl"
@@ -517,6 +523,8 @@ struct FMetroScene{
  #include "MetroNamsan.inl"
  #include "MetroHangangBridge.inl"
  #include "MetroRoadEdges.inl"
+ #include "MetroBankDeck.inl"
+ #include "MetroDeckTrees.inl"
  #include "MetroMarket.inl"
  #include "MetroCrossingSurface.inl"
  #include "MetroFootbridges.inl"
@@ -568,6 +576,7 @@ struct FMetroScene{
   file.n+=10000;
   Bytes grid;
   if(!grid.load(FString::Printf(TEXT("Ground/%d_%d.bin"),key.X,key.Y),true)||grid.b.Num()!=4194304)co_return false;
+  if(namsanActive&&!bankPavement(t.origin,grid))co_return false;
   if(sliceExpired())co_await std::suspend_always{};
   for(int y=0;y<1000;y++)for(int x=0;x<1000;x++){
    const uint8* mask=grid.b.GetData()+4*((y+12)*1024+x+12);
@@ -580,6 +589,8 @@ struct FMetroScene{
    if(namsanActive&&((key==FIntPoint(0,4)&&x>=87&&x<=97&&y>=16&&y<=42)||
       (gyoActive&&SeoulGyo::region(a.X,a.Y,10.))))
     nokCell(b,a,uv,site(0,0),site(1,0),site(1,1),site(0,1));
+   else if(namsanActive&&spanGround.covered(a.X+5.,a.Y+5.))
+    nokCell(b,a,uv,site(0,0),site(1,0),site(1,1),site(0,1),2);
    else b.face(GroundField,site(0,0),site(1,0),site(1,1),site(0,1),uv,uv+P(10.,10.)/1024.);
   }
   if(changes)cutGround(*changes,t,b);
@@ -624,6 +635,10 @@ struct FMetroScene{
     block.lo.X=FMath::Min(block.lo.X,p.X);block.lo.Y=FMath::Min(block.lo.Y,p.Y);
     block.hi.X=FMath::Max(block.hi.X,p.X);block.hi.Y=FMath::Max(block.hi.Y,p.Y);
    }
+   const auto* recess=namsanActive?StreetRecess::at(key,i):nullptr;
+   if(recess&&(np!=recess->points||nr!=1||(block.lo-recess->low).GetAbsMax()>.02||
+       (block.hi-recess->high).GetAbsMax()>.02))co_return false;
+   TGuardValue<const StreetRecess*> recessScope(b.setback,recess);
    bool fitted=pads>0&&pad.id==i;
    RoofPad mount;
    if(fitted){
@@ -793,6 +808,7 @@ struct FMetroScene{
     t.blocks.Add(MoveTemp(block));continue;
    }
    if(openBase){
+    if(openBase->x==-3&&FMath::Abs(h-3.2)>.015)co_return false;
     // All index-based metadata, including the apartment register, was
     // consumed above. Only these particular parcel-wide solids conflict.
     if(garage||openStreet||portalRoof||venue||hall||kind!=openBase->kind||np!=openBase->n||nr!=1||
@@ -993,6 +1009,10 @@ struct FMetroScene{
      if(!begin&&j==plate.edge&&!block.coffee){
       plate.along=u;
       if(len<3.64 || FMath::Abs(cross(plate.place-a,u))>.015)co_return false;
+      if(recess){
+       plate.place=recess->transform(plate.place);
+       plate.along=recess->vector(plate.along).GetSafeNormal();
+      }
       if(block.top-terrain(plate.place)>2.19)t.plates.Add(plate);
       if(!shop){block.front=j;bestFront=-1.e9;}
      }
@@ -1055,6 +1075,16 @@ struct FMetroScene{
      P a=block.poly[k],d=block.poly[j];
      P outward=((a+d)*.5-centre).GetSafeNormal();
      b.face(Slate,pos(a+outward,block.top-.6),pos(d+outward,block.top-.6),pos(d,block.top+.15),pos(a,block.top+.15),P(0,0),P(1,1),false,true);
+    }
+   }
+   if(recess){
+    // The roof triangles, plant and walls have already passed through
+    // Builder. Move the matching collision shape once, retaining indices.
+    block.lo=P(1.e8,1.e8);block.hi=-block.lo;
+    for(auto& p:block.poly){
+     p=recess->transform(p);
+     block.lo.X=FMath::Min(block.lo.X,p.X);block.lo.Y=FMath::Min(block.lo.Y,p.Y);
+     block.hi.X=FMath::Max(block.hi.X,p.X);block.hi.Y=FMath::Max(block.hi.Y,p.Y);
     }
    }
    t.blocks.Add(MoveTemp(block));
@@ -1211,6 +1241,20 @@ struct FMetroScene{
     }
     P end=yardWalk?P(yardWalk->line[j].x,yardWalk->line[j].y):file.point();
     double yb=yardWalk?0.:file.f();P delta=end-a;
+    // The red treatment ends at the yellow crossing below the school.
+    const bool schoolRed=namsanActive&&key==FIntPoint(-3,1)&&lanes==4&&
+     FMath::Abs(width-13.8)<.02&&
+     ((a-P(-2194.09,1732.52)).Size()<.03||(a-P(-2167.64,1715.84)).Size()<.03||
+      (a-P(-2207.81,1748.28)).Size()<.03||(a-P(-2121.06,1689.79)).Size()<.03);
+    const bool jeonnong=namsanActive&&key==FIntPoint(7,-1)&&i==128;
+    if(jeonnong){
+     if(flags||lanes!=4||nodes!=3||FMath::Abs(width-12.8)>.01||
+        (!((j==1?end:a)-P(7646.81,-461.87)).IsNearlyZero(.02)))co_return false;
+     lanes=2;width=6.4;
+    }
+    const bool pickup=namsanActive&&key==FIntPoint(11,6)&&i==178;
+    if(pickup&&(nodes!=2||lanes!=3||flags!=8||(a-P(11122.81,6874.81)).Size()>.025||
+       (end-P(11088.92,6889.03)).Size()>.025))co_return false;
     const auto jong=namsanActive?SeoulLocalRoads::road(key.X,key.Y,i,nodes):0;
     if(jong&&!(i==544&&j==1)){
      if(flags!=12||lanes!=2||FMath::Abs(width-6.4)>.012)co_return false;
@@ -1358,6 +1402,8 @@ struct FMetroScene{
       co_return false;
      }
      if(upper)deck=true;
+     const bool abutment=namsanActive&&!foot&&!deck&&!onSquare&&!pocket&&!olympic&&!stalls&&
+      spanGround.surface(xy(a),xy(end),ha,hb);
      // A raised zebra is registered to its own roadway. Never trim a
      // stripe on an unrelated street underneath or on the opposite deck.
      const auto* onApproach=deck&&deckPin&&
@@ -1415,7 +1461,10 @@ struct FMetroScene{
       if(deck||inset||foot||oneway)co_return false;
       t.roads.Add({end,a,half,hb,ha,false,false,true,1,design.limit});
       if(j==1)marketSign(t,b,a,dir);
-     }else if(!inset)t.roads.Add({a,end,half,ha,hb,deck,foot,oneway,lanes,design.limit});
+     }else if(!inset){
+      if(abutment)t.landingRoads.Add(t.roads.Num(),i);
+      t.roads.Add({a,end,half,ha,hb,deck||abutment,foot,oneway,lanes,design.limit});
+     }
      if(gyoBranch>=0){
       if(!deck)co_return false;
       gyoEntrySlab(b,key,i,j,gyoBranch,distance,design);
@@ -1530,6 +1579,8 @@ struct FMetroScene{
      int cuts=FMath::Max(1,FMath::CeilToInt(length/(collegeThroat?.68:nearRamp?1.12:crest?.76:capJoint?1.05:pocket&&pocket->split?1.:landing?1.15:woodPath?1.58:deck?2.25:5.)));
      if(gyoActive&&!deck&&(SeoulGyo::region(a.X,a.Y,8.)||SeoulGyo::region(end.X,end.Y,8.)))
       cuts=FMath::Max(cuts,FMath::CeilToInt(length/.88));
+     if(namsanActive&&!inset&&!deck&&spanGround.intersects(xy(a),xy(end)))
+      cuts=FMath::Max(cuts,FMath::CeilToInt(length/1.25));
      if(hillLane||(namsanActive&&key==FIntPoint(0,4)&&i==61))cuts=FMath::Max(cuts,FMath::CeilToInt(length/.91));
      if(namsanActive&&key==FIntPoint(-9,3)&&
         fan)cuts=FMath::Max(cuts,FMath::CeilToInt(length/.44));
@@ -1578,13 +1629,15 @@ struct FMetroScene{
        double z=terrain(p);
        if(crest)z=levels.roofAt(crest,xy(p),z).level;
        if(capJoint)z=FMath::Lerp(capJoint->z+.137-rise,z,FMath::SmoothStep(0.,11.,s));
-       if(deck)z=deckProfile(z,a,end,ha,hb,s/length,p);
+       if(deck||abutment)z=deckProfile(z,a,end,ha,hb,s/length,p);
        return pos(p,z+rise+bias);
       };
       auto ribbon=[&](int m,double l,double r,double dz,double extra){
        double x=from-extra,y=to+extra;
        b.face(m,pt(x,l,dz),pt(y,l,dz),pt(y,r,dz),pt(x,r,dz),P((distance+x)/4,l/4),P((distance+y)/4,r/4));};
       const bool localPiers=namsanActive&&key==FIntPoint(-9,3)&&i==22;
+      if(!q&&pickup)arrivalDetail(t,b,dir,length,pt);
+      if(!q&&jeonnong&&j==2)upperDetail(t,b,dir,length,pt);
       if(localPiers)parkingPiers(b,t,dir,distance,from,to,pt);
       if(fan)forkDetails(b,fan,distance,from,to,half,pt);
       if(olympic||approachArm||slip||upSopa){
@@ -1760,6 +1813,8 @@ struct FMetroScene{
          if((onApproach&&(a+dir*((from+to)*.5)-P(onApproach->cx,onApproach->cy)).Size()<10.5)||
             (upSopa&&distance+from<35.)||viaToegye)
           for(int v=firstBandVertex;v<vertices.Num();v++)vertices[v].Color.B|=128;
+         if(pickup||jeonnong||schoolRed)for(int v=firstBandVertex;v<vertices.Num();v++)
+          vertices[v].Color.R=pickup?224:192;
          if(flatDivider&&band==0)for(int v=firstBandVertex;v<vertices.Num();v++)vertices[v].Color.G=255;
         }
        }
@@ -1787,6 +1842,17 @@ struct FMetroScene{
        b.color=priorInk;
       }
       if(barrierReview&&!foot)recordSlab(key,i,j,deck,from,to,pt(from,-half,0.),pt(to,-half,0.),pt(to,half,0.),pt(from,half,0.));
+      if(abutment){
+       // Continue the slab to its landing, without moving the street
+       // underneath or closing cross streets with a generic guardrail.
+       const double depth=.68;
+       for(double sideSign:{-1.,1.}){
+        const double h=half*sideSign;
+        b.face(Concrete,pt(from,h,0.),pt(to,h,0.),pt(to,h,-depth),pt(from,h,-depth),
+               P((distance+from)*.25,0.),P((distance+to)*.25,1.),false,true);
+       }
+       b.face(Slate,pt(from,half,-depth),pt(to,half,-depth),pt(to,-half,-depth),pt(from,-half,-depth));
+      }
       if(deck&&!aisle&&!foot&&(width>=3.39||interchange||slenderEntry)){
        b.face(Slate,pt(from,half,-1.25),pt(to,half,-1.25),pt(to,-half,-1.25),pt(from,-half,-1.25));
        if(major&&int((distance+to)/41.)>int((distance+from)/41.)){
@@ -1922,8 +1988,11 @@ struct FMetroScene{
         if(relative.X>-19.&&relative.X<39.&&FMath::Abs(relative.Y)<10.9)continue;
        }
        double z=terrain(post);
-       if(deck)z=deckProfile(z,a,end,ha,hb,k,post);
-       bool surveyedLamp=false;
+       if(deck||abutment)z=deckProfile(z,a,end,ha,hb,k,post);
+       // The ramp in Yeouido has a shared deck at this split. A
+       // procedural lamp on its painted gore was in the through lane.
+       bool surveyedLamp=namsanActive&&deck&&
+        (post-P(-4119.05,4899.44)).Size()<1.17;
        if(nativeSites&&!deck)if(auto* fixed=lampSites.Find(key))for(P site:*fixed)
         if((post-site).SizeSquared()<81.){surveyedLamp=true;break;}
        // A light estimated from one curb must not stand in a second road
@@ -2080,7 +2149,7 @@ struct FMetroScene{
    }
    if(verifyGrade)++gradeStats.green;
    const double soil=publicLevel(p)-.133;V localSize(size);
-   if(!fitBridgeTree(p,soil,3.58*size,12.55*size,localSize))continue;
+   if(!roomForTree(p,soil,3.58*size,12.55*size,localSize))continue;
    tr.Emplace(FRotator(0,(seed*113)%360,0),pos(p,soil)*100,localSize);
   }
   // Ferns on verified green ground, held clear of road and water margins.
@@ -2168,6 +2237,7 @@ struct FMetroScene{
      ++gradeStats.recovered;
      break;
     }
+    if(verifyGrade&&namsanActive&&!elevatedSource(key,j,p,species,soil))co_return false;
     if(verifyGrade)sampledTrunks.Append({float(p.X),float(p.Y),float(soil),float(headingTree),float(scaleTree.X),
      float(scaleTree.Z),float(species),float(j),float(key.X),float(key.Y)});
     int cut=0;
@@ -2175,11 +2245,11 @@ struct FMetroScene{
      if(!applyAvenue(*trim,key,j,species,p,scaleTree,cut,headingTree))co_return false;
      if(scaleTree.X==0.)continue;
     }
-    if(namsanActive&&nearBridge(p)>=0){
+    if(namsanActive){
      const V bounds=owner->CrownMeshes[species+2]->GetBounds().BoxExtent*.01;
      const double r=FMath::Sqrt(bounds.X*bounds.X+bounds.Y*bounds.Y)*scaleTree.X;
      const V unpruned=scaleTree;
-     if(!fitBridgeTree(p,soil,r,2.08*bounds.Z*scaleTree.Z,scaleTree)){
+     if(!roomForTree(p,soil,r,2.08*bounds.Z*scaleTree.Z,scaleTree)){
       if(verifyGrade)++gradeStats.obstructed;
       continue;
      }
@@ -2492,8 +2562,8 @@ struct FMetroScene{
   }
   if((network.separatedDecks&&SeoulRoads::Terminal::rampFoot(xy(a),xy(b)))||
      (gyoActive&&SeoulGyo::landing(a.X,a.Y,b.X,b.Y)))return FMath::Lerp(za,zb,u);
-  const double rise=FMath::Lerp(za,zb,u)-landZ;
-  if(rise<=0.)return landZ;
+  const double rise=FMath::Max(0.,FMath::Lerp(za,zb,u)-landZ);
+  if(rise<=0.&&!namsanActive)return landZ;
   if(run<.05)return landZ+rise;
   auto blend=[&](double distance){
    return FMath::SmoothStep(0.,run,distance);
@@ -2501,7 +2571,9 @@ struct FMetroScene{
   double scale=1.;
   if(length*u<run&&FMath::Abs(za-terrain(a))<.035)scale*=blend(length*u);
   if(length*(1.-u)<run&&FMath::Abs(zb-terrain(b))<.035)scale*=blend(length*(1.-u));
-  return mokdongFork(sample,a,b,landZ+rise*scale);
+  double profile=landZ+rise*scale;
+  if(namsanActive)profile=FMath::Max(landZ,spanGround.join(xy(a),xy(b),za,zb,xy(sample),profile));
+  return mokdongFork(sample,a,b,profile);
  }
  double surface(P p,bool& deck,bool snap=false)const{
   if(!snap&&car.walking&&seoripulActive&&nearSeori(p)){
@@ -2579,11 +2651,11 @@ struct FMetroScene{
    level=FMath::Max(level,FMath::Lerp(base63+.01,terrain(p)+.117,(step63.Y-44.)/5.));
   return samilFootContact(p,platformFloor(p,level),snap);
  }
- bool free(P p,double r,bool onDeck=false)const{
+ bool free(P p,double r,bool onDeck=false,double contact=-1.e9)const{
   const Tile* tile=tiles.Find(cell(p));if(!tile||(!onDeck&&tile->type(p)==2))return false;
   if(samilActive&&!onDeck&&(shelterHit(p,r)||nearScreen(p,r)||seongsuRailHit(p,r)))return false;
   if((!onDeck&&(trunkHit(p,r)||timberFence(p,r)))||!courtFloor(p,r)||hitsColumn(p,r)||cornerBlocked(p,r)||(!onDeck&&(siteObstacle(p,r)||plazaBlocked(p,r))))return false;
-  if((p-P(11086.765,6841.645)).Size()<44+r||(p-P(992.27,2525.45)).Size()<10+r)return false;
+  if(JamsilEntrance::contains(p,r)||(p-P(992.27,2525.45)).Size()<10+r)return false;
   if((p-towerXY()).SizeSquared()<90.*90.){
    P q63=local63(p);
    if((FMath::Abs(q63.X)<22.+r&&FMath::Abs(q63.Y)<30.+r)||(FMath::Abs(q63.X)<12.8+r&&q63.Y>=30.&&q63.Y<44.+r))return false;
@@ -2615,6 +2687,10 @@ struct FMetroScene{
       if(a.u>=.1+r&&a.u<=SejongWalk::width-.1-r&&a.d<14.)continue;
      }
      if(b.coffee&&car.walking&&b.coffee->permits(p,r))continue;
+     // A tyre on a bridge cannot hit a low flat roof below the slab.
+     // Don't infer clearance over a pitched roof or roof-mounted equipment.
+     if(onDeck&&contact>b.top+1.48&&!b.hip&&!b.plantFitted&&!b.shafts&&
+        b.usage==0&&b.top-b.datum<3.3)continue;
      if(b.hit(p,r,onDeck))return false;
     }
   }
@@ -2688,6 +2764,26 @@ struct FMetroScene{
   return tyre;
  }
  const TCHAR* lastDriveBlock=TEXT("none");
+ P lastSeamDiagnostic=P(1.e7,1.e7);
+ void seamDiagnostic(P p,double h,bool deck){
+  if(!measureCosts||summaryOnly||(p-lastSeamDiagnostic).Size()<1.2)return;
+  lastSeamDiagnostic=p;
+  UE_LOG(LogTemp,Display,TEXT("PILOT_SEAM %.4f %.4f z=%.4f prior=%.4f deck=%d grade=%.4f clear=%d inside=%d"),
+   p.X,p.Y,h,lastZ,int(deck),terrain(p),int(roadClear(p,.92,h,deck)),int(within(p)));
+  for(const auto& item:tiles){
+   const auto& t=item.Value;
+   if(const auto* seamParts=t.bridgeBins.Find(t.bin(p)))for(int index:*seamParts){
+    const auto& span=t.roads[index];
+    P axis=span.b-span.a;
+    double f=project(p,span.a,axis);
+    double d=(p-span.a-axis*f).Size();
+    if(d>span.w+4.)continue;
+    double pose=deckProfile(terrain(p),span.a,span.b,span.za,span.zb,f,p)+.137;
+    UE_LOG(LogTemp,Display,TEXT("PILOT_RIBBON %.2f %.2f %.2f to %.2f %.2f %.2f half=%.3f d=%.3f f=%.4f contact=%.4f"),
+     span.a.X,span.a.Y,span.za,span.b.X,span.b.Y,span.zb,span.w,d,f,pose);
+   }
+  }
+ }
  void drive(double dt,Hongdae::Input keys){
   lastDriveBlock=TEXT("none");
   CityFleet::tune(bayIndex>=0?0:personal.model,car,keys);
@@ -2717,7 +2813,10 @@ struct FMetroScene{
    P p(x,y);bool deck=false;double h=surface(p,deck);
    if(!deck&&car.walking&&approachBlocked(p,.24))return stopDrive(TEXT("kerb"));
    if(!deck&&hitsDock(p,car.walking?.24:.89))return stopDrive(TEXT("dock"));
-   if((FMath::Abs(h-busZ)<2.7&&(car.walking?busBlock(p,.25):busCarContact(p,P(cos(car.heading),sin(car.heading)))))||FMath::Abs(h-lastZ)>.85||!within(p)||!roadClear(p,car.walking?.24:.92,h,deck))return stopDrive(TEXT("surface"));
+   if((FMath::Abs(h-busZ)<2.7&&(car.walking?busBlock(p,.25):busCarContact(p,P(cos(car.heading),sin(car.heading)))))||FMath::Abs(h-lastZ)>.85||!within(p)||!roadClear(p,car.walking?.24:.92,h,deck)){
+    seamDiagnostic(p,h,deck);
+    return stopDrive(TEXT("surface"));
+   }
    if(!car.walking&&hitsPerson(p,here(),P(cos(car.heading),sin(car.heading)),h))return stopDrive(TEXT("walker"));
    for(auto& m:traffic)if(m.live&&SeoulFlow::sameSurface(h-.137,m.z)){
     P delta=p-m.point;P f=m.direction();
@@ -2881,6 +2980,7 @@ struct FMetroScene{
  #include "MetroSeoulBridge.inl"
  #include "MetroPortraits.inl"
  #include "MetroGyoStructure.inl"
+ #include "MetroCurbLandings.inl"
  #include "MetroCrops.inl"
  #include "MetroCoffeeReview.inl"
  #include "MetroCrowdReview.inl"
@@ -2916,6 +3016,9 @@ struct FMetroScene{
  #include "MetroPilotSpace.inl"
  #include "MetroBendReview.inl"
  #include "MetroSpanReview.inl"
+ #include "MetroLandingReview.inl"
+ #include "MetroStreetScan.inl"
+ #include "MetroJointReview.inl"
  #include "MetroResponse.inl"
  #include "MetroHall.inl"
  #include "MetroHallReview.inl"
@@ -3067,7 +3170,10 @@ void AMetroDriver::BeginPlay(){
  s.pilotSpace=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("PilotSpace"));
  s.bendReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("BendReview"));
  s.spanReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("SpanReview"));
- s.pilotAudit=s.spanReview||s.bendReview||s.pilotSpace||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("PilotAudit")));
+ s.landingReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("LandingReview"));
+ s.streetScan=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("StreetScan"));
+ s.jointReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("JointReview"));
+ s.pilotAudit=s.jointReview||s.streetScan||s.landingReview||s.spanReview||s.bendReview||s.pilotSpace||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("PilotAudit")));
  s.checking|=s.pilotAudit;
  s.connectionReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ConnectionReview"));
  s.connectionViews=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("ConnectionViews"));
@@ -3451,6 +3557,9 @@ void AMetroDriver::Tick(float dt){
  if(s.crossingFrame>=0){s.crossingCapture();return;}
  if(s.pilotCommute){s.pilotTrip();return;}
  if(s.spanReview){s.checkSpanPairs();return;}
+ if(s.landingReview){s.checkLandings();return;}
+ if(s.streetScan){s.scanStreets();return;}
+ if(s.jointReview){s.checkJoints();return;}
  if(s.bendReview){s.checkBends();return;}
  if(s.pilotSpace){s.pilotClearances();return;}
  if(s.pilotAudit){s.pilotSweep();return;}

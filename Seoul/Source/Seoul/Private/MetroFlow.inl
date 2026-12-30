@@ -204,6 +204,26 @@ bool motorHasTurn(int slot,int otherSlot)const{
         traffic[otherSlot].yieldUntil>signalClock&&intents[otherSlot].end<.01&&
         clearMotorTurn(slot,otherSlot);
 }
+// A grant to clear a longer queue is valid only while the conflicting
+// driver actually yields. A stale prediction for its *future* crossing
+// can otherwise cancel every grant. Keep the real stop lines, walkers,
+// and all occupied vehicles. Re-test at each traffic update.
+bool clearedInQueue(int slot,int otherSlot)const{
+ const auto& leaving=traffic[slot];const auto& holdingPeer=traffic[otherSlot];
+ if(leaving.crawlUntil<=signalClock||leaving.courtesyFrom!=otherSlot||
+    leaving.speed<0.||leaving.speed>1.25||holdingPeer.yieldUntil<=signalClock||
+    holdingPeer.speed>=.04||holdingPeer.easeBack>0.||intents[otherSlot].end>.001||
+    leaving.along+8.4>leaving.path.length()||
+    FMath::Abs(leaving.heading|holdingPeer.heading)>.54||
+    (leaving.point-holdingPeer.point).SizeSquared()<36.)return false;
+ const auto still=footprint(holdingPeer);
+ for(int i=0;i<=140;++i){
+  const double at=leaving.along+.06*i;
+  SeoulFlow::Body pose{leaving.path.at(at).p,leaving.path.heading(at)};
+  if(pose.gap(still)<.33)return false;
+ }
+ return true;
+}
 // Pairwise priorities can form a cycle at a crowded junction. Once each
 // participant has actually stopped, let one cross the free space. Retain
 // every waiting vehicle's occupied footprint and enforce all stop lines.
@@ -294,9 +314,15 @@ void releaseGridlock(int start,int n){
    if(blocked)break;
    freeToMove=advanceStep*.3;
   }
+  if(len>=3&&measureCosts&&driverWaiting>12.)
+   UE_LOG(LogTemp,Display,TEXT("PILOT_RING %d blockedBy=%d room=%.2f predicted=%.2f"),slot,m.waitFor-1,freeToMove,intents[slot].end);
   priority.consider(slot,freeToMove,signalClock-m.lastYield);
  }
- int firstAcross=priority.slot;
+ // In a long cycle a few metres of open pavement may end inside
+ // the same junction. Do not repeatedly grant a blocked exit if the
+ // departing car cannot even clear its own length. Try the checked
+ // retreat below, while every physical body remains in the scene.
+ int firstAcross=len>2&&priority.space<5.1?-1:priority.slot;
  if(measureCosts&&driverWaiting>12.)UE_LOG(LogTemp,Display,TEXT("PILOT_ROTATE %.2f party=%d/%d count=%d first=%d"),signalClock,ring[0],ring[1],len,firstAcross);
  if(firstAcross>=0){
   for(int r=0;r<len;r++)if(ring[r]!=firstAcross){
@@ -311,10 +337,30 @@ void releaseGridlock(int start,int n){
     traffic[firstAcross].crawlUntil=signalClock+4.2;
    }
   }
+  if(len>2&&priority.space>=8.1&&traffic[firstAcross].stationary>10.){
+   auto& departing=traffic[firstAcross];
+   int held=departing.waitFor-1;
+   if(held>=0&&held<n&&traffic[held].yieldUntil>signalClock&&
+      FMath::Abs(departing.heading|traffic[held].heading)<.54){
+    departing.courtesyFrom=held;departing.crawlUntil=signalClock+4.2;
+    if(!clearedInQueue(firstAcross,held)){
+     departing.courtesyFrom=-1;departing.crawlUntil=-1.;
+    }
+   }
+  }
   traffic[firstAcross].lastYield=signalClock;
   return;
  }
- if(len<3)return;
+ // Two vehicles can be trapped nose to corner without a third member
+ // of the wait cycle. Give a retreat only after a full failed rotation,
+ // with a very small gap and diverging exit headings. The same body,
+ // pedestrian and rear-clearance tests apply to every reverse step.
+ if(len==2){
+  const auto& a=traffic[ring[0]];const auto& b=traffic[ring[1]];
+  if(FMath::Min(a.stationary,b.stationary)<16.||
+     signalClock-FMath::Max(a.lastYield,b.lastYield)<16.||
+     (a.heading|b.heading)>-.28||footprint(a).gap(footprint(b))>.28)return;
+ }
  // A third car can prevent a pair from giving way. A single, slow
  // retreat along a clear approach is enough to break most such rings.
  for(int r=0;r<len;r++){
@@ -844,6 +890,7 @@ void assignCrossings(double dt){
    // For other queues keep using the physical collision guards.
    const double stoppedFor=k<vehicles?traffic[k].stationary:k==driverSlot?driverWaiting:coachWaiting;
    if(j==k||!intents[k].active)continue;
+   if(j<vehicles&&k<vehicles&&clearedInQueue(j,k))continue;
    auto seenPassage=openings[k].occupied;
    if(k==driverSlot&&pilotMode!=PilotMode::Route)
     seenPassage=SeoulFlow::insideByPosition(network,entry.group,intents[k]);
@@ -871,7 +918,8 @@ void assignCrossings(double dt){
   for(int k=j+1;k<38;k++){
    auto& second=intents[k];if(!second.active)continue;
    if(k==driverSlot&&holdsForMotor(j))continue;
-   if(k<driverSlot&&(motorHasTurn(j,k)||motorHasTurn(k,j)))continue;
+   if(k<driverSlot&&(motorHasTurn(j,k)||motorHasTurn(k,j)||
+      clearedInQueue(j,k)||clearedInQueue(k,j)))continue;
    // An unsignalised side street can face a continuous queue on the
    // main road. Let a stopped driver in at walking pace when a follower
    // still has room to brake. Do not stop anyone already crossing.
