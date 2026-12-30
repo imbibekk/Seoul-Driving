@@ -9,6 +9,7 @@
 #include "MetroSeoulBridgeNet.inl"
 #include "MetroLocalRoads.inl"
 #include "MetroLevelsNet.inl"
+#include "MetroAlleys.inl"
 namespace SeoulNamsan {
 constexpr uint64_t south=37930783ULL,north=379943301ULL,ita=229955888ULL;
 constexpr int revised[]={298135,298157,298158,298159,299207,299208,299209,299210,299211,299212,
@@ -111,7 +112,7 @@ inline bool fitAccess(SeoulRoads::Network& net){
  }
  return true;
 }
-inline bool connect(SeoulRoads::Network& net,SeoulPilot::Rules& rules,RoadLevels::Map& levels,bool shapeApproach=true,bool contours=true){
+inline bool connect(SeoulRoads::Network& net,SeoulPilot::Rules& rules,RoadLevels::Map& levels,bool shapeApproach=true,bool contours=true,bool alleys=true,bool fitTurns=true){
  using namespace SeoulPilot;
  if(net.links.size()!=first||net.nodes.size()!=base||rules.properties.size()!=first||
     (!rules.trafficMasks.empty()&&rules.trafficMasks.size()!=first))return false;
@@ -173,6 +174,6 @@ inline bool connect(SeoulRoads::Network& net,SeoulPilot::Rules& rules,RoadLevels
     net.links[299242].b!=net.links[298133].a||
     (net.nodes[net.links[298134].a].p-SeoulRoads::ItaewonSplit::spine[0]).length()>.02)return false;
  net.separateItaewon=true;
- return ties==8&&SeoulNodeul::connect(net,rules)&&SeoulSlips::apply(net,rules)&&SeoulMarket::fit(net,rules)&&(!shapeApproach||(SeoulGyo::apply(net)&&SeoulGyo::join(net,rules)&&SeoulLocalRoads::apply(net,rules)&&(!contours||SeoulLevels::apply(net))));
+ return ties==8&&SeoulNodeul::connect(net,rules)&&SeoulSlips::apply(net,rules)&&SeoulMarket::fit(net,rules)&&(!shapeApproach||(SeoulGyo::apply(net)&&SeoulGyo::join(net,rules)&&SeoulLocalRoads::apply(net,rules)&&(!alleys||SeoulAlleys::apply(net,rules,fitTurns))&&(!contours||SeoulLevels::apply(net))));
 }
 }

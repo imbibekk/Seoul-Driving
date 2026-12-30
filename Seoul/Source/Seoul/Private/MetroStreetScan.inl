@@ -1,6 +1,7 @@
 // A static, citywide screening pass for the game lane network.
 // Unlike the replay tool, this is not a trip. Report narrow sections as
 // candidates. A parking gate, bus bay or private driveway can be genuine.
+#include "MetroLaneSpace.inl"
 bool streetScan=false;
 void scanStreets(){
  if(stage==99)return;
@@ -10,13 +11,16 @@ void scanStreets(){
  };
  if(!stage){
   if(!pilotLoad()){scanStop(TEXT("load"));return;}
+  // Reproduce clearance data only in this isolated measurement run.
+  if(!laneSpace&&FParse::Param(FCommandLine::Get(),TEXT("AlleyProbe")))
+   for(const auto& fit:SeoulAlleys::fits)pilotRules.bands.erase(fit.id);
   pilotFleet=true;car.walking=false;
   struct ByTile{int64 key;int edge;};
   TArray<ByTile> todo;
   for(int id=0;id<int(network.links.size());id++){
    if(!network.activeLink(id)||!pilotRules.accepts(network,id))continue;
    const auto& edge=network.links[id];
-   if(edge.len<.16)continue;
+   if(edge.len<.16||(alleyWidths&&!SeoulAlleys::converted(edge)))continue;
    auto a=pt(network.nodes[edge.a].p),c=pt(network.nodes[edge.b].p);
    const auto p=(a+c)*.5;
    const auto k=cell(p);
@@ -28,6 +32,7 @@ void scanStreets(){
   for(const auto& x:todo)pilotIndex.Add(x.edge);
   bendRows.Reserve(todo.Num()*72);
   bendRows=TEXT("link,way,gu,flags,lanes,width_m,length_m,samples,tight,closed,longest_m,reason,tile_x,tile_y,block,x,y,z,district\n");
+  if(laneSpace)bendRows=TEXT("link,way,gu,flags,lane,count,width_m,from_m,to_m,length_m,reason,tile_x,tile_y,block,x,y,z,district\n");
   pilotClock=FPlatformTime::Seconds();stage=1;
  }
  for(int flow=0;flow<330&&pilotCursor<pilotIndex.Num();flow++){
@@ -37,6 +42,11 @@ void scanStreets(){
   int region=-1;
   for(int i=0;i<25;i++)if(inside(centre,regions[i])){region=i;break;}
   if(region<0){++bendMissing;continue;}
+  if(alleyWidths){
+   if(!measureAlley(id,region)){scanStop(TEXT("alley tile"));return;}
+   continue;
+  }
+  if(laneSpace){scanLaneSpace(id,region);continue;}
   auto dir=network.dir(id);auto side=dir.right();
   const int count=FMath::Max(1,FMath::CeilToInt(edge.len/.235));
   const double strideM=edge.len/count;
@@ -206,6 +216,20 @@ void scanStreets(){
   if(pilotCursor%50000==0)UE_LOG(LogTemp,Display,TEXT("STREET_SCAN_AT %d / %d samples=%d"),pilotCursor,pilotIndex.Num(),bendPoses);
  }
  if(pilotCursor<pilotIndex.Num())return;
+ if(alleyWidths){
+  int districtsCovered=0;
+  for(int n:laneSpaceDistricts)districtsCovered+=int(n>0);
+  if(districtsCovered!=25||!FFileHelper::SaveArrayToFile(alleySamples,*(review/TEXT("Widths.bin")))){
+   scanStop(TEXT("alley measurements"));return;
+  }
+  UE_LOG(LogTemp,Display,TEXT("ALLEY_WIDTHS_RESULT districts=%d segments=%d metres=%.3f samples=%d"),
+    districtsCovered,laneSpaceTrips,laneSpaceMetres,bendPoses);
+  stage=99;FPlatformMisc::RequestExit(false);return;
+ }
+ if(laneSpace){
+  if(!reportLaneSpace()){scanStop(TEXT("lane coverage"));return;}
+  stage=99;FPlatformMisc::RequestExit(false);return;
+ }
  if(!FFileHelper::SaveStringToFile(bendRows,*(review/TEXT("StreetScan.csv")),FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM)){
   scanStop(TEXT("write"));return;
  }

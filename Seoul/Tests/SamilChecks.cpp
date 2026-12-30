@@ -14,7 +14,7 @@
 using namespace SeoulPilot;
 using namespace SeoulRoads;
 int main(int argc, char** argv){
- LANE_CHECK(argc==2||argc==3);
+ LANE_CHECK(argc>=2&&argc<=4);
  Network net; Rules rules;
  base(net);
  auto overlay=file("Connections.bin");
@@ -44,7 +44,35 @@ int main(int argc, char** argv){
  LANE_CHECK(SeoulSamil::connect(net,rules));
  LANE_CHECK(SeoulSinwol::connect(net,rules,levels));
  LANE_CHECK(SeoulSeoripul::connect(net,rules,levels));
+ std::vector<int> priorLanes;
+ for(const auto& e:net.links)priorLanes.push_back(e.lanes);
  LANE_CHECK(SeoulNamsan::connect(net,rules,levels));
+ // Every traffic seed on a converted section must now follow the same
+ // carriageway. Keep the sampled point on the original paved surface.
+ std::vector<bool> single(net.links.size());
+ int converted=0;
+ for(int i=0;i<int(priorLanes.size());++i){
+  const auto& e=net.links[i];
+  if(!SeoulAlleys::candidate(e.flags,priorLanes[i],e.width)||
+     !std::binary_search(std::begin(SeoulAlleys::ways),std::end(SeoulAlleys::ways),e.way))continue;
+  LANE_CHECK(e.lanes==1);
+  single[i]=true;++converted;
+  if(!rules.accepts(net,i))continue;
+  for(double s:{0.,e.len*.5,e.len}){
+   const auto p=rules.position(net,i,s);
+   for(int lane=0;lane<6;++lane)
+    LANE_CHECK((rules.cruisePosition(net,i,s,lane)-p).length()<.0001);
+   LANE_CHECK((p-net.laneAt(i,s)).length()+.92<=e.width*.5);
+  }
+ }
+ for(const auto& fit:SeoulAlleys::fits){
+  LANE_CHECK(single.at(fit.id));
+  for(double s:{fit.lo,fit.hi}){
+   const auto p=rules.position(net,fit.id,s)-net.laneAt(fit.id,s);
+   LANE_CHECK(std::abs(net.dir(fit.id).det(p)-fit.delta)<.0001);
+  }
+ }
+ LANE_CHECK(converted>7000);
  int rampCount=0,portions=0;
  double gapLength=0.;
  for(const auto& road:SeoulDeckJoin::boundaries){
@@ -113,8 +141,9 @@ int main(int argc, char** argv){
  LANE_CHECK(std::find(pathToGate.begin(),pathToGate.end(),west.last)!=pathToGate.end());
  constexpr const char* columns="start,edge,hash_before,hash_after,links,new_links,length_m\n";
  output<<columns;
- std::ofstream all;
- if(argc==3){all.open(argv[2]);LANE_CHECK(all.good());all<<columns;}
+ std::ofstream all,alley;
+ if(argc==4){alley.open(argv[3]);LANE_CHECK(alley.good());alley<<columns;}
+ if(argc>=3){all.open(argv[2]);LANE_CHECK(all.good());all<<columns;}
  int drives=0;
  for(int i=0;i<int(cat.points.size());i++){
   auto start=cat.points[i].road;
@@ -135,14 +164,17 @@ int main(int argc, char** argv){
    row<<i<<","<<start.id<<","<<prior[i]<<","<<key<<","<<path.size()<<","<<fresh<<","<<trace.length()<<"\n";
   };
   if(changed){links+=fresh;write(output);}
-  if(argc==3){
+  if(argc>=3){
    // Slot 1 is Yonsei's gate itself. It has a valid zero-metre route.
    if(i==1){LANE_CHECK(trace.length()<.001);continue;}
    LANE_CHECK(trace.length()>0.);
    write(all);++drives;
+   if(argc==4&&std::any_of(path.begin(),path.end(),[&](int id){return single.at(id);}))write(alley);
   }
  }
- if(argc==3)LANE_CHECK(all.good()&&drives==22847);
+ if(argc>=3)LANE_CHECK(all.good()&&drives==22847);
+ if(argc==4)LANE_CHECK(alley.good());
+ std::cout<<"Single-file links "<<converted<<", fits "<<std::size(SeoulAlleys::fits)<<"\n";
  std::cout<<"checked "<<cat.points.size()<<" starts, changed "<<count<<" improved "<<improved<<" lost "<<lost<<" new links "<<links<<"\n";
  LANE_CHECK(!lost&&cat.points.size()==22848&&count==1263&&output.good());
 }

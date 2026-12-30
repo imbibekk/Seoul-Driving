@@ -256,7 +256,7 @@ int main(){
    ++older;
   }
   LANE_CHECK(older==55&&remaining==876);
-  int before=0,after=0,delta=0,divided=0,extensions=0,straddling=0;
+  int before=0,after=0,delta=0,divided=0,extensions=0,straddling=0,through=0;
   for(int j=0;j<extra;j++){
    XY p{rawBanks.f(),rawBanks.f()},u{rawBanks.f(),rawBanks.f()};
    double half=rawBanks.f();rawBanks.cursor+=12;
@@ -312,7 +312,19 @@ int main(){
      LANE_CHECK(SeoulFlow::WalkClock::match(net,p,u,half,width).group<0);
      line=originalLine;
      ++straddling;
-    }else ++divided;
+    }else{
+     // Separate the new direct A058 matches from inferred lane ends.
+     bool paint=false;
+     for(int id:net.controlledApproaches.at(full.group)){
+      auto& bar=net.stopBars.at(id);
+      if(bar.mark<0||bar.upstream!=id)continue;
+      auto saved=bar;bar.mark=-1;
+      auto without=SeoulFlow::WalkClock::match(net,p,u,half,width);
+      bar=saved;
+      if(without.group<0)paint=true;
+     }
+     if(paint)++through;else ++divided;
+    }
    }
    audit(j+n,p,u,half,width,-1,full,current.group);
    auto saved=arm;arm.mark=-1;
@@ -328,7 +340,29 @@ int main(){
   LANE_CHECK(delta==1&&before+1==after);
   // Seoul 06-0000005152, T-Data site 10. Its 11.19 m crossing
   // covers both eastbound traffic lanes and the measured bar precedes it.
-  LANE_CHECK(divided==55&&extensions==123&&straddling==2);
+  LANE_CHECK(divided==55&&extensions==181&&straddling==2&&through==34);
+  // Wiryeseong-daero, 06-0000019685. A single 45 m crossing covers
+  // both carriageways, with a split between the westbound hold and light.
+  {
+   const XY centre{13345.20215,6939.023438},normal{.893339,.4493834};
+   const double half=22.706236,width=7.888673;
+   auto clock=[&](){return SeoulFlow::WalkClock::match(net,centre,normal,half,width);};
+   LANE_CHECK(clock().group==53&&clock().phase==1);
+   LANE_CHECK(SeoulFlow::WalkClock::match(net,centre,normal*-1.,half,width).group==53);
+   LANE_CHECK(SeoulFlow::WalkClock::match(net,centre,normal,19.,width).group<0);
+   LANE_CHECK(SeoulFlow::WalkClock::match(net,centre+normal*3.,normal,half,width).group<0);
+   LANE_CHECK(SeoulFlow::WalkClock::match(net,centre,normal,half,3.12).group<0);
+   auto& ink=net.stopBars.at(356415);const auto saved=ink;
+   LANE_CHECK(ink.mark==166304&&ink.upstream==356413);
+   const XY opposite{13298.29980,6914.64453},back{.8994198,.4370859};
+   auto east=SeoulFlow::WalkClock::match(net,opposite,back,23.13598,8.25780);
+   LANE_CHECK(east.group==53&&east.phase==1);
+   LANE_CHECK(net.stopBars.at(357798).mark==166302);
+   LANE_CHECK(SeoulFlow::WalkClock::match(net,opposite,back,17.,8.25780).group<0);
+   ink.mark=-1;LANE_CHECK(clock().group<0);ink=saved;
+   ink.upstream=356412;LANE_CHECK(clock().group<0);ink=saved;
+   ink.setback-=2.;LANE_CHECK(clock().group<0);ink=saved;
+  }
   // Olympic-ro: the measured stop is two upstream segments from the
   // pole. A different road, estimated width or mark across the far
   // side of the crossing must not produce this match.

@@ -1223,6 +1223,9 @@ struct FMetroScene{
     }
     width=slip->width;lanes=slip->lanes;design.limit=slip->limit;
    }
+   const bool singleFile=alleyActive&&!access&&!slip&&SeoulAlleys::candidate(flags,lanes,width)&&
+    SeoulAlleys::surface(key.X,key.Y,i);
+   if(singleFile)lanes=1;
    const double baseRoadWidth=width;
    const int baseRoadLanes=lanes;
    int trailColor=layer.paths.FindRef(i);
@@ -1416,7 +1419,7 @@ struct FMetroScene{
     }
     if(seoripulActive&&key==FIntPoint(1,9)&&i==135&&(j==1||j==nodes-1)){
      const int forkSide=j==1?1:-1;
-     if(foot||deck||!oneway||nodes!=21||lanes!=2||
+     if(foot||deck||!oneway||nodes!=21||lanes!=(singleFile?1:2)||
         (xy(j==1?a:end)-SeoulRoads::SeochoSplit::fork).length()>.018||
         (xy(j==1?end:a)-SeoulRoads::SeochoSplit::join(forkSide)).length()>.018)co_return false;
      seoriStreet(t,b,forkSide,design.limit);
@@ -1658,7 +1661,7 @@ struct FMetroScene{
       if(!deck&&foot&&channelGap(a+.5*(from+to)*dir))continue;
       P run=design.nearest(distance+from,distance+to);
       if(fan)run=P(0.,0.);
-      if(access&&access->lanes==1)run=P(0.,0.);
+      if(singleFile||(access&&access->lanes==1))run=P(0.,0.);
       if(olympic)run=P(-18.,design.total+18.);
       if(slip&&slip->way==522341591ULL)run=P(10.2,design.total-7.32);
       if(slip&&slip->lanes==1)run=P(0.,0.);
@@ -1863,6 +1866,9 @@ struct FMetroScene{
           const double scale=w/width;
           applyLane(b,pt(x,l,0),pt(y,l,0),pt(y,r,0),pt(x,r,0),distance+x,distance+y,l*scale,r*scale,stripeRun,design,w,inset?fittedLaneCount(lanes,w):lanes,lanePaintOneWay,major,deck);
          }
+         // The parking strips of a single-file alley are not painted
+         // white travel lanes. Keep the wear and the concrete drain.
+         if(singleFile)for(int v=firstBandVertex;v<vertices.Num();v++)vertices[v].Color.G|=96;
          // A verified continuous painted surface has no artificial inner curb,
          // or drain. Use the material’s no-drain variant on the innermost band.
          // The mask bit removes the whole stencil, not half of a
@@ -3235,7 +3241,9 @@ void AMetroDriver::BeginPlay(){
  s.bendReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("BendReview"));
  s.spanReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("SpanReview"));
  s.landingReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("LandingReview"));
- s.streetScan=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("StreetScan"));
+ s.laneSpace=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("LaneSpace"));
+ s.alleyWidths=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("AlleyWidths"));
+ s.streetScan=s.laneSpace||s.alleyWidths||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("StreetScan")));
  s.jointReview=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("JointReview"));
  s.railAudit=IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("RailAudit"));
  s.pilotAudit=s.railAudit||s.jointReview||s.streetScan||s.landingReview||s.spanReview||s.bendReview||s.pilotSpace||(IsRunningGame()&&FParse::Param(FCommandLine::Get(),TEXT("PilotAudit")));

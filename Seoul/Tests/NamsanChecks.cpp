@@ -66,6 +66,15 @@ int main(int argc, char** argv){
    LANE_CHECK(side>3.2-road.width*.5&&side<road.width*.5-1.);
   }
  }
+ // Both tunnel scenarios use the same one-way street cross sections,
+ // including the clearance fit. Restore them before loading the full graph.
+ std::vector<std::pair<int,Link>> priorAlleys;
+ for(int i=0;i<int(net.links.size());++i){
+  const auto& e=net.links[i];
+  if(SeoulAlleys::candidate(e.flags,e.lanes,e.width))priorAlleys.emplace_back(i,e);
+ }
+ const auto beforeAlleys=rules.bands;
+ LANE_CHECK(SeoulAlleys::apply(net,rules));
  Destination initial(net,rules);
  std::array<std::vector<double>,11> before;
  for(int t=0;t<11;++t){
@@ -77,6 +86,8 @@ int main(int argc, char** argv){
    before[t].push_back(rules.trace(net,path,start.s,goal.s).length());
   }
  }
+ rules.bands=beforeAlleys;
+ for(const auto& [id,original]:priorAlleys)net.links[id]=original;
  for(const auto& [id,original]:priorJongro)net.links[id]=original;
  for(const auto& [id,original]:priorUpper){
   LANE_CHECK(net.links[id].lanes==2&&std::abs(net.links[id].width-6.4)<.01);

@@ -850,10 +850,10 @@ void pilotTrip(){
        int(SeoulFlow::canPass(motorIntent.shape,coachIntent,.21)),int(SeoulFlow::canPass(coachIntent.shape,motorIntent,.21)),pull);
      }
     }
-    for(const auto& j:junctions)if(j.lane&&(j.lane->p-here()).Size()<38.){
+    for(const auto& j:junctions)if(j.lane&&(j.lane->p-here()).Size()<(measureCosts?68.:38.)){
      const auto& lane=*j.lane;
-     UE_LOG(LogTemp,Display,TEXT("PILOT_CROSS %.1f %.1f phase=%d age=%.1f empty=%d usable=%d"),
-       lane.p.X,lane.p.Y,int(j.phase.phase),j.phase.elapsed,int(unoccupied(lane)),int(j.actors));
+     UE_LOG(LogTemp,Display,TEXT("PILOT_CROSS %.1f %.1f phase=%d age=%.1f empty=%d usable=%d site=%d clock=%d/%d"),
+       lane.p.X,lane.p.Y,int(j.phase.phase),j.phase.elapsed,int(unoccupied(lane)),int(j.actors),lane.siteIndex,j.clock.group,j.clock.phase);
     }
     for(auto* group:{&commuters,&walkers})for(const auto& person:*group)
      if(person.live&&(person.p-here()).Size()<10.)UE_LOG(LogTemp,Display,TEXT("PILOT_WALK %.2f %.2f speed=%.2f path=%d along=%.2f span=%.2f stuck=%.1f pause=%.1f clear=%d"),person.p.X,person.p.Y,person.velocity,person.pathId,person.s,person.length,person.stuck,person.pause,int(walkSpace(person.p)));

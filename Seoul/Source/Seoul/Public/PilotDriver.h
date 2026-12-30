@@ -19,6 +19,9 @@ struct Sensors {
 };
 struct Controller {
  std::vector<float> limits;
+ // Tight one-way access needs a shorter sight target. Ease into the
+ // approach before the front overhang enters and unwind on departure.
+ std::vector<float> precision;
  // Only retire the leading bumper's stop when the entry phase allowed it.
  // Advancing the signal clock a frame later cannot revoke this entry.
  size_t enteredStops=0;
@@ -46,7 +49,16 @@ struct Controller {
    double k=(right-left).length()/5.5;
    double curve=std::max(3.55,std::sqrt(3.55/std::max(.001,k)));
    double speed=std::min({14.4,net.links[sample.id].speed*.966,curve});
-   if(net.links[sample.id].width<5.)speed=std::min(speed,6.);
+   const auto& road=net.links[sample.id];
+   if(road.width<5.)speed=std::min(speed,6.);
+   if(road.lanes==1&&(road.flags&~16)==8&&std::abs(road.width-5.76)<.005){
+    if(precision.empty())precision.resize(limits.size());
+    for(int j=std::max(0,i-9);j<=std::min(last,i+5);++j){
+     float strength=float(std::clamp((j<i?9.-(i-j):5.-(j-i))*.25,0.,1.));
+     precision[j]=std::max(precision[j],strength);
+    }
+    speed=std::min(speed,std::clamp(5.4-23.*k,3.15,5.4));
+   }
    next=std::min(speed,std::sqrt(next*next+4.*3.15));
    limits[i]=float(next);
   }
@@ -65,6 +77,10 @@ struct Controller {
   if(remaining<2.4&&gap<3.6&&std::abs(v)<.16){arrived=true;return hold;}
   if(remaining<.05&&gap>3.6){offPath=true;return hold;}
   double preview=std::clamp(3.5+v*.485,4.85,10.);
+  if(!precision.empty()){
+   const double weight=precision[std::min(size_t(s*.5),precision.size()-1)];
+   preview+=(std::clamp(2.85+v*.25,3.25,5.5)-preview)*weight;
+  }
   auto aim=path.at(s+preview).p-at;
   if(aimShift!=0.)aim=aim+path.heading(s+preview).right()*std::clamp(aimShift,-1.25,1.25);
   XY f{std::cos(car.heading),std::sin(car.heading)};

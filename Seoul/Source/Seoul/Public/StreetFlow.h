@@ -161,14 +161,20 @@ struct WalkClock {
      }
     }
    }
+   // A registered walk may span both halves of a divided boulevard.
+   // Match each approaching carriageway separately. Require the whole
+   // lane envelope and its measured stop line inside the same stripe.
+   const bool splitBanks=siteRecord<0&&(edge.flags&8)&&edge.lanes>=2&&
+      half>=9.&&width>=4.5&&2.*half>edge.width+5.&&2.*half<=edge.width*4.1&&
+      std::abs(normal.dot(net.dir(k)))>=.991;
    // A058 stop lines can precede one or two short links on the
    // SAME carriageway (e.g. Olympic-ro at 06-0000010810). Use the
    // registered width and the measured hold. A nearby signal alone
    // does not establish the pedestrian phase.
-   if(bar->second.mark>=0&&prior>=0&&prior!=k&&prior<int(net.links.size())&&
+   if(bar->second.mark>=0&&prior>=0&&(prior!=k||splitBanks)&&prior<int(net.links.size())&&
       siteRecord<0&&width>=3.5&&width<=12.&&end.signal>=0&&edge.way&&
-      net.dir(k).dot(end.p-centre)>=edge.len&&
-      2.*half>=edge.width-.35&&2.*half<=edge.width+5.){
+      (splitBanks||net.dir(k).dot(end.p-centre)>=edge.len)&&
+      2.*half>=edge.width-.35&&(2.*half<=edge.width+5.||splitBanks)){
     const auto& lead=net.links[prior];
     const XY axis=net.dir(k),to=net.nodes[edge.b].p-centre;
     auto sameRoad=[&](int id){
@@ -180,9 +186,9 @@ struct WalkClock {
     };
     const double dot=normal.dot(axis);
     if(!sameRoad(k)||!sameRoad(prior)||std::abs(dot)<.978||
-       net.nodes[lead.b].signal>=0||net.nodes[edge.a].signal>=0)return;
-    double chain=edge.len;
-    if(lead.b!=edge.a){
+       (prior!=k&&(net.nodes[lead.b].signal>=0||net.nodes[edge.a].signal>=0)))return;
+    double chain=prior==k?0.:edge.len;
+    if(prior!=k&&lead.b!=edge.a){
      int join=-1,count=0;
      net.outgoing(lead.b,[&](int next){
       if(net.links[next].b==edge.a&&sameRoad(next)){join=next;++count;}
@@ -193,7 +199,8 @@ struct WalkClock {
     const double setback=bar->second.setback;
     const double at=normal.dot(to)/dot;
     if(chain>setback+.05||setback>chain+lead.len+.05||at<=2.||at>32.||
-       std::abs(axis.det(to)/dot)>.5+half-edge.width*.5)return;
+       std::abs(axis.det(to)/dot)>(splitBanks?half-edge.width*.5/std::abs(dot)-.15:.5+half-edge.width*.5)||
+       (splitBanks&&at<=width*.5+.5))return;
     const auto hold=net.nodes[lead.b].p-net.dir(prior)*(setback-chain);
     const double space=-std::copysign(1.,dot)*normal.dot(hold-centre)-width*.5;
     if(space<1.15||space>8.5||std::abs(normal.det(hold-centre))>half-1.)return;

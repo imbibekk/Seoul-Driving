@@ -3,7 +3,7 @@ SeoulPilot::Rules pilotRules;
 SeoulPilot::Catalog pilotCatalog;
 TUniquePtr<SeoulPilot::Destination> pilotPlan;
 SeoulPilot::Controller pilotControl;
-bool pilotAudit=false;
+bool pilotAudit=false,alleyActive=false;
 bool pilotLoadRules(){
  if(!pilotRules.properties.empty())return true;
  Bytes rulesFile;
@@ -25,7 +25,10 @@ bool pilotLoadRules(){
      seoripulActive=true;
      if(!FParse::Param(FCommandLine::Get(),TEXT("PriorNamsan"))){
       const bool contours=!previousGyo&&!(spanReview&&FParse::Param(FCommandLine::Get(),TEXT("BaseContours")));
-      if(!SeoulNamsan::connect(network,pilotRules,levels,!previousGyo,contours))return false;
+      const bool alleys=!FParse::Param(FCommandLine::Get(),TEXT("BaseAlleys"));
+      const bool fitTurns=!(bendReview&&FParse::Param(FCommandLine::Get(),TEXT("OriginalCorners")));
+      if(!SeoulNamsan::connect(network,pilotRules,levels,!previousGyo,contours,alleys,fitTurns))return false;
+      alleyActive=alleys&&!previousGyo;
       if(contours)spanGround.build(network);
       gyoActive=!previousGyo;
       namsanActive=true;

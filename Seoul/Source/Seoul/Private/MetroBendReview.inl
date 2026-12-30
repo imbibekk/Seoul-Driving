@@ -3,11 +3,16 @@
 bool bendReview=false,verifyTurns=false;
 int bendPairs=0,bendPoses=0,bendFailures=0,bendFit=0,bendMissing=0;
 FString bendRows;
+#include "MetroAlleyTurns.inl"
 void checkBends(){
  if(stage==99)return;
  auto failBend=[&](const TCHAR* reason){
   UE_LOG(LogTemp,Error,TEXT("BENDS_FAIL %s"),reason);stage=99;FPlatformMisc::RequestExit(false);
  };
+ if(FParse::Param(FCommandLine::Get(),TEXT("AlleyTurns"))){
+  if(!pilotLoad()){failBend(TEXT("road data"));return;}
+  measureAlleyTurns();return;
+ }
  if(!stage){
   if(!pilotLoad()){failBend(TEXT("road data"));return;}
   verifyTurns=FParse::Param(FCommandLine::Get(),TEXT("VerifyBends"));
